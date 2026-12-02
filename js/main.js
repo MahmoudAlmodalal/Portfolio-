@@ -249,8 +249,9 @@ if (lightbox) {
 
       const gallery = customImages.map((src, i) => ({
         src,
-        alt: `${titleEl ? titleEl.textContent.trim() : 'Project'} preview ${i + 1}`,
-        label: i === 0 && customImages.length > 1 ? 'Customer website' : (i === 1 && customImages.length > 1 ? 'Partner dashboard' : 'Project preview'),
+        alt: (i === 0 && imgEl?.alt) || `${titleEl ? titleEl.textContent.trim() : 'Project'} preview ${i + 1}`,
+        label: (i === 0 && cardImgAnchor.dataset.previewLabel) ||
+          (i === 0 && customImages.length > 1 ? 'Customer website' : (i === 1 && customImages.length > 1 ? 'Partner dashboard' : 'Project preview')),
       }));
 
       openLightbox(gallery, 0, {

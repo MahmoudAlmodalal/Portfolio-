@@ -66,8 +66,22 @@ async def main():
             await page.keyboard.press("Escape")
             await expect(preview).to_be_focused()
             await expect(page.get_by_role("dialog")).to_have_count(0)
+            edu_card = page.locator(".featured-project").filter(has=page.get_by_role("heading", name="EduTracker", exact=True))
+            await expect(edu_card.get_by_text("Co-founder and backend developer")).to_be_visible()
+            await expect(edu_card.get_by_text("Keep taking attendance when the connection drops")).to_be_visible()
+            noor_card = page.locator(".featured-project").filter(has=page.get_by_role("heading", name="Noor Al-Huda", exact=True))
+            await expect(noor_card.locator(".project-facts dt")).to_have_text(["1. Record", "2. Sync", "3. Review"])
+            await expect(noor_card.get_by_role("link", name="Open sign-in page")).to_have_attribute(
+                "href", "https://nooralhodaa.vercel.app/login"
+            )
+            await noor_card.get_by_role("link", name="View Noor Al-Huda sign-in screenshot").click()
+            noor_dialog = page.get_by_role("dialog", name="Noor Al-Huda")
+            await expect(noor_dialog.locator("#lightbox-view-label")).to_have_text("Sign-in screen")
+            await expect(noor_dialog.get_by_role("img", name="Noor Al-Huda login page, captured from the live website")).to_be_visible()
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            await page.keyboard.press("Escape")
             assert not errors, errors
-            print(f"{width}px: contact, categories, gallery, keyboard, and layout passed")
+            print(f"{width}px: contact, categories, case studies, gallery, keyboard, and layout passed")
             await page.close()
         await browser.close()
 
