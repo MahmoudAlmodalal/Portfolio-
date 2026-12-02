@@ -1,8 +1,8 @@
-# Mahmoud Hisham Almodalal — Engineering Portfolio
+# Mahmoud Hisham Almodalal — Client Portfolio
 
 Live site: https://mahmoud-almoudalal.me/
 
-A responsive portfolio presenting backend architecture, SaaS platforms, AI integrations, engineering leadership, training operations, and teaching experience.
+A responsive portfolio for clients looking for a website, a tool their team can use, or help automating repetitive work. Selected projects describe the problem and what the product changes in plain language. Technical career details remain in the separate CV.
 
 ## Files
 
@@ -30,6 +30,11 @@ A responsive portfolio presenting backend architecture, SaaS platforms, AI integ
 Open `index.html` in a browser or run `python3 -m http.server 8000` in the repository root.
 
 The site is static HTML, CSS and JavaScript, and can be hosted with GitHub Pages.
+
+## Verify changes
+
+- Run `python tests/audit_suite.py` for content and accessibility checks.
+- Install Python Playwright and its Chromium browser, then run `python tests/client_experience.py` for desktop, tablet and mobile interaction checks. Set `PORTFOLIO_URL` to check an HTTP preview instead of the local file.
 
 ## Image performance
 

@@ -1,5 +1,5 @@
 // ===========================================================================
-// js/main.js — Core Functionality, UI Interactions & Architecture Canvas
+// js/main.js — Core Functionality & UI Interactions
 // Mahmoud Hisham Almodalal Portfolio
 // ===========================================================================
 
@@ -137,7 +137,7 @@ function updateLightboxImage() {
 
 function openLightbox(gallery, initialIndex = 0, meta = {}) {
   if (!lightbox) return;
-  lastActiveElement = document.activeElement;
+  lastActiveElement = meta.trigger || document.activeElement;
   currentGallery = gallery;
   currentGalleryIndex = initialIndex;
 
@@ -158,22 +158,26 @@ function openLightbox(gallery, initialIndex = 0, meta = {}) {
 
   updateLightboxImage();
 
+  lightbox.hidden = false;
   lightbox.classList.add('active');
   lightbox.setAttribute('aria-hidden', 'false');
   document.body.classList.add('lightbox-open');
 
   const closeBtn = lightbox.querySelector('.lightbox-close');
-  if (closeBtn) closeBtn.focus();
+  if (closeBtn) requestAnimationFrame(() => {
+    if (lightbox.classList.contains('active')) closeBtn.focus({ preventScroll: true });
+  });
 }
 
 function closeLightbox() {
   if (!lightbox || !lightbox.classList.contains('active')) return;
   lightbox.classList.remove('active');
-  lightbox.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('lightbox-open');
   if (lastActiveElement && typeof lastActiveElement.focus === 'function') {
-    lastActiveElement.focus();
+    lastActiveElement.focus({ preventScroll: true });
   }
+  lightbox.hidden = true;
+  lightbox.setAttribute('aria-hidden', 'true');
 }
 
 if (lightbox) {
@@ -200,6 +204,19 @@ if (lightbox) {
   document.addEventListener('keydown', (e) => {
     if (!lightbox.classList.contains('active')) return;
     if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'Tab') {
+      const controls = [...lightbox.querySelectorAll('button, a[href]')].filter((el) => el.getClientRects().length);
+      const first = controls[0];
+      const last = controls.at(-1);
+      if (!first) return;
+      if (e.shiftKey && (document.activeElement === first || !lightbox.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !lightbox.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
     if (e.key === 'ArrowLeft') {
       if (lightboxPrevBtn && currentGallery.length > 1) lightboxPrevBtn.click();
     }
@@ -214,7 +231,7 @@ if (lightbox) {
     if (!cardImgAnchor) return;
 
     cardImgAnchor.addEventListener('click', (e) => {
-      if (e.metaKey || e.ctrlKey || e.button === 1) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       e.preventDefault();
       e.stopPropagation();
 
@@ -233,309 +250,16 @@ if (lightbox) {
       const gallery = customImages.map((src, i) => ({
         src,
         alt: `${titleEl ? titleEl.textContent.trim() : 'Project'} preview ${i + 1}`,
-        label: i === 0 && customImages.length > 1 ? 'Live Platform Overview' : (i === 1 && customImages.length > 1 ? 'Partner Dashboard & Operations' : 'Interface Inspection'),
+        label: i === 0 && customImages.length > 1 ? 'Customer website' : (i === 1 && customImages.length > 1 ? 'Partner dashboard' : 'Project preview'),
       }));
 
       openLightbox(gallery, 0, {
+        trigger: cardImgAnchor,
         title: cardImgAnchor.dataset.title || (titleEl ? titleEl.textContent.trim() : ''),
         kicker: cardImgAnchor.dataset.kicker || (kickerEl ? kickerEl.textContent.trim() : 'CASE STUDY PREVIEW'),
         link: cardImgAnchor.dataset.link || (primaryLink ? primaryLink.href : ''),
       });
     });
-  });
-}
-
-// 3.1 Card Click Delegation (Primary Link on Background Area)
-document.querySelectorAll('.project-card').forEach((card) => {
-  const primaryLink = card.querySelector('.project-link');
-  if (!primaryLink) return;
-
-  card.addEventListener('click', (event) => {
-    if (event.target.closest('a, button, .project-card-img')) return;
-    window.open(primaryLink.href, '_blank', 'noopener');
-  });
-});
-
-// ---------------------------------------------------------------------------
-// 4. Interactive Architecture Signature Canvas (Live Cluster Visualization)
-// ---------------------------------------------------------------------------
-const archCanvas = document.getElementById('architecture-canvas');
-if (archCanvas && !reducedMotion.matches) {
-  const ctx = archCanvas.getContext('2d');
-  let animationFrameId = null;
-  let width = 680;
-  let height = 110;
-  let dashOffset = 0;
-  let startTime = performance.now();
-  let isCanvasVisible = true;
-  let currentFlow = 'backend'; // 'backend' | 'async' | 'ai'
-
-  // 7 Architecture Nodes
-  const nodeDefinitions = [
-    { id: 0, label: 'CLIENT/API', color: '#b94a1f', radius: 4 },
-    { id: 1, label: 'FASTAPI GATEWAY', color: '#5f5148', radius: 5 },
-    { id: 2, label: 'REDIS QUEUE', color: '#b94a1f', radius: 4 },
-    { id: 3, label: 'CELERY WORKERS', color: '#607768', radius: 4.5 },
-    { id: 4, label: 'POSTGRES / DB', color: '#5f5148', radius: 5 },
-    { id: 5, label: 'CHROMADB / RAG', color: '#b94a1f', radius: 5.5 },
-    { id: 6, label: 'LLM INFERENCE', color: '#607768', radius: 4 },
-  ];
-
-  // Base network links between nodes
-  const links = [
-    [0, 1], [1, 2], [2, 3], [1, 4], [3, 4], [1, 5], [5, 6], [3, 6]
-  ];
-
-  // Flow specific active configurations
-  const flowConfigs = {
-    backend: {
-      activeNodes: [0, 1, 4],
-      activeLinks: [[0, 1], [1, 4]],
-      status: 'FASTAPI + POSTGRES // 60 FPS'
-    },
-    async: {
-      activeNodes: [1, 2, 3, 4],
-      activeLinks: [[1, 2], [2, 3], [3, 4]],
-      status: 'REDIS + CELERY WORKERS // 60 FPS'
-    },
-    ai: {
-      activeNodes: [1, 3, 5, 6],
-      activeLinks: [[1, 5], [5, 6], [3, 6]],
-      status: 'RAG + LLM PIPELINE // 60 FPS'
-    }
-  };
-
-  let nodes = [];
-  let pulses = [];
-
-  function resizeCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = archCanvas.parentElement ? archCanvas.parentElement.clientWidth : 680;
-    const isMobileLayout = width < 640;
-    height = archCanvas.parentElement ? archCanvas.parentElement.clientHeight : (isMobileLayout ? 210 : 110);
-    
-    archCanvas.width = width * dpr;
-    archCanvas.height = height * dpr;
-    if (ctx.resetTransform) ctx.resetTransform();
-    else ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.scale(dpr, dpr);
-
-    const fontSize = isMobileLayout ? 7 : 7.5;
-    ctx.font = `500 ${fontSize}px "IBM Plex Mono", monospace`;
-
-    // Responsive node layout
-    nodes = nodeDefinitions.map((def, idx) => {
-      let targetX, targetY;
-      if (isMobileLayout) {
-        // Mobile 3-Tier topology (210px height gives ~70px per tier):
-        if (idx === 0) { targetX = width * 0.22; targetY = height * 0.20; }
-        else if (idx === 1) { targetX = width * 0.72; targetY = height * 0.20; }
-        else if (idx === 2) { targetX = width * 0.24; targetY = height * 0.48; }
-        else if (idx === 3) { targetX = width * 0.76; targetY = height * 0.48; }
-        else if (idx === 4) { targetX = width * 0.18; targetY = height * 0.80; }
-        else if (idx === 5) { targetX = width * 0.52; targetY = height * 0.80; }
-        else if (idx === 6) { targetX = width * 0.82; targetY = height * 0.80; }
-      } else {
-        // Desktop horizontal flow
-        const ratios = [
-          { rx: 0.08, ry: 0.50 }, // 0: CLIENT/API
-          { rx: 0.30, ry: 0.35 }, // 1: FASTAPI
-          { rx: 0.52, ry: 0.25 }, // 2: REDIS
-          { rx: 0.74, ry: 0.32 }, // 3: CELERY
-          { rx: 0.38, ry: 0.75 }, // 4: POSTGRES
-          { rx: 0.70, ry: 0.75 }, // 5: CHROMADB
-          { rx: 0.92, ry: 0.50 }, // 6: LLM
-        ];
-        targetX = width * ratios[idx].rx;
-        targetY = height * ratios[idx].ry;
-      }
-
-      // Safe horizontal coordinate clamping so text labels NEVER truncate
-      const textMetrics = ctx.measureText(def.label);
-      const halfWidth = textMetrics.width / 2 + 6;
-      const clampedX = Math.max(halfWidth, Math.min(width - halfWidth, targetX));
-
-      return {
-        ...def,
-        x: clampedX,
-        y: targetY,
-        fontSize,
-      };
-    });
-
-    // Generate traveling packet pulses
-    pulses = links.map(([fromIdx, toIdx], i) => ({
-      fromIdx,
-      toIdx,
-      progress: (i * 0.18) % 1,
-      speed: 0.005 + (i % 3) * 0.002,
-    }));
-  }
-
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas, { passive: true });
-
-  // Tab interactive controls
-  const pipelineTabs = document.querySelectorAll('.pipeline-tab');
-  const signalStatusEl = document.querySelector('.signal-status');
-
-  pipelineTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const flow = tab.dataset.flow;
-      if (!flow || flow === currentFlow) return;
-
-      currentFlow = flow;
-      pipelineTabs.forEach(t => {
-        const isActive = t === tab;
-        t.classList.toggle('active', isActive);
-        t.setAttribute('aria-selected', String(isActive));
-      });
-
-      if (signalStatusEl && flowConfigs[currentFlow]) {
-        signalStatusEl.textContent = flowConfigs[currentFlow].status;
-      }
-    });
-  });
-
-  function drawArchitectureMatrix(now) {
-    if (!isCanvasVisible) return;
-
-    const elapsed = (now - startTime) / 1000;
-    dashOffset = (elapsed * 18) % 16;
-
-    ctx.clearRect(0, 0, width, height);
-
-    const activeConfig = flowConfigs[currentFlow] || flowConfigs.backend;
-    const isMobile = width < 640;
-
-    // Helper to draw link with curved path on mobile for link [1, 4]
-    function traceLink(a, b) {
-      ctx.moveTo(nodes[a].x, nodes[a].y);
-      if (isMobile && ((a === 1 && b === 4) || (a === 4 && b === 1))) {
-        ctx.quadraticCurveTo(width * 0.58, height * 0.55, nodes[b].x, nodes[b].y);
-      } else {
-        ctx.lineTo(nodes[b].x, nodes[b].y);
-      }
-    }
-
-    // 1. Inactive background links
-    ctx.setLineDash([]);
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = 'rgba(215, 207, 196, 0.35)';
-    links.forEach(([a, b]) => {
-      ctx.beginPath();
-      traceLink(a, b);
-      ctx.stroke();
-    });
-
-    // 2. Active highlighted flow links (flowing dashes)
-    ctx.lineWidth = 1.6;
-    ctx.setLineDash([4, 4]);
-    ctx.lineDashOffset = -dashOffset;
-    ctx.strokeStyle = 'rgba(200, 90, 50, 0.75)';
-    activeConfig.activeLinks.forEach(([a, b]) => {
-      ctx.beginPath();
-      traceLink(a, b);
-      ctx.stroke();
-    });
-    ctx.setLineDash([]);
-
-    // 3. Traveling packets with glow along active flow
-    pulses.forEach((p) => {
-      p.progress += p.speed;
-      if (p.progress > 1) p.progress = 0;
-
-      const isLinkActive = activeConfig.activeLinks.some(([a, b]) => 
-        (p.fromIdx === a && p.toIdx === b) || (p.fromIdx === b && p.toIdx === a)
-      );
-
-      const nFrom = nodes[p.fromIdx];
-      const nTo = nodes[p.toIdx];
-      let px, py;
-      const isCurved14 = isMobile && (
-        (p.fromIdx === 1 && p.toIdx === 4) || (p.fromIdx === 4 && p.toIdx === 1)
-      );
-
-      if (isCurved14) {
-        const cpx = width * 0.58;
-        const cpy = height * 0.55;
-        const t = p.progress;
-        const invT = 1 - t;
-        px = invT * invT * nFrom.x + 2 * invT * t * cpx + t * t * nTo.x;
-        py = invT * invT * nFrom.y + 2 * invT * t * cpy + t * t * nTo.y;
-      } else {
-        px = nFrom.x + (nTo.x - nFrom.x) * p.progress;
-        py = nFrom.y + (nTo.y - nFrom.y) * p.progress;
-      }
-
-      ctx.beginPath();
-      ctx.arc(px, py, isLinkActive ? 3 : 2, 0, Math.PI * 2);
-      ctx.fillStyle = isLinkActive ? '#C85A32' : 'rgba(185, 74, 31, 0.25)';
-      if (isLinkActive) {
-        ctx.shadowColor = 'rgba(200, 90, 50, 0.7)';
-        ctx.shadowBlur = 6;
-      }
-      ctx.fill();
-      ctx.shadowBlur = 0;
-    });
-
-    // 4. Cluster nodes with pulsing aura
-    nodes.forEach((node, i) => {
-      const isActiveNode = activeConfig.activeNodes.includes(node.id);
-      const pulse = Math.sin(elapsed * 2.4 + i * 1.1) * 0.5 + 0.5;
-      const auraRadius = node.radius + (isActiveNode ? 3 + pulse * 4 : 2);
-
-      // Outer aura
-      ctx.beginPath();
-      ctx.arc(node.x, node.y, auraRadius, 0, Math.PI * 2);
-      ctx.strokeStyle = isActiveNode 
-        ? `rgba(200, 90, 50, ${0.2 + pulse * 0.35})`
-        : 'rgba(215, 207, 196, 0.25)';
-      ctx.lineWidth = isActiveNode ? 1.4 : 1;
-      ctx.stroke();
-
-      // Node core
-      ctx.beginPath();
-      ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
-      ctx.fillStyle = isActiveNode ? (node.color === '#607768' ? '#4D7C5E' : '#C85A32') : 'rgba(95, 81, 72, 0.4)';
-      ctx.fill();
-
-      // Label text
-      ctx.fillStyle = isActiveNode ? '#1A1A1A' : 'rgba(95, 81, 72, 0.65)';
-      ctx.font = `500 ${node.fontSize}px "IBM Plex Mono", monospace`;
-      ctx.textAlign = 'center';
-      const isTopRow = node.y <= height * 0.35;
-      const labelY = isTopRow 
-        ? node.y - 19 
-        : (node.y > height * 0.55 ? node.y + 13 : node.y - 10);
-      ctx.fillText(node.label, node.x, labelY);
-    });
-
-    animationFrameId = requestAnimationFrame(drawArchitectureMatrix);
-  }
-
-  // Battery/CPU optimization: pause animation loop when hero is offscreen
-  const heroSection = document.getElementById('hero');
-  if ('IntersectionObserver' in window && heroSection) {
-    const canvasObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        isCanvasVisible = entry.isIntersecting;
-        if (isCanvasVisible && !animationFrameId) {
-          startTime = performance.now();
-          animationFrameId = requestAnimationFrame(drawArchitectureMatrix);
-        } else if (!isCanvasVisible && animationFrameId) {
-          cancelAnimationFrame(animationFrameId);
-          animationFrameId = null;
-        }
-      });
-    }, { threshold: 0.05 });
-    canvasObserver.observe(heroSection);
-  } else {
-    animationFrameId = requestAnimationFrame(drawArchitectureMatrix);
-  }
-
-  window.addEventListener('beforeunload', () => {
-    if (animationFrameId) cancelAnimationFrame(animationFrameId);
   });
 }
 
@@ -625,18 +349,18 @@ function renderProjectsState() {
   if (toggleProjectsBtn) {
     const remainingCount = matchingAdditional.length - INITIAL_VISIBLE_COUNT;
     if (remainingCount <= 0) {
+      toggleProjectsBtn.setAttribute('aria-expanded', 'false');
       toggleProjectsBtn.style.display = 'none';
     } else {
       toggleProjectsBtn.style.display = 'inline-flex';
       const textSpan = toggleProjectsBtn.querySelector('.toggle-btn-text');
       if (isProjectsExpanded) {
         toggleProjectsBtn.setAttribute('aria-expanded', 'true');
-        if (textSpan) textSpan.textContent = 'COLLAPSE PROJECTS';
+        if (textSpan) textSpan.textContent = 'Show fewer projects';
       } else {
         toggleProjectsBtn.setAttribute('aria-expanded', 'false');
         if (textSpan) {
-          const categoryName = activeCategory === 'all' ? 'PROJECTS' : activeCategory.toUpperCase();
-          textSpan.textContent = `SHOW ALL ${categoryName} (+${remainingCount})`;
+          textSpan.textContent = `Show ${remainingCount} more projects`;
         }
       }
     }
@@ -700,7 +424,7 @@ if (mobileDock) {
     { id: 'work', fallbackId: 'projects' },
     { id: 'experience' },
     { id: 'expertise', fallbackId: 'skills' },
-    { id: 'education' },
+    { id: 'process' },
     { id: 'contact' },
   ];
 
@@ -709,7 +433,7 @@ if (mobileDock) {
       const section = item.dataset.section;
       const isActive = section === targetId || (section === 'work' && targetId === 'projects') || (section === 'expertise' && targetId === 'skills');
       item.classList.toggle('active', isActive);
-      if (isActive) item.setAttribute('aria-current', 'page');
+      if (isActive) item.setAttribute('aria-current', 'location');
       else item.removeAttribute('aria-current');
     });
   }

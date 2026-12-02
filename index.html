@@ -3,16 +3,18 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="description" content="Engineering portfolio of Mahmoud Hisham Almodalal: backend development, SaaS, AI integrations, technical leadership, and education. Live projects and professional experience."/>
-<title>Mahmoud Hisham Almodalal — Backend Engineer &amp; Technical Manager</title>
+<meta name="description" content="Mahmoud Almodalal builds customer-facing websites, business tools and practical automations. Explore selected projects and get in touch."/>
+<title>Mahmoud Almodalal | Websites, Business Tools &amp; Automation</title>
 <link rel="canonical" href="https://mahmoud-almoudalal.me/"/>
+<meta property="og:title" content="Mahmoud Almodalal | Digital products for real businesses"/>
+<meta property="og:description" content="Websites, business tools and practical automations. See what I’ve built and let’s talk about your project."/>
 <meta property="og:url" content="https://mahmoud-almoudalal.me/"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="preload" as="image" href="images/live/2wash.webp" type="image/webp" fetchpriority="high"/>
+
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/prototype-drawer.css">
+
 </head>
 <body>
 
@@ -24,7 +26,6 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <nav id="site-nav" aria-label="Primary navigation">
   <a class="logo" href="#hero" aria-label="Mahmoud Almodalal home">Mahmoud <span>Almodalal</span></a>
-  <div class="nav-status-pill" aria-label="Availability status: Open to roles"><span class="status-dot"></span> Open to roles</div>
   <button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="primary-nav-links" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
@@ -32,11 +33,10 @@
     <!-- Sliding underline indicator -->
     <li class="nav-indicator-track" aria-hidden="true"><span class="nav-indicator-bar"></span></li>
     <li><a href="#projects" onclick="closeMenu()">Work</a></li>
-    <li><a href="#experience" onclick="closeMenu()">Experience</a></li>
-    <li><a href="#skills" onclick="closeMenu()">Expertise</a></li>
-    <li><a href="#education" onclick="closeMenu()">Education</a></li>
-    <li><a href="#references" onclick="closeMenu()">References</a></li>
-    <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+    <li><a href="#skills" onclick="closeMenu()">Services</a></li>
+    <li><a href="#process" onclick="closeMenu()">How I work</a></li>
+    <li><a href="#experience" onclick="closeMenu()">About</a></li>
+    <li><a class="nav-project-cta" href="#contact" onclick="closeMenu()">Let’s talk <span aria-hidden="true">↗</span></a></li>
   </ul>
 </nav>
 
@@ -44,92 +44,32 @@
 <section id="hero" aria-labelledby="hero-title">
   <div class="hero-shell">
     <div class="hero-copy">
-      <div class="hero-kicker-wrap hero-fade-up">
-        <p class="hero-kicker">Mahmoud H. Almodalal · Backend Engineer &amp; Technical Manager</p>
-        <span class="hero-status-pill"><span class="status-dot"></span> Open to roles</span>
-        <img class="hero-mobile-photo" src="images/mahmoud-headshot.jpg" width="88" height="88" alt="Mahmoud Almodalal portrait" loading="eager" decoding="async"/>
-      </div>
-      <h1 id="hero-title" class="hero-fade-up" aria-label="I build backend systems that stay clear when the product gets real.">
-        <span class="hero-line-mask"><span class="hero-word-mask"><span class="hero-word">I</span></span> <span class="hero-word-mask"><span class="hero-word">build</span></span> <span class="hero-word-mask"><span class="hero-word">backend</span></span></span>
-        <span class="hero-line-mask"><span class="hero-word-mask"><span class="hero-word">systems</span></span> <span class="hero-word-mask"><span class="hero-word">that</span></span> <span class="hero-word-mask"><span class="hero-word">stay</span></span></span>
-        <span class="hero-line-mask"><span class="hero-word-mask"><span class="hero-word">clear</span></span> <span class="hero-word-mask"><span class="hero-word">when</span></span> <span class="hero-word-mask"><span class="hero-word">the</span></span> <span class="hero-word-mask"><span class="hero-word">product</span></span></span>
-        <span class="hero-line-mask"><em class="gets-real-em"><span class="hero-word-mask"><span class="hero-word">gets</span></span> <span class="hero-word-mask"><span class="hero-word">real.</span></span><span class="drawn-underline" aria-hidden="true"></span></em></span>
+      <p class="hero-kicker hero-fade-up">Websites · Business tools · Automation</p>
+      <h1 id="hero-title" aria-label="Websites and tools that make work easier.">
+        <span class="hero-line-mask"><span class="hero-word-mask"><span class="hero-word">Websites</span></span> <span class="hero-word-mask"><span class="hero-word">and</span></span> <span class="hero-word-mask"><span class="hero-word">tools</span></span></span>
+        <span class="hero-line-mask"><em><span class="hero-word-mask"><span class="hero-word">that</span></span> <span class="hero-word-mask"><span class="hero-word">make</span></span> <span class="hero-word-mask"><span class="hero-word">work</span></span> <span class="hero-word-mask"><span class="hero-word">easier.</span></span></em></span>
       </h1>
-      <p class="hero-desc hero-fade-up">
-        Computer Engineer building reliable SaaS platforms, API-driven products, and practical AI integrations. I combine hands-on backend engineering with technical leadership, training operations, and university teaching.
-      </p>
-      
-      <!-- Interactive Architecture Signature Visual -->
-      <div class="hero-architecture-signal hero-fade-up" aria-label="Interactive architecture node map">
-        <div class="signal-header">
-          <span class="signal-tag">SYSTEM METRICS &amp; CONCURRENCY PIPELINE</span>
-          <span class="signal-status">LIVE CLUSTER // 60 FPS</span>
-        </div>
-        <div class="signal-canvas-wrap">
-          <canvas id="architecture-canvas" width="680" height="150" aria-label="Live backend architecture visualization"></canvas>
-        </div>
-      </div>
-
-      <div class="hero-ledger hero-fade-up" role="tablist" aria-label="Interactive architecture pipeline flows">
-        <button type="button" class="pipeline-tab active magnet-target" role="tab" aria-selected="true" data-flow="backend" aria-controls="architecture-canvas">
-          <span class="tab-indicator-bar" aria-hidden="true"></span>
-          <span class="tab-label">Backend architecture</span>
-          <span class="tab-status-pill" aria-hidden="true"><span class="tab-status-dot"></span> Active</span>
-        </button>
-        <button type="button" class="pipeline-tab magnet-target" role="tab" aria-selected="false" data-flow="async" aria-controls="architecture-canvas">
-          <span class="tab-indicator-bar" aria-hidden="true"></span>
-          <span class="tab-label">Data &amp; async workflows</span>
-          <span class="tab-status-pill" aria-hidden="true"><span class="tab-status-dot"></span> Active</span>
-        </button>
-        <button type="button" class="pipeline-tab magnet-target" role="tab" aria-selected="false" data-flow="ai" aria-controls="architecture-canvas">
-          <span class="tab-indicator-bar" aria-hidden="true"></span>
-          <span class="tab-label">Applied AI integration</span>
-          <span class="tab-status-pill" aria-hidden="true"><span class="tab-status-dot"></span> Active</span>
-        </button>
-      </div>
-
+      <p class="hero-desc hero-fade-up">If your customers struggle to book, your team runs on spreadsheets, or a task takes too much time, I can help you build a simpler way to do it.</p>
       <div class="hero-actions hero-fade-up">
-        <a href="#projects" class="btn btn-primary magnet-target">Selected work <span class="btn-arrow arrow-diag" aria-hidden="true">&nearr;</span></a>
-        <a href="mailto:ghg17273@gmail.com" class="btn btn-ghost magnet-target">Email me <span class="btn-arrow arrow-diag" aria-hidden="true">&nearr;</span></a>
-        <a href="professional-cv.html" class="text-link magnet-target">View latest CV <span class="btn-arrow arrow-diag" aria-hidden="true">&nearr;</span></a>
+        <a href="#contact" class="btn btn-primary">Tell me about your project <svg class="btn-arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 8-8M5 4h7v7"/></svg></a>
+        <a href="#projects" class="btn btn-ghost">See my work <span class="btn-arrow" aria-hidden="true">↓</span></a>
       </div>
+      <p class="hero-note hero-fade-up">Arabic &amp; English <span aria-hidden="true">·</span> I work with clients remotely</p>
     </div>
 
-    <aside class="hero-profile hero-fade-up" aria-label="Professional profile">
-      <div class="profile-identity">
-        <figure class="profile-portrait">
-          <img src="images/mahmoud-headshot.jpg" width="750" height="1000" decoding="async" fetchpriority="high" alt="Mahmoud Hisham Almodalal — professional portrait"/>
-        </figure>
-        <div class="profile-identity-copy">
-          <span class="identity-eyebrow">THE PERSON BEHIND THE CODE</span>
-          <h2>Mahmoud<br/>Almodalal</h2>
-          <p>Computer Engineer<br/>Backend Developer<br/>&amp; Technical Manager</p>
-        </div>
+    <figure class="hero-art hero-fade-up">
+      <div class="hero-art-top" aria-hidden="true"><span>MAHMOUD / STUDIO NOTES</span><span>01</span></div>
+      <div class="hero-art-stage">
+        <svg class="hero-art-orbit" viewBox="0 0 390 410" fill="none" aria-hidden="true" preserveAspectRatio="none">
+          <ellipse cx="191" cy="205" rx="126" ry="177" transform="rotate(27 191 205)" stroke="currentColor"/>
+          <ellipse cx="194" cy="205" rx="148" ry="124" transform="rotate(-16 194 205)" stroke="currentColor" stroke-dasharray="4 5"/>
+          <path d="M330 55v34m-17-17h34M61 299v26m-13-13h26" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+        </svg>
+        <div class="hero-art-portrait"><img src="images/mahmoud-headshot.jpg" width="750" height="1000" alt="Mahmoud Almodalal" decoding="async" fetchpriority="high"/></div>
+        <span class="hero-art-stamp" aria-hidden="true">Built around<br/><em>people.</em></span>
       </div>
-      <div class="profile-status"><span></span> Available for engineering opportunities</div>
-      <dl class="profile-facts">
-        <div class="profile-card">
-          <dt>Core stack</dt>
-          <dd>Python · Django · FastAPI · PostgreSQL</dd>
-        </div>
-        <div class="profile-card">
-          <dt>Engineering</dt>
-          <dd>Clean Architecture · Multi-tenant SaaS · CI/CD</dd>
-        </div>
-        <div class="profile-card">
-          <dt>Applied AI</dt>
-          <dd>RAG · LLM integrations · Computer Vision</dd>
-        </div>
-        <div class="profile-card">
-          <dt>Education</dt>
-          <dd>B.Sc. Computer Engineering · 90.83% GPA</dd>
-        </div>
-      </dl>
-      <div class="profile-links">
-        <a href="https://github.com/MahmoudAlmodalal" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/mahmoud-almodalal-7a296a360" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-      </div>
-    </aside>
+      <figcaption><span>Mahmoud Almodalal</span><span>Developer &amp; project partner</span></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -141,136 +81,120 @@
     <div class="projects-heading scroll-reveal">
       <div>
         <p class="section-label">selected work</p>
-        <h2>Systems built for <em>real workflows.</em></h2>
+        <h2>Good work starts with <em>a real problem.</em></h2>
       </div>
-      <p class="projects-heading-note">Four featured case studies, followed by recent launches and focused engineering work. Select any visual to explore a project.</p>
+      <p class="projects-heading-note">Explore four projects by the problem they solve. Open a screenshot to see how each one works.</p>
     </div>
 
     <div class="filter-bar scroll-reveal" role="toolbar" aria-label="Project categories">
       <span class="filter-indicator" aria-hidden="true"></span>
       <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-      <button class="filter-btn" data-filter="backend" aria-pressed="false">Backend &amp; SaaS</button>
-      <button class="filter-btn" data-filter="frontend" aria-pressed="false">Product &amp; UI</button>
-      <button class="filter-btn" data-filter="ai" aria-pressed="false">AI / RAG</button>
+      <button class="filter-btn" data-filter="backend" aria-pressed="false">Business tools</button>
+      <button class="filter-btn" data-filter="frontend" aria-pressed="false">Web &amp; design</button>
+      <button class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; automation</button>
     </div>
 
     <div class="projects-grid featured-projects">
       <article class="project-card featured-project scroll-reveal" data-category="backend" data-tilt="true">
         <div class="project-kicker-row">
-          <span class="project-kicker">On-demand car care marketplace</span>
-          <span class="project-badge-pill">COMMERCIAL SAAS PLATFORM</span>
+          <span class="project-kicker">Booking &amp; local services</span>
+          <span class="project-badge-pill">CAR CARE MARKETPLACE</span>
         </div>
-        <a class="project-card-img tilt-box project-preview-link project-live-preview" href="https://2wash.app/" target="_blank" rel="noopener noreferrer" aria-label="Open 2Wash live platform" data-domain="2wash.app" data-lightbox="true" data-title="2Wash" data-kicker="On-demand car care marketplace · Saudi Arabia" data-images="images/live/2wash.webp,images/live/2wash-partner-dashboard.webp" data-link="https://2wash.app/">
+        <a class="project-card-img tilt-box project-preview-link project-live-preview" href="https://2wash.app/" target="_blank" rel="noopener noreferrer" aria-label="View 2Wash screenshots" data-domain="2wash.app" data-lightbox="true" data-title="2Wash" data-kicker="Booking &amp; local services · Saudi Arabia" data-images="images/live/2wash.webp,images/live/2wash-partner-dashboard.webp" data-link="https://2wash.app/">
           <img loading="eager" fetchpriority="high" decoding="async" width="1200" height="750" src="images/live/2wash.webp" alt="2Wash car care marketplace home page, captured from the live website" />
           <div class="img-glare" aria-hidden="true"></div>
-          <span class="lightbox-trigger-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg> View visual</span>
+          <span class="lightbox-trigger-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg> See screenshots</span>
         </a>
         <span class="project-num">01</span>
         <h3 class="project-title">2Wash</h3>
-        <p class="project-desc">Bilingual automotive care marketplace and partner SaaS in Saudi Arabia connecting car owners with 20+ partner centers—featuring OTP authentication, real-time bay queueing, and automated financial settlements.</p>
+        <p class="project-desc">Car owners can find a nearby car care center and book a visit online. Partner centers can see upcoming visits, manage queues and handle payouts in one place.</p>
         <dl class="project-facts">
-          <div><dt>Scale</dt><dd>20+ partner centers · 500+ bookings</dd></div>
-          <div><dt>Architecture</dt><dd>Django REST + Next.js · PostGIS</dd></div>
-          <div><dt>Operations</dt><dd>Automated settlements · OTP auth · Bay queue</dd></div>
+          <div><dt>Booking</dt><dd>Find and book a nearby center</dd></div>
+          <div><dt>Partner tools</dt><dd>Manage queues and payouts</dd></div>
+          <div><dt>Market</dt><dd>Saudi Arabia · Arabic and English</dd></div>
         </dl>
-        <div class="project-stack"><span class="stack-pill">Django</span><span class="stack-pill">Next.js</span><span class="stack-pill">PostgreSQL</span><span class="stack-pill">PostGIS</span><span class="stack-pill">Redis</span><span class="stack-pill">Celery</span><span class="stack-pill">TypeScript</span></div>
         <div class="project-actions">
-          <a href="https://2wash.app/" target="_blank" rel="noopener noreferrer" class="project-link magnet-target">Live demo <span class="project-link-arrow">&#8599;</span></a>
-          <button type="button" class="arch-drawer-trigger magnet-target" data-arch-trigger="2wash" aria-haspopup="dialog" aria-expanded="false" aria-controls="arch-drawer-overlay">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-            Inspect Architecture
-          </button>
+          <a href="https://2wash.app/" target="_blank" rel="noopener noreferrer" class="project-link magnet-target">Visit website <span class="project-link-arrow">&#8599;</span></a>
         </div>
       </article>
 
       <article class="project-card featured-project scroll-reveal" data-category="backend" data-tilt="true">
         <div class="project-kicker-row">
-          <span class="project-kicker">School operations SaaS</span>
-          <span class="project-badge-pill">FLAGSHIP PLATFORM</span>
+          <span class="project-kicker">School administration</span>
+          <span class="project-badge-pill">EDUCATION PLATFORM</span>
         </div>
-        <a class="project-card-img tilt-box project-preview-link project-live-preview" href="https://edutracker.site/" target="_blank" rel="noopener noreferrer" aria-label="Open live website" data-domain="edutracker.site" data-lightbox="true" data-title="EduTracker" data-kicker="School operations SaaS" data-images="images/live/edutracker.webp" data-link="https://edutracker.site/">
+        <a class="project-card-img tilt-box project-preview-link project-live-preview" href="https://edutracker.site/" target="_blank" rel="noopener noreferrer" aria-label="View EduTracker screenshot" data-domain="edutracker.site" data-lightbox="true" data-title="EduTracker" data-kicker="School administration" data-images="images/live/edutracker.webp" data-link="https://edutracker.site/">
           <img loading="lazy" decoding="async" width="1200" height="750" src="images/live/edutracker.webp" alt="EduTracker home page, captured from the live website" />
           <div class="img-glare" aria-hidden="true"></div>
-          <span class="lightbox-trigger-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg> View visual</span>
+          <span class="lightbox-trigger-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg> See screenshots</span>
         </a>
         <span class="project-num">02</span>
         <h3 class="project-title">EduTracker</h3>
-        <p class="project-desc">Bilingual school-operations SaaS that unifies attendance, tuition, messaging, and role-based dashboards—built multi-tenant with offline sync for unreliable networks.</p>
+        <p class="project-desc">School staff can track attendance, tuition and family messages from one place. Different staff members see what they need for their roles, and key workflows support unreliable connections.</p>
         <dl class="project-facts">
-          <div><dt>Role</dt><dd>Co-Founder · Backend Developer</dd></div>
-          <div><dt>Architecture</dt><dd>Multi-tenant SaaS · Clean Architecture</dd></div>
-          <div><dt>Constraint</dt><dd>Offline sync · weak networks · 64-entity DB</dd></div>
+          <div><dt>Daily work</dt><dd>Attendance, tuition and messaging</dd></div>
+          <div><dt>Access</dt><dd>Views tailored to staff roles</dd></div>
+          <div><dt>Connectivity</dt><dd>Works with intermittent internet</dd></div>
         </dl>
-        <div class="project-stack"><span class="stack-pill">Django</span><span class="stack-pill">PostgreSQL</span><span class="stack-pill">React 19</span><span class="stack-pill">Celery</span><span class="stack-pill">Redis</span><span class="stack-pill">Docker</span></div>
         <div class="project-actions">
-          <a href="https://edutracker.site/" target="_blank" rel="noopener noreferrer" class="project-link magnet-target">Live demo <span class="project-link-arrow">&#8599;</span></a>
-          <button type="button" class="arch-drawer-trigger magnet-target" data-arch-trigger="edutracker" aria-haspopup="dialog" aria-expanded="false" aria-controls="arch-drawer-overlay">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-            Inspect Architecture
-          </button>
+          <a href="https://edutracker.site/" target="_blank" rel="noopener noreferrer" class="project-link magnet-target">Visit website <span class="project-link-arrow">&#8599;</span></a>
           <a href="https://www.linkedin.com/company/edutracker-ps/" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted magnet-target">LinkedIn <span class="project-link-arrow">&#8599;</span></a>
         </div>
       </article>
 
       <article class="project-card featured-project scroll-reveal" data-category="frontend" data-tilt="true">
         <div class="project-kicker-row">
-          <span class="project-kicker">Offline-first education platform</span>
-          <span class="project-badge-pill">OFFLINE-FIRST PLATFORM</span>
+          <span class="project-kicker">Student progress tracking</span>
+          <span class="project-badge-pill">LEARNING CENTER TOOL</span>
         </div>
-        <a class="project-card-img tilt-box project-preview-link project-live-preview" href="https://nooralhodaa.vercel.app/login" target="_blank" rel="noopener noreferrer" aria-label="Open live website" data-domain="nooralhodaa.vercel.app" data-lightbox="true" data-title="Noor Al-Huda" data-kicker="Offline-first education platform" data-images="images/live/noor-al-huda.webp" data-link="https://nooralhodaa.vercel.app/login">
+        <a class="project-card-img tilt-box project-preview-link project-live-preview" href="https://nooralhodaa.vercel.app/login" target="_blank" rel="noopener noreferrer" aria-label="View Noor Al-Huda screenshot" data-domain="nooralhodaa.vercel.app" data-lightbox="true" data-title="Noor Al-Huda" data-kicker="Student progress tracking" data-images="images/live/noor-al-huda.webp" data-link="https://nooralhodaa.vercel.app/login">
           <img loading="lazy" decoding="async" width="1200" height="750" src="images/live/noor-al-huda.webp" alt="Noor Al-Huda login page, captured from the live website" />
           <div class="img-glare" aria-hidden="true"></div>
-          <span class="lightbox-trigger-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg> View visual</span>
+          <span class="lightbox-trigger-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg> See screenshots</span>
         </a>
         <span class="project-num">03</span>
         <h3 class="project-title">Noor Al-Huda</h3>
-        <p class="project-desc">Offline-first Quran center platform replacing paper logs with memorization tracking, automated PDF report cards, and targeted family updates for 300+ students.</p>
+        <p class="project-desc">A Quran learning center can track memorization without paper logs, generate progress reports and keep families up to date, even when the connection drops.</p>
         <dl class="project-facts">
-          <div><dt>Scale</dt><dd>300+ students</dd></div>
-          <div><dt>Architecture</dt><dd>Offline-first workflow · Dexie.js sync</dd></div>
-          <div><dt>Output</dt><dd>Automated reports · family updates</dd></div>
+          <div><dt>Who it serves</dt><dd>Quran center staff and families</dd></div>
+          <div><dt>Daily work</dt><dd>Record memorization progress</dd></div>
+          <div><dt>Follow-up</dt><dd>Progress reports and family updates</dd></div>
         </dl>
-        <div class="project-stack"><span class="stack-pill">Next.js</span><span class="stack-pill">TypeScript</span><span class="stack-pill">Dexie.js</span><span class="stack-pill">DRF</span><span class="stack-pill">PostgreSQL</span></div>
         <div class="project-actions">
-          <a href="https://nooralhodaa.vercel.app/login" target="_blank" rel="noopener noreferrer" class="project-link magnet-target">Live demo <span class="project-link-arrow">&#8599;</span></a>
+          <a href="https://nooralhodaa.vercel.app/login" target="_blank" rel="noopener noreferrer" class="project-link magnet-target">Visit website <span class="project-link-arrow">&#8599;</span></a>
           <a href="https://github.com/MahmoudAlmodalal/noor_alhoda" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted magnet-target">Repository <span class="project-link-arrow">&#8599;</span></a>
         </div>
       </article>
 
       <article class="project-card featured-project scroll-reveal" data-category="ai" data-tilt="true">
         <div class="project-kicker-row">
-          <span class="project-kicker">AI support infrastructure</span>
-          <span class="project-badge-pill">APPLIED RAG PIPELINE</span>
+          <span class="project-kicker">Customer support automation</span>
+          <span class="project-badge-pill">CUSTOMER SUPPORT TOOL</span>
         </div>
-        <a class="project-card-img tilt-box project-preview-link project-live-preview" href="https://more-client-bay.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open live website" data-domain="more-client-bay.vercel.app" data-lightbox="true" data-title="clientMORE" data-kicker="AI support infrastructure" data-images="images/live/clientmore.webp" data-link="https://more-client-bay.vercel.app">
+        <a class="project-card-img tilt-box project-preview-link project-live-preview" href="https://more-client-bay.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="View clientMORE screenshot" data-domain="more-client-bay.vercel.app" data-lightbox="true" data-title="clientMORE" data-kicker="Customer support automation" data-images="images/live/clientmore.webp" data-link="https://more-client-bay.vercel.app">
           <img loading="lazy" decoding="async" width="1200" height="750" src="images/live/clientmore.webp" alt="clientMORE home page, captured from the live website" />
           <div class="img-glare" aria-hidden="true"></div>
-          <span class="lightbox-trigger-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg> View visual</span>
+          <span class="lightbox-trigger-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg> See screenshots</span>
         </a>
         <span class="project-num">04</span>
         <h3 class="project-title">clientMORE</h3>
-        <p class="project-desc">Bilingual AI support workspace that grounds answers in business documents, routes WhatsApp, SMS, and email conversations, and escalates complex cases to human agents.</p>
+        <p class="project-desc">A bilingual workspace helps support teams answer routine questions using their business documents. It brings WhatsApp, text messages and email together and passes complex cases to a person.</p>
         <dl class="project-facts">
-          <div><dt>Focus</dt><dd>Bilingual RAG support · ChromaDB</dd></div>
-          <div><dt>Channels</dt><dd>WhatsApp · SMS · email</dd></div>
-          <div><dt>Flow</dt><dd>AI answer &rarr; human escalation</dd></div>
+          <div><dt>Languages</dt><dd>Arabic and English</dd></div>
+          <div><dt>Channels</dt><dd>WhatsApp, text messages and email</dd></div>
+          <div><dt>Hand-off</dt><dd>A person handles complex requests</dd></div>
         </dl>
-        <div class="project-stack"><span class="stack-pill">FastAPI</span><span class="stack-pill">RAG</span><span class="stack-pill">LLMs</span><span class="stack-pill">WebSockets</span><span class="stack-pill">ChromaDB</span><span class="stack-pill">Twilio</span></div>
         <div class="project-actions">
-          <a href="https://more-client-bay.vercel.app" target="_blank" rel="noopener noreferrer" class="project-link magnet-target">Live demo <span class="project-link-arrow">&#8599;</span></a>
-          <button type="button" class="arch-drawer-trigger magnet-target" data-arch-trigger="clientmore" aria-haspopup="dialog" aria-expanded="false" aria-controls="arch-drawer-overlay">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-            Inspect Architecture
-          </button>
+          <a href="https://more-client-bay.vercel.app" target="_blank" rel="noopener noreferrer" class="project-link magnet-target">Visit website <span class="project-link-arrow">&#8599;</span></a>
           <a href="https://github.com/MahmoudAlmodalal/MoreClient" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted magnet-target">Repository <span class="project-link-arrow">&#8599;</span></a>
         </div>
       </article>
     </div>
 
     <div class="additional-projects-head">
-      <p class="section-label">selected engineering work</p>
-      <h3>Additional <em>engineering work</em></h3>
-      <p class="additional-projects-desc">Twenty additional projects across full-stack delivery, applied AI, automation, product design, and technical experimentation.</p>
+      <p class="section-label">more examples</p>
+      <h3>More work to <em>explore.</em></h3>
+      <p class="additional-projects-desc">Browse more projects, from stores and booking experiences to tools that take repetitive work off your plate.</p>
     </div>
 
     <div class="projects-grid additional-projects-grid" id="additional-projects-grid">
@@ -278,7 +202,6 @@
         <a class="project-card-img project-preview-link project-live-preview" href="https://okfbi.com/" target="_blank" rel="noopener noreferrer" data-domain="okfbi.com" aria-label="Open okfbi live website"><img src="images/live/okfbi.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Actual screenshot of the OK FBI investigation website"/></a>
         <span class="project-num">05</span><h4 class="project-title">OK FBI</h4>
         <p class="project-desc">Interactive role-based investigation platform with cases, team play and streamer workflows. Worked on backend improvements, security and testing.</p>
-        <div class="project-stack"><span class="stack-pill">FastAPI</span><span class="stack-pill">MongoDB</span><span class="stack-pill">React</span><span class="stack-pill">Pytest</span></div>
         <div class="project-actions"><a class="project-link" href="https://okfbi.com/" target="_blank" rel="noopener noreferrer">View website &#8599;</a></div>
       </div>
 
@@ -286,7 +209,6 @@
         <a class="project-card-img project-preview-link project-live-preview" href="https://cms-drab-eight.vercel.app/" target="_blank" rel="noopener noreferrer" data-domain="cms-drab-eight.vercel.app" aria-label="Open andalusia live website"><img src="images/live/andalusia-cms.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Actual screenshot of the Andalusia music and culture website"/></a>
         <span class="project-num">06</span><h4 class="project-title">Andalusia CMS</h4>
         <p class="project-desc">Bilingual music and cultural platform with an administrative CMS for artists, releases, events, articles, media and booking requests.</p>
-        <div class="project-stack"><span class="stack-pill">Next.js</span><span class="stack-pill">TypeScript</span><span class="stack-pill">Supabase</span><span class="stack-pill">PostgreSQL</span></div>
         <div class="project-actions"><a class="project-link" href="https://cms-drab-eight.vercel.app/" target="_blank" rel="noopener noreferrer">View website &#8599;</a></div>
       </div>
 
@@ -294,151 +216,134 @@
         <a class="project-card-img project-preview-link project-live-preview" href="https://phone-sales-dusky.vercel.app/" target="_blank" rel="noopener noreferrer" data-domain="phone-sales-dusky.vercel.app" aria-label="Open phone live website"><img src="images/live/phone-sales.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Actual screenshot of the Phone Sales price-comparison website"/></a>
         <span class="project-num">07</span><h4 class="project-title">Phone Sales</h4>
         <p class="project-desc">Saudi-focused smartphone search and price-comparison experience featuring brand browsing, price-drop highlights and phone comparisons.</p>
-        <div class="project-stack"><span class="stack-pill">Next.js 16</span><span class="stack-pill">React</span><span class="stack-pill">TypeScript</span><span class="stack-pill">Zustand</span></div>
         <div class="project-actions"><a class="project-link" href="https://phone-sales-dusky.vercel.app/" target="_blank" rel="noopener noreferrer">View website &#8599;</a><a class="project-link project-link-muted" href="https://github.com/MahmoudAlmodalal/phone-sales" target="_blank" rel="noopener noreferrer">Source &#8599;</a></div>
       </div>
-      <div class="project-card fade-in" data-category="ai">
-        <a class="project-card-img project-preview-link" href="https://github.com/MahmoudAlmodalal/FaseDetection" target="_blank" rel="noopener noreferrer" aria-label="Open project preview"><img loading="lazy" decoding="async" width="1200" height="900" src="images/v2-mockup-human-tracking.webp" alt="Human tracking computer vision system on laptop and phone" /></a>
+      <div class="project-card fade-in" data-category="frontend">
+        <a class="project-card-img project-preview-link project-live-preview" href="https://mahmoudalmodalal.github.io/summit-creative-studio/" target="_blank" rel="noopener noreferrer" aria-label="Open project preview" data-domain="mahmoudalmodalal.github.io"><img loading="lazy" decoding="async" width="1200" height="750" src="images/live/summit.webp" alt="Summit Creative Studio home page, captured from the live website" /></a>
         <span class="project-num">08</span>
-        <h4 class="project-title">Human Tracking &amp; Face Recognition</h4>
-        <p class="project-desc">Applied computer-vision system that detects, tracks, and recognizes faces in video while turning movement into reviewable analytics.</p>
-        <div class="project-stack"><span class="stack-pill">Python</span><span class="stack-pill">YOLOv8</span><span class="stack-pill">DeepSort</span><span class="stack-pill">InsightFace</span><span class="stack-pill">PyTorch</span><span class="stack-pill">OpenCV</span></div>
-        <div><a href="https://github.com/MahmoudAlmodalal/FaseDetection" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub <span class="project-link-arrow">&#8599;</span></a></div>
+        <h4 class="project-title">Summit Creative Studio</h4>
+        <p class="project-desc">Editorial studio website that turns brand strategy, visual identity, and digital experiences into one clear, memorable point of view.</p>
+        <div><a href="https://mahmoudalmodalal.github.io/summit-creative-studio/" target="_blank" rel="noopener noreferrer" class="project-link">Visit website <span class="project-link-arrow">&#8599;</span></a></div>
+      </div>
+
+      <div class="project-card fade-in" data-category="frontend">
+        <a class="project-card-img project-preview-link project-illustration" href="https://mostaql.com/portfolio/3416259-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%B5%D9%81%D8%AD%D8%A9-%D9%87%D8%A8%D9%88%D8%B7-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9-%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA" target="_blank" rel="noopener noreferrer" aria-label="Open Real Estate Landing Page project"><img src="images/illustrations/real-estate.svg" loading="lazy" decoding="async" width="1200" height="750" alt="Concept illustration: real-estate property browsing interface"/></a>
+        <span class="project-num">09</span>
+        <h4 class="project-title">Real Estate Landing Page</h4>
+        <p class="project-desc">A property website that helps visitors browse listings and ask about a home they’re interested in.</p>
+        <div class="project-actions"><a href="https://mostaql.com/portfolio/3416259-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%B5%D9%81%D8%AD%D8%A9-%D9%87%D8%A8%D9%88%D8%B7-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9-%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA" target="_blank" rel="noopener noreferrer" class="project-link">View on Mostaql <span class="project-link-arrow">&#8599;</span></a></div>
+      </div>
+
+      <div class="project-card fade-in" data-category="backend">
+        <a class="project-card-img project-preview-link project-live-preview" href="https://market-inky-zeta.vercel.app/ar" target="_blank" rel="noopener noreferrer" data-domain="market-inky-zeta.vercel.app" aria-label="View live Souqi marketplace"><img src="images/live/souqi-market.webp" loading="lazy" decoding="async" width="1200" height="900" alt="Actual screenshot of Souqi Arabic marketplace featuring local sellers, seasonal promotions and product categories"/></a>
+        <span class="project-num">10</span>
+        <h4 class="project-title">Souqi — Marketplace</h4>
+        <p class="project-desc">A bilingual marketplace designed for phones, where customers can discover local sellers, find products and shop.</p>
+        <div class="project-actions"><a href="https://market-inky-zeta.vercel.app/ar" target="_blank" rel="noopener noreferrer" class="project-link">Visit website <span class="project-link-arrow">&#8599;</span></a><a href="https://github.com/MahmoudAlmodalal/Market" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted">Repository <span class="project-link-arrow">&#8599;</span></a></div>
       </div>
 
       <div class="project-card fade-in" data-category="backend">
         <div class="project-card-img"><img loading="lazy" decoding="async" width="1200" height="900" src="images/v2-mockup-bookhaven.webp" alt="BookHaven bookstore application on laptop and phone" /></div>
-        <span class="project-num">09</span>
+        <span class="project-num">11</span>
         <h4 class="project-title">BookHaven</h4>
-        <p class="project-desc">Django bookstore that takes a customer from search to checkout, with authentication, cart management, and sales analytics for administrators.</p>
-        <div class="project-stack"><span class="stack-pill">Python</span><span class="stack-pill">Django</span><span class="stack-pill">JavaScript</span><span class="stack-pill">CSS</span><span class="stack-pill">HTML</span></div>
+        <p class="project-desc">An online bookstore where readers can find and buy books, and staff can see sales.</p>
         <div class="project-actions"><span class="project-link project-link-muted" aria-label="Project description available in this portfolio">Project overview</span></div>
+      </div>
+
+      <div class="project-card fade-in" data-category="frontend">
+        <a class="project-card-img project-preview-link project-live-preview" href="https://mahmoudalmodalal.github.io/bookflow-lms/" target="_blank" rel="noopener noreferrer" aria-label="Open project preview" data-domain="mahmoudalmodalal.github.io"><img loading="lazy" decoding="async" width="1200" height="750" src="images/live/bookflow.webp" alt="BookFlow LMS dashboard, captured from the live website" /></a>
+        <span class="project-num">12</span>
+        <h4 class="project-title">BookFlow LMS</h4>
+        <p class="project-desc">Polished Django library dashboard for cataloging books, tracking available, borrowed, and sold stock, and keeping lending activity visible at a glance.</p>
+        <div class="project-actions"><a href="https://mahmoudalmodalal.github.io/bookflow-lms/" target="_blank" rel="noopener noreferrer" class="project-link">Visit website <span class="project-link-arrow">&#8599;</span></a><a href="https://github.com/MahmoudAlmodalal/bookflow-lms" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted">Repository <span class="project-link-arrow">&#8599;</span></a></div>
+      </div>
+
+      <div class="project-card fade-in" data-category="backend">
+        <a class="project-card-img project-preview-link project-live-preview" href="https://mahmoudalmodalal.github.io/docu-sort/" target="_blank" rel="noopener noreferrer" aria-label="Open project preview" data-domain="mahmoudalmodalal.github.io"><img loading="lazy" decoding="async" width="1200" height="750" src="images/live/docu-sort.webp" alt="Doc sorter demo, captured from the live website" /></a>
+        <span class="project-num">13</span>
+        <h4 class="project-title">Doc-sorter</h4>
+        <p class="project-desc">A tool that sorts scattered documents and spreadsheets into an organized archive.</p>
+        <div class="project-actions"><a href="https://mahmoudalmodalal.github.io/docu-sort/" target="_blank" rel="noopener noreferrer" class="project-link">Visit website <span class="project-link-arrow">&#8599;</span></a><a href="https://github.com/MahmoudAlmodalal/docu-sort" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted">Repository <span class="project-link-arrow">&#8599;</span></a></div>
+      </div>
+
+      <div class="project-card fade-in" data-category="ai">
+        <a class="project-card-img project-preview-link" href="https://github.com/MahmoudAlmodalal/FaseDetection" target="_blank" rel="noopener noreferrer" aria-label="Open project preview"><img loading="lazy" decoding="async" width="1200" height="900" src="images/v2-mockup-human-tracking.webp" alt="Human tracking computer vision system on laptop and phone" /></a>
+        <span class="project-num">14</span>
+        <h4 class="project-title">Human Tracking &amp; Face Recognition</h4>
+        <p class="project-desc">Applied computer-vision system that detects, tracks, and recognizes faces in video while turning movement into reviewable analytics.</p>
+        <div><a href="https://github.com/MahmoudAlmodalal/FaseDetection" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub <span class="project-link-arrow">&#8599;</span></a></div>
       </div>
 
       <div class="project-card fade-in" data-category="backend">
         <a class="project-card-img project-preview-link" href="https://github.com/MahmoudAlmodalal/RegistrationSystem" target="_blank" rel="noopener noreferrer" aria-label="Open project preview"><img loading="lazy" decoding="async" width="1200" height="900" src="images/v2-mockup-registration.webp" alt="Student registration and attendance system on laptop and phone" /></a>
-        <span class="project-num">10</span>
+        <span class="project-num">15</span>
         <h4 class="project-title">Registration System</h4>
         <p class="project-desc">Administrative web app for turning student registration and attendance into a searchable, reportable workflow.</p>
-        <div class="project-stack"><span class="stack-pill">Django</span><span class="stack-pill">TypeScript</span><span class="stack-pill">JavaScript</span><span class="stack-pill">CSS</span></div>
         <div><a href="https://github.com/MahmoudAlmodalal/RegistrationSystem" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub <span class="project-link-arrow">&#8599;</span></a></div>
       </div>
 
       <div class="project-card fade-in" data-category="backend">
         <a class="project-card-img project-preview-link project-live-preview" href="https://mahmoudalmodalal.github.io/myshell-c/" target="_blank" rel="noopener noreferrer" aria-label="Open project preview" data-domain="mahmoudalmodalal.github.io"><img loading="lazy" decoding="async" width="1200" height="750" src="images/live/myshell.webp" alt="MyShell demo, captured from the live website" /></a>
-        <span class="project-num">11</span>
+        <span class="project-num">16</span>
         <h4 class="project-title">MySellProject (Shell)</h4>
         <p class="project-desc">C-based Unix shell built to explore process control: built-ins, external commands, redirection, background jobs, and batch execution.</p>
-        <div class="project-stack"><span class="stack-pill">C</span><span class="stack-pill">Shell</span><span class="stack-pill">Linux</span><span class="stack-pill">Processes</span></div>
-        <div class="project-actions"><a href="https://mahmoudalmodalal.github.io/myshell-c/" target="_blank" rel="noopener noreferrer" class="project-link">Live demo <span class="project-link-arrow">&#8599;</span></a><a href="https://github.com/MahmoudAlmodalal/myshell-c" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted">Repository <span class="project-link-arrow">&#8599;</span></a></div>
-      </div>
-
-      <div class="project-card fade-in" data-category="backend">
-        <a class="project-card-img project-preview-link project-live-preview" href="https://mahmoudalmodalal.github.io/docu-sort/" target="_blank" rel="noopener noreferrer" aria-label="Open project preview" data-domain="mahmoudalmodalal.github.io"><img loading="lazy" decoding="async" width="1200" height="750" src="images/live/docu-sort.webp" alt="Doc sorter demo, captured from the live website" /></a>
-        <span class="project-num">12</span>
-        <h4 class="project-title">Doc-sorter</h4>
-        <p class="project-desc">Python automation tool that turns an unstructured folder into an organized archive by classifying PDF, DOCX, and XLSX files recursively.</p>
-        <div class="project-stack"><span class="stack-pill">Python</span><span class="stack-pill">Automation</span><span class="stack-pill">File systems</span></div>
-        <div class="project-actions"><a href="https://mahmoudalmodalal.github.io/docu-sort/" target="_blank" rel="noopener noreferrer" class="project-link">Live demo <span class="project-link-arrow">&#8599;</span></a><a href="https://github.com/MahmoudAlmodalal/docu-sort" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted">Repository <span class="project-link-arrow">&#8599;</span></a></div>
+        <div class="project-actions"><a href="https://mahmoudalmodalal.github.io/myshell-c/" target="_blank" rel="noopener noreferrer" class="project-link">Visit website <span class="project-link-arrow">&#8599;</span></a><a href="https://github.com/MahmoudAlmodalal/myshell-c" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted">Repository <span class="project-link-arrow">&#8599;</span></a></div>
       </div>
 
       <div class="project-card fade-in" data-category="frontend">
         <a class="project-card-img project-preview-link" href="https://github.com/MahmoudAlmodalal/student-attendance-management-system" target="_blank" rel="noopener noreferrer" aria-label="Open project preview"><img loading="lazy" decoding="async" width="1200" height="900" src="images/v2-mockup-java-attendance.webp" alt="Java student attendance application on laptop and phone" /></a>
-        <span class="project-num">13</span>
+        <span class="project-num">17</span>
         <h4 class="project-title">Java Student Attendance</h4>
         <p class="project-desc">Java desktop attendance tool for recording sessions, reviewing presence, and producing clear summaries from one structured workflow.</p>
-        <div class="project-stack"><span class="stack-pill">Java</span><span class="stack-pill">Desktop UI</span><span class="stack-pill">Reports</span></div>
-        <div class="project-actions"><a href="https://raw.githack.com/MahmoudAlmodalal/student-attendance-management-system/main/docs/index.html" target="_blank" rel="noopener noreferrer" class="project-link">Live demo <span class="project-link-arrow">&#8599;</span></a><a href="https://github.com/MahmoudAlmodalal/student-attendance-management-system" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted">Repository <span class="project-link-arrow">&#8599;</span></a></div>
-      </div>
-
-      <div class="project-card fade-in" data-category="frontend">
-        <a class="project-card-img project-preview-link project-live-preview" href="https://mahmoudalmodalal.github.io/summit-creative-studio/" target="_blank" rel="noopener noreferrer" aria-label="Open project preview" data-domain="mahmoudalmodalal.github.io"><img loading="lazy" decoding="async" width="1200" height="750" src="images/live/summit.webp" alt="Summit Creative Studio home page, captured from the live website" /></a>
-        <span class="project-num">14</span>
-        <h4 class="project-title">Summit Creative Studio</h4>
-        <p class="project-desc">Editorial studio website that turns brand strategy, visual identity, and digital experiences into one clear, memorable point of view.</p>
-        <div class="project-stack"><span class="stack-pill">Brand Strategy</span><span class="stack-pill">Visual Identity</span><span class="stack-pill">Web Design</span><span class="stack-pill">Editorial UI</span></div>
-        <div><a href="https://mahmoudalmodalal.github.io/summit-creative-studio/" target="_blank" rel="noopener noreferrer" class="project-link">Live demo <span class="project-link-arrow">&#8599;</span></a></div>
-      </div>
-
-      <div class="project-card fade-in" data-category="frontend">
-        <a class="project-card-img project-preview-link project-live-preview" href="https://mahmoudalmodalal.github.io/bookflow-lms/" target="_blank" rel="noopener noreferrer" aria-label="Open project preview" data-domain="mahmoudalmodalal.github.io"><img loading="lazy" decoding="async" width="1200" height="750" src="images/live/bookflow.webp" alt="BookFlow LMS dashboard, captured from the live website" /></a>
-        <span class="project-num">15</span>
-        <h4 class="project-title">BookFlow LMS</h4>
-        <p class="project-desc">Polished Django library dashboard for cataloging books, tracking available, borrowed, and sold stock, and keeping lending activity visible at a glance.</p>
-        <div class="project-stack"><span class="stack-pill">Django</span><span class="stack-pill">Python</span><span class="stack-pill">Library Inventory</span><span class="stack-pill">Dashboard UI</span></div>
-        <div class="project-actions"><a href="https://mahmoudalmodalal.github.io/bookflow-lms/" target="_blank" rel="noopener noreferrer" class="project-link">Live demo <span class="project-link-arrow">&#8599;</span></a><a href="https://github.com/MahmoudAlmodalal/bookflow-lms" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted">Repository <span class="project-link-arrow">&#8599;</span></a></div>
+        <div class="project-actions"><a href="https://raw.githack.com/MahmoudAlmodalal/student-attendance-management-system/main/docs/index.html" target="_blank" rel="noopener noreferrer" class="project-link">Visit website <span class="project-link-arrow">&#8599;</span></a><a href="https://github.com/MahmoudAlmodalal/student-attendance-management-system" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted">Repository <span class="project-link-arrow">&#8599;</span></a></div>
       </div>
 
       <div class="project-card fade-in" data-category="frontend">
         <a class="project-card-img project-preview-link" href="https://github.com/MahmoudAlmodalal/vividplay-javafx" target="_blank" rel="noopener noreferrer" aria-label="Open project preview"><img loading="lazy" decoding="async" width="1200" height="900" src="images/mockup-vividplay.webp" alt="VividPlay media player on laptop and phone" /></a>
-        <span class="project-num">16</span>
+        <span class="project-num">18</span>
         <h4 class="project-title">VividPlay</h4>
         <p class="project-desc">Calm JavaFX media player for local video and audio with playback controls, seeking, volume, fullscreen, drag-and-drop, and a lightweight browser companion demo.</p>
-        <div class="project-stack"><span class="stack-pill">Java 21</span><span class="stack-pill">JavaFX</span><span class="stack-pill">Media</span><span class="stack-pill">Browser Demo</span></div>
-        <div class="project-actions"><a href="https://htmlpreview.github.io/?https://raw.githubusercontent.com/MahmoudAlmodalal/vividplay-javafx/main/docs/index.html" target="_blank" rel="noopener noreferrer" class="project-link">Live demo <span class="project-link-arrow">&#8599;</span></a><a href="https://github.com/MahmoudAlmodalal/vividplay-javafx" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted">Repository <span class="project-link-arrow">&#8599;</span></a></div>
+        <div class="project-actions"><a href="https://htmlpreview.github.io/?https://raw.githubusercontent.com/MahmoudAlmodalal/vividplay-javafx/main/docs/index.html" target="_blank" rel="noopener noreferrer" class="project-link">Visit website <span class="project-link-arrow">&#8599;</span></a><a href="https://github.com/MahmoudAlmodalal/vividplay-javafx" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted">Repository <span class="project-link-arrow">&#8599;</span></a></div>
       </div>
 
       <div class="project-card fade-in" data-category="frontend">
         <a class="project-card-img project-preview-link project-live-preview" href="https://mahmoudalmodalal.github.io/taskflow-workspace/" target="_blank" rel="noopener noreferrer" aria-label="Open project preview" data-domain="mahmoudalmodalal.github.io"><img loading="lazy" decoding="async" width="1200" height="750" src="images/live/taskflow.webp" alt="TaskFlow Workspace, captured from the live website" /></a>
-        <span class="project-num">17</span>
+        <span class="project-num">19</span>
         <h4 class="project-title">TaskFlow Workspace</h4>
         <p class="project-desc">Calm productivity workspace for seeing what is next, focusing today’s priorities, tracking momentum, and closing open loops without visual noise.</p>
-        <div class="project-stack"><span class="stack-pill">Product UI</span><span class="stack-pill">Task Management</span><span class="stack-pill">Responsive Web</span><span class="stack-pill">Workspace</span></div>
-        <div class="project-actions"><a href="https://mahmoudalmodalal.github.io/taskflow-workspace/" target="_blank" rel="noopener noreferrer" class="project-link">Live demo <span class="project-link-arrow">&#8599;</span></a></div>
+        <div class="project-actions"><a href="https://mahmoudalmodalal.github.io/taskflow-workspace/" target="_blank" rel="noopener noreferrer" class="project-link">Visit website <span class="project-link-arrow">&#8599;</span></a></div>
       </div>
 
       <div class="project-card fade-in" data-category="frontend">
         <a class="project-card-img project-preview-link project-live-preview" href="https://mahmoudalmodalal.github.io/momentum-productivity-suite/" target="_blank" rel="noopener noreferrer" aria-label="Open project preview" data-domain="mahmoudalmodalal.github.io"><img loading="lazy" decoding="async" width="1200" height="750" src="images/live/momentum.webp" alt="Momentum productivity website, captured from the live website" /></a>
-        <span class="project-num">18</span>
+        <span class="project-num">20</span>
         <h4 class="project-title">Momentum Productivity Suite</h4>
         <p class="project-desc">Intentional productivity workspace that brings tasks, habits, focus sessions, calendar planning, and weekly reflection into one calmer rhythm.</p>
-        <div class="project-stack"><span class="stack-pill">Product UI</span><span class="stack-pill">Tasks</span><span class="stack-pill">Habits</span><span class="stack-pill">Focus</span><span class="stack-pill">Reflection</span></div>
-        <div class="project-actions"><a href="https://mahmoudalmodalal.github.io/momentum-productivity-suite/" target="_blank" rel="noopener noreferrer" class="project-link">Live demo <span class="project-link-arrow">&#8599;</span></a></div>
+        <div class="project-actions"><a href="https://mahmoudalmodalal.github.io/momentum-productivity-suite/" target="_blank" rel="noopener noreferrer" class="project-link">Visit website <span class="project-link-arrow">&#8599;</span></a></div>
       </div>
 
       <div class="project-card fade-in" data-category="frontend">
         <a class="project-card-img project-preview-link" href="https://mahmoudalmodalal.github.io/ElectricalPower/" target="_blank" rel="noopener noreferrer" aria-label="Open project preview"><img loading="lazy" decoding="async" width="1200" height="900" src="images/mockup-electricalpower.webp" alt="VoltGrid electrical power operations interface" /></a>
-        <span class="project-num">19</span>
+        <span class="project-num">21</span>
         <h4 class="project-title">ElectricalPower / VoltGrid</h4>
         <p class="project-desc">Editorial energy-operations interface that turns complex power networks into readable signals for demand, capacity, storage, and the next field decision.</p>
-        <div class="project-stack"><span class="stack-pill">React</span><span class="stack-pill">Vite</span><span class="stack-pill">Data UI</span><span class="stack-pill">Energy Systems</span></div>
-        <div class="project-actions"><a href="https://mahmoudalmodalal.github.io/ElectricalPower/" target="_blank" rel="noopener noreferrer" class="project-link">Live demo <span class="project-link-arrow">&#8599;</span></a></div>
-      </div>
-
-      <div class="project-card fade-in" data-category="frontend">
-        <a class="project-card-img project-preview-link project-illustration" href="https://mostaql.com/portfolio/3416259-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%B5%D9%81%D8%AD%D8%A9-%D9%87%D8%A8%D9%88%D8%B7-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9-%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA" target="_blank" rel="noopener noreferrer" aria-label="Open Real Estate Landing Page project"><img src="images/illustrations/real-estate.svg" loading="lazy" decoding="async" width="1200" height="750" alt="Concept illustration: real-estate property browsing interface"/></a>
-        <span class="project-num">20</span>
-        <h4 class="project-title">Real Estate Landing Page</h4>
-        <p class="project-desc">Conversion-focused real-estate landing page designed to turn property discovery into a clear, confident enquiry journey.</p>
-        <div class="project-stack"><span class="stack-pill">Landing Page</span><span class="stack-pill">UX/UI</span><span class="stack-pill">Responsive Web</span><span class="stack-pill">Real Estate</span></div>
-        <div class="project-actions"><a href="https://mostaql.com/portfolio/3416259-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%B5%D9%81%D8%AD%D8%A9-%D9%87%D8%A8%D9%88%D8%B7-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9-%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA" target="_blank" rel="noopener noreferrer" class="project-link">View on Mostaql <span class="project-link-arrow">&#8599;</span></a></div>
+        <div class="project-actions"><a href="https://mahmoudalmodalal.github.io/ElectricalPower/" target="_blank" rel="noopener noreferrer" class="project-link">Visit website <span class="project-link-arrow">&#8599;</span></a></div>
       </div>
 
       <div class="project-card fade-in" data-category="frontend">
         <a class="project-card-img project-preview-link project-illustration" href="https://github.com/MahmoudAlmodalal/p2" target="_blank" rel="noopener noreferrer" aria-label="Open Quick Tasks project"><img src="images/illustrations/quick-tasks.svg" loading="lazy" decoding="async" width="1200" height="750" alt="Concept illustration: simple personal task dashboard"/></a>
-        <span class="project-num">21</span>
+        <span class="project-num">22</span>
         <h4 class="project-title">Quick Tasks</h4>
         <p class="project-desc">Minimal task-management product built around fast capture, clear priorities, lightweight organization, and a low-cognitive-load dashboard.</p>
-        <div class="project-stack"><span class="stack-pill">React</span><span class="stack-pill">TypeScript</span><span class="stack-pill">Vite</span><span class="stack-pill">Product UI</span></div>
         <div class="project-actions"><a href="https://github.com/MahmoudAlmodalal/p2" target="_blank" rel="noopener noreferrer" class="project-link">Repository <span class="project-link-arrow">&#8599;</span></a></div>
       </div>
 
       <div class="project-card fade-in" data-category="backend">
         <a class="project-card-img project-preview-link project-illustration" href="https://github.com/MahmoudAlmodalal/cms-backend" target="_blank" rel="noopener noreferrer" aria-label="Open Itqan Quranic CMS project"><img src="images/illustrations/itqan-cms.svg" loading="lazy" decoding="async" width="1200" height="750" alt="Concept illustration: Quranic content publishing API dashboard"/></a>
-        <span class="project-num">22</span>
-        <h4 class="project-title">Itqan Quranic CMS</h4>
-        <p class="project-desc">Extensible content-management backend for licensed Quranic resources, versioning, publisher workflows, developer APIs, and usage analytics.</p>
-        <div class="project-stack"><span class="stack-pill">Django</span><span class="stack-pill">Django Ninja</span><span class="stack-pill">PostgreSQL</span><span class="stack-pill">OAuth2</span><span class="stack-pill">Docker</span></div>
-        <div class="project-actions"><a href="https://github.com/MahmoudAlmodalal/cms-backend" target="_blank" rel="noopener noreferrer" class="project-link">Repository <span class="project-link-arrow">&#8599;</span></a></div>
-      </div>
-
-      <div class="project-card fade-in" data-category="backend">
-        <a class="project-card-img project-preview-link project-live-preview" href="https://market-inky-zeta.vercel.app/ar" target="_blank" rel="noopener noreferrer" data-domain="market-inky-zeta.vercel.app" aria-label="View live Souqi marketplace"><img src="images/live/souqi-market.webp" loading="lazy" decoding="async" width="1200" height="900" alt="Actual screenshot of Souqi Arabic marketplace featuring local sellers, seasonal promotions and product categories"/></a>
         <span class="project-num">23</span>
-        <h4 class="project-title">Souqi — Marketplace</h4>
-        <p class="project-desc">Bilingual, mobile-first marketplace featuring local sellers, product search, category browsing, promotions and shopping flows, built with Next.js and Django REST APIs.</p>
-        <div class="project-stack"><span class="stack-pill">Next.js 15</span><span class="stack-pill">React 19</span><span class="stack-pill">TypeScript</span><span class="stack-pill">Django / DRF</span><span class="stack-pill">RTL / LTR</span></div>
-        <div class="project-actions"><a href="https://market-inky-zeta.vercel.app/ar" target="_blank" rel="noopener noreferrer" class="project-link">Live demo <span class="project-link-arrow">&#8599;</span></a><a href="https://github.com/MahmoudAlmodalal/Market" target="_blank" rel="noopener noreferrer" class="project-link project-link-muted">Repository <span class="project-link-arrow">&#8599;</span></a></div>
+        <h4 class="project-title">Itqan Quranic CMS</h4>
+        <p class="project-desc">A publishing tool for managing licensed Quranic resources and keeping track of updates and usage.</p>
+        <div class="project-actions"><a href="https://github.com/MahmoudAlmodalal/cms-backend" target="_blank" rel="noopener noreferrer" class="project-link">Repository <span class="project-link-arrow">&#8599;</span></a></div>
       </div>
 
       <div class="project-card fade-in" data-category="ai">
@@ -446,17 +351,49 @@
         <span class="project-num">24</span>
         <h4 class="project-title">Qur'an Recitation Evaluation</h4>
         <p class="project-desc">Audio-based AI system that evaluates recited Qur'an verses with explainable pronunciation, Tajweed, and fluency score breakdowns.</p>
-        <div class="project-stack"><span class="stack-pill">Python</span><span class="stack-pill">Audio AI</span><span class="stack-pill">ML</span><span class="stack-pill">Tajweed</span><span class="stack-pill">Evaluation</span></div>
         <div class="project-actions"><a href="https://github.com/MahmoudAlmodalal/Quran_Recitation_model" target="_blank" rel="noopener noreferrer" class="project-link">Repository <span class="project-link-arrow">&#8599;</span></a></div>
       </div>
     </div>
 
     <div class="projects-expand-wrapper">
       <button type="button" id="projects-toggle-btn" class="projects-toggle-btn magnet-target" aria-expanded="false" aria-controls="additional-projects-grid">
-        <span class="toggle-btn-text">SHOW ALL PROJECTS (+14)</span>
+        <span class="toggle-btn-text">Show more projects</span>
         <svg class="toggle-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </button>
     </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<div id="expertise" class="anchor-target" aria-hidden="true"></div>
+<section id="skills" class="services-section" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-heading">
+      <p class="section-label">services</p>
+      <h2 id="services-title">What I can <em>build for you.</em></h2>
+    </div>
+    <div class="service-grid">
+      <article class="service-card"><span class="service-index" aria-hidden="true">01 / WEB</span><h3>Websites that guide customers</h3><p>Give people a clear way to discover what you offer, book your services, or buy from you on any device.</p></article>
+      <article class="service-card"><span class="service-index" aria-hidden="true">02 / TOOLS</span><h3>Tools that simplify daily work</h3><p>Bring scattered spreadsheets, requests and updates into one place your team can actually use.</p></article>
+      <article class="service-card"><span class="service-index" aria-hidden="true">03 / AUTOMATION</span><h3>Less repetitive work</h3><p>Automate routine steps like sorting documents, sending updates or answering common questions, with a person in control of exceptions.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="process-section" aria-labelledby="process-title">
+  <div class="container process-layout">
+    <div class="section-heading">
+      <p class="section-label">how i work</p>
+      <h2 id="process-title">Know what’s next <em>at every step.</em></h2>
+      <p class="section-intro">You bring the context. I’ll turn it into a plan we can review together.</p>
+      <a class="text-link" href="#contact">Let’s talk about your project <span aria-hidden="true">↗</span></a>
+    </div>
+    <ol class="process-steps">
+      <li><span aria-hidden="true">01</span><div><h3>Understand the problem</h3><p>We identify who needs the product, what gets in their way, and what the first version needs to do.</p></div></li>
+      <li><span aria-hidden="true">02</span><div><h3>Try something early</h3><p>I show you a working piece so you can give feedback before we commit to the rest.</p></div></li>
+      <li><span aria-hidden="true">03</span><div><h3>Launch and hand it over</h3><p>We test the important tasks together, then I show you how to use and manage what we built.</p></div></li>
+    </ol>
   </div>
 </section>
 
@@ -466,7 +403,7 @@
   <div class="container">
     <div class="section-heading scroll-reveal">
       <p class="section-label">career &amp; leadership</p><h2>Professional experience</h2>
-      <p class="section-intro">Backend delivery, technical leadership, training operations, and university instruction.</p>
+      <p class="section-intro">I’ve built products, led delivery and taught programming. Those roles taught me to explain decisions clearly and keep the people using the product in view.</p>
     </div>
     <div class="timeline" id="experience-timeline">
       <div class="tl-spine" aria-hidden="true"><div class="tl-spine-progress"></div></div>
@@ -477,7 +414,6 @@
           <div class="tl-role">Technical Manager</div>
           <div class="tl-company">Washer</div>
           <p class="tl-desc">Coordinate engineering priorities, technical planning, software delivery and system integration decisions across product initiatives.</p>
-          <div class="tl-tags"><span class="tag">Technical Leadership</span><span class="tag">Software Architecture</span><span class="tag">Engineering Delivery</span></div>
           
         </div>
       </div>
@@ -488,7 +424,6 @@
           <div class="tl-role">Training Operations Manager</div>
           <div class="tl-company">MET Academy</div>
           <p class="tl-desc">Manage instructor coordination, course schedules, training delivery, and quality and performance follow-up across educational programs.</p>
-          <div class="tl-tags"><span class="tag">Training Operations</span><span class="tag">Instructor Coordination</span><span class="tag">Quality Assurance</span></div>
           <a class="evidence-link" href="https://drive.google.com/file/d/1XfsGUthJqXFpSu-G3zDeHFc1phFqAAWh/view" target="_blank" rel="noopener noreferrer">MET training recognition &#8599;</a>
         </div>
       </div>
@@ -499,7 +434,6 @@
           <div class="tl-role">Teaching Assistant</div>
           <div class="tl-company">Islamic University of Gaza</div>
           <p class="tl-desc">Support programming and computer-engineering laboratory sessions, practical exercises, student guidance and coursework assessment.</p>
-          <div class="tl-tags"><span class="tag">Computer Engineering</span><span class="tag">Laboratory Instruction</span><span class="tag">Student Assessment</span></div>
           
         </div>
       </div>
@@ -510,7 +444,6 @@
           <div class="tl-role">Programming Instructor</div>
           <div class="tl-company">MET Academy · Saudi Arabia</div>
           <p class="tl-desc">Teach Digital Logic Design, Computer Architecture and programming; prepare instructional materials, lab exercises, practice assignments and assessments.</p>
-          <div class="tl-tags"><span class="tag">DLD</span><span class="tag">Programming</span><span class="tag">Computer Architecture</span></div>
           <a class="evidence-link" href="https://drive.google.com/file/d/1XfsGUthJqXFpSu-G3zDeHFc1phFqAAWh/view" target="_blank" rel="noopener noreferrer">MET teaching recognition &#8599;</a>
         </div>
       </div>
@@ -520,8 +453,7 @@
         <div class="tl-content">
           <div class="tl-role">Co-Founder &amp; Backend Developer</div>
           <div class="tl-company"><a class="inline-link" href="https://edutracker.site/" target="_blank" rel="noopener noreferrer">EduTracker</a></div>
-          <p class="tl-desc">Architected a multi-tenant school management platform with role-based access, PostgreSQL, Arabic search, offline-oriented workflows and containerized CI/CD.</p>
-          <div class="tl-tags"><span class="tag">Django / DRF</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">Docker</span></div>
+          <p class="tl-desc">Co-founded a school platform that gives staff the right tools for attendance, payments and communication, including when connectivity is limited.</p>
           
         </div>
       </div>
@@ -531,8 +463,7 @@
         <div class="tl-content">
           <div class="tl-role">Web Development Intern</div>
           <div class="tl-company">Ministry of Health · IT Department</div>
-          <p class="tl-desc">Built responsive web interfaces and PHP/Laravel backend functionality; worked with MySQL and Oracle databases.</p>
-          <div class="tl-tags"><span class="tag">PHP / Laravel</span><span class="tag">MySQL</span><span class="tag">Oracle</span></div>
+          <p class="tl-desc">Built pages and features that work across desktop and mobile.</p>
           <a class="evidence-link" href="https://drive.google.com/file/d/1H_FdSsaltjV1vTKjU2tUGsFjHvarKGod/view" target="_blank" rel="noopener noreferrer">Internship proof &#8599;</a>
         </div>
       </div>
@@ -543,7 +474,6 @@
           <div class="tl-role">AI Scripting Specialist</div>
           <div class="tl-company">PDX AI Scripting</div>
           <p class="tl-desc">Developed and optimized video-based face-detection and face-recognition workflows.</p>
-          <div class="tl-tags"><span class="tag">Python</span><span class="tag">Computer Vision</span></div>
           
         </div>
       </div>
@@ -554,61 +484,9 @@
           <div class="tl-role">Python Intern · ML &amp; AI</div>
           <div class="tl-company">Al-Raja International Training Company</div>
           <p class="tl-desc">Completed supervised Python and machine-learning training focused on algorithms and practical software development.</p>
-          <div class="tl-tags"><span class="tag">Python</span><span class="tag">Machine Learning</span></div>
           <a class="evidence-link" href="https://drive.google.com/file/d/1RlaWqB8QyC5B2vpcOuQ_T5vArafchTEE/view" target="_blank" rel="noopener noreferrer">Training certificate &#8599;</a>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<div id="expertise" class="anchor-target" aria-hidden="true"></div>
-<section id="skills" class="scroll-reveal">
-  <div class="container">
-    <div class="section-heading scroll-reveal">
-      <p class="section-label">expertise</p>
-      <h2>Engineering capabilities</h2>
-      <p class="section-intro">The tools change by project. The approach stays consistent: explicit architecture, observable behavior, and simple operational paths.</p>
-    </div>
-
-    <div class="expertise-list">
-      <article class="expertise-row fade-in">
-        <div class="expertise-index">01</div>
-        <div>
-          <h3>Backend systems</h3>
-          <p>APIs, domain logic, background jobs, real-time flows, authentication, authorization, and production service boundaries.</p>
-        </div>
-        <div class="expertise-stack">Python · Django · DRF · FastAPI · Laravel · WebSockets</div>
-      </article>
-
-      <article class="expertise-row fade-in">
-        <div class="expertise-index">02</div>
-        <div>
-          <h3>Data &amp; infrastructure</h3>
-          <p>Relational modeling, caching, asynchronous processing, containerized delivery, and deployment workflows built for maintainability.</p>
-        </div>
-        <div class="expertise-stack">PostgreSQL · MySQL · Redis · Celery · Docker · Nginx · GitHub Actions</div>
-      </article>
-
-      <article class="expertise-row fade-in">
-        <div class="expertise-index">03</div>
-        <div>
-          <h3>AI integrations</h3>
-          <p>AI features connected to real product workflows rather than isolated demos: retrieval, document ingestion, messaging, and computer vision.</p>
-        </div>
-        <div class="expertise-stack">RAG · LLMs · pgvector · OpenAI · Gemini · YOLOv8 · InsightFace</div>
-      </article>
-
-      <article class="expertise-row fade-in">
-        <div class="expertise-index">04</div>
-        <div>
-          <h3>Product engineering</h3>
-          <p>Enough frontend depth to ship complete workflows, work effectively across boundaries, and design offline-capable experiences.</p>
-        </div>
-        <div class="expertise-stack">Next.js · React · TypeScript · Tailwind CSS · Dexie.js · PWA</div>
-      </article>
     </div>
   </div>
 </section>
@@ -739,15 +617,15 @@
     <div class="contact-inner scroll-reveal">
       <div class="contact-kicker-wrap">
         <p class="section-label">contact</p>
-        <span class="contact-status-badge"><span class="status-dot"></span> DIRECT CHANNEL &middot; FAST RESPONSE</span>
+        <span class="contact-status-badge"><span class="status-dot"></span> PROJECT ENQUIRIES</span>
       </div>
-      <h2 class="contact-title">Have a complex problem <em>worth solving?</em></h2>
-      <p class="contact-desc">I’m open to backend and AI engineering roles, high-concurrency SaaS collaborations, and technical products where reliability, architecture, and practical delivery matter.</p>
+      <h2 class="contact-title">What would you like to <em>make easier?</em></h2>
+      <p class="contact-desc">Tell me who the project is for, what’s difficult today, and what you’d like to change. A few sentences are enough to start.</p>
       
       <div class="contact-card">
         <div class="contact-card-header">
-          <span class="contact-lead-label">PRIMARY INBOX</span>
-          <a href="mailto:ghg17273@gmail.com" class="contact-primary-email magnet-target">ghg17273@gmail.com <span class="arrow" aria-hidden="true">&nearr;</span></a>
+          <span class="contact-lead-label">EMAIL ME ABOUT YOUR PROJECT</span>
+          <a href="mailto:ghg17273@gmail.com?subject=Project%20enquiry" class="contact-primary-email magnet-target">ghg17273@gmail.com <span class="arrow" aria-hidden="true">&nearr;</span></a>
         </div>
         <div class="contact-links">
           <a href="mailto:ghg17273@gmail.com" class="contact-link magnet-target"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Email</a>
@@ -763,7 +641,7 @@
 </main>
 
 <footer>
-  &copy; 2026 Mahmoud Hisham Almodalal &middot; Engineering portfolio
+  &copy; 2026 Mahmoud Hisham Almodalal &middot; Independent developer
 </footer>
 
 <!-- Mobile Bottom Navigation Dock (Instagram-Style) -->
@@ -776,26 +654,26 @@
       </div>
       <span class="dock-label">Work</span>
     </a>
-    <a href="#experience" class="mobile-dock-item" data-section="experience" aria-label="Experience">
-      <div class="dock-icon-wrap">
-        <svg class="dock-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
-        <span class="dock-indicator" aria-hidden="true"></span>
-      </div>
-      <span class="dock-label">Experience</span>
-    </a>
-    <a href="#expertise" class="mobile-dock-item" data-section="expertise" aria-label="Expertise">
+    <a href="#expertise" class="mobile-dock-item" data-section="expertise" aria-label="Services">
       <div class="dock-icon-wrap">
         <svg class="dock-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
         <span class="dock-indicator" aria-hidden="true"></span>
       </div>
-      <span class="dock-label">Expertise</span>
+      <span class="dock-label">Services</span>
     </a>
-    <a href="#education" class="mobile-dock-item" data-section="education" aria-label="Education &amp; References">
+    <a href="#process" class="mobile-dock-item" data-section="process" aria-label="How I work">
       <div class="dock-icon-wrap">
         <svg class="dock-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
         <span class="dock-indicator" aria-hidden="true"></span>
       </div>
-      <span class="dock-label">Edu &amp; Refs</span>
+      <span class="dock-label">Process</span>
+    </a>
+    <a href="#experience" class="mobile-dock-item" data-section="experience" aria-label="About">
+      <div class="dock-icon-wrap">
+        <svg class="dock-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+        <span class="dock-indicator" aria-hidden="true"></span>
+      </div>
+      <span class="dock-label">About</span>
     </a>
     <a href="#contact" class="mobile-dock-item" data-section="contact" aria-label="Contact">
       <div class="dock-icon-wrap">
@@ -816,7 +694,7 @@
 </button>
 
 <!-- Interactive Visual Lightbox Modal -->
-<div id="project-lightbox" class="project-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Project Visual Preview">
+<div id="project-lightbox" class="project-lightbox" hidden role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-title">
   <div class="lightbox-backdrop" data-close="lightbox"></div>
   <div class="lightbox-panel" role="document">
     <div class="lightbox-header">
@@ -842,36 +720,10 @@
     <div class="lightbox-footer">
       <div id="lightbox-view-label" class="lightbox-view-label"></div>
       <a id="lightbox-link" class="btn btn-primary btn-sm magnet-target" href="https://2wash.app/" target="_blank" rel="noopener noreferrer">
-        Open live platform <span class="btn-arrow arrow-diag" aria-hidden="true">&nearr;</span>
+        Visit project website <span class="btn-arrow arrow-diag" aria-hidden="true">&nearr;</span>
       </a>
     </div>
   </div>
-</div>
-
-<!-- PROTOTYPE: In-Page Architectural Inspection Drawer (Issue #9) -->
-<div id="arch-drawer-overlay" class="arch-drawer-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="arch-drawer-title" aria-describedby="arch-drawer-desc">
-  <div class="arch-drawer-backdrop" data-close="arch-drawer"></div>
-  <div id="arch-drawer-container" class="arch-drawer-container">
-    <!-- Active Variant (A, B, or C) mounts here dynamically -->
-  </div>
-</div>
-
-<!-- Floating Prototype Switcher Bar (Issue #9 Prototype) -->
-<div id="prototype-switcher" class="prototype-switcher" role="region" aria-label="Prototype Variant Switcher">
-  <span class="proto-badge">PROTOTYPE #9</span>
-  <button type="button" id="proto-prev-btn" class="proto-nav-btn" aria-label="Previous variant (Left arrow)">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
-  </button>
-  <div class="proto-info">
-    <span class="proto-key" id="proto-key">Variant A</span>
-    <span class="proto-name" id="proto-name">Slide-Over Blueprint Dock</span>
-  </div>
-  <button type="button" id="proto-next-btn" class="proto-nav-btn" aria-label="Next variant (Right arrow)">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
-  </button>
-  <button type="button" id="proto-toggle-drawer" class="proto-toggle-btn" aria-label="Toggle architectural drawer">
-    Inspect 2Wash
-  </button>
 </div>
 
 <!-- Core Animation Engine (GSAP + ScrollTrigger + animations.js) -->
@@ -879,6 +731,5 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="js/animations.js" defer></script>
 <script src="js/main.js" defer></script>
-<script src="js/prototype-drawer.js" defer></script>
 </body>
 </html>
