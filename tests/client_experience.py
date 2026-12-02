@@ -20,19 +20,28 @@ async def main():
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             await page.goto(URL)
-            await expect(page.get_by_role("heading", level=1)).to_have_accessible_name(
-                "Websites and tools that make work easier."
-            )
+            hero_heading = page.get_by_role("heading", level=1)
+            await expect(hero_heading).to_be_visible()
+            await expect(hero_heading).to_have_accessible_name("Products built to work in production.")
             await expect(page.locator(".hero-art img")).to_be_visible()
             await expect(page.locator(".service-card")).to_have_count(3)
             await expect(page.locator(".process-steps li")).to_have_count(3)
             await expect(page.locator("#prototype-switcher, #architecture-canvas, [data-arch-trigger]")).to_have_count(0)
             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
-            cta = page.get_by_role("link", name="Tell me about your project")
+            cta = page.get_by_role("link", name="See how I build")
             assert (await cta.bounding_box())["y"] < 700
             await cta.click()
-            await expect(page).to_have_url(URL + "#contact")
-            await expect(page.locator(".contact-primary-email")).to_have_attribute("href", "mailto:ghg17273@gmail.com?subject=Project%20enquiry")
+            await expect(page).to_have_url(URL + "#projects")
+            if width <= 800:
+                contact = page.locator("#mobile-dock").get_by_role("link", name="Contact")
+                await contact.click()
+            else:
+                contact = page.locator("#site-nav").get_by_role("link", name="Let’s talk")
+                await contact.click()
+                await expect(page).to_have_url(URL + "#contact")
+            email_link = page.locator(".contact-primary-email")
+            await expect(email_link).to_be_in_viewport()
+            await expect(email_link).to_have_attribute("href", "mailto:ghg17273@gmail.com?subject=Product%20enquiry")
             await page.get_by_role("button", name="AI & automation").click()
             await expect(page.get_by_role("button", name="AI & automation")).to_have_attribute("aria-pressed", "true")
             await expect(page.locator(".featured-project:visible .project-title")).to_have_text("clientMORE")
