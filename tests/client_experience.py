@@ -15,6 +15,24 @@ async def main():
             executable_path=os.getenv("CHROMIUM_PATH"),
             args=["--no-sandbox"],
         )
+        metadata = await browser.new_page()
+        await metadata.goto(URL)
+        canonical = "https://mahmoud-almoudalal.me/"
+        await expect(metadata.locator('link[rel="canonical"]')).to_have_attribute("href", canonical)
+        await expect(metadata.locator('meta[property="og:url"]')).to_have_attribute("content", canonical)
+        await expect(metadata.locator('meta[property="og:image"]')).to_have_attribute("content", canonical + "images/portfolio-share.jpg")
+        await expect(metadata.locator('meta[property="og:image:alt"]')).to_have_attribute("content", "Portrait of Mahmoud Almodalal beside the words Products built for production.")
+        await expect(metadata.locator('meta[name="twitter:card"]')).to_have_attribute("content", "summary_large_image")
+        dimensions = await metadata.evaluate("""async () => {
+            const imagePath = new URL(document.querySelector('meta[property="og:image"]').content).pathname;
+            const img = new Image();
+            img.src = new URL(imagePath.slice(1), location.href);
+            await img.decode();
+            return [img.naturalWidth, img.naturalHeight];
+        }""")
+        assert dimensions == [1200, 630], dimensions
+        await metadata.close()
+        print("Share metadata and 1200×630 preview image passed")
         for width in (320, 390, 768, 1440):
             page = await browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
             errors = []
