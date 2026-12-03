@@ -28,9 +28,28 @@ async def main():
             await expect(page.locator(".process-steps li")).to_have_count(3)
             await expect(page.locator("#prototype-switcher, #architecture-canvas, [data-arch-trigger]")).to_have_count(0)
             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
-            cta = page.get_by_role("link", name="See how I build")
-            assert (await cta.bounding_box())["y"] < 700
-            await cta.click()
+            products_cta = page.get_by_role("link", name="Explore the products")
+            project_cta = page.get_by_role("link", name="Discuss a project")
+            for cta in (products_cta, project_cta):
+                await expect(cta).to_be_in_viewport(ratio=1)
+                assert (await cta.bounding_box())["height"] >= 44
+            await project_cta.focus()
+            await page.keyboard.press("Enter")
+            await expect(page).to_have_url(URL + "#contact")
+            email_link = page.locator(".contact-primary-email")
+            await expect(email_link).to_be_in_viewport(ratio=1)
+            assert await email_link.evaluate("""link => {
+                const rect = link.getBoundingClientRect();
+                return link.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+            }""")
+            await expect(email_link).to_have_attribute("href", "mailto:ghg17273@gmail.com?subject=Product%20enquiry")
+            if width <= 800:
+                await expect(page.locator("#mobile-dock").get_by_role("link", name="Contact")).to_have_attribute(
+                    "aria-current", "location"
+                )
+            await page.go_back()
+            await expect(page).to_have_url(URL)
+            await products_cta.click()
             await expect(page).to_have_url(URL + "#projects")
             if width <= 800:
                 contact = page.locator("#mobile-dock").get_by_role("link", name="Contact")
@@ -39,9 +58,7 @@ async def main():
                 contact = page.locator("#site-nav").get_by_role("link", name="Let’s talk")
                 await contact.click()
                 await expect(page).to_have_url(URL + "#contact")
-            email_link = page.locator(".contact-primary-email")
             await expect(email_link).to_be_in_viewport()
-            await expect(email_link).to_have_attribute("href", "mailto:ghg17273@gmail.com?subject=Product%20enquiry")
             await page.get_by_role("button", name="AI & automation").click()
             await expect(page.get_by_role("button", name="AI & automation")).to_have_attribute("aria-pressed", "true")
             await expect(page.locator(".featured-project:visible .project-title")).to_have_text("clientMORE")
