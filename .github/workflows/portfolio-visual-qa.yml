@@ -2,24 +2,34 @@ name: Portfolio visual QA
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "css/style.css"
+      - "js/animations.js"
+      - "js/main.js"
+      - ".github/workflows/portfolio-visual-qa.yml"
   push:
     branches: [main]
     paths:
       - "index.html"
       - "css/style.css"
       - "js/animations.js"
+      - "js/main.js"
       - ".github/workflows/portfolio-visual-qa.yml"
 
 permissions:
   contents: read
 
 concurrency:
-  group: portfolio-visual-qa
+  group: portfolio-visual-qa-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   preview:
-    runs-on: ubuntu-latest
+    # Keep Chromium system dependencies compatible with the pinned Playwright release.
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - name: Checkout portfolio
@@ -95,4 +105,5 @@ jobs:
         with:
           name: portfolio-visual-qa
           path: qa-artifacts/*.png
+          if-no-files-found: error
           retention-days: 2
