@@ -463,6 +463,35 @@ h2 em,
   box-shadow: var(--shadow-2);
 }
 
+/* Give a lone search result space to read without enlarging its image on phones. */
+@media (min-width: 701px) {
+  .additional-projects-grid.is-single-result {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .additional-projects-grid.is-single-result .project-card {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    grid-template-areas:
+      "image meta"
+      "image title"
+      "image desc"
+      "image actions";
+    grid-template-rows: auto auto auto 1fr;
+  }
+  .additional-projects-grid.is-single-result .project-card > .project-card-img {
+    align-self: start;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+  .is-single-result .project-title {
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+  }
+  .is-single-result .project-desc {
+    font-size: .9rem;
+    max-width: 45ch;
+  }
+}
+
 .project-badge-pill {
   background: rgba(197, 71, 22, 0.08);
   color: var(--accent);

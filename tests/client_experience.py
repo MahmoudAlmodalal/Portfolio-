@@ -156,6 +156,21 @@ async def main():
             await expect(shared_page.get_by_role("searchbox", name="Find a project")).to_have_value("Summit Creative Studio")
             await expect(shared_page.get_by_role("button", name="Web & design")).to_have_attribute("aria-pressed", "true")
             await expect(shared_page.locator(".project-card:visible .project-title")).to_have_text(["Summit Creative Studio"])
+            lone = shared_page.locator(".project-card:visible")
+            await lone.scroll_into_view_if_needed()
+            image, title, grid = await lone.evaluate("""el => [
+                el.querySelector('.project-card-img'),
+                el.querySelector('.project-title'),
+                el.parentElement,
+            ].map(item => item.getBoundingClientRect().toJSON())""")
+            if width >= 701:
+                assert image["width"] >= grid["width"] * .5
+                assert title["x"] >= image["right"] and title["y"] < image["bottom"]
+            else:
+                assert image["width"] >= grid["width"] * .94
+                assert title["y"] >= image["bottom"]
+            assert 1.48 <= image["width"] / image["height"] <= 1.72
+            assert await shared_page.evaluate("document.documentElement.scrollWidth === innerWidth")
             await shared_page.close()
             await page.get_by_role("button", name="All", exact=True).click()
             await page.get_by_role("button", name="Clear", exact=True).click()

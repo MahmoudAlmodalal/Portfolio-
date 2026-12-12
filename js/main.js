@@ -441,7 +441,8 @@ function renderProjectsState() {
     card.style.display = matches ? '' : 'none';
   });
 
-  if (featuredGrid) featuredGrid.hidden = !featuredCards.some(projectMatches);
+  const hasFeaturedMatches = featuredCards.some(projectMatches);
+  if (featuredGrid) featuredGrid.hidden = !hasFeaturedMatches;
 
   // 2. Additional projects grid: filter + limit to 6 if collapsed
   if (!additionalCards.length) {
@@ -451,7 +452,10 @@ function renderProjectsState() {
 
   const matchingAdditional = additionalCards.filter(projectMatches);
   if (moreExamplesHead) moreExamplesHead.hidden = matchingAdditional.length === 0;
-  if (additionalGrid) additionalGrid.hidden = matchingAdditional.length === 0;
+  if (additionalGrid) {
+    additionalGrid.hidden = matchingAdditional.length === 0;
+    additionalGrid.classList.toggle('is-single-result', !hasFeaturedMatches && matchingAdditional.length === 1);
+  }
 
   additionalCards.forEach((card) => {
     const matches = projectMatches(card);
