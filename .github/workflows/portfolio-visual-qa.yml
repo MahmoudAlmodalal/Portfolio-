@@ -280,10 +280,14 @@ jobs:
                   for width in (800, 801):
                       tablet = await browser.new_page(viewport={"width": width, "height": 740}, reduced_motion="reduce")
                       await tablet.goto(url)
+                      await tablet.add_style_tag(content="html{scroll-behavior:auto!important} *{animation:none!important;transition:none!important}")
                       nav_name = "Mobile bottom navigation" if width == 800 else "Primary navigation"
                       active = tablet.get_by_role("navigation", name=nav_name).get_by_role("link", name="How I work")
                       await active.click()
+                      await tablet.locator("#process").evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 124, behavior:'instant'})")
                       await tablet.wait_for_function("el => el.getAttribute('aria-current') === 'location'", arg=await active.element_handle())
+                      await tablet.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                      await tablet.wait_for_timeout(220)
                       await tablet.screenshot(path=f"qa-artifacts/nav-edge-{width}.png", animations="disabled")
                       await tablet.close()
                   plain = await browser.new_page(viewport={"width": 390, "height": 844}, java_script_enabled=False, reduced_motion="reduce")
