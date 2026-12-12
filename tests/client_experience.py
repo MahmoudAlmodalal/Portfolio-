@@ -395,6 +395,7 @@ async def main():
             await expect(page.locator("#main-content")).to_be_focused()
             await expect(page.get_by_role("group", name="Project categories")).to_have_count(0)
             await expect(page.get_by_role("button", name="Show more projects")).to_have_count(0)
+            await expect(page.get_by_text("Browse the full list and follow the project links to learn more.")).to_be_visible()
             await expect(page.locator(".project-card:visible")).to_have_count(24)
             contact = page.get_by_role("navigation", name="Mobile bottom navigation").get_by_role("link", name="Contact") if width < 801 else page.get_by_role("link", name="Let’s talk")
             await contact.click()
