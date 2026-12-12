@@ -353,6 +353,44 @@ h2 em,
   border-radius: var(--radius-1);
 }
 
+/* Put the client outcome ahead of the image; the implementation stays optional. */
+.featured-card-heading {
+  margin-block: .85rem 1rem;
+}
+.featured-card-heading .project-title {
+  margin: 0;
+}
+.project-outcome {
+  color: var(--muted);
+  line-height: 1.38;
+  font-size: 1rem;
+  margin: .28rem 0 0;
+}
+.project-details {
+  margin-top: .7rem;
+  border-bottom: 1px solid var(--border);
+}
+.project-details summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .6rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+  list-style: none;
+}
+.project-details summary::-webkit-details-marker { display: none; }
+.project-details summary::after { content: "+"; font-size: 1.25rem; }
+.project-details[open] summary::after { content: "−"; }
+.project-detail-body {
+  padding-bottom: .8rem;
+}
+.project-detail-body .project-facts {
+  margin-bottom: 0;
+}
+
 .project-facts dt {
   color: var(--muted);
 }
@@ -504,6 +542,9 @@ h2 em,
   color: var(--accent-on-dark);
 }
 
+#contact .contact-title em {
+  color: var(--accent-on-dark);
+}
 #contact .contact-desc {
   color: var(--cream);
   opacity: .83;
