@@ -656,6 +656,7 @@
         <div class="about-links">
           <a class="text-link" href="#projects">Explore selected work <span aria-hidden="true">↗</span></a>
           <a class="text-link" href="professional-cv.html">View my CV <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#education">See qualifications <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="about-notes">
@@ -763,11 +764,11 @@
 
 <div class="divider"></div>
 
-<section id="education" class="scroll-reveal">
+<section id="education" tabindex="-1" class="scroll-reveal" aria-labelledby="education-title">
   <div class="container">
     <div class="section-heading scroll-reveal">
       <p class="section-label">credentials</p>
-      <h2>Education &amp; Certifications</h2>
+      <h2 id="education-title">Education &amp; Certifications</h2>
     </div>
     <div class="edu-block">
       <div>
@@ -781,14 +782,18 @@
           </div>
         </div>
       </div>
-      <div>
+      <details class="credential-list">
+        <summary>
+          <span><strong>Browse certificates</strong><small>Business, software and professional training</small></span>
+          <span class="credential-icon" aria-hidden="true"></span>
+        </summary>
         <div class="cert-list">
-          <a href="https://drive.google.com/file/d/1XfsGUthJqXFpSu-G3zDeHFc1phFqAAWh/view" target="_blank" rel="noopener noreferrer" class="cert-item fade-in"><div><div class="cert-name">Training Appreciation Certificate</div><div class="cert-by">MET Academy · 2025/2026</div></div><span class="cert-badge">Certificate</span></a>
-          <a href="https://drive.google.com/file/d/1R06xuyAvlfjyUzUPIEPWjtrJX2QJy5SY/view" target="_blank" rel="noopener noreferrer" class="cert-item fade-in"><div><div class="cert-name">Business Analysis &amp; Process Management</div><div class="cert-by">Coursera · 2025</div></div><span class="cert-badge">Certificate</span></a>
-          <a href="https://drive.google.com/file/d/1k2xv5Aik6yCLRKsQtT0c1S9dvQU54TQ0/view" target="_blank" rel="noopener noreferrer" class="cert-item fade-in"><div><div class="cert-name">Backend Development with ASP.NET</div><div class="cert-by">Coursera · 2023</div></div><span class="cert-badge">Certificate</span></a>
-          <a href="https://drive.google.com/file/d/1cJNmkPzpMKer6oXHcszTVIuJ0A3tW_-5/view" target="_blank" rel="noopener noreferrer" class="cert-item fade-in"><div><div class="cert-name">Introduction to Software Engineering</div><div class="cert-by">IBM · Coursera</div></div><span class="cert-badge">Certificate</span></a>
+          <a href="https://drive.google.com/file/d/1XfsGUthJqXFpSu-G3zDeHFc1phFqAAWh/view" target="_blank" rel="noopener noreferrer" class="cert-item"><div><div class="cert-name">Training Appreciation Certificate</div><div class="cert-by">MET Academy · 2025/2026</div></div><span class="cert-badge">Certificate</span></a>
+          <a href="https://drive.google.com/file/d/1R06xuyAvlfjyUzUPIEPWjtrJX2QJy5SY/view" target="_blank" rel="noopener noreferrer" class="cert-item"><div><div class="cert-name">Business Analysis &amp; Process Management</div><div class="cert-by">Coursera · 2025</div></div><span class="cert-badge">Certificate</span></a>
+          <a href="https://drive.google.com/file/d/1k2xv5Aik6yCLRKsQtT0c1S9dvQU54TQ0/view" target="_blank" rel="noopener noreferrer" class="cert-item"><div><div class="cert-name">Backend Development with ASP.NET</div><div class="cert-by">Coursera · 2023</div></div><span class="cert-badge">Certificate</span></a>
+          <a href="https://drive.google.com/file/d/1cJNmkPzpMKer6oXHcszTVIuJ0A3tW_-5/view" target="_blank" rel="noopener noreferrer" class="cert-item"><div><div class="cert-name">Introduction to Software Engineering</div><div class="cert-by">IBM · Coursera</div></div><span class="cert-badge">Certificate</span></a>
 
-          <a href="https://drive.google.com/file/d/1ZFQYfGdLu73LOr8wxRNhCBUvOfyc7mOH/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="cert-item fade-in">
+          <a href="https://drive.google.com/file/d/1ZFQYfGdLu73LOr8wxRNhCBUvOfyc7mOH/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="cert-item">
             <div>
               <div class="cert-name">Machine Learning</div>
               <div class="cert-by">HOP International Center, Jordan</div>
@@ -796,7 +801,7 @@
             <span class="cert-badge">Certified</span>
           </a>
 
-          <a href="https://www.coursera.org/account/accomplishments/verify/50FYZOK7Z0T7" target="_blank" rel="noopener noreferrer" class="cert-item fade-in">
+          <a href="https://www.coursera.org/account/accomplishments/verify/50FYZOK7Z0T7" target="_blank" rel="noopener noreferrer" class="cert-item">
             <div>
               <div class="cert-name">Django Application Development with SQL</div>
               <div class="cert-by">Coursera &middot; IBM</div>
@@ -804,7 +809,7 @@
             <span class="cert-badge">Certified</span>
           </a>
 
-          <a href="https://www.coursera.org/account/accomplishments/verify/OORNZJRR3MY5" target="_blank" rel="noopener noreferrer" class="cert-item fade-in">
+          <a href="https://www.coursera.org/account/accomplishments/verify/OORNZJRR3MY5" target="_blank" rel="noopener noreferrer" class="cert-item">
             <div>
               <div class="cert-name">Neural Networks and Deep Learning</div>
               <div class="cert-by">DeepLearning.AI &middot; Coursera</div>
@@ -812,7 +817,7 @@
             <span class="cert-badge">Certified</span>
           </a>
 
-          <a href="https://www.coursera.org/account/accomplishments/verify/UN888SH5CCT9" target="_blank" rel="noopener noreferrer" class="cert-item fade-in">
+          <a href="https://www.coursera.org/account/accomplishments/verify/UN888SH5CCT9" target="_blank" rel="noopener noreferrer" class="cert-item">
             <div>
               <div class="cert-name">Getting Started with Git and GitHub</div>
               <div class="cert-by">Coursera &middot; IBM</div>
@@ -820,7 +825,7 @@
             <span class="cert-badge">Certified</span>
           </a>
 
-          <a href="https://drive.google.com/file/d/1kmmxExq2e7vNspxOlzKUUaXNAhP_vGq2/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="cert-item fade-in">
+          <a href="https://drive.google.com/file/d/1kmmxExq2e7vNspxOlzKUUaXNAhP_vGq2/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="cert-item">
             <div>
               <div class="cert-name">ICDL</div>
               <div class="cert-by">Othman Center, Gaza</div>
@@ -828,7 +833,7 @@
             <span class="cert-badge">Certified</span>
           </a>
 
-          <a href="https://drive.google.com/file/d/18ZY4TXF7KED_IOCufIkCxhqRvHlBp9dw/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="cert-item fade-in">
+          <a href="https://drive.google.com/file/d/18ZY4TXF7KED_IOCufIkCxhqRvHlBp9dw/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="cert-item">
             <div>
               <div class="cert-name">21st Century Skills &amp; Freelancing</div>
               <div class="cert-by">IESCO</div>
@@ -836,7 +841,7 @@
             <span class="cert-badge">Certified</span>
           </a>
 
-          <a href="https://drive.google.com/file/d/1qBWt67BhOoK0XjMtXb6hp7qORS9EIanI/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="cert-item fade-in">
+          <a href="https://drive.google.com/file/d/1qBWt67BhOoK0XjMtXb6hp7qORS9EIanI/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="cert-item">
             <div>
               <div class="cert-name">English Placement Test (Score: 9/12)</div>
               <div class="cert-by">Islamic University of Gaza (IUG)</div>
@@ -845,7 +850,7 @@
           </a>
 
         </div>
-      </div>
+      </details>
     </div>
   </div>
 </section>

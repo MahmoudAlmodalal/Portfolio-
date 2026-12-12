@@ -156,6 +156,13 @@ jobs:
                       await about.evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 36, behavior:'instant'})")
                       await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
                       await page.screenshot(path=f"qa-artifacts/{label}-about.png", animations="disabled")
+                      education = page.locator("#education")
+                      await page.get_by_role("link", name="See qualifications").click()
+                      await education.evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 64, behavior:'instant'})")
+                      if label == "mobile":
+                          await education.locator("summary").click()
+                      await page.wait_for_timeout(220)
+                      await page.screenshot(path=f"qa-artifacts/{label}-qualifications.png", animations="disabled")
                       contact = page.locator("#contact")
                       await contact.evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 64, behavior:'instant'})")
                       await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")

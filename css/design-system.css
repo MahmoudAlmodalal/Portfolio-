@@ -887,6 +887,64 @@ html.projects-enhanced [data-project-fallback] { display: none; }
    Education, references, contact, footer — dark = Espresso only
    ========================================================================== */
 
+#education {
+  scroll-margin-top: 84px;
+}
+
+#education .edu-block {
+  align-items: start;
+}
+
+#education .edu-card::after {
+  content: none;
+}
+
+.credential-list {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-1);
+  background: var(--paper-strong);
+}
+
+.credential-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 60px;
+  padding: 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.credential-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.credential-list summary strong,
+.credential-list summary small {
+  display: block;
+}
+
+.credential-list summary small {
+  margin-top: .2rem;
+  line-height: 1.5;
+}
+
+.credential-icon::before {
+  content: "+";
+  font-size: 1.25rem;
+}
+
+.credential-list[open] .credential-icon::before {
+  content: "−";
+}
+
+.credential-list .cert-list {
+  border-top: 1px solid var(--border);
+  padding: .75rem;
+}
+
 .edu-card {
   background: var(--bg-deep);
   color: var(--cream);
