@@ -502,6 +502,10 @@ async def main():
                 await expect(page).to_have_url(URL + "#" + fragment)
                 await expect(link).to_have_attribute("aria-current", "location")
                 await expect(navigation.locator('[aria-current="location"]')).to_have_count(1)
+                if width == 801:
+                    header = await primary.bounding_box()
+                    assert header and 0 <= header["y"] <= 1
+
             await page.go_back()
             await expect(navigation.get_by_role("link", name="How I work")).to_have_attribute("aria-current", "location")
             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")

@@ -1067,6 +1067,10 @@ footer {
   }
 }
 
+@media (min-width: 801px) {
+  /* Clipping avoids a nested scroll container that disables sticky positioning. */
+  html, body { overflow-x: clip; }
+}
 #site-nav #primary-nav-links a[aria-current="location"] { color: var(--accent-dark); }
 /* Scroll progress and focus: Terracotta only. */
 .scroll-progress-bar {
