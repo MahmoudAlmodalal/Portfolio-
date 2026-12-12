@@ -560,6 +560,31 @@ async def main():
             await expect(page.get_by_role("link", name="انتقل إلى المحتوى")).to_have_css("outline-style", "solid")
             print(f"{width}px: keyboard focus and selected states in system high contrast passed")
             await page.close()
+        for width in (390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            await page.goto(URL)
+            await page.add_style_tag(content="html { font-size: 200% !important; }")
+            await expect(page.locator("html")).to_have_css("font-size", "32px")
+            assert await page.evaluate("""() => {
+                const title = document.querySelector('#hero-title');
+                const box = title.getBoundingClientRect();
+                return document.documentElement.scrollWidth === innerWidth &&
+                    [...title.querySelectorAll('.hero-word')].every(word => {
+                        const r = word.getBoundingClientRect();
+                        return r.left >= box.left - 1 && r.right <= box.right + 1;
+                    });
+            }""")
+            await page.get_by_role("link", name="See selected work").click()
+            await page.get_by_role("navigation", name="Start by project need").get_by_role("link", name="Online booking 2Wash").click()
+            await expect(page.locator("#case-2wash")).to_be_visible()
+            await page.get_by_role("link", name="نبذة بالعربي").click()
+            await page.add_style_tag(content="html { font-size: 200% !important; }")
+            await expect(page.get_by_role("heading", level=1)).to_be_visible()
+            await page.get_by_role("link", name="احكِ لي عن مشروعك").click()
+            await expect(page.get_by_role("link", name="ghg17273@gmail.com")).to_be_visible()
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            print(f"{width}px: 200% root text scale with English navigation and Arabic contact passed")
+            await page.close()
         await browser.close()
 
 

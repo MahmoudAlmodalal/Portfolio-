@@ -1431,3 +1431,22 @@ body.lightbox-open { touch-action: auto; }
   .lightbox-backdrop { background: Canvas; opacity: .75; }
   .featured-project:target { outline: 2px solid LinkText; }
 }
+
+/* Text can wrap inside the same layout when visitors enlarge their font. */
+#site-nav .logo { flex-shrink: 0; }
+#site-nav #primary-nav-links {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .25rem clamp(.45rem, 1.7vw, 1.4rem);
+}
+.project-outcome, .project-desc, .contact-address, .hero-note { overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+  #hero .hero-line-mask { white-space: normal; }
+  #hero .hero-word-mask { max-inline-size: 100%; }
+  #hero .hero-word { max-inline-size: 100%; overflow-wrap: anywhere; }
+  .case-index a { align-items: flex-start; min-width: 0; }
+  .case-index a > span:first-child { min-width: 0; }
+  .case-index strong, .case-index small { overflow-wrap: anywhere; }
+  .contact-copy { min-width: 0; }
+  .contact-link { overflow-wrap: anywhere; min-width: 0; }
+}
