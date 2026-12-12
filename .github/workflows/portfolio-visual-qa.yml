@@ -6,6 +6,7 @@ on:
     branches: [main, "design/portfolio-dec12"]
     paths:
       - "index.html"
+      - "ar.html"
       - "css/style.css"
       - "css/design-system.css"
       - "js/main.js"
@@ -186,6 +187,12 @@ jobs:
                       await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
                       await page.screenshot(path=f"qa-artifacts/{label}-itqan-contributions.png", animations="disabled")
                       await page.close()
+                  for label, width, height in [("desktop", 1440, 900), ("mobile", 390, 844)]:
+                      arabic = await browser.new_page(viewport={"width": width, "height": height})
+                      await arabic.goto(pathlib.Path("ar.html").resolve().as_uri())
+                      await arabic.get_by_role("heading", level=1).wait_for()
+                      await arabic.screenshot(path=f"qa-artifacts/{label}-arabic-intro.png", animations="disabled")
+                      await arabic.close()
                   for label, width, height in [("landscape", 844, 390), ("short-phone", 320, 480)]:
                       compact = await browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
                       await compact.goto(url)

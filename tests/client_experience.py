@@ -317,6 +317,20 @@ async def main():
             await expect(dialog).not_to_be_visible()
             print(f"{width}x{height}: compact gallery, navigation and close passed")
             await page.close()
+        for width in (320, 390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            await page.goto(URL)
+            await page.get_by_role("link", name="نبذة بالعربي").click()
+            await expect(page.locator("html")).to_have_attribute("dir", "rtl")
+            await expect(page.locator("html")).to_have_attribute("lang", "ar")
+            await expect(page.get_by_role("heading", level=1)).to_have_text("خلّي الشغل اليومي أسهل.")
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            await page.get_by_role("link", name="احكِ لي عن مشروعك").click()
+            await expect(page.get_by_role("link", name="ghg17273@gmail.com")).to_have_attribute("href", "mailto:ghg17273@gmail.com")
+            await page.get_by_role("link", name="English").click()
+            await expect(page.get_by_role("heading", level=1)).to_have_accessible_name("Software for busy teams.")
+            print(f"{width}px: Arabic overview, contact anchor and language return passed")
+            await page.close()
         await browser.close()
 
 

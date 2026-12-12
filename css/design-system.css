@@ -1119,3 +1119,12 @@ body.lightbox-open { touch-action: auto; }
 .tl-company {
   color: var(--accent-light);
 }
+
+.hero-language-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-dark);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
