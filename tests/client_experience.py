@@ -1,6 +1,7 @@
 """Browser checks for the public portfolio. Requires Python Playwright and Chromium."""
 import asyncio
 import os
+from urllib.parse import parse_qs, urlsplit
 from pathlib import Path
 
 from playwright.async_api import async_playwright, expect
@@ -42,7 +43,17 @@ async def main():
             assert (await cta.bounding_box())["y"] < 700
             await cta.click()
             await expect(page).to_have_url(URL + "#contact")
-            await expect(page.locator(".contact-primary-email")).to_have_attribute("href", "mailto:ghg17273@gmail.com?subject=Project%20enquiry")
+            await expect(page.locator(".contact-brief li")).to_have_count(3)
+            email = page.get_by_role("link", name="Start a project email")
+            await expect(email).to_be_visible()
+            href = urlsplit(await email.get_attribute("href"))
+            assert (href.scheme, href.path) == ("mailto", "ghg17273@gmail.com")
+            payload = parse_qs(href.query)
+            assert payload["subject"] == ["Project enquiry"]
+            assert all(prompt in payload["body"][0] for prompt in (
+                "Who will use it?", "What should be easier?", "Is there a deadline"
+            ))
+            assert (await email.bounding_box())["height"] >= 44
             await page.get_by_role("button", name="AI & automation").click()
             await expect(page.get_by_role("button", name="AI & automation")).to_have_attribute("aria-pressed", "true")
             await expect(page.locator(".featured-project:visible .project-title")).to_have_text("clientMORE")

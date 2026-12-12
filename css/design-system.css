@@ -504,8 +504,61 @@ h2 em,
   color: var(--accent-on-dark);
 }
 
+#contact .contact-desc {
+  color: var(--cream);
+  opacity: .83;
+}
+.contact-brief {
+  list-style: none;
+  margin: .8rem 0 1.25rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+}
+.contact-brief li {
+  padding: .65rem .75rem;
+  border-inline-start: 2px solid var(--accent-on-dark);
+  background: rgba(255, 248, 237, .055);
+}
+.contact-brief strong,
+.contact-brief span {
+  display: block;
+}
+.contact-brief strong {
+  font-size: .94rem;
+  color: var(--cream);
+}
+.contact-brief span,
+.contact-address {
+  font-size: .84rem;
+  color: var(--cream);
+  opacity: .78;
+}
+.contact-card-header {
+  align-items: center;
+  justify-content: flex-start;
+  row-gap: .6rem;
+}
+.contact-primary-email {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .58rem .85rem;
+  border-radius: var(--radius-2);
+  background: var(--cream);
+  color: var(--bg-deep);
+  font-size: .92rem;
+}
 .contact-primary-email:hover {
-  color: var(--accent-on-dark);
+  color: var(--bg-deep);
+  background: var(--accent-on-dark);
+}
+@media (max-width: 650px) {
+  .contact-brief { grid-template-columns: 1fr; gap: .35rem; }
+  .contact-brief li { padding-block: .35rem; }
+  .contact-card { padding: 1rem; }
 }
 
 .contact-link-accent {

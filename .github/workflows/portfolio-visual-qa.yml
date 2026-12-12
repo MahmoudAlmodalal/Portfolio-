@@ -96,6 +96,10 @@ jobs:
                       assert 1.48 <= ratio <= 1.72, f"{label}: wrong preview aspect ratio: {ratio:.2f}"
                       await page.screenshot(path=f"qa-artifacts/{label}-gallery.png",animations="disabled")
                       print(f"{label}: project image width={fraction:.2%} of card, ratio={ratio:.2f}")
+                      contact = page.locator("#contact")
+                      await contact.evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 64, behavior:'instant'})")
+                      await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                      await page.screenshot(path=f"qa-artifacts/{label}-contact.png", animations="disabled")
                       await page.close()
                   await browser.close()
           asyncio.run(main())
