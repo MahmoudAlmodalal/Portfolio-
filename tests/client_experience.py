@@ -297,6 +297,12 @@ async def main():
                 "href", "https://phone-sales-dusky.vercel.app/"
             )
             assert await comparison.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1")
+            example_box = await comparison.locator(".comparison-example").bounding_box()
+            photo_box = await comparison.locator(".project-card-img").bounding_box()
+            action_box = await comparison.locator(".project-actions").bounding_box()
+            assert example_box["y"] + example_box["height"] <= action_box["y"] + 1
+            if width >= 701:
+                assert example_box["x"] >= photo_box["x"] + photo_box["width"] - 1
             await search.fill("  EDUtracker ")
             await expect(page.locator(".project-card:visible .project-title")).to_have_text(["EduTracker"])
             await expect(page.locator("#project-count")).to_have_text("Showing 1 of 1 project")

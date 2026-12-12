@@ -786,6 +786,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   letter-spacing: normal;
 }
 
+.comparison-story > p { margin: 0; }
+
 .comparison-example {
   max-width: 48ch;
   margin-block: .5rem .75rem;
