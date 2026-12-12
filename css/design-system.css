@@ -1004,6 +1004,47 @@ button:focus-visible {
   color: var(--accent-dark);
 }
 
+/* The dialog must remain usable with browser chrome, landscape, or zoom. */
+body.lightbox-open { touch-action: auto; }
+.lightbox-backdrop { touch-action: none; }
+.lightbox-panel { touch-action: pan-y pinch-zoom; }
+@media (max-height: 530px) {
+  .project-lightbox { padding: .55rem; }
+  .lightbox-panel { max-height: calc(100dvh - 1.1rem); }
+  .lightbox-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: .5rem .65rem;
+  }
+  .lightbox-image { max-height: max(100px, calc(100dvh - 205px)); }
+  .lightbox-footer { padding: .45rem .65rem; }
+}
+@media (min-width: 580px) and (max-height: 530px) {
+  .lightbox-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(215px, .58fr);
+    grid-template-rows: auto auto 1fr;
+  }
+  .lightbox-header { grid-area: 1 / 1 / 2 / -1; }
+  .lightbox-media-container {
+    grid-area: 2 / 1 / 4 / 2;
+    max-height: none;
+    padding: .5rem;
+  }
+  .lightbox-image { max-height: max(100px, calc(100dvh - 104px)); }
+  .lightbox-gallery-nav {
+    grid-area: 2 / 2 / 3 / 3;
+    padding: .45rem .55rem;
+  }
+  .lightbox-footer {
+    grid-area: 3 / 2 / 4 / 3;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: .55rem;
+  }
+}
 /* A client-facing introduction, separate from detailed career records. */
 .about-brief {
   display: grid;

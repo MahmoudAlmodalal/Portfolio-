@@ -291,6 +291,32 @@ async def main():
             assert not errors, errors
             print(f"{width}px: contact, categories, gallery, keyboard, and layout passed")
             await page.close()
+        for width, height in ((844, 390), (320, 480)):
+            page = await browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
+            await page.goto(URL)
+            await page.get_by_role("link", name="View 2Wash screenshots").click()
+            dialog = page.get_by_role("dialog", name="2Wash")
+            await expect(dialog).to_be_visible()
+            close = dialog.get_by_role("button", name="Close visual preview")
+            await expect(close).to_be_focused()
+            image = dialog.locator("#lightbox-img")
+            await image.evaluate("(img) => img.decode()")
+            nav = dialog.get_by_role("group", name="Screenshot navigation")
+            image_box, nav_box = await image.bounding_box(), await nav.bounding_box()
+            assert image_box and nav_box
+            if width >= 580:
+                assert image_box["x"] + image_box["width"] <= nav_box["x"] + 1
+            else:
+                assert image_box["y"] + image_box["height"] <= nav_box["y"] + 1
+            await nav.get_by_role("button", name="Next screenshot").click()
+            await expect(dialog.locator("#lightbox-counter")).to_have_text("2 / 2")
+            await dialog.get_by_role("link", name="Visit project website").focus()
+            close_box = await close.bounding_box()
+            assert close_box and close_box["y"] >= 0 and close_box["y"] + close_box["height"] <= height
+            await page.keyboard.press("Escape")
+            await expect(dialog).not_to_be_visible()
+            print(f"{width}x{height}: compact gallery, navigation and close passed")
+            await page.close()
         await browser.close()
 
 

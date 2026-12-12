@@ -186,6 +186,16 @@ jobs:
                       await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
                       await page.screenshot(path=f"qa-artifacts/{label}-itqan-contributions.png", animations="disabled")
                       await page.close()
+                  for label, width, height in [("landscape", 844, 390), ("short-phone", 320, 480)]:
+                      compact = await browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
+                      await compact.goto(url)
+                      await compact.get_by_role("link", name="View 2Wash screenshots").click()
+                      await compact.locator("#lightbox-img").evaluate("(img) => img.decode()")
+                      await compact.get_by_role("button", name="Next screenshot").click()
+                      await compact.get_by_text("Screenshot 2 of 2: Partner dashboard").wait_for()
+                      await compact.locator("#lightbox-img").evaluate("(img) => img.decode()")
+                      await compact.screenshot(path=f"qa-artifacts/{label}-lightbox.png", animations="disabled")
+                      await compact.close()
                   await browser.close()
           asyncio.run(main())
           PY
