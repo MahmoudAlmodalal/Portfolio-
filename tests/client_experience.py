@@ -210,6 +210,15 @@ async def main():
             await page.get_by_role("button", name="All", exact=True).click()
             await page.get_by_role("button", name="Clear", exact=True).click()
             case = page.locator("#case-2wash")
+            await case.get_by_role("link", name="Discuss a similar project").click()
+            await expect(page).to_have_url(URL + "#contact")
+            await expect(page.locator("#contact-example")).to_contain_text("2Wash")
+            contextual = parse_qs(urlsplit(await email.get_attribute("href")).query)
+            assert "I saw 2Wash in your portfolio" in contextual["body"][0]
+            assert "Who will use it?" in contextual["body"][0]
+            await page.get_by_role("button", name="Remove reference").click()
+            await expect(email).to_be_focused()
+            assert parse_qs(urlsplit(await email.get_attribute("href")).query) == payload
             detail = case.locator(".project-details")
             summary = detail.locator("summary")
             await expect(detail.locator(".project-facts")).not_to_be_visible()

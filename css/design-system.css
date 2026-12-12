@@ -770,6 +770,31 @@ h2 em,
   color: var(--cream);
   opacity: .83;
 }
+.contact-example {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .3rem .85rem;
+  margin-bottom: .9rem;
+  padding: .35rem .65rem;
+  border-inline-start: 2px solid var(--accent-on-dark);
+  background: rgba(255, 248, 237, .075);
+}
+.contact-example[hidden] { display: none; }
+.contact-example p { margin: 0; color: var(--cream); font-size: .9rem; }
+.contact-example button {
+  min-height: 44px;
+  padding-inline: .55rem;
+  border: 1px solid rgba(255, 248, 237, .36);
+  border-radius: var(--radius-2);
+  background: transparent;
+  color: var(--cream);
+  cursor: pointer;
+  font: inherit;
+  font-size: .78rem;
+}
+.contact-example button:focus-visible { outline-color: var(--accent-on-dark); }
 .contact-brief {
   list-style: none;
   margin: .8rem 0 1.25rem;

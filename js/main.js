@@ -649,3 +649,40 @@ if (contactCopyBtn && contactEmailAddress && contactCopyStatus && contactCopyMan
     }
   });
 }
+
+
+// Keep a selected portfolio example attached to the visitor's mail draft.
+const exampleNote = document.getElementById('contact-example');
+const exampleName = document.getElementById('contact-example-name');
+const exampleClear = document.getElementById('contact-example-clear');
+const projectEmail = document.querySelector('.contact-primary-email');
+
+if (exampleNote && exampleName && exampleClear && projectEmail) {
+  const originalEmail = projectEmail.getAttribute('href');
+  function selectContactExample(name = '') {
+    exampleName.textContent = name;
+    exampleNote.hidden = !name;
+    const mail = new URL(originalEmail);
+    const body = mail.searchParams.get('body') || '';
+    const separator = body.indexOf('Who will use it?');
+    if (name && separator >= 0) {
+      mail.searchParams.set('body', body.slice(0, separator) +
+        'I saw ' + name + ' in your portfolio and would like to discuss a similar project.\r\n\r\n' +
+        body.slice(separator));
+      projectEmail.href = mail.href.replace(/\+/g, '%20');
+    } else {
+      projectEmail.setAttribute('href', originalEmail);
+    }
+  }
+
+  document.querySelectorAll('[data-contact-example]').forEach(link => {
+    link.addEventListener('click', () => {
+      const title = link.closest('.project-card')?.querySelector('.project-title')?.textContent.trim();
+      if (title) selectContactExample(title);
+    });
+  });
+  exampleClear.addEventListener('click', () => {
+    selectContactExample();
+    projectEmail.focus();
+  });
+}
