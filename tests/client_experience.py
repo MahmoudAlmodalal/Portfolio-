@@ -76,7 +76,35 @@ async def main():
             certificate_links = credentials.locator(".cert-item")
             await expect(certificate_links).to_have_count(11)
             await expect(certificate_links.first).to_be_hidden()
-            await expect(credentials.get_by_role("link", name="Official university transcript")).to_be_visible()
+            transcript = credentials.get_by_role("link", name="Official university transcript")
+            await expect(transcript).to_be_visible()
+            await credentials.focus()
+            await page.keyboard.press("Tab")
+            await expect(transcript).to_be_focused()
+            assert (await transcript.bounding_box())["height"] >= 44
+            await expect(transcript).to_have_css("outline-style", "solid")
+            ratios = await transcript.evaluate(r"""link => {
+                const rgb = color => color.match(/\d+(?:\.\d+)?/g).slice(0, 3).map(Number);
+                const luma = color => rgb(color).map(v => {
+                    const s = v / 255;
+                    return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+                }).reduce((sum, value, i) => sum + value * [0.2126, 0.7152, 0.0722][i], 0);
+                const bg = luma(getComputedStyle(link.closest(".edu-card")).backgroundColor);
+                const ratio = color => {
+                    const fg = luma(color);
+                    return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+                };
+                const probe = document.createElement("span");
+                probe.style.color = "var(--accent-dark)";
+                link.append(probe);
+                const legacy = ratio(getComputedStyle(probe).color);
+                probe.remove();
+                const style = getComputedStyle(link);
+                return {legacy, text: ratio(style.color), outline: ratio(style.outlineColor)};
+            }""")
+            assert ratios["legacy"] < 4.5 <= ratios["text"], ratios
+            assert ratios["outline"] >= 3, ratios
+            print(f"{width}px transcript contrast: previous {ratios['legacy']:.2f}:1; text {ratios['text']:.2f}:1; keyboard ring {ratios['outline']:.2f}:1")
             await disclosure.locator("xpath=ancestor::summary").focus()
             await page.keyboard.press("Enter")
             await expect(certificate_links.first).to_be_visible()

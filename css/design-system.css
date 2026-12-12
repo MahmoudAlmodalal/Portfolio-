@@ -899,6 +899,27 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   content: none;
 }
 
+#education .edu-proof-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-on-dark);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+#education .edu-proof-link:hover {
+  color: var(--cream);
+  text-decoration-thickness: .13em;
+}
+
+@media (forced-colors: none) {
+  #education .edu-proof-link:focus-visible {
+    outline: 2px solid var(--accent-on-dark);
+    outline-offset: 4px;
+  }
+}
+
 .credential-list {
   min-width: 0;
   border: 1px solid var(--border);
