@@ -89,6 +89,25 @@ async def main():
                 "Who will use it?", "What should be easier?", "Is there a deadline"
             ))
             assert (await email.bounding_box())["height"] >= 44
+            copy_email = page.get_by_role("button", name="Copy email")
+            assert (await copy_email.bounding_box())["height"] >= 44
+            await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+                configurable: true,
+                value: {writeText: async (address) => { window.qaCopiedEmail = address; }}
+            })""")
+            await copy_email.focus()
+            await page.keyboard.press("Enter")
+            await expect(page.locator("#contact-copy-status")).to_have_text("Email address copied.")
+            assert await page.evaluate("window.qaCopiedEmail") == href.path
+            await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+                configurable: true,
+                value: {writeText: async () => { throw new Error('clipboard denied'); }}
+            })""")
+            await copy_email.click()
+            manual = page.get_by_label("Copy this address into your email inbox")
+            await expect(manual).to_be_focused()
+            await expect(manual).to_have_value(href.path)
+            assert await manual.evaluate("(el) => el.selectionStart === 0 && el.selectionEnd === el.value.length")
             category_group = page.get_by_role("group", name="Project categories")
             await expect(category_group.get_by_role("button")).to_have_count(4)
             for button in await category_group.get_by_role("button").all():

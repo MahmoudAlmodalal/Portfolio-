@@ -124,6 +124,17 @@ jobs:
                       await contact.evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 64, behavior:'instant'})")
                       await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
                       await page.screenshot(path=f"qa-artifacts/{label}-contact.png", animations="disabled")
+                      await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+                          configurable: true,
+                          value: {writeText: async () => { throw new Error('clipboard denied'); }}
+                      })""")
+                      await page.get_by_role("button", name="Copy email").click()
+                      manual = page.get_by_label("Copy this address into your email inbox")
+                      await manual.wait_for()
+                      await contact.locator(".contact-card").evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 100, behavior:'instant'})")
+                      await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                      await page.screenshot(path=f"qa-artifacts/{label}-contact-copy-fallback.png", animations="disabled")
+                      await page.evaluate("() => delete navigator.clipboard")
                       await page.get_by_role("link", name="View 2Wash screenshots").click()
                       await page.get_by_role("button", name="Next screenshot").click()
                       await page.locator("#lightbox-img").evaluate("async (img) => { if (!img.src.includes('partner-dashboard')) await new Promise(r => img.addEventListener('load', r, {once:true})); await img.decode(); }")

@@ -611,3 +611,29 @@ if (mobileDock) {
   window.addEventListener('load', queueMobileDockUpdate, { once: true });
   queueMobileDockUpdate();
 }
+
+
+// Copy the publicly displayed address without opening an email app.
+const contactCopyBtn = document.getElementById('contact-copy-btn');
+const contactEmailAddress = document.getElementById('contact-email-address');
+const contactCopyStatus = document.getElementById('contact-copy-status');
+const contactCopyManual = document.getElementById('contact-copy-manual');
+const contactCopyField = document.getElementById('contact-copy-field');
+
+if (contactCopyBtn && contactEmailAddress && contactCopyStatus && contactCopyManual && contactCopyField) {
+  contactCopyBtn.hidden = false;
+  contactCopyBtn.addEventListener('click', async () => {
+    const address = contactEmailAddress.textContent.trim();
+    try {
+      await navigator.clipboard.writeText(address);
+      contactCopyStatus.textContent = 'Email address copied.';
+      contactCopyManual.hidden = true;
+    } catch {
+      contactCopyStatus.textContent = 'Copy the selected address manually.';
+      contactCopyField.value = address;
+      contactCopyManual.hidden = false;
+      contactCopyField.focus();
+      contactCopyField.select();
+    }
+  });
+}
