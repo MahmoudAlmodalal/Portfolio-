@@ -264,6 +264,8 @@ async def main():
             await search.fill("Itqan Quranic CMS")
             itqan = page.locator(".project-card:visible")
             await expect(itqan.get_by_text("Concept illustration", exact=True)).to_be_visible()
+            diagram = itqan.get_by_role("img", name="Concept diagram: a shared Quranic library supplies text and recitations to connected apps")
+            assert await diagram.evaluate("async img => { await img.decode(); return img.naturalWidth === 1200 && img.naturalHeight === 750; }")
             await expect(itqan.get_by_text("My contributions, merged by Itqan")).to_be_visible()
             for link_text, pr in (("App usage tracking", 453), ("Resource version specification", 455)):
                 link = itqan.get_by_role("link", name=link_text)

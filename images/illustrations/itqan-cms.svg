@@ -1,29 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-label="Conceptual API and content publishing dashboard for Quranic resources">
-<title>Conceptual API and content publishing dashboard for Quranic resources</title>
-<defs>
-<linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#132e30"/><stop offset="1" stop-color="#1b4a49"/></linearGradient>
-<linearGradient id="paper" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f1f5f9"/></linearGradient>
-<filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="14" stdDeviation="19" flood-color="#020617" flood-opacity=".25"/></filter>
-<pattern id="dots" width="38" height="38" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#ffffff" opacity=".1"/></pattern>
-</defs>
-<rect width="1200" height="750" fill="url(#background)"/>
-<rect width="1200" height="750" fill="url(#dots)"/>
-<circle cx="1050" cy="90" r="310" fill="#e7c68b" opacity=".11"/>
-<circle cx="130" cy="760" r="285" fill="#e7c68b" opacity=".09"/>
-<g filter="url(#shadow)"><rect x="110" y="94" width="980" height="567" rx="22" fill="#102428" stroke="none"/><rect x="110" y="94" width="980" height="64" rx="22" fill="#1d3d41" stroke="none"/></g>
-<text x="150" y="137" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" fill="#e3cd9b" >ITQAN / CONTENT API</text>
-<rect x="156" y="204" width="434" height="392" rx="16" fill="#17343a" stroke="#3a6464"/>
-<text x="182" y="254" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="600" fill="#91babc" >RESOURCE LIBRARY</text>
-<rect x="180" y="288" width="387" height="63" rx="10" fill="#27474b" stroke="none"/><text x="200" y="327" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#e7f3e9" >Quranic texts</text><rect x="480" y="303" width="63" height="32" rx="7" fill="#317965" stroke="none"/><text x="490" y="324" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ecfdf5" >ACTIVE</text>
-<rect x="180" y="373" width="387" height="64" rx="10" fill="#27474b" stroke="none"/><text x="200" y="413" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#e7f3e9" >Audio resources</text>
-<rect x="180" y="458" width="387" height="63" rx="10" fill="#27474b" stroke="none"/><text x="200" y="499" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#e7f3e9" >Metadata / versions</text>
-<text x="648" y="223" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="700" fill="#fff1d5" >Developer API</text>
-<text x="648" y="263" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="400" fill="#a2c6c3" >Curated content, built to integrate.</text>
-<rect x="646" y="295" width="387" height="217" rx="14" fill="#091b1f" stroke="#436565"/>
-<text x="668" y="336" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#7de4b6" >GET</text><text x="730" y="336" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="#d5e8e4" >/api/v1/resources</text>
-<line x1="665" y1="353" x2="1011" y2="353" stroke="#406064" stroke-width="2" stroke-linecap="round"/>
-<text x="670" y="393" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="#a9ddbb" >{ &quot;status&quot;: &quot;ok&quot;,</text>
-<text x="686" y="428" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="#d6bc91" >&quot;items&quot;: 128,</text>
-<text x="686" y="463" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="#d6bc91" >&quot;version&quot;: &quot;1.0&quot; }</text>
-<rect x="650" y="547" width="381" height="65" rx="10" fill="#245b50" stroke="none"/><text x="681" y="589" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#e5fbec" >ACCESS GRANTED    200 OK</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">One library, many apps</title>
+  <desc id="desc">A concept diagram showing licensed Quranic texts and recitations from a shared Itqan library flowing into connected applications.</desc>
+  <defs>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.3" fill="#973c25" opacity=".18"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="#f6e7d7"/>
+  <rect width="1200" height="750" fill="url(#dots)"/>
+  <rect x="46" y="38" width="1108" height="674" rx="23" fill="#fcf5ea" stroke="#d2b09a" stroke-width="2"/>
+  <path d="M94 104h43" stroke="#a4452b" stroke-width="4" stroke-linecap="round"/>
+  <g font-family="Arial, sans-serif">
+    <text x="155" y="112" fill="#86351f" font-size="22" font-weight="700" letter-spacing="3">ITQAN · CONCEPT DIAGRAM</text>
+    <text x="92" y="202" fill="#302019" font-size="66" font-weight="700" letter-spacing="-2">One library, many apps.</text>
+    <text x="96" y="258" fill="#58453a" font-size="31">Share Quranic resources from one place.</text>
+  </g>
+  <rect x="94" y="324" width="405" height="286" rx="21" fill="#733425"/>
+  <g fill="none" stroke="#ffded0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M146 370c-13-8-26-11-39-9v41c13-2 26 1 39 9 13-8 26-11 39-9v-41c-13-2-26 1-39 9zm0 0v41" transform="translate(26 14)"/>
+    <path d="M140 516h226" stroke="#ad6e52" stroke-width="2"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#fff5eb">
+    <text x="134" y="491" font-size="42" font-weight="700">Shared library</text>
+    <text x="135" y="562" font-size="31">Texts and recitations</text>
+  </g>
+  <g fill="none" stroke="#a4452b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M531 464h136m-24-22 24 22-24 22"/>
+  </g>
+  <rect x="701" y="324" width="405" height="286" rx="21" fill="#f0ddcd" stroke="#d4ac95" stroke-width="2"/>
+  <g fill="none" stroke="#733425" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="742" y="371" width="64" height="47" rx="8"/>
+    <path d="M743 383h62"/>
+    <rect x="822" y="367" width="30" height="54" rx="7"/>
+    <path d="M834 413h6"/>
+    <path d="M746 516h262" stroke="#c3987c" stroke-width="2"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#302019">
+    <text x="741" y="491" font-size="42" font-weight="700">Connected apps</text>
+    <text x="745" y="562" font-size="31">Reuse the same content</text>
+  </g>
+  <text x="95" y="671" fill="#765743" font-family="Arial, sans-serif" font-size="23">Illustration of the idea, not a product screenshot.</text>
 </svg>
