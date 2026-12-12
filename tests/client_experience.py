@@ -325,6 +325,15 @@ async def main():
             await expect(page.locator("html")).to_have_attribute("lang", "ar")
             await expect(page.get_by_role("heading", level=1)).to_have_text("خلّي الشغل اليومي أسهل.")
             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            await page.get_by_role("link", name="شوف أمثلة").click()
+            samples = page.locator("#samples")
+            await expect(samples.locator("figure figcaption")).to_have_count(2)
+            for name, site in (("EduTracker", "https://edutracker.site/"),
+                               ("Summit", "https://mahmoudalmodalal.github.io/summit-creative-studio/")):
+                site_link = samples.get_by_role("link", name=f"افتح موقع {name}")
+                await expect(site_link).to_have_attribute("href", site)
+                await site_link.scroll_into_view_if_needed()
+                assert (await site_link.bounding_box())["height"] >= 44
             await page.get_by_role("link", name="احكِ لي عن مشروعك").click()
             await expect(page.get_by_role("link", name="ghg17273@gmail.com")).to_have_attribute("href", "mailto:ghg17273@gmail.com")
             await page.get_by_role("link", name="English").click()
