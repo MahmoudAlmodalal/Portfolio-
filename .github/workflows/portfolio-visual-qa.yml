@@ -7,11 +7,9 @@ on:
     paths:
       - "index.html"
       - "ar.html"
-      - "css/style.css"
-      - "css/design-system.css"
-      - "js/main.js"
+      - "css/**"
+      - "js/**"
       - "tests/**"
-      - "js/animations.js"
       - ".github/workflows/portfolio-visual-qa.yml"
 
 permissions:
@@ -34,10 +32,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install browser
+      - name: Install Chromium and Firefox
         run: |
           python -m pip install "playwright==1.56.0"
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps chromium firefox
       - name: Render desktop and mobile
         run: |
           python - <<'PY'
@@ -285,6 +283,7 @@ jobs:
         run: |
           python tests/audit_suite.py
           python tests/client_experience.py
+          python tests/firefox_smoke.py
       - name: Upload preview screenshots
         if: always()
         uses: actions/upload-artifact@v4
