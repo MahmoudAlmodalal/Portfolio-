@@ -125,7 +125,16 @@
       </div>
     </div>
 
-    <p class="project-no-results" id="project-no-results" hidden>No projects match. Try a shorter search or select All.</p>
+    <div class="project-no-results" id="project-no-results" hidden>
+      <p class="project-recovery-kicker">FIND A SIMILAR EXAMPLE</p>
+      <h3>No projects match this search.</h3>
+      <p>Start over or try one of these examples.</p>
+      <div class="project-recovery-actions" role="group" aria-label="Suggested project searches">
+        <button type="button" data-project-recovery="">Show all projects</button>
+        <button type="button" data-project-recovery="2Wash">Booking example</button>
+        <button type="button" data-project-recovery="EduTracker">Attendance example</button>
+      </div>
+    </div>
 
     <div class="projects-grid featured-projects">
       <article id="case-2wash" class="project-card featured-project scroll-reveal" data-category="backend" data-tilt="true">

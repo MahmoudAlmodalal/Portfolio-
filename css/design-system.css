@@ -436,12 +436,39 @@ h2 em,
 #project-search-clear { cursor: pointer; }
 #project-search-clear:disabled { opacity: .55; cursor: default; }
 .project-no-results {
-  padding: .85rem 1rem;
+  padding: clamp(1rem, 3vw, 1.7rem);
   background: var(--surface);
   color: var(--text);
-  border-inline-start: 2px solid var(--accent);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius-2);
   margin-block: 0 1.25rem;
 }
+.project-no-results .project-recovery-kicker {
+  margin: 0 0 .45rem;
+  color: var(--accent-dark);
+  font: 700 .7rem/1.4 var(--mono);
+  letter-spacing: .09em;
+}
+.project-no-results h3 {
+  margin: 0 0 .35rem;
+  font-size: clamp(1.14rem, 2.3vw, 1.65rem);
+  line-height: 1.15;
+}
+.project-no-results p:not(.project-recovery-kicker) { margin: 0 0 .8rem; color: var(--muted); }
+.project-recovery-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.project-recovery-actions button {
+  min-height: 44px;
+  padding: .45rem .7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-2);
+  background: var(--paper-strong);
+  color: var(--accent-dark);
+  font: 600 .85rem/1.15 var(--sans);
+  cursor: pointer;
+}
+.project-recovery-actions button:first-child { background: var(--bg-deep); color: var(--cream); }
+.project-recovery-actions button:hover { box-shadow: var(--shadow-1); }
 .project-search-ui[hidden],
 .project-no-results[hidden],
 .featured-projects[hidden],

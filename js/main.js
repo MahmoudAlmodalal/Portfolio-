@@ -566,6 +566,18 @@ if (searchField && searchUI && searchClear) {
   });
 }
 
+// A no-match state should offer examples, not leave the visitor stranded.
+projectNoResults?.querySelectorAll('[data-project-recovery]').forEach(button => {
+  button.addEventListener('click', () => {
+    const allButton = filterBar?.querySelector('[data-filter="all"]');
+    if (!searchField || !allButton) return;
+    applyProjectCategory(allButton);
+    searchField.value = button.dataset.projectRecovery;
+    searchField.dispatchEvent(new Event('input'));
+    searchField.focus();
+  });
+});
+
 // Initial render of projects pagination & filter
 renderProjectsState();
 

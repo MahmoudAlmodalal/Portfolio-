@@ -88,6 +88,13 @@ jobs:
                       await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
                       await page.screenshot(path=f"qa-artifacts/{label}-search.png", animations="disabled")
                       await search.fill("")
+                      await search.fill("insurance")
+                      recovery = page.locator("#project-no-results")
+                      await recovery.wait_for()
+                      await recovery.evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 250, behavior:'instant'})")
+                      await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                      await page.screenshot(path=f"qa-artifacts/{label}-project-recovery.png", animations="disabled")
+                      await recovery.get_by_role("button", name="Show all projects").click()
                       first_case = page.locator(".featured-project").first
                       await first_case.evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 78, behavior:'instant'})")
                       await first_case.locator("img").evaluate("(img) => img.decode().catch(() => {})")
