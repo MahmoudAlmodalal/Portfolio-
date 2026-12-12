@@ -47,9 +47,41 @@ if (menuButton && navMenu) {
 // ---------------------------------------------------------------------------
 // 2. Navigation Scroll Elevation & Back-To-Top Interaction
 // ---------------------------------------------------------------------------
-const nav = document.querySelector('nav');
+const nav = document.getElementById('site-nav');
 const progressBar = document.getElementById('scroll-progress-bar');
 const backToTopBtn = document.getElementById('back-to-top');
+
+const primaryIndicator = nav?.querySelector('.nav-indicator-track');
+const primarySections = Array.from(nav?.querySelectorAll('#primary-nav-links a[href^="#"]') || [], link => ({
+  link,
+  section: document.getElementById(link.hash.slice(1)),
+})).filter(pair => pair.section);
+
+function updatePrimaryLocation() {
+  if (!nav || !primaryIndicator) return;
+  let current = null;
+  if (window.innerWidth > 800) {
+    const readingLine = Math.max(174, Math.min(190, window.innerHeight * .24));
+    for (const pair of primarySections) {
+      if (pair.section.getBoundingClientRect().top <= readingLine) current = pair;
+    }
+    const last = primarySections.at(-1);
+    const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    if (atPageEnd && last && last.section.getBoundingClientRect().top < window.innerHeight) current = last;
+  }
+  for (const {link} of primarySections) {
+    const active = link === current?.link;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+  primaryIndicator.style.opacity = current ? '1' : '0';
+  if (current) {
+    const bounds = current.link.getBoundingClientRect();
+    const parentBounds = current.link.closest('ul').getBoundingClientRect();
+    primaryIndicator.style.transform = `translateX(${bounds.left - parentBounds.left}px) scaleX(${bounds.width})`;
+  }
+}
 
 let scrollTick = false;
 function onWindowScroll() {
@@ -59,6 +91,7 @@ function onWindowScroll() {
 
   // Header elevation
   if (nav) nav.classList.toggle('scrolled', scrollTop > 24);
+  updatePrimaryLocation();
 
   // Scroll Progress Bar
   if (progressBar && docHeight > 0) {
@@ -83,6 +116,8 @@ window.addEventListener(
   },
   { passive: true }
 );
+window.addEventListener('resize', updatePrimaryLocation, { passive: true });
+window.addEventListener('hashchange', updatePrimaryLocation);
 onWindowScroll();
 
 if (backToTopBtn) {

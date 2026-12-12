@@ -25,91 +25,6 @@
   // Add .js-anim class to enable motion safely
   document.documentElement.classList.add('js-anim');
 
-  const isMobile = window.innerWidth < 768;
-  // ---------------------------------------------------------------------------
-  // 1. Navigation: Scroll Blur/Shadow & Sliding Underline Indicator
-  // ---------------------------------------------------------------------------
-  function initNavbar() {
-    const nav = document.getElementById('site-nav') || document.querySelector('nav');
-    const indicatorTrack = document.querySelector('.nav-indicator-track');
-    const navLinks = Array.from(document.querySelectorAll('#site-nav ul a[href^="#"]'));
-
-    // 1.1 Header scroll elevation (blur & shadow)
-    function onScrollNav() {
-      const isScrolled = (window.scrollY || document.documentElement.scrollTop) > 24;
-      if (nav) nav.classList.toggle('scrolled', isScrolled);
-    }
-    window.addEventListener('scroll', onScrollNav, { passive: true });
-    onScrollNav();
-
-    // 1.2 Sliding Underline Indicator (Pure Transform: translateX + scaleX)
-    if (!indicatorTrack || !navLinks.length || isMobile) return;
-
-    function moveIndicator(link) {
-      if (!link) {
-        indicatorTrack.style.opacity = '0';
-        return;
-      }
-      const ul = link.closest('ul');
-      if (!ul) return;
-
-      const parentRect = ul.getBoundingClientRect();
-      const linkRect = link.getBoundingClientRect();
-      const leftOffset = linkRect.left - parentRect.left;
-      const width = linkRect.width;
-
-      indicatorTrack.style.opacity = '1';
-      indicatorTrack.style.transform = `translateX(${leftOffset}px) scaleX(${width})`;
-    }
-
-    function setActiveLink(link) {
-      navLinks.forEach((l) => {
-        const isActive = l === link;
-        l.classList.toggle('active', isActive);
-        if (isActive) l.setAttribute('aria-current', 'page');
-        else l.removeAttribute('aria-current');
-      });
-      moveIndicator(link);
-    }
-
-    // Scrollspy tracking active section
-    const sectionIds = ['projects', 'experience', 'skills', 'education', 'references', 'contact'];
-
-    function updateScrollspy() {
-      const scrollPos = (window.scrollY || document.documentElement.scrollTop) + 120;
-      if ((window.scrollY || document.documentElement.scrollTop) < 140) {
-        navLinks.forEach((l) => {
-          l.classList.remove('active');
-          l.removeAttribute('aria-current');
-        });
-        indicatorTrack.style.opacity = '0';
-        return;
-      }
-
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const sec = document.getElementById(sectionIds[i]);
-        if (sec && sec.offsetTop <= scrollPos) {
-          const link = navLinks.find((l) => l.getAttribute('href') === `#${sectionIds[i]}`);
-          if (link) setActiveLink(link);
-          break;
-        }
-      }
-    }
-
-    window.addEventListener('scroll', updateScrollspy, { passive: true });
-
-    navLinks.forEach((link) => {
-      link.addEventListener('click', () => {
-        setActiveLink(link);
-      });
-    });
-
-    window.addEventListener('resize', () => {
-      const activeLink = navLinks.find((l) => l.classList.contains('active'));
-      if (activeLink) moveIndicator(activeLink);
-    }, { passive: true });
-  }
-
   // ---------------------------------------------------------------------------
   // 2. Hero: Staggered Fade-Up of Headline, Subtitle, and Buttons on Load
   // ---------------------------------------------------------------------------
@@ -289,7 +204,6 @@
   // INITIALIZATION: Run on DOMContentLoaded with immediate Hero entrance
   // ---------------------------------------------------------------------------
   function initMotionSuite() {
-    initNavbar();
     initHero();
     initScrollReveal();
     initFeaturedProjects();

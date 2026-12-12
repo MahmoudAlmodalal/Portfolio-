@@ -277,6 +277,15 @@ jobs:
                   await compact_hero.locator(".hero-art img").evaluate("(img) => img.decode()")
                   await compact_hero.screenshot(path="qa-artifacts/mobile-short-hero.png", animations="disabled")
                   await compact_hero.close()
+                  for width in (800, 801):
+                      tablet = await browser.new_page(viewport={"width": width, "height": 740}, reduced_motion="reduce")
+                      await tablet.goto(url)
+                      nav_name = "Mobile bottom navigation" if width == 800 else "Primary navigation"
+                      active = tablet.get_by_role("navigation", name=nav_name).get_by_role("link", name="How I work")
+                      await active.click()
+                      await tablet.wait_for_function("el => el.getAttribute('aria-current') === 'location'", arg=await active.element_handle())
+                      await tablet.screenshot(path=f"qa-artifacts/nav-edge-{width}.png", animations="disabled")
+                      await tablet.close()
                   plain = await browser.new_page(viewport={"width": 390, "height": 844}, java_script_enabled=False, reduced_motion="reduce")
                   await plain.goto(url)
                   await plain.keyboard.press("Tab")

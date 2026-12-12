@@ -1037,8 +1037,8 @@ footer {
   color: rgba(255, 248, 237, 0.48);
 }
 
-/* Phone navigation keeps safe areas clear, with a visible current location. */
-@media (max-width: 768px) {
+/* Keep the dock and its safe areas on the same breakpoint. */
+@media (max-width: 800px) {
   #mobile-dock {
     padding-bottom: env(safe-area-inset-bottom, 0px) !important;
     background: var(--surface-quiet);
@@ -1067,6 +1067,7 @@ footer {
   }
 }
 
+#site-nav #primary-nav-links a[aria-current="location"] { color: var(--accent-dark); }
 /* Scroll progress and focus: Terracotta only. */
 .scroll-progress-bar {
   background: var(--accent);

@@ -484,6 +484,29 @@ async def main():
             assert not failures, failures
             print(f"{width}px: local animation, navigation and projects with external services blocked passed")
             await page.close()
+        for width in (800, 801):
+            page = await browser.new_page(viewport={"width": width, "height": 740}, reduced_motion="reduce")
+            await page.goto(URL)
+            primary = page.get_by_role("navigation", name="Primary navigation")
+            dock = page.get_by_role("navigation", name="Mobile bottom navigation")
+            navigation = dock if width == 800 else primary
+            if width == 800:
+                await expect(dock).to_be_visible()
+                await expect(primary.get_by_role("link", name="How I work")).to_have_count(0)
+            else:
+                await expect(dock).not_to_be_visible()
+            for title, fragment in (("How I work", "process"), ("About", "experience")):
+                link = navigation.get_by_role("link", name=title, exact=True)
+                await link.focus()
+                await page.keyboard.press("Enter")
+                await expect(page).to_have_url(URL + "#" + fragment)
+                await expect(link).to_have_attribute("aria-current", "location")
+                await expect(navigation.locator('[aria-current="location"]')).to_have_count(1)
+            await page.go_back()
+            await expect(navigation.get_by_role("link", name="How I work")).to_have_attribute("aria-current", "location")
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            print(f"{width}px: current section, back navigation and no overflow passed")
+            await page.close()
         await browser.close()
 
 
