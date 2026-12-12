@@ -544,8 +544,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 
 /* A shared case is independent of the portfolio's current filters. */
-:is(.featured-project, #case-summit):target { outline: 2px solid var(--accent); outline-offset: 3px; }
-#case-summit { scroll-margin-top: 92px; }
+:is(.featured-project, #case-summit, #case-andalusia):target { outline: 2px solid var(--accent); outline-offset: 3px; }
+#case-summit, #case-andalusia { scroll-margin-top: 92px; }
 .featured-project .case-actions { display: grid; gap: .4rem; }
 .case-main-actions,
 .case-secondary-actions {
@@ -767,6 +767,14 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   text-transform: uppercase;
   letter-spacing: .06em;
 }
+.case-arabic-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: Tahoma, Arial, sans-serif;
+  letter-spacing: normal;
+}
+
 .website-example-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1601,7 +1609,7 @@ body.lightbox-open { touch-action: auto; }
   .project-share-btn,
   .case-share-btn { border-color: ButtonText; }
   .lightbox-backdrop { background: Canvas; opacity: .75; }
-  :is(.featured-project, #case-summit):target { outline: 2px solid LinkText; }
+  :is(.featured-project, #case-summit, #case-andalusia):target { outline: 2px solid LinkText; }
 }
 
 /* Text can wrap inside the same layout when visitors enlarge their font. */

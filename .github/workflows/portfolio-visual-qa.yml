@@ -102,6 +102,18 @@ jobs:
                       await page.wait_for_timeout(220)
                       await page.screenshot(path=f"qa-artifacts/{label}-website-plan-reference.png", animations="disabled")
                       await page.get_by_role("button", name="Remove reference").click()
+                      if label == "desktop":
+                          await andalusia_site.scroll_into_view_if_needed()
+                          await andalusia_site.screenshot(path="qa-artifacts/desktop-switch-example-language.png", animations="disabled")
+                      else:
+                          language_url = await andalusia_site.get_by_role("link", name="المثال بالعربي").evaluate("(a) => a.href")
+                          language_page = await browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
+                          await language_page.goto(language_url)
+                          rtl_case = language_page.locator("#example-andalusia-ar")
+                          await rtl_case.locator("img").evaluate("(img) => img.decode()")
+                          await language_page.wait_for_timeout(240)
+                          await language_page.screenshot(path="qa-artifacts/mobile-switch-example-language.png", animations="disabled")
+                          await language_page.close()
                       filters = page.locator(".project-filter-tools")
                       await filters.evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 140, behavior:'instant'})")
                       await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")

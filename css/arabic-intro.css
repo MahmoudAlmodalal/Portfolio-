@@ -66,6 +66,8 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .samples { border-top: 1px solid var(--line); padding-block: 2.2rem 3rem; }
 .sample-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
 .sample-grid article { min-width: 0; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; background: var(--surface); }
+.sample-grid article[id] { scroll-margin-top: 1rem; }
+.sample-grid article:target { outline: 2px solid var(--brick); outline-offset: 3px; }
 .sample-grid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 .sample-copy { padding: 1rem; }
 .sample-copy p { color: var(--quiet); margin: .4rem 0; }
