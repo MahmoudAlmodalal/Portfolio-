@@ -439,6 +439,10 @@ jobs:
                       resume = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
                       await resume.goto(pathlib.Path("professional-cv.html").resolve().as_uri())
                       await resume.get_by_role("heading", level=1).wait_for()
+                      portrait = resume.get_by_role("img", name="Professional portrait of Mahmoud Almodalal")
+                      assert await portrait.get_attribute("src") == "images/mahmoud-headshot.jpg"
+                      assert await portrait.evaluate("async img => { await img.decode(); return img.naturalWidth === 550; }")
+                      assert pathlib.Path("professional-cv.html").stat().st_size + pathlib.Path("images/mahmoud-headshot.jpg").stat().st_size < 60_000
                       assert await resume.evaluate("document.documentElement.scrollWidth === innerWidth")
                       button = resume.get_by_role("link", name="Back to portfolio")
                       assert (await button.bounding_box())["height"] >= 44
