@@ -29,6 +29,16 @@ async def main():
             await expect(page.locator(".hero-actions .btn-primary")).to_have_css("background-color", "rgb(43, 29, 20)")
             assert await page.locator("#hero-title").evaluate("(h) => h.scrollWidth <= h.clientWidth + 1")
             await expect(page.locator(".hero-art img")).to_be_visible()
+            meta = page.locator('meta[property="og:image"]')
+            await expect(meta).to_have_attribute("content", "https://mahmoud-almoudalal.me/images/portfolio-share.jpg")
+            await expect(page.locator('meta[name="twitter:card"]')).to_have_attribute("content", "summary_large_image")
+            size = await page.evaluate("""async () => {
+                const img = new Image();
+                img.src = new URL('images/portfolio-share.jpg', location.href).href;
+                await img.decode();
+                return [img.naturalWidth, img.naturalHeight];
+            }""")
+            assert size == [1200, 630]
             await expect(page.locator(".service-card")).to_have_count(3)
             await expect(page.locator(".process-steps li")).to_have_count(3)
             await expect(page.locator("#prototype-switcher, #architecture-canvas, [data-arch-trigger]")).to_have_count(0)
