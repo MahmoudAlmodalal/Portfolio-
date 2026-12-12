@@ -767,6 +767,27 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   text-transform: uppercase;
   letter-spacing: .06em;
 }
+.website-example-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .75rem;
+}
+
+.website-example-actions [data-contact-example] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .45rem .65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2);
+  color: var(--accent-dark);
+}
+
+.website-example-actions [data-contact-example]:hover {
+  border-color: var(--accent-dark);
+}
+
 .case-role h4 { margin: 0; font-size: .99rem; color: var(--text); }
 .case-access-note {
   margin: .75rem 0 0;

@@ -244,6 +244,18 @@ async def main():
             await expect(page.locator("#case-summit")).to_be_visible()
             await expect(page.get_by_role("searchbox", name="Find a project")).to_have_value("")
             await expect(page.locator("#case-summit")).to_have_css("outline-style", "solid")
+            for slug, title in (("summit", "Summit Creative Studio"), ("andalusia", "Andalusia CMS")):
+                action = page.locator(f"#case-{slug}").get_by_role("link", name="Plan a similar website")
+                await action.scroll_into_view_if_needed()
+                assert (await action.bounding_box())["height"] >= 44
+                await action.focus()
+                await page.keyboard.press("Enter")
+                await expect(page).to_have_url(URL + "#contact")
+                await expect(page.locator("#contact-example-name")).to_have_text(title)
+                starter = page.get_by_role("link", name="Start a project email")
+                contextual_body = parse_qs(urlsplit(await starter.get_attribute("href")).query)["body"][0]
+                assert f"I saw {title} in your portfolio" in contextual_body
+            await page.get_by_role("button", name="Remove reference").click()
             await page.get_by_role("button", name="Web & design").click()
             jump = index.get_by_role("link", name="Document answers clientMORE")
             assert (await jump.bounding_box())["height"] >= 44
