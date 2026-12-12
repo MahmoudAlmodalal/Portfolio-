@@ -287,6 +287,16 @@ async def main():
                 if term == "حَجْز":
                     await expect(search).to_have_css("direction", "rtl")
             await search.fill("")
+            await search.fill("Phone Sales")
+            comparison = page.locator("#case-phone-sales")
+            await expect(page.locator(".project-card:visible .project-title")).to_have_text(["Phone Sales"])
+            await comparison.scroll_into_view_if_needed()
+            await expect(comparison.locator(".comparison-example")).to_contain_text("compare them side by side")
+            await expect(comparison.locator(".comparison-price-note")).to_contain_text("aren’t current offers")
+            await expect(comparison.get_by_role("link", name="View website")).to_have_attribute(
+                "href", "https://phone-sales-dusky.vercel.app/"
+            )
+            assert await comparison.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1")
             await search.fill("  EDUtracker ")
             await expect(page.locator(".project-card:visible .project-title")).to_have_text(["EduTracker"])
             await expect(page.locator("#project-count")).to_have_text("Showing 1 of 1 project")

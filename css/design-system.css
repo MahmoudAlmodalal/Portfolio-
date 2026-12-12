@@ -786,6 +786,24 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   letter-spacing: normal;
 }
 
+.comparison-example {
+  max-width: 48ch;
+  margin-block: .5rem .75rem;
+  padding: .6rem .75rem;
+  border-inline-start: 2px solid var(--accent-dark);
+  background: var(--surface-quiet);
+  color: var(--text);
+  font-size: .86rem;
+  line-height: 1.5;
+}
+
+.comparison-example p { margin: 0; }
+.comparison-example .comparison-price-note {
+  margin-top: .35rem;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
 .website-example-actions {
   display: flex;
   flex-wrap: wrap;
