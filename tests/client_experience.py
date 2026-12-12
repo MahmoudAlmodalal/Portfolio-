@@ -341,6 +341,7 @@ async def main():
             await page.get_by_role("button", name="جهّز مسودة الرسالة").click()
             draft = page.get_by_role("textbox", name="المسودة جاهزة. بتقدر تعدّلها أو تنسخها.")
             await expect(draft).to_be_focused()
+            assert await draft.evaluate("(el) => el.selectionStart === 0 && el.scrollTop === 0")
             assert "الموظفين" in await draft.input_value()
             assert "تنظيم المواعيد" in await draft.input_value()
             await draft.fill("نص معدّل & موعد الخميس")

@@ -34,6 +34,8 @@ if (brief && audience && need && draft && preview && mail && directMail) {
     refreshEmailLink();
     preview.hidden = false;
     draft.focus();
+    draft.setSelectionRange(0, 0);
+    draft.scrollTop = 0;
   });
   draft.addEventListener('input', refreshEmailLink);
 }
