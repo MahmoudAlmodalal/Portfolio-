@@ -487,65 +487,44 @@ if (searchField && searchUI && searchClear) {
 renderProjectsState();
 
 // ---------------------------------------------------------------------------
-// 7. Instagram-Style Mobile Bottom Navigation Dock Controller
+// 7. Mobile bottom navigation follows the section in view.
 // ---------------------------------------------------------------------------
 const mobileDock = document.getElementById('mobile-dock');
 if (mobileDock) {
-  const dockItems = Array.from(mobileDock.querySelectorAll('.mobile-dock-item'));
-  const dockSections = [
-    { id: 'work', fallbackId: 'projects' },
-    { id: 'experience' },
-    { id: 'expertise', fallbackId: 'skills' },
-    { id: 'process' },
-    { id: 'contact' },
-  ];
+  const pairs = Array.from(mobileDock.querySelectorAll('.mobile-dock-item'), (link) => ({
+    link,
+    target: document.getElementById(link.dataset.section),
+  })).filter(pair => pair.target);
+  let pendingDockFrame = null;
 
-  function setActiveDockItem(targetId) {
-    dockItems.forEach((item) => {
-      const section = item.dataset.section;
-      const isActive = section === targetId || (section === 'work' && targetId === 'projects') || (section === 'expertise' && targetId === 'skills');
-      item.classList.toggle('active', isActive);
-      if (isActive) item.setAttribute('aria-current', 'location');
-      else item.removeAttribute('aria-current');
-    });
+  function updateMobileDock() {
+    pendingDockFrame = null;
+    const readingLine = Math.min(180, Math.max(100, window.innerHeight * .24));
+    let current = null;
+    for (const pair of pairs) {
+      if (pair.target.getBoundingClientRect().top <= readingLine) current = pair;
+    }
+    const last = pairs.at(-1);
+    const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    if (atPageEnd && last && last.target.getBoundingClientRect().top < window.innerHeight - 60) {
+      current = last;
+    }
+    for (const pair of pairs) {
+      const active = pair === current;
+      pair.link.classList.toggle('active', active);
+      if (active) pair.link.setAttribute('aria-current', 'location');
+      else pair.link.removeAttribute('aria-current');
+    }
   }
 
-  // Tap handling with smooth scroll and active bounce
-  dockItems.forEach((item) => {
-    item.addEventListener('click', (e) => {
-      const href = item.getAttribute('href');
-      if (href && href.startsWith('#')) {
-        const targetEl = document.querySelector(href);
-        if (targetEl) {
-          e.preventDefault();
-          targetEl.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
-          setActiveDockItem(item.dataset.section);
-        }
-      }
-    });
-  });
-
-  // IntersectionObserver scroll tracking for mobile dock
-  if ('IntersectionObserver' in window) {
-    const observedElements = [];
-    dockSections.forEach(({ id, fallbackId }) => {
-      const el = document.getElementById(id) || (fallbackId ? document.getElementById(fallbackId) : null);
-      if (el) observedElements.push({ id, el });
-    });
-
-    const dockObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const match = observedElements.find((o) => o.el === entry.target);
-          if (match) setActiveDockItem(match.id);
-        }
-      });
-    }, {
-      rootMargin: '-20% 0px -60% 0px',
-      threshold: 0,
-    });
-
-    observedElements.forEach(({ el }) => dockObserver.observe(el));
+  function queueMobileDockUpdate() {
+    if (pendingDockFrame === null) pendingDockFrame = requestAnimationFrame(updateMobileDock);
   }
+
+  // Native links keep the fragment URL, keyboard behavior and browser history.
+  window.addEventListener('scroll', queueMobileDockUpdate, { passive: true });
+  window.addEventListener('resize', queueMobileDockUpdate, { passive: true });
+  window.addEventListener('hashchange', queueMobileDockUpdate);
+  window.addEventListener('load', queueMobileDockUpdate, { once: true });
+  queueMobileDockUpdate();
 }
-

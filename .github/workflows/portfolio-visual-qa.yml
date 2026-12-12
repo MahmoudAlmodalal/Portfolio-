@@ -125,6 +125,11 @@ jobs:
                       await page.locator("#lightbox-img").evaluate("async (img) => { if (!img.src.includes('partner-dashboard')) await new Promise(r => img.addEventListener('load', r, {once:true})); await img.decode(); }")
                       await page.wait_for_timeout(350)
                       await page.screenshot(path=f"qa-artifacts/{label}-lightbox.png", animations="disabled")
+                      if label == "mobile":
+                          await page.get_by_role("button", name="Close visual preview").click()
+                          await page.get_by_role("navigation", name="Mobile bottom navigation").get_by_role("link", name="How I work").click()
+                          await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                          await page.screenshot(path="qa-artifacts/mobile-navigation.png", animations="disabled")
                       await page.close()
                   await browser.close()
           asyncio.run(main())
