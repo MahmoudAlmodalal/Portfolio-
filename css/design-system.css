@@ -176,6 +176,24 @@ h2 em,
   letter-spacing: -0.025em;
 }
 
+#hero .hero-line-mask {
+  white-space: nowrap;
+}
+
+#hero .hero-line-mask em {
+  font-family: var(--serif);
+  color: var(--accent-dark);
+}
+
+#hero .hero-actions .btn-primary {
+  background: var(--bg-deep);
+  color: var(--cream);
+}
+
+#hero .hero-actions .btn-primary:hover {
+  background: var(--accent-dark);
+}
+
 #hero .hero-desc {
   color: var(--muted);
 }

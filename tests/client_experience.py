@@ -21,8 +21,12 @@ async def main():
             page.on("pageerror", lambda error: errors.append(str(error)))
             await page.goto(URL)
             await expect(page.get_by_role("heading", level=1)).to_have_accessible_name(
-                "Software that makes work easier."
+                "Software for busy teams."
             )
+            await expect(page.locator("#hero-title .hero-line-mask")).to_have_count(2)
+            await expect(page.locator("#hero-title em")).to_have_css("color", "rgb(159, 54, 0)")
+            await expect(page.locator(".hero-actions .btn-primary")).to_have_css("background-color", "rgb(43, 29, 20)")
+            assert await page.locator("#hero-title").evaluate("(h) => h.scrollWidth <= h.clientWidth + 1")
             await expect(page.locator(".hero-art img")).to_be_visible()
             await expect(page.locator(".service-card")).to_have_count(3)
             await expect(page.locator(".process-steps li")).to_have_count(3)
