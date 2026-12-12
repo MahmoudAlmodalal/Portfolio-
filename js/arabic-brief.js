@@ -39,3 +39,28 @@ if (brief && audience && need && draft && preview && mail && directMail) {
   });
   draft.addEventListener('input', refreshEmailLink);
 }
+
+const introShare = document.getElementById('intro-share-btn');
+const introShareStatus = document.getElementById('intro-share-status');
+const introShareManual = document.getElementById('intro-share-manual');
+const introShareUrl = document.getElementById('intro-share-url');
+
+if (introShare && introShareStatus && introShareManual && introShareUrl) {
+  introShare.hidden = false;
+  introShare.addEventListener('click', async () => {
+    const link = new URL(window.location.href);
+    link.hash = '';
+    link.search = '';
+    try {
+      await navigator.clipboard.writeText(link.href);
+      introShareStatus.textContent = 'تم نسخ رابط النبذة.';
+      introShareManual.hidden = true;
+    } catch {
+      introShareStatus.textContent = 'النسخ التلقائي غير متاح.';
+      introShareUrl.value = link.href;
+      introShareManual.hidden = false;
+      introShareUrl.focus();
+      introShareUrl.select();
+    }
+  });
+}

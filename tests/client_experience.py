@@ -415,6 +415,24 @@ async def main():
             await expect(page.locator("html")).to_have_attribute("lang", "ar")
             await expect(page.get_by_role("heading", level=1)).to_have_text("خلّي الشغل اليومي أسهل.")
             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            await expect(page.locator('meta[property="og:locale"]')).to_have_attribute("content", "ar_PS")
+            await expect(page.locator('link[rel="alternate"][hreflang="en"]')).to_have_attribute(
+                "href", "https://mahmoud-almoudalal.me/"
+            )
+            share_intro = page.get_by_role("button", name="انسخ رابط النبذة")
+            await page.evaluate("""() => Object.defineProperty(navigator, "clipboard", {
+                configurable: true, value: {writeText: async (value) => { window.qaArabicLink = value; }}
+            })""")
+            await share_intro.click()
+            await expect(page.locator("#intro-share-status")).to_have_text("تم نسخ رابط النبذة.")
+            assert await page.evaluate("window.qaArabicLink") == (ROOT / "ar.html").as_uri()
+            await page.evaluate("""() => Object.defineProperty(navigator, "clipboard", {
+                configurable: true, value: {writeText: async () => { throw new Error("clipboard denied"); }}
+            })""")
+            await share_intro.click()
+            share_field = page.get_by_role("textbox", name="رابط النبذة للنسخ")
+            await expect(share_field).to_be_focused()
+            await expect(share_field).to_have_value((ROOT / "ar.html").as_uri())
             await page.get_by_role("link", name="شوف أمثلة").click()
             samples = page.locator("#samples")
             await expect(samples.locator("figure figcaption")).to_have_count(2)

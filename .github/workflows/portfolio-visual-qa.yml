@@ -232,6 +232,9 @@ jobs:
                       await arabic.goto(pathlib.Path("ar.html").resolve().as_uri())
                       await arabic.get_by_role("heading", level=1).wait_for()
                       await arabic.screenshot(path=f"qa-artifacts/{label}-arabic-intro.png", animations="disabled")
+                      await arabic.get_by_role("button", name="انسخ رابط النبذة").wait_for()
+                      await arabic.locator(".intro-share").scroll_into_view_if_needed()
+                      await arabic.screenshot(path=f"qa-artifacts/{label}-arabic-share.png", animations="disabled")
                       await arabic.get_by_role("link", name="شوف أمثلة").click()
                       samples = arabic.locator("#samples")
                       for picture in await samples.locator("img").all():

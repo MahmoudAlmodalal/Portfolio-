@@ -30,6 +30,32 @@ h1 em { font-style: normal; }
 h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .lead { max-width: 47ch; font-size: clamp(1.02rem, 2vw, 1.25rem); color: var(--quiet); }
 .actions { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin-top: 1.4rem; }
+.intro-share:not(:has(button[hidden])) { margin-top: .45rem; }
+.intro-share button {
+  min-height: 44px;
+  padding: .35rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--brick);
+  font: inherit;
+  font-size: .84rem;
+  cursor: pointer;
+}
+.intro-share button:hover { border-color: var(--brick); }
+#intro-share-status { margin-inline-start: .45rem; color: var(--quiet); font-size: .84rem; }
+#intro-share-manual label { display: block; font-weight: 700; font-size: .82rem; }
+#intro-share-url {
+  display: block;
+  width: min(100%, 26rem);
+  min-height: 44px;
+  padding: .4rem;
+  margin-top: .3rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
 .primary { text-decoration: none; padding: .45rem .85rem; color: var(--surface); background: var(--ink); border: 1px solid var(--ink); border-radius: 5px; font-weight: 700; }
 .primary:hover { background: var(--brick); }
 .outline { padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--line); background: var(--surface); border-inline-start: 3px solid var(--brick); border-radius: 5px; }
