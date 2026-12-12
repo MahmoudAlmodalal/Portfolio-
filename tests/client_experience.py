@@ -33,6 +33,10 @@ async def main():
                 buttons = [await page.locator(f".hero-actions .{kind}").bounding_box() for kind in ("btn-primary", "btn-ghost")]
                 assert all(box and box["height"] >= 44 for box in buttons)
                 assert abs(buttons[0]["y"] - buttons[1]["y"]) <= 1
+            assert await page.locator("img[fetchpriority=high]").count() == 1
+            await expect(page.locator(".hero-art img")).to_have_attribute("fetchpriority", "high")
+            await expect(page.locator("#case-2wash img")).to_have_attribute("loading", "lazy")
+            assert await page.locator("#lightbox-img").get_attribute("src") is None
             dock = page.get_by_role("navigation", name="Mobile bottom navigation")
             if await dock.is_visible():
                 await expect(dock.locator('[aria-current="location"]')).to_have_count(0)
@@ -272,6 +276,8 @@ async def main():
             await page.keyboard.press("Shift+Tab")
             await expect(page.get_by_role("link", name="Visit project website")).to_be_focused()
             await expect(page.locator("#lightbox-img")).to_be_visible()
+            await expect(page.locator("#lightbox-img")).to_have_attribute("src", "images/live/2wash.webp")
+            assert await page.locator("#lightbox-img").evaluate("async (img) => { await img.decode(); return img.naturalWidth > 0; }")
             image_box = await page.locator("#lightbox-img").bounding_box()
             nav_box = await page.get_by_role("group", name="Screenshot navigation").bounding_box()
             assert image_box and nav_box and image_box["y"] + image_box["height"] <= nav_box["y"] + 1

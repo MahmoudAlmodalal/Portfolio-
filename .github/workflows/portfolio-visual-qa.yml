@@ -51,6 +51,13 @@ jobs:
                   for label,width,height in [("desktop",1440,900),("mobile",390,844)]:
                       page = await browser.new_page(viewport={"width":width,"height":height},device_scale_factor=1)
                       await page.goto(url,wait_until="load",timeout=40000)
+                      initial = await page.evaluate("""() => ({
+                          high: [...document.querySelectorAll('img[fetchpriority=high]')].map(i => i.getAttribute('src')),
+                          firstCase: document.querySelector('#case-2wash img').loading,
+                          galleryEmpty: !document.querySelector('#lightbox-img').hasAttribute('src'),
+                      })""")
+                      assert initial == {"high": ["images/mahmoud-headshot.jpg"], "firstCase": "lazy", "galleryEmpty": True}
+                      print(f"{label}: high priority is the portrait; first case is lazy; gallery starts without an image")
                       # Test the *real* hero animation before adding any QA override CSS.
                       await page.wait_for_timeout(2500)
                       headline = await page.evaluate("""() => {
