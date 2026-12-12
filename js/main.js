@@ -421,6 +421,8 @@ const searchField = document.getElementById('project-search');
 const searchClear = document.getElementById('project-search-clear');
 const searchUI = document.getElementById('project-search-ui');
 const projectNoResults = document.getElementById('project-no-results');
+const projectRecoveryPrompt = document.getElementById('project-recovery-prompt');
+const projectRecoveryAllCategories = document.getElementById('project-recovery-all-categories');
 const moreExamplesHead = document.querySelector('.additional-projects-head');
 const featuredGrid = document.querySelector('.featured-projects');
 const projectShareBtn = document.getElementById('project-share-btn');
@@ -492,9 +494,12 @@ const projectSearchText = new Map([...featuredCards, ...additionalCards].map(car
   normalizeProjectSearch(`${card.textContent} ${card.dataset.searchAliases || ''}`),
 ]));
 
-function projectMatches(card) {
-  if (activeCategory !== 'all' && card.dataset.category !== activeCategory) return false;
+function projectMatchesQuery(card) {
   return projectSearchTerms.every(word => (projectSearchText.get(card) || '').includes(word));
+}
+
+function projectMatches(card) {
+  return (activeCategory === 'all' || card.dataset.category === activeCategory) && projectMatchesQuery(card);
 }
 
 const INITIAL_VISIBLE_COUNT = 6;
@@ -514,6 +519,12 @@ function updateVisibleProjectCount() {
   const noun = matches.length === 1 ? 'project' : 'projects';
   status.textContent = matches.length ? `Showing ${visible} of ${matches.length} ${noun}` : 'No matching projects';
   if (projectNoResults) projectNoResults.hidden = matches.length !== 0;
+  const hasOtherMatches = !matches.length && activeCategory !== 'all'
+    && projectSearchTerms.length > 0 && cards.some(projectMatchesQuery);
+  if (projectRecoveryAllCategories) projectRecoveryAllCategories.hidden = !hasOtherMatches;
+  if (projectRecoveryPrompt) projectRecoveryPrompt.textContent = hasOtherMatches
+    ? 'There’s a match in another category. Keep your search and look across all categories.'
+    : 'Start over or try one of these examples.';
   if (projectShareBtn) projectShareBtn.hidden = !matches.length || !(activeCategory !== 'all' || projectSearchTerms.length);
   if (projectShareStatus) projectShareStatus.textContent = '';
   if (projectShareFallback) projectShareFallback.hidden = true;
@@ -650,6 +661,14 @@ if (searchField && searchUI && searchClear) {
     searchField.focus();
   });
 }
+
+projectRecoveryAllCategories?.addEventListener('click', () => {
+  const allButton = filterBar?.querySelector('[data-filter="all"]');
+  if (!allButton || !searchField) return;
+  applyProjectCategory(allButton);
+  renderProjectsState();
+  searchField.focus();
+});
 
 // A no-match state should offer examples, not leave the visitor stranded.
 projectNoResults?.querySelectorAll('[data-project-recovery]').forEach(button => {
