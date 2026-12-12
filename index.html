@@ -102,7 +102,7 @@
     <div class="project-search-ui scroll-reveal" id="project-search-ui" role="search" aria-label="Search the portfolio" hidden>
       <label for="project-search">Find a project</label>
       <div class="project-search-row">
-        <input type="search" id="project-search" placeholder="Try EduTracker or booking" autocomplete="off" />
+        <input type="search" id="project-search" maxlength="120" placeholder="Try EduTracker or booking" autocomplete="off" />
         <button type="button" id="project-search-clear" disabled>Clear</button>
       </div>
     </div>
@@ -114,7 +114,15 @@
         <button class="filter-btn" data-filter="frontend" aria-pressed="false">Web &amp; design</button>
         <button class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; automation</button>
       </div>
-      <p class="project-count" id="project-count" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="project-filter-summary">
+        <p class="project-count" id="project-count" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button class="project-share-btn" type="button" id="project-share-btn" hidden>Copy results link</button>
+      </div>
+      <p class="project-share-status" id="project-share-status" role="status" hidden></p>
+      <div class="project-share-fallback" id="project-share-fallback" hidden>
+        <label for="project-share-url">Copy this link</label>
+        <input id="project-share-url" type="url" readonly />
+      </div>
     </div>
 
     <p class="project-no-results" id="project-no-results" hidden>No projects match. Try a shorter search or select All.</p>

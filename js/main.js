@@ -348,6 +348,60 @@ const searchUI = document.getElementById('project-search-ui');
 const projectNoResults = document.getElementById('project-no-results');
 const moreExamplesHead = document.querySelector('.additional-projects-head');
 const featuredGrid = document.querySelector('.featured-projects');
+const projectShareBtn = document.getElementById('project-share-btn');
+const projectShareStatus = document.getElementById('project-share-status');
+const projectShareFallback = document.getElementById('project-share-fallback');
+const projectShareUrl = document.getElementById('project-share-url');
+const projectCategorySlugs = new Map([
+  ['backend', 'business'], ['frontend', 'web-design'], ['ai', 'ai-automation']
+]);
+const sharedParams = new URLSearchParams(window.location.search);
+const sharedCategory = [...projectCategorySlugs].find(([, slug]) => slug === sharedParams.get('work'))?.[0];
+const sharedQuery = (sharedParams.get('find') || '').slice(0, 120);
+
+function applyProjectCategory(btn) {
+  filterButtons.forEach(b => {
+    b.classList.toggle('active', b === btn);
+    b.setAttribute('aria-pressed', String(b === btn));
+  });
+  activeCategory = btn.dataset.filter || 'all';
+  updateFilterIndicator(btn);
+}
+
+function applyProjectQuery() {
+  const query = searchField.value;
+  projectSearchTerms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  searchClear.disabled = !query;
+}
+
+function currentProjectShareUrl() {
+  const url = new URL(window.location.href);
+  url.search = '';
+  url.hash = 'projects';
+  if (projectCategorySlugs.has(activeCategory)) url.searchParams.set('work', projectCategorySlugs.get(activeCategory));
+  const query = (searchField?.value || '').trim().slice(0, 120);
+  if (query) url.searchParams.set('find', query);
+  return url.href;
+}
+
+if (projectShareBtn && projectShareStatus && projectShareFallback && projectShareUrl) {
+  projectShareStatus.hidden = false;
+  projectShareBtn.addEventListener('click', async () => {
+    const url = currentProjectShareUrl();
+    try {
+      await navigator.clipboard.writeText(url);
+      projectShareFallback.hidden = true;
+      projectShareStatus.textContent = 'Results link copied.';
+    } catch {
+      projectShareStatus.textContent = 'Copy the link below.';
+      projectShareUrl.value = url;
+      projectShareFallback.hidden = false;
+      projectShareUrl.focus();
+      projectShareUrl.select();
+    }
+  });
+}
+
 const projectSearchText = new Map([...featuredCards, ...additionalCards].map(card => [
   card,
   card.textContent.toLowerCase().replace(/\s+/g, ' '),
@@ -375,6 +429,9 @@ function updateVisibleProjectCount() {
   const noun = matches.length === 1 ? 'project' : 'projects';
   status.textContent = matches.length ? `Showing ${visible} of ${matches.length} ${noun}` : 'No matching projects';
   if (projectNoResults) projectNoResults.hidden = matches.length !== 0;
+  if (projectShareBtn) projectShareBtn.hidden = !matches.length || !(activeCategory !== 'all' || projectSearchTerms.length);
+  if (projectShareStatus) projectShareStatus.textContent = '';
+  if (projectShareFallback) projectShareFallback.hidden = true;
 }
 
 function renderProjectsState() {
@@ -469,10 +526,10 @@ document.querySelectorAll('.service-proof-link').forEach((link) => {
 });
 
 if (filterBar && filterButtons.length) {
-  const initialActive = filterBar.querySelector('.filter-btn.active') || filterButtons[0];
-  if (initialActive) {
-    requestAnimationFrame(() => updateFilterIndicator(initialActive));
-  }
+  const initialActive = [...filterButtons].find(btn => btn.dataset.filter === sharedCategory)
+    || filterBar.querySelector('.filter-btn.active') || filterButtons[0];
+  applyProjectCategory(initialActive);
+  requestAnimationFrame(() => updateFilterIndicator(initialActive));
 
   window.addEventListener('resize', () => {
     const currentActive = filterBar.querySelector('.filter-btn.active');
@@ -483,15 +540,7 @@ if (filterBar && filterButtons.length) {
     btn.addEventListener('click', () => {
       if (btn.classList.contains('active')) return;
 
-      filterButtons.forEach((b) => {
-        b.classList.remove('active');
-        b.setAttribute('aria-pressed', 'false');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-pressed', 'true');
-      updateFilterIndicator(btn);
-
-      activeCategory = btn.dataset.filter || 'all';
+      applyProjectCategory(btn);
       renderProjectsState();
     });
   });
@@ -499,9 +548,10 @@ if (filterBar && filterButtons.length) {
 
 if (searchField && searchUI && searchClear) {
   searchUI.hidden = false;
+  searchField.value = sharedQuery;
+  applyProjectQuery();
   searchField.addEventListener('input', () => {
-    projectSearchTerms = searchField.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    searchClear.disabled = !searchField.value;
+    applyProjectQuery();
     isProjectsExpanded = false;
     renderProjectsState();
   });

@@ -128,6 +128,34 @@ async def main():
             await page.get_by_role("button", name="Clear", exact=True).click()
             await expect(search).to_be_focused()
             await expect(page.locator("#project-no-results")).not_to_be_visible()
+            await expect(page.get_by_role("button", name="Copy results link")).not_to_be_visible()
+            await page.get_by_role("button", name="Web & design").click()
+            await search.fill("Summit Creative Studio")
+            # Verify both writing the generated link and the fallback when denied.
+            await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+                configurable: true,
+                value: {writeText: async (value) => { window.qaCopiedLink = value; }}
+            })""")
+            share = page.get_by_role("button", name="Copy results link")
+            assert (await share.bounding_box())["height"] >= 44
+            await share.click()
+            await expect(page.locator("#project-share-status")).to_have_text("Results link copied.")
+            copied = await page.evaluate("window.qaCopiedLink")
+            assert parse_qs(urlsplit(copied).query) == {"work": ["web-design"], "find": ["Summit Creative Studio"]}
+            assert urlsplit(copied).fragment == "projects"
+            await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+                configurable: true,
+                value: {writeText: async () => { throw new Error('clipboard denied'); }}
+            })""")
+            await share.click()
+            fallback = page.get_by_label("Copy this link")
+            await expect(fallback).to_be_focused()
+            await expect(fallback).to_have_value(copied)
+            await page.goto(copied)
+            await expect(search).to_have_value("Summit Creative Studio")
+            await expect(page.get_by_role("button", name="Web & design")).to_have_attribute("aria-pressed", "true")
+            await expect(page.locator(".project-card:visible .project-title")).to_have_text(["Summit Creative Studio"])
+            await page.goto(URL)
             case = page.locator("#case-2wash")
             detail = case.locator(".project-details")
             summary = detail.locator("summary")

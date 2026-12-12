@@ -352,6 +352,44 @@ h2 em,
   color: var(--muted);
   font-size: .82rem;
 }
+.project-filter-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem .85rem;
+}
+.project-share-btn {
+  min-height: 44px;
+  padding: .35rem .65rem;
+  color: var(--accent-dark);
+  background: var(--paper-strong);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2);
+  font: 600 .82rem/1.3 var(--sans);
+  cursor: pointer;
+}
+.project-share-btn:hover { border-color: var(--accent); }
+.project-share-status,
+.project-share-fallback {
+  flex: 1 0 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: .82rem;
+}
+.project-share-fallback input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: .25rem;
+  padding: .35rem .55rem;
+  color: var(--text);
+  background: var(--paper-strong);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2);
+}
+.project-share-btn[hidden],
+.project-share-status[hidden],
+.project-share-fallback[hidden] { display: none; }
 @media (max-width: 580px) {
   .project-filter-tools .filter-bar {
     display: grid;
