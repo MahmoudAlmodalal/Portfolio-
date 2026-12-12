@@ -151,11 +151,14 @@ async def main():
             fallback = page.get_by_label("Copy this link")
             await expect(fallback).to_be_focused()
             await expect(fallback).to_have_value(copied)
-            await page.goto(copied)
-            await expect(search).to_have_value("Summit Creative Studio")
-            await expect(page.get_by_role("button", name="Web & design")).to_have_attribute("aria-pressed", "true")
-            await expect(page.locator(".project-card:visible .project-title")).to_have_text(["Summit Creative Studio"])
-            await page.goto(URL)
+            shared_page = await browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
+            await shared_page.goto(copied)
+            await expect(shared_page.get_by_role("searchbox", name="Find a project")).to_have_value("Summit Creative Studio")
+            await expect(shared_page.get_by_role("button", name="Web & design")).to_have_attribute("aria-pressed", "true")
+            await expect(shared_page.locator(".project-card:visible .project-title")).to_have_text(["Summit Creative Studio"])
+            await shared_page.close()
+            await page.get_by_role("button", name="All", exact=True).click()
+            await page.get_by_role("button", name="Clear", exact=True).click()
             case = page.locator("#case-2wash")
             detail = case.locator(".project-details")
             summary = detail.locator("summary")
@@ -209,13 +212,14 @@ async def main():
                 await search.fill(name)
                 card = page.locator(".project-card:visible")
                 await expect(card.locator(".project-meta .project-media-type")).to_have_text(label)
+                await card.scroll_into_view_if_needed()
                 # Sample within one layout frame; reveal animations can move the card.
                 meta, number, badge, title = await card.evaluate("""el =>
                     ['.project-meta', '.project-num', '.project-media-type', '.project-title']
                     .map(selector => el.querySelector(selector).getBoundingClientRect().toJSON())
                 """)
                 assert badge["y"] + badge["height"] <= title["y"] + 1
-                assert badge["x"] > number["x"] and badge["width"] < meta["width"]
+                assert badge["x"] > number["x"] and badge["width"] < meta["width"], (width, name, meta, number, badge)
                 assert abs(badge["y"] + badge["height"] / 2 - number["y"] - number["height"] / 2) <= 1
             await search.fill("Real Estate Landing Page")
             real_estate = page.get_by_role("link", name="Open Real Estate Landing Page project")
