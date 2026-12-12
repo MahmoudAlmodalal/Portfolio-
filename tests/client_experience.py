@@ -290,6 +290,11 @@ async def main():
             await page.keyboard.press("Enter")
             await expect(page.get_by_role("dialog", name="2Wash")).to_be_visible()
             await expect(page.get_by_role("button", name="Close visual preview")).to_be_focused()
+            assert await page.locator("#main-content").evaluate("(el) => el.inert")
+            await page.locator("#main-content").evaluate("(el) => el.focus()")
+            await expect(page.get_by_role("button", name="Close visual preview")).to_be_focused()
+            if width >= 801:
+                await expect(page.locator("#lightbox-keys")).to_be_visible()
             await page.keyboard.press("Shift+Tab")
             await expect(page.get_by_role("link", name="Visit project website")).to_be_focused()
             await expect(page.locator("#lightbox-img")).to_be_visible()
@@ -307,6 +312,7 @@ async def main():
             await expect(page.locator("#lightbox-img")).to_have_attribute("alt", "2Wash: Customer booking screen")
             await page.keyboard.press("Escape")
             await expect(preview).to_be_focused()
+            assert not await page.locator("#main-content").evaluate("(el) => el.inert")
             await expect(page.get_by_role("dialog")).to_have_count(0)
             # Use a deliberately missing path, then move to an available screenshot.
             await preview.evaluate("(el) => el.dataset.images = 'images/qa-missing-preview.webp,images/live/2wash.webp'")

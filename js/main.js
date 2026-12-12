@@ -101,6 +101,7 @@ const lightbox = document.getElementById('project-lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
 const lightboxTitle = document.getElementById('lightbox-title');
 const lightboxKicker = document.getElementById('lightbox-kicker');
+const lightboxKeys = document.getElementById('lightbox-keys');
 const lightboxLink = document.getElementById('lightbox-link');
 const lightboxLinkText = document.getElementById('lightbox-link-text');
 const lightboxNav = document.getElementById('lightbox-gallery-nav');
@@ -116,6 +117,19 @@ let currentGallery = [];
 let currentGalleryIndex = 0;
 let lastActiveElement = null;
 let lightboxRequest = 0;
+let lightboxBackground = [];
+
+function suspendLightboxBackground() {
+  lightboxBackground = Array.from(document.body.children).filter(el =>
+    el !== lightbox && !el.inert && !el.matches('script, style, template')
+  );
+  lightboxBackground.forEach(el => { el.inert = true; });
+}
+
+function restoreLightboxBackground() {
+  lightboxBackground.forEach(el => { el.inert = false; });
+  lightboxBackground = [];
+}
 
 function setLightboxImageState(title, note = '') {
   if (!lightboxImageState || !lightboxImageStateTitle || !lightboxImageStateNote) return;
@@ -184,9 +198,8 @@ function openLightbox(gallery, initialIndex = 0, meta = {}) {
     }
   }
 
-  if (lightboxNav) {
-    lightboxNav.hidden = currentGallery.length <= 1;
-  }
+  if (lightboxNav) lightboxNav.hidden = currentGallery.length <= 1;
+  if (lightboxKeys) lightboxKeys.hidden = currentGallery.length <= 1;
 
   updateLightboxImage();
 
@@ -194,6 +207,7 @@ function openLightbox(gallery, initialIndex = 0, meta = {}) {
   lightbox.classList.add('active');
   lightbox.setAttribute('aria-hidden', 'false');
   document.body.classList.add('lightbox-open');
+  if (!lightboxBackground.length) suspendLightboxBackground();
 
   const closeBtn = lightbox.querySelector('.lightbox-close');
   if (closeBtn) requestAnimationFrame(() => {
@@ -206,6 +220,7 @@ function closeLightbox() {
   lightboxRequest++;
   lightbox.classList.remove('active');
   document.body.classList.remove('lightbox-open');
+  restoreLightboxBackground();
   if (lastActiveElement && typeof lastActiveElement.focus === 'function') {
     lastActiveElement.focus({ preventScroll: true });
   }
@@ -250,6 +265,7 @@ if (lightbox) {
         first.focus();
       }
     }
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'ArrowLeft') {
       if (lightboxPrevBtn && currentGallery.length > 1) { e.preventDefault(); lightboxPrevBtn.click(); }
     }

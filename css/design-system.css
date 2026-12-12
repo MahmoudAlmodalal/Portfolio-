@@ -1145,6 +1145,17 @@ button:focus-visible {
 @media (max-width: 650px) {
   .process-questions { grid-template-columns: minmax(0, 1fr); }
 }
+.lightbox-keys {
+  display: none;
+  margin: .08rem 0 0;
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1.35;
+}
+@media (min-width: 801px) and (min-height: 531px) {
+  .lightbox-keys:not([hidden]) { display: block; }
+}
+
 /* Keep screenshot navigation out of the image, including on phones. */
 .lightbox-panel {
   overflow-y: auto;
