@@ -159,6 +159,27 @@ async def main():
             await expect(page.locator(".contact-brief li")).to_have_count(3)
             email = page.get_by_role("link", name="Start a project email")
             await expect(email).to_be_visible()
+            # Compare against the former order with the same style and viewport.
+            contact_positions = await email.evaluate("""link => {
+                const card = link.closest('.contact-card');
+                const checklistTitle = card.querySelector('#contact-brief-title');
+                const checklist = card.querySelector('.contact-brief');
+                const otherLinks = card.querySelector('.contact-links');
+                const controls = card.querySelector('.contact-card-header');
+                const measure = () => link.getBoundingClientRect().top - card.getBoundingClientRect().top;
+                const now = measure();
+                const precedes = !!(controls.compareDocumentPosition(checklistTitle) & Node.DOCUMENT_POSITION_FOLLOWING);
+                card.insertBefore(checklistTitle, controls);
+                card.insertBefore(checklist, controls);
+                const oldOrder = measure();
+                card.insertBefore(checklistTitle, otherLinks);
+                card.insertBefore(checklist, otherLinks);
+                return {now, oldOrder, precedes};
+            }""")
+            assert contact_positions["precedes"], contact_positions
+            if width <= 390:
+                assert contact_positions["oldOrder"] - contact_positions["now"] >= 100, contact_positions
+            print(f"{width}px contact CTA: {contact_positions['oldOrder'] - contact_positions['now']:.0f}px closer than former order")
             href = urlsplit(await email.get_attribute("href"))
             assert (href.scheme, href.path) == ("mailto", "ghg17273@gmail.com")
             payload = parse_qs(href.query)

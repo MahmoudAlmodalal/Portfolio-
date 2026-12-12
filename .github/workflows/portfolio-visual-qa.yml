@@ -215,6 +215,9 @@ jobs:
                       await contact.evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 64, behavior:'instant'})")
                       await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
                       await page.screenshot(path=f"qa-artifacts/{label}-contact.png", animations="disabled")
+                      await contact.locator(".contact-inner").evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 72, behavior:'instant'})")
+                      await page.wait_for_timeout(240)
+                      await page.screenshot(path=f"qa-artifacts/{label}-contact-actions-first.png", animations="disabled")
                       await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
                           configurable: true,
                           value: {writeText: async () => { throw new Error('clipboard denied'); }}
