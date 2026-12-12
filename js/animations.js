@@ -32,7 +32,7 @@
   function initNavbar() {
     const nav = document.getElementById('site-nav') || document.querySelector('nav');
     const indicatorTrack = document.querySelector('.nav-indicator-track');
-    const navLinks = Array.from(document.querySelectorAll('nav ul a[href^="#"]'));
+    const navLinks = Array.from(document.querySelectorAll('#site-nav ul a[href^="#"]'));
 
     // 1.1 Header scroll elevation (blur & shadow)
     function onScrollNav() {

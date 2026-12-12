@@ -537,7 +537,7 @@ if (toggleProjectsBtn) {
 }
 
 // A direct example link must still work after a visitor selects a filter.
-document.querySelectorAll('.service-proof-link').forEach((link) => {
+document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link) => {
   link.addEventListener('click', () => {
     const target = document.getElementById(link.hash.slice(1));
     if (target?.style.display === 'none') {
