@@ -139,6 +139,7 @@ const lightboxKicker = document.getElementById('lightbox-kicker');
 const lightboxKeys = document.getElementById('lightbox-keys');
 const lightboxLink = document.getElementById('lightbox-link');
 const lightboxLinkText = document.getElementById('lightbox-link-text');
+const lightboxEnquiry = document.getElementById('lightbox-enquiry');
 const lightboxNav = document.getElementById('lightbox-gallery-nav');
 const lightboxPrevBtn = document.getElementById('lightbox-prev-btn');
 const lightboxNextBtn = document.getElementById('lightbox-next-btn');
@@ -242,6 +243,10 @@ function openLightbox(gallery, initialIndex = 0, meta = {}) {
     }
   }
 
+  if (lightboxEnquiry) {
+    lightboxEnquiry.dataset.caseName = meta.enquiry || '';
+    lightboxEnquiry.hidden = !meta.enquiry;
+  }
   if (lightboxNav) lightboxNav.hidden = currentGallery.length <= 1;
   if (lightboxKeys) lightboxKeys.hidden = currentGallery.length <= 1;
 
@@ -380,6 +385,7 @@ if (lightbox) {
         kicker: cardImgAnchor.dataset.kicker || (kickerEl ? kickerEl.textContent.trim() : 'CASE STUDY PREVIEW'),
         link: cardImgAnchor.dataset.link || (primaryLink ? primaryLink.href : ''),
         linkLabel: cardImgAnchor.dataset.linkLabel,
+        enquiry: card.querySelector('[data-contact-example]') ? titleEl?.textContent.trim() : '',
       });
     });
   });
@@ -869,6 +875,13 @@ if (exampleNote && exampleName && exampleClear && projectEmail) {
       const title = link.closest('.project-card')?.querySelector('.project-title')?.textContent.trim();
       if (title) selectContactExample(title);
     });
+  });
+  lightboxEnquiry?.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !lightboxEnquiry.dataset.caseName) return;
+    const title = lightboxEnquiry.dataset.caseName;
+    closeLightbox();
+    selectContactExample(title);
+    requestAnimationFrame(() => projectEmail.focus({ preventScroll: true }));
   });
   exampleClear.addEventListener('click', () => {
     selectContactExample();

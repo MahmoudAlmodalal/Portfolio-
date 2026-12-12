@@ -1444,6 +1444,20 @@ button:focus-visible {
 /* Plain-language captions explain the screen, not just its name. */
 .lightbox-footer { gap: .65rem; flex-wrap: wrap; }
 .lightbox-caption { min-width: 0; }
+.lightbox-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
+.lightbox-enquiry {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .35rem .65rem;
+  color: var(--accent-dark);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2);
+  font-size: .85rem;
+  text-decoration: none;
+}
+.lightbox-enquiry:hover { border-color: var(--accent-dark); }
+.lightbox-enquiry[hidden] { display: none; }
 .lightbox-view-description {
   max-width: 46ch;
   margin: .35rem 0 0;

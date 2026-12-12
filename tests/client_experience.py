@@ -562,6 +562,24 @@ async def main():
             await page.close()
         for width in (390, 1440):
             page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            await page.goto(URL)
+            await page.get_by_role("link", name="View EduTracker screenshot").click()
+            gallery = page.get_by_role("dialog", name="EduTracker")
+            enquiry = gallery.get_by_role("link", name="Discuss a similar project")
+            await expect(enquiry).to_be_visible()
+            assert (await enquiry.bounding_box())["height"] >= 44
+            await enquiry.focus()
+            await page.keyboard.press("Enter")
+            await expect(gallery).not_to_be_visible()
+            await expect(page).to_have_url(URL + "#contact")
+            await expect(page.locator("#contact-example-name")).to_have_text("EduTracker")
+            starter = page.get_by_role("link", name="Start a project email")
+            await expect(starter).to_be_focused()
+            body = parse_qs(urlsplit(await starter.get_attribute("href")).query)["body"][0]
+            assert "I saw EduTracker in your portfolio" in body
+            await page.close()
+        for width in (390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
             conflicting_url = URL + "?work=ai-automation&find=clientMORE#case-summit"
             await page.goto(conflicting_url)
             for _ in range(2):
