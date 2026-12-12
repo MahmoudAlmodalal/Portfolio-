@@ -313,6 +313,16 @@ function updateFilterIndicator(btn) {
   filterIndicator.style.width = `${btn.offsetWidth}px`;
 }
 
+function updateVisibleProjectCount() {
+  const status = document.getElementById('project-count');
+  if (!status) return;
+  const cards = [...featuredCards, ...additionalCards];
+  const matches = cards.filter(card => activeCategory === 'all' || card.dataset.category === activeCategory);
+  const visible = matches.filter(card => card.style.display !== 'none').length;
+  const noun = matches.length === 1 ? 'project' : 'projects';
+  status.textContent = `Showing ${visible} of ${matches.length} ${noun}`;
+}
+
 function renderProjectsState() {
   // 1. Featured projects filter (always visible, filtered by category)
   featuredCards.forEach((card) => {
@@ -321,7 +331,10 @@ function renderProjectsState() {
   });
 
   // 2. Additional projects grid: filter + limit to 6 if collapsed
-  if (!additionalCards.length) return;
+  if (!additionalCards.length) {
+    updateVisibleProjectCount();
+    return;
+  }
 
   const matchingAdditional = additionalCards.filter((card) => 
     activeCategory === 'all' || card.dataset.category === activeCategory
@@ -365,6 +378,7 @@ function renderProjectsState() {
       }
     }
   }
+  updateVisibleProjectCount();
 }
 
 if (toggleProjectsBtn) {

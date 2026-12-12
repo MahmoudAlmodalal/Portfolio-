@@ -333,6 +333,41 @@ h2 em,
   color: var(--cream);
 }
 
+/* Wrap the categories instead of hiding the last one on small screens. */
+.project-filter-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .65rem 1rem;
+  margin-bottom: var(--space-8);
+}
+.project-filter-tools .filter-bar {
+  margin-bottom: 0;
+  overflow: visible;
+  flex-wrap: wrap;
+}
+.project-count {
+  margin: 0;
+  color: var(--muted);
+  font-size: .82rem;
+}
+@media (max-width: 580px) {
+  .project-filter-tools .filter-bar {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .project-filter-tools .filter-btn {
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: .4rem;
+    white-space: normal;
+    line-height: 1.25;
+  }
+}
+
 /* Project cards: 2px radius, flat, hairline border. */
 .additional-projects-grid .project-card {
   border: 1px solid var(--border);

@@ -87,12 +87,15 @@
       <p class="projects-heading-note">See what customers and teams can do with each product. Open a preview to see the screens, or filter by the kind of work you need.</p>
     </div>
 
-    <div class="filter-bar scroll-reveal" role="toolbar" aria-label="Project categories">
-      <span class="filter-indicator" aria-hidden="true"></span>
-      <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-      <button class="filter-btn" data-filter="backend" aria-pressed="false">Business tools</button>
-      <button class="filter-btn" data-filter="frontend" aria-pressed="false">Web &amp; design</button>
-      <button class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; automation</button>
+    <div class="project-filter-tools scroll-reveal">
+      <div class="filter-bar" role="group" aria-label="Project categories">
+        <span class="filter-indicator" aria-hidden="true"></span>
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" data-filter="backend" aria-pressed="false">Business tools</button>
+        <button class="filter-btn" data-filter="frontend" aria-pressed="false">Web &amp; design</button>
+        <button class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; automation</button>
+      </div>
+      <p class="project-count" id="project-count" role="status" aria-live="polite" aria-atomic="true"></p>
     </div>
 
     <div class="projects-grid featured-projects">

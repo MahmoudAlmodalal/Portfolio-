@@ -54,7 +54,17 @@ async def main():
                 "Who will use it?", "What should be easier?", "Is there a deadline"
             ))
             assert (await email.bounding_box())["height"] >= 44
+            category_group = page.get_by_role("group", name="Project categories")
+            await expect(category_group.get_by_role("button")).to_have_count(4)
+            for button in await category_group.get_by_role("button").all():
+                box = await button.bounding_box()
+                assert box and box["height"] >= 44 and box["x"] >= 0
+                assert box["x"] + box["width"] <= width
+            assert await category_group.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1")
+            await expect(page.locator("#project-count")).to_contain_text("Showing")
+            counts_before = await page.locator("#project-count").inner_text()
             await page.get_by_role("button", name="AI & automation").click()
+            assert await page.locator("#project-count").inner_text() != counts_before
             await expect(page.get_by_role("button", name="AI & automation")).to_have_attribute("aria-pressed", "true")
             await expect(page.locator(".featured-project:visible .project-title")).to_have_text("clientMORE")
             await page.get_by_role("link", name="See the 2Wash example").click()
@@ -66,6 +76,7 @@ async def main():
             await expanded.click()
             await expect(expanded).to_have_attribute("aria-expanded", "true")
             assert await page.locator(".additional-projects-grid .project-card:visible").count() > before
+            assert await page.locator("#project-count").inner_text() != counts_before
             await expanded.click()
             await expect(expanded).to_have_attribute("aria-expanded", "false")
             await expect(page.locator(".featured-project .project-outcome")).to_have_count(4)
