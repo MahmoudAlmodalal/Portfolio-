@@ -202,6 +202,17 @@ jobs:
                       ratio = image_box["width"] / image_box["height"]
                       assert 1.48 <= ratio <= 1.72, f"{label}: wrong preview aspect ratio: {ratio:.2f}"
                       await page.screenshot(path=f"qa-artifacts/{label}-gallery.png",animations="disabled")
+                      more_projects = page.locator("#projects-toggle-btn")
+                      await more_projects.click()
+                      revealed_card = page.locator(".additional-projects-grid .project-card", has=page.locator(".project-title:focus"))
+                      await revealed_card.locator("img").evaluate("(img) => img.decode()")
+                      await page.wait_for_function("""() => {
+                          const active = document.activeElement?.getBoundingClientRect();
+                          return active && active.top >= 58 && active.bottom < innerHeight - 70;
+                      }""")
+                      await page.wait_for_timeout(240)
+                      await page.screenshot(path=f"qa-artifacts/{label}-shown-projects-start.png", animations="disabled")
+                      await more_projects.click()
                       print(f"{label}: project image width={fraction:.2%} of card, ratio={ratio:.2f}")
                       process = page.locator("#process")
                       await process.evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 24, behavior:'instant'})")

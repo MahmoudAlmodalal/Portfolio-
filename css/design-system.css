@@ -429,6 +429,17 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   }
   .project-discovery .project-filter-tools { min-height: 50px; }
 }
+#additional-projects-grid > .project-card,
+.additional-projects-head {
+  scroll-margin-top: 84px;
+}
+
+#additional-projects-grid .project-title:focus,
+.additional-projects-head h3:focus {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 4px;
+}
+
 .case-index { margin: 0 0 .8rem; }
 .case-index-title {
   color: var(--accent-dark);

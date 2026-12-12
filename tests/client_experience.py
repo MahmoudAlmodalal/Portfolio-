@@ -266,12 +266,17 @@ async def main():
             await expect(page.get_by_role("button", name="All", exact=True)).to_have_attribute("aria-pressed", "true")
             expanded = page.locator("#projects-toggle-btn")
             before = await page.locator(".additional-projects-grid .project-card:visible").count()
+            first_new = page.locator(".additional-projects-grid .project-card.is-collapsed").first.locator(".project-title")
+            first_new_title = await first_new.text_content()
             await expanded.click()
             await expect(expanded).to_have_attribute("aria-expanded", "true")
+            await expect(page.get_by_role("heading", name=first_new_title, exact=True)).to_be_focused()
+            await expect(page.get_by_role("heading", name=first_new_title, exact=True)).to_be_in_viewport()
             assert await page.locator(".additional-projects-grid .project-card:visible").count() > before
             assert await page.locator("#project-count").inner_text() != counts_before
             await expanded.click()
             await expect(expanded).to_have_attribute("aria-expanded", "false")
+            await expect(page.locator(".additional-projects-head h3")).to_be_focused()
             await expect(page.locator(".featured-project .project-outcome")).to_have_count(4)
             search = page.get_by_role("searchbox", name="Find a project")
             for term, title in (("حَجْز", "2Wash"), ("حضور", "EduTracker"), ("أجوبة مستندات", "clientMORE"),

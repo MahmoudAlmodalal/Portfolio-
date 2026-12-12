@@ -605,17 +605,23 @@ function renderProjectsState() {
   updateVisibleProjectCount();
 }
 
+function revealProjectHeading(heading, container = heading) {
+  if (!heading) return;
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+  container.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'start' });
+}
+
 if (toggleProjectsBtn) {
   toggleProjectsBtn.addEventListener('click', () => {
+    const nextCard = isProjectsExpanded ? null : additionalCards.find(card => card.classList.contains('is-collapsed'));
     isProjectsExpanded = !isProjectsExpanded;
     renderProjectsState();
 
-    if (!isProjectsExpanded) {
-      // Smoothly scroll back to additional projects heading
-      const headEl = document.querySelector('.additional-projects-head');
-      if (headEl) {
-        headEl.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
-      }
+    if (nextCard) {
+      revealProjectHeading(nextCard.querySelector('.project-title'), nextCard);
+    } else if (!isProjectsExpanded) {
+      revealProjectHeading(moreExamplesHead?.querySelector('h3'), moreExamplesHead);
     }
   });
 }
