@@ -687,3 +687,30 @@ if (exampleNote && exampleName && exampleClear && projectEmail) {
     projectEmail.focus();
   });
 }
+
+
+// Copy a stable link to the selected case, omitting any current filters.
+document.querySelectorAll('.featured-project[id] .case-share-btn').forEach(button => {
+  const card = button.closest('.featured-project');
+  const feedback = card.querySelector('.case-share-feedback');
+  const field = card.querySelector('.case-share-field');
+  if (!feedback || !field) return;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const url = new URL(window.location.href);
+    url.search = '';
+    url.hash = card.id;
+    field.hidden = true;
+    feedback.textContent = '';
+    try {
+      await navigator.clipboard.writeText(url.href);
+      feedback.textContent = 'Case link copied.';
+    } catch {
+      feedback.textContent = 'Copy the selected link manually.';
+      field.value = url.href;
+      field.hidden = false;
+      field.focus();
+      field.select();
+    }
+  });
+});

@@ -229,6 +229,22 @@ async def main():
             await page.get_by_role("button", name="Remove reference").click()
             await expect(email).to_be_focused()
             assert parse_qs(urlsplit(await email.get_attribute("href")).query) == payload
+            share_case = case.get_by_role("button", name="Copy case link")
+            await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+                configurable: true,
+                value: {writeText: async (value) => { window.qaCopiedCase = value; }}
+            })""")
+            await share_case.click()
+            await expect(case.locator(".case-share-feedback")).to_have_text("Case link copied.")
+            assert await page.evaluate("window.qaCopiedCase") == URL + "#case-2wash"
+            await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+                configurable: true,
+                value: {writeText: async () => { throw new Error('clipboard denied'); }}
+            })""")
+            await share_case.click()
+            case_link = case.get_by_role("textbox", name="Copy this case link")
+            await expect(case_link).to_be_focused()
+            await expect(case_link).to_have_value(URL + "#case-2wash")
             detail = case.locator(".project-details")
             summary = detail.locator("summary")
             await expect(detail.locator(".project-facts")).not_to_be_visible()

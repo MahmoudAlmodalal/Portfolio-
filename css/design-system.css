@@ -480,6 +480,30 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   display: none;
 }
 
+/* A shared case is independent of the portfolio's current filters. */
+.featured-project:target { outline: 2px solid var(--accent); outline-offset: 3px; }
+.case-share-btn {
+  min-height: 44px;
+  padding: .4rem .65rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-2);
+  background: var(--paper-strong);
+  color: var(--accent-dark);
+  font: 650 .8rem/1.2 var(--sans);
+  cursor: pointer;
+}
+.case-share-feedback { color: var(--muted); font-size: .8rem; flex-basis: 100%; }
+.case-share-feedback:empty, .case-share-btn[hidden], .case-share-field[hidden] { display: none; }
+.case-share-field {
+  width: 100%;
+  min-height: 44px;
+  min-width: 0;
+  color: var(--text);
+  background: var(--paper-strong);
+  padding: .4rem;
+  border: 1px solid var(--border);
+}
+
 /* Project cards: 2px radius, flat, hairline border. */
 .additional-projects-grid .project-card {
   border: 1px solid var(--border);
