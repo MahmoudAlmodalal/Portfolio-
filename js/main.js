@@ -736,16 +736,28 @@ const contactEmailAddress = document.getElementById('contact-email-address');
 const contactCopyStatus = document.getElementById('contact-copy-status');
 const contactCopyManual = document.getElementById('contact-copy-manual');
 const contactCopyField = document.getElementById('contact-copy-field');
+let contactCopyVersion = 0;
+
+function hidePreviousAddress() {
+  contactCopyVersion += 1;
+  if (contactCopyStatus) contactCopyStatus.textContent = '';
+  if (contactCopyManual) contactCopyManual.hidden = true;
+  if (contactCopyField) contactCopyField.value = '';
+}
 
 if (contactCopyBtn && contactEmailAddress && contactCopyStatus && contactCopyManual && contactCopyField) {
   contactCopyBtn.hidden = false;
   contactCopyBtn.addEventListener('click', async () => {
+    hidePreviousDraft();
+    const version = ++contactCopyVersion;
     const address = contactEmailAddress.textContent.trim();
     try {
       await navigator.clipboard.writeText(address);
+      if (version !== contactCopyVersion) return;
       contactCopyStatus.textContent = 'Email address copied.';
       contactCopyManual.hidden = true;
     } catch {
+      if (version !== contactCopyVersion) return;
       contactCopyStatus.textContent = 'Copy the selected address manually.';
       contactCopyField.value = address;
       contactCopyManual.hidden = false;
@@ -777,6 +789,7 @@ function hidePreviousDraft() {
 if (projectEmail && draftCopyButton && draftCopyStatus && draftCopyFallback && draftCopyField) {
   draftCopyButton.hidden = false;
   draftCopyButton.addEventListener('click', async () => {
+    hidePreviousAddress();
     const version = ++draftCopyVersion;
     const message = new URL(projectEmail.href).searchParams.get('body') || '';
     try {
@@ -791,6 +804,7 @@ if (projectEmail && draftCopyButton && draftCopyStatus && draftCopyFallback && d
       draftCopyFallback.hidden = false;
       draftCopyField.focus();
       draftCopyField.select();
+      draftCopyField.scrollTop = 0;
     }
   });
 }

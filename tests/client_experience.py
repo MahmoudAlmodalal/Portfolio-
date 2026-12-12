@@ -362,6 +362,7 @@ async def main():
             await draft_copy.click()
             manual_draft = page.get_by_role("textbox", name="Copy this message into your email")
             await expect(manual_draft).to_be_focused()
+            await expect(page.get_by_label("Copy this address into your email inbox")).to_be_hidden()
             await expect(manual_draft).to_have_value(contextual["body"][0].replace("\r\n", "\n"))
             assert "Who will use it?" in contextual["body"][0]
             await page.get_by_role("button", name="Remove reference").click()

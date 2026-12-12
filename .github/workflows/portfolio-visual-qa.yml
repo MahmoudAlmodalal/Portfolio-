@@ -238,7 +238,7 @@ jobs:
                       await page.get_by_role("button", name="Copy message draft").click()
                       draft_box = page.get_by_role("textbox", name="Copy this message into your email")
                       await draft_box.wait_for()
-                      await draft_box.evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 355, behavior:'instant'})")
+                      await draft_box.evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 490, behavior:'instant'})")
                       await page.wait_for_timeout(240)
                       await page.screenshot(path=f"qa-artifacts/{label}-copy-message-draft.png", animations="disabled")
                       await page.evaluate("() => delete navigator.clipboard")
