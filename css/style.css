@@ -867,7 +867,7 @@ h2 em,
   grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
   grid-template-areas:
     "image kicker"
-    "image number"
+    "image meta"
     "image title"
     "image desc"
     "image facts"
@@ -1121,7 +1121,7 @@ h2 em,
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "image"
-    "number"
+    "meta"
     "title"
     "desc"
     "actions";
@@ -1168,11 +1168,18 @@ h2 em,
   transform: scale(1.04);
 }
 
-.additional-projects-grid .project-num {
-  grid-area: number;
-  margin: var(--space-4) var(--space-5) var(--space-1);
+.additional-projects-grid .project-meta {
+  grid-area: meta;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .65rem;
+  margin: 1rem var(--space-5) .55rem;
+}
+
+.additional-projects-grid .project-meta .project-num {
   color: var(--muted);
-  font: 500 .54rem var(--mono);
+  font: 500 .68rem var(--mono);
 }
 
 .additional-projects-grid .project-title {
@@ -2048,7 +2055,7 @@ button:focus-visible {
     grid-template-columns: 1fr;
     grid-template-areas:
       "kicker"
-      "number"
+      "meta"
       "title"
       "desc"
       "facts"
@@ -2144,7 +2151,7 @@ button:focus-visible {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "image"
-      "number"
+      "meta"
       "title"
       "desc"
       "actions";
@@ -2282,7 +2289,7 @@ a.project-preview-link:focus-visible{outline:3px solid var(--accent);outline-off
     grid-column:1 / -1;
     grid-template-columns: minmax(0, 1.13fr) minmax(0, .87fr);
     grid-template-areas:
-      "image number"
+      "image meta"
       "image title"
       "image desc"
       "image actions";
@@ -2299,7 +2306,7 @@ a.project-preview-link:focus-visible{outline:3px solid var(--accent);outline-off
     object-fit:cover;
     object-position:top center;
   }
-  .additional-projects-grid .spotlight-project .project-num { margin-top:var(--space-5); }
+  .additional-projects-grid .spotlight-project .project-meta { margin-top:var(--space-5); }
   .additional-projects-grid .spotlight-project .project-title { font-size:clamp(1.32rem,2vw,1.65rem); }
   .additional-projects-grid .spotlight-project .project-desc { font-size:.83rem;max-width:470px; }
 }
@@ -2358,7 +2365,7 @@ a.project-preview-link:focus-visible{outline:3px solid var(--accent);outline-off
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "image"
-    "number"
+    "meta"
     "title"
     "desc"
     "actions";
@@ -2382,9 +2389,6 @@ a.project-preview-link:focus-visible{outline:3px solid var(--accent);outline-off
   max-height: none;
   object-fit: cover;
   object-position: top center;
-}
-.additional-projects-grid .project-card:not(.spotlight-project) > .project-num {
-  margin-top: 1rem;
 }
 .additional-projects-grid .project-card:not(.spotlight-project) > .project-actions {
   margin-top: 0.75rem;

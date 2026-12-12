@@ -180,7 +180,15 @@ async def main():
             for name, label in media_types.items():
                 await search.fill(name)
                 card = page.locator(".project-card:visible")
-                await expect(card.locator(".project-media-type")).to_have_text(label)
+                await expect(card.locator(".project-meta .project-media-type")).to_have_text(label)
+                meta = await card.locator(".project-meta").bounding_box()
+                number = await card.locator(".project-meta .project-num").bounding_box()
+                badge = await card.locator(".project-media-type").bounding_box()
+                title = await card.locator(".project-title").bounding_box()
+                assert meta and number and badge and title
+                assert badge["y"] + badge["height"] <= title["y"] + 1
+                assert badge["x"] > number["x"] and badge["width"] < meta["width"]
+                assert abs(badge["y"] + badge["height"] / 2 - number["y"] - number["height"] / 2) <= 1
             await search.fill("Real Estate Landing Page")
             real_estate = page.get_by_role("link", name="Open Real Estate Landing Page project")
             await real_estate.click()
