@@ -336,6 +336,12 @@ jobs:
                       await arabic.get_by_role("button", name="جهّز مسودة الرسالة").click()
                       await arabic.locator("#brief-example-title").wait_for()
                       await arabic.locator("#brief-form").screenshot(path=f"qa-artifacts/{label}-arabic-example-brief.png", animations="disabled")
+                      await arabic.evaluate("""() => Object.defineProperty(navigator, "clipboard", {
+                          configurable: true, value: {writeText: async () => { throw new Error("clipboard denied for QA"); }}
+                      })""")
+                      await arabic.get_by_role("button", name="انسخ نص المسودة").click()
+                      await arabic.get_by_text("حدّدنا النص عشان تنسخه يدويًا.", exact=True).wait_for()
+                      await arabic.locator("#brief-preview").screenshot(path=f"qa-artifacts/{label}-arabic-copy-draft.png", animations="disabled")
                       await arabic.close()
                   for label, width, height in [("landscape", 844, 390), ("short-phone", 320, 480)]:
                       compact = await browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")

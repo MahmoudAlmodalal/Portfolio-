@@ -118,7 +118,11 @@
           <div class="brief-preview" id="brief-preview" hidden>
             <label for="brief-draft">المسودة جاهزة. بتقدر تعدّلها أو تنسخها.</label>
             <textarea id="brief-draft" rows="7" maxlength="750" dir="auto"></textarea>
-            <a class="primary" id="brief-email" href="mailto:ghg17273@gmail.com">افتح المسودة في بريدك</a>
+            <div class="brief-actions">
+              <a class="primary" id="brief-email" href="mailto:ghg17273@gmail.com">افتح المسودة في بريدك</a>
+              <button class="brief-copy" type="button" id="brief-copy">انسخ نص المسودة</button>
+            </div>
+            <p class="brief-copy-status" id="brief-copy-status" role="status"></p>
           </div>
         </form>
         <p class="contact-direct">أو ابعث رسالة مباشرة إلى <a id="arabic-contact-email" href="mailto:ghg17273@gmail.com"><bdi>ghg17273@gmail.com</bdi></a>.</p>

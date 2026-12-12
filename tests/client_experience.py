@@ -625,6 +625,22 @@ async def main():
             assert parse_qs(urlsplit(draft_link).query) == {
                 "subject": ["استفسار عن مشروع"], "body": ["نص معدّل & موعد الخميس"]
             }
+            draft_copy = page.get_by_role("button", name="انسخ نص المسودة")
+            assert (await draft_copy.bounding_box())["height"] >= 44
+            await page.evaluate("""() => Object.defineProperty(navigator, "clipboard", {
+                configurable: true, value: {writeText: async (value) => { window.qaEditedArabicDraft = value; }}
+            })""")
+            await draft_copy.focus()
+            await page.keyboard.press("Enter")
+            await expect(page.locator("#brief-copy-status")).to_contain_text("تم نسخ النص")
+            assert await page.evaluate("window.qaEditedArabicDraft") == "نص معدّل & موعد الخميس"
+            await page.evaluate("""() => Object.defineProperty(navigator, "clipboard", {
+                configurable: true, value: {writeText: async () => { throw new Error("clipboard denied"); }}
+            })""")
+            await draft_copy.click()
+            await expect(draft).to_be_focused()
+            assert await draft.evaluate("(el) => el.selectionStart === 0 && el.selectionEnd === el.value.length")
+            await expect(page.locator("#brief-copy-status")).to_contain_text("تنسخه يدويًا")
             await page.get_by_role("article", name="أندلسيا").get_by_role("link", name="بدي مشروع مشابه").click()
             await expect(page.locator("#brief-example-title")).to_have_text("أندلسيا")
             await expect(draft).to_have_value("نص معدّل & موعد الخميس")

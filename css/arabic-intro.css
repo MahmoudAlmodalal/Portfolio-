@@ -141,6 +141,17 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .brief-note { margin: .45rem 0 0; color: #e3c7b6; font-size: .84rem; }
 .brief-preview { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid #785b49; }
 .brief-preview textarea { resize: vertical; margin-bottom: .65rem; }
+.brief-actions { display: flex; flex-wrap: wrap; gap: .45rem .65rem; }
+.brief-copy {
+  padding: .45rem .75rem;
+  background: transparent;
+  color: var(--surface);
+  border: 1px solid #b88d73;
+  border-radius: 4px;
+}
+.brief-copy:hover { border-color: #ffc0a4; }
+.brief-copy-status { color: #ffc0a4; margin: .45rem 0 0; font-size: .88rem; }
+.brief-copy-status:empty { margin: 0; }
 .contact-direct a { color: #ffc0a4; display: inline-flex; min-height: 44px; align-items: center; }
 .contact :focus-visible { outline-color: #ffc0a4; }
 @media (max-width: 600px) { .brief-fields { grid-template-columns: 1fr; } }

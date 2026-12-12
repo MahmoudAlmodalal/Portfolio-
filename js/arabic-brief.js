@@ -5,6 +5,9 @@ const draft = document.getElementById('brief-draft');
 const preview = document.getElementById('brief-preview');
 const mail = document.getElementById('brief-email');
 const directMail = document.getElementById('arabic-contact-email');
+const briefCopy = document.getElementById('brief-copy');
+const briefCopyStatus = document.getElementById('brief-copy-status');
+let briefCopyRevision = 0;
 const briefExample = document.getElementById('brief-example');
 const briefExampleTitle = document.getElementById('brief-example-title');
 const briefExampleClear = document.getElementById('brief-example-clear');
@@ -31,6 +34,9 @@ if (brief && audience && need && draft && preview && mail && directMail) {
   const base = directMail.getAttribute('href');
 
   function refreshEmailLink() {
+    briefCopyRevision += 1;
+    if (briefCopyStatus) briefCopyStatus.textContent = '';
+    if (briefCopy) briefCopy.disabled = !draft.value.trim();
     const body = draft.value.replace(/\r?\n/g, '\r\n');
     mail.href = base + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
@@ -59,6 +65,22 @@ if (brief && audience && need && draft && preview && mail && directMail) {
     draft.scrollTop = 0;
   });
   draft.addEventListener('input', refreshEmailLink);
+  if (briefCopy && briefCopyStatus) {
+    briefCopy.addEventListener('click', async () => {
+      const revision = ++briefCopyRevision;
+      try {
+        await navigator.clipboard.writeText(draft.value);
+        if (revision !== briefCopyRevision) return;
+        briefCopyStatus.textContent = 'تم نسخ النص. الصقه في بريدك وعدّله قبل الإرسال.';
+      } catch {
+        if (revision !== briefCopyRevision) return;
+        draft.focus();
+        draft.select();
+        draft.scrollTop = 0;
+        briefCopyStatus.textContent = 'حدّدنا النص عشان تنسخه يدويًا.';
+      }
+    });
+  }
 }
 
 const introShare = document.getElementById('intro-share-btn');
