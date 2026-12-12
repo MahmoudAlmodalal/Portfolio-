@@ -96,7 +96,7 @@
     </div>
 
     <div class="projects-grid featured-projects">
-      <article class="project-card featured-project scroll-reveal" data-category="backend" data-tilt="true">
+      <article id="case-2wash" class="project-card featured-project scroll-reveal" data-category="backend" data-tilt="true">
         <div class="project-kicker-row">
           <span class="project-kicker">Booking &amp; local services</span>
           <span class="project-badge-pill">CAR CARE MARKETPLACE</span>
@@ -119,7 +119,7 @@
         </div>
       </article>
 
-      <article class="project-card featured-project scroll-reveal" data-category="backend" data-tilt="true">
+      <article id="case-edutracker" class="project-card featured-project scroll-reveal" data-category="backend" data-tilt="true">
         <div class="project-kicker-row">
           <span class="project-kicker">School administration</span>
           <span class="project-badge-pill">EDUCATION PLATFORM</span>
@@ -167,7 +167,7 @@
         </div>
       </article>
 
-      <article class="project-card featured-project scroll-reveal" data-category="ai" data-tilt="true">
+      <article id="case-clientmore" class="project-card featured-project scroll-reveal" data-category="ai" data-tilt="true">
         <div class="project-kicker-row">
           <span class="project-kicker">Customer support automation</span>
           <span class="project-badge-pill">CUSTOMER SUPPORT TOOL</span>
@@ -372,12 +372,36 @@
   <div class="container">
     <div class="section-heading">
       <p class="section-label">capabilities</p>
-      <h2 id="services-title">What I own <em>end to end.</em></h2>
+      <h2 id="services-title">What I can build <em>for your team.</em></h2>
     </div>
     <div class="service-grid">
-      <article class="service-card"><span class="service-index" aria-hidden="true">01 / PRODUCT</span><h3>Product architecture</h3><p>From problem to system: scope, data model, APIs, and the trade-offs that decide whether a product survives its first real users.</p></article>
-      <article class="service-card"><span class="service-index" aria-hidden="true">02 / BACKEND &amp; DATA</span><h3>Backend &amp; data systems</h3><p>Django, FastAPI, PostgreSQL / PostGIS, Redis and Celery. Geospatial search, queueing, and settlements that stay correct under concurrency.</p></article>
-      <article class="service-card"><span class="service-index" aria-hidden="true">03 / AI</span><h3>AI, applied carefully</h3><p>RAG and automation grounded in real documents and real workflows, with a human in control of exceptions.</p></article>
+      <article class="service-card">
+        <div class="service-card-top">
+          <span class="service-index" aria-hidden="true">01 / ONLINE SERVICES</span>
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg></span>
+        </div>
+        <h3>Websites that take bookings</h3>
+        <p>Let customers find a service, choose a time and book online without a call.</p>
+        <a class="service-proof-link" href="#case-2wash">See the 2Wash example <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="service-card">
+        <div class="service-card-top">
+          <span class="service-index" aria-hidden="true">02 / TEAM TOOLS</span>
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h3"/></svg></span>
+        </div>
+        <h3>Less admin for busy teams</h3>
+        <p>Give staff one place to record attendance and keep working when the connection drops.</p>
+        <a class="service-proof-link" href="#case-edutracker">See the EduTracker example <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="service-card">
+        <div class="service-card-top">
+          <span class="service-index" aria-hidden="true">03 / AI &amp; AUTOMATION</span>
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v6M5 3v18h7M15 3v5h4"/><circle cx="16" cy="16" r="3"/><path d="m18.2 18.2 2.8 2.8"/></svg></span>
+        </div>
+        <h3>Find answers in your documents</h3>
+        <p>Help your team find relevant information in its own documents, without searching through files one by one.</p>
+        <a class="service-proof-link" href="#case-clientmore">See the clientMORE example <span aria-hidden="true">↗</span></a>
+      </article>
     </div>
   </div>
 </section>

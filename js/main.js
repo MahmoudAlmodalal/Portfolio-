@@ -382,6 +382,16 @@ if (toggleProjectsBtn) {
   });
 }
 
+// A direct example link must still work after a visitor selects a filter.
+document.querySelectorAll('.service-proof-link').forEach((link) => {
+  link.addEventListener('click', () => {
+    const target = document.getElementById(link.hash.slice(1));
+    if (target?.style.display === 'none') {
+      filterBar?.querySelector('[data-filter="all"]')?.click();
+    }
+  });
+});
+
 if (filterBar && filterButtons.length) {
   const initialActive = filterBar.querySelector('.filter-btn.active') || filterButtons[0];
   if (initialActive) {

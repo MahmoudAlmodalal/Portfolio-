@@ -388,6 +388,47 @@ h2 em,
   letter-spacing: -0.035em;
 }
 
+/* Service examples are keyboard reachable and keep links aligned on desktop. */
+.service-card {
+  display: flex;
+  flex-direction: column;
+}
+.service-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.service-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.75rem;
+  aspect-ratio: 1;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2);
+}
+.service-proof-link {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  align-self: flex-start;
+  min-height: 44px;
+  padding-top: .35rem;
+  margin-top: auto;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.service-card p {
+  padding-bottom: .65rem;
+}
+.featured-project[id] {
+  scroll-margin-top: 84px;
+}
+
 /* Process: dark Espresso (design.md: dark surfaces are --bg-deep),
    not dark green. Accent text is the light terracotta tint. */
 .process-section {
