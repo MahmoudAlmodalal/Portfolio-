@@ -241,6 +241,14 @@ async def main():
             await expect(expanded).to_have_attribute("aria-expanded", "false")
             await expect(page.locator(".featured-project .project-outcome")).to_have_count(4)
             search = page.get_by_role("searchbox", name="Find a project")
+            for term, title in (("حَجْز", "2Wash"), ("حضور", "EduTracker"), ("أجوبة مستندات", "clientMORE"),
+                                ("موقع شركة", "Summit Creative Studio"), ("appointment", "2Wash")):
+                await search.fill(term)
+                await expect(page.locator(".project-card:visible .project-title")).to_have_text([title])
+                await expect(search).to_have_value(term)
+                if term == "حَجْز":
+                    await expect(search).to_have_css("direction", "rtl")
+            await search.fill("")
             await search.fill("  EDUtracker ")
             await expect(page.locator(".project-card:visible .project-title")).to_have_text(["EduTracker"])
             await expect(page.locator("#project-count")).to_have_text("Showing 1 of 1 project")

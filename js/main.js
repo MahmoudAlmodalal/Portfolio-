@@ -443,9 +443,19 @@ function applyProjectCategory(btn) {
   updateFilterIndicator(btn);
 }
 
+// Match common Arabic spelling and diacritic variants without changing what visitors typed.
+function normalizeProjectSearch(text) {
+  return text.normalize('NFKC').toLowerCase()
+    .replace(/[\u0640\u064B-\u065F\u0670]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function applyProjectQuery() {
   const query = searchField.value;
-  projectSearchTerms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  projectSearchTerms = normalizeProjectSearch(query).split(' ').filter(Boolean);
   searchClear.disabled = !query;
 }
 
@@ -479,7 +489,7 @@ if (projectShareBtn && projectShareStatus && projectShareFallback && projectShar
 
 const projectSearchText = new Map([...featuredCards, ...additionalCards].map(card => [
   card,
-  card.textContent.toLowerCase().replace(/\s+/g, ' '),
+  normalizeProjectSearch(`${card.textContent} ${card.dataset.searchAliases || ''}`),
 ]));
 
 function projectMatches(card) {
