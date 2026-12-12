@@ -107,16 +107,28 @@ const lightboxPrevBtn = document.getElementById('lightbox-prev-btn');
 const lightboxNextBtn = document.getElementById('lightbox-next-btn');
 const lightboxCounter = document.getElementById('lightbox-counter');
 const lightboxViewLabel = document.getElementById('lightbox-view-label');
+const lightboxImageState = document.getElementById('lightbox-image-state');
+const lightboxImageStateTitle = document.getElementById('lightbox-image-state-title');
+const lightboxImageStateNote = document.getElementById('lightbox-image-state-note');
 
 let currentGallery = [];
 let currentGalleryIndex = 0;
 let lastActiveElement = null;
 let lightboxRequest = 0;
 
+function setLightboxImageState(title, note = '') {
+  if (!lightboxImageState || !lightboxImageStateTitle || !lightboxImageStateNote) return;
+  lightboxImageState.hidden = !title;
+  lightboxImageStateTitle.textContent = title;
+  lightboxImageStateNote.textContent = note;
+}
+
 function updateLightboxImage() {
   if (!currentGallery.length || !lightboxImg) return;
   const currentItem = currentGallery[currentGalleryIndex];
   const request = ++lightboxRequest;
+  lightboxImg.hidden = true;
+  setLightboxImageState('Loading screenshot…');
   lightboxImg.style.opacity = '0';
   lightboxImg.style.transform = 'scale(0.98)';
 
@@ -127,6 +139,16 @@ function updateLightboxImage() {
     lightboxImg.alt = currentItem.alt || (lightboxTitle ? lightboxTitle.textContent : 'Project visual');
     lightboxImg.style.opacity = '1';
     lightboxImg.style.transform = 'scale(1)';
+    lightboxImg.hidden = false;
+    setLightboxImageState('');
+  };
+  tempImg.onerror = () => {
+    if (request !== lightboxRequest) return;
+    const hasWebsite = lightboxLink?.style.display !== 'none' && Boolean(lightboxLink?.href);
+    const note = currentGallery.length > 1
+      ? (hasWebsite ? 'Try another screenshot or open the project website below.' : 'Use the arrows to try another screenshot.')
+      : (hasWebsite ? 'You can still open the project website below.' : 'You can close this preview and keep browsing.');
+    setLightboxImageState('Screenshot unavailable', note);
   };
   tempImg.src = currentItem.src;
 

@@ -141,6 +141,7 @@ async def main():
             await expect(page.get_by_role("button", name="Close visual preview")).to_be_focused()
             await page.keyboard.press("Shift+Tab")
             await expect(page.get_by_role("link", name="Visit project website")).to_be_focused()
+            await expect(page.locator("#lightbox-img")).to_be_visible()
             image_box = await page.locator("#lightbox-img").bounding_box()
             nav_box = await page.get_by_role("group", name="Screenshot navigation").bounding_box()
             assert image_box and nav_box and image_box["y"] + image_box["height"] <= nav_box["y"] + 1
@@ -154,6 +155,18 @@ async def main():
             await page.keyboard.press("Escape")
             await expect(preview).to_be_focused()
             await expect(page.get_by_role("dialog")).to_have_count(0)
+            # Use a deliberately missing path, then move to an available screenshot.
+            await preview.evaluate("(el) => el.dataset.images = 'images/qa-missing-preview.webp,images/live/2wash.webp'")
+            await preview.click()
+            unavailable = page.get_by_text("Screenshot unavailable", exact=True)
+            await expect(unavailable).to_be_visible()
+            await expect(page.locator("#lightbox-img")).not_to_be_visible()
+            await expect(page.get_by_role("link", name="Visit project website")).to_be_visible()
+            await page.get_by_role("button", name="Next screenshot").click()
+            await expect(page.locator("#lightbox-img")).to_be_visible()
+            await expect(unavailable).not_to_be_visible()
+            await page.keyboard.press("Escape")
+            await expect(preview).to_be_focused()
             assert not errors, errors
             print(f"{width}px: contact, categories, gallery, keyboard, and layout passed")
             await page.close()

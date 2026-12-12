@@ -130,6 +130,15 @@ jobs:
                           await page.get_by_role("navigation", name="Mobile bottom navigation").get_by_role("link", name="How I work").click()
                           await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
                           await page.screenshot(path="qa-artifacts/mobile-navigation.png", animations="disabled")
+                      if await page.get_by_role("dialog").count():
+                          await page.get_by_role("button", name="Close visual preview").click()
+                      await page.evaluate("""() => openLightbox(
+                          [{src: 'images/qa-missing-preview.webp', label: 'Simulated missing screenshot'}],
+                          0,
+                          {title: 'Preview availability check', kicker: 'Browser test', link: 'https://2wash.app/'})""")
+                      await page.get_by_text("Screenshot unavailable", exact=True).wait_for()
+                      await page.wait_for_timeout(350)
+                      await page.screenshot(path=f"qa-artifacts/{label}-image-fallback.png", animations="disabled")
                       await page.close()
                   await browser.close()
           asyncio.run(main())

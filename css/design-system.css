@@ -778,6 +778,24 @@ button:focus-visible {
 .lightbox-image {
   max-height: min(64vh, calc(92dvh - 225px));
 }
+.lightbox-image[hidden],
+.lightbox-image-state[hidden] {
+  display: none;
+}
+.lightbox-image-state {
+  width: 100%;
+  min-height: 10rem;
+  display: grid;
+  place-content: center;
+  gap: .5rem;
+  padding: 1.1rem;
+  color: var(--cream);
+  text-align: center;
+  background: var(--bg-deep);
+}
+.lightbox-image-state strong { font-size: 1.05rem; }
+.lightbox-image-state span { font-size: .9rem; line-height: 1.45; }
+
 .lightbox-gallery-nav {
   position: static;
   display: flex;
