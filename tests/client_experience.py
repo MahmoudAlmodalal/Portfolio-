@@ -336,6 +336,18 @@ async def main():
                 assert (await site_link.bounding_box())["height"] >= 44
             await page.get_by_role("link", name="احكِ لي عن مشروعك").click()
             await expect(page.get_by_role("link", name="ghg17273@gmail.com")).to_have_attribute("href", "mailto:ghg17273@gmail.com")
+            await page.get_by_label("مين رح يستخدمه؟").fill("الموظفين")
+            await page.get_by_label("شو المهمة اللي بدك تسهّلها؟").fill("تنظيم المواعيد")
+            await page.get_by_role("button", name="جهّز مسودة الرسالة").click()
+            draft = page.get_by_role("textbox", name="المسودة جاهزة. بتقدر تعدّلها أو تنسخها.")
+            await expect(draft).to_be_focused()
+            assert "الموظفين" in await draft.input_value()
+            assert "تنظيم المواعيد" in await draft.input_value()
+            await draft.fill("نص معدّل & موعد الخميس")
+            draft_link = await page.get_by_role("link", name="افتح المسودة في بريدك").get_attribute("href")
+            assert parse_qs(urlsplit(draft_link).query) == {
+                "subject": ["استفسار عن مشروع"], "body": ["نص معدّل & موعد الخميس"]
+            }
             await page.get_by_role("link", name="English").click()
             await expect(page.get_by_role("heading", level=1)).to_have_accessible_name("Software for busy teams.")
             print(f"{width}px: Arabic overview, contact anchor and language return passed")

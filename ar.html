@@ -78,10 +78,28 @@
         <p class="kicker">خلّينا نحكي</p>
         <h2 id="contact-heading">شو بدك يصير أسهل في مشروعك؟</h2>
         <p>احكِ لي مين رح يستخدمه، وشو أول مهمة بدك تحسّنها. لو عندك موعد أو مثال، ابعثه مع الرسالة.</p>
-        <a class="primary" href="mailto:ghg17273@gmail.com"><bdi>ghg17273@gmail.com</bdi></a>
+        <form class="brief-form" id="brief-form" hidden>
+          <div class="brief-fields">
+            <label for="brief-audience">مين رح يستخدمه؟
+              <input id="brief-audience" name="audience" maxlength="120" required placeholder="مثلاً: الموظفين والعملاء">
+            </label>
+            <label for="brief-need">شو المهمة اللي بدك تسهّلها؟
+              <input id="brief-need" name="need" maxlength="240" required placeholder="مثلاً: حجز المواعيد بدون مكالمات">
+            </label>
+          </div>
+          <button type="submit" class="primary">جهّز مسودة الرسالة</button>
+          <p class="brief-note">المسودة بتتجهّز عندك فقط. الموقع ما ببعت أو بحفظ إجاباتك.</p>
+          <div class="brief-preview" id="brief-preview" hidden>
+            <label for="brief-draft">المسودة جاهزة. بتقدر تعدّلها أو تنسخها.</label>
+            <textarea id="brief-draft" rows="5" maxlength="750" dir="auto"></textarea>
+            <a class="primary" id="brief-email" href="mailto:ghg17273@gmail.com">افتح المسودة في بريدك</a>
+          </div>
+        </form>
+        <p class="contact-direct">أو ابعث رسالة مباشرة إلى <a id="arabic-contact-email" href="mailto:ghg17273@gmail.com"><bdi>ghg17273@gmail.com</bdi></a>.</p>
       </div>
     </section>
   </main>
   <footer class="wrap">محمود المدلل · تطوير منتجات رقمية</footer>
+  <script src="js/arabic-brief.js" defer></script>
 </body>
 </html>

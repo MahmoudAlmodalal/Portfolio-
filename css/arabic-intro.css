@@ -67,6 +67,35 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .contact { background: var(--ink); color: var(--surface); padding-block: 2.5rem; }
 .contact .kicker { color: #ffc0a4; }
 .contact .primary { background: var(--surface); color: var(--ink); }
+.brief-form {
+  max-width: 52rem;
+  margin-block: 1.25rem .8rem;
+  padding: clamp(.8rem, 2.5vw, 1.3rem);
+  border: 1px solid #785b49;
+  border-radius: 6px;
+}
+.brief-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-bottom: .85rem; }
+.brief-fields label, .brief-preview label { display: block; font-weight: 700; }
+.brief-fields input, .brief-preview textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: .35rem;
+  padding: .4rem .65rem;
+  border: 1px solid #785b49;
+  border-radius: 4px;
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+  font-weight: 400;
+}
+.brief-form button { min-height: 44px; cursor: pointer; font: inherit; font-weight: 700; }
+.brief-note { margin: .45rem 0 0; color: #e3c7b6; font-size: .84rem; }
+.brief-preview { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid #785b49; }
+.brief-preview textarea { resize: vertical; margin-bottom: .65rem; }
+.contact-direct a { color: #ffc0a4; display: inline-flex; min-height: 44px; align-items: center; }
+.contact :focus-visible { outline-color: #ffc0a4; }
+@media (max-width: 600px) { .brief-fields { grid-template-columns: 1fr; } }
 footer { padding-block: 1rem; color: var(--quiet); font-size: .88rem; }
 @media (max-width: 700px) {
   .hero, .sample-grid { grid-template-columns: 1fr; }

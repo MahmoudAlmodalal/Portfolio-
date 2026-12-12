@@ -200,6 +200,12 @@ jobs:
                           await samples.locator("article").first.screenshot(path="qa-artifacts/mobile-arabic-sample.png", animations="disabled")
                       else:
                           await samples.screenshot(path="qa-artifacts/desktop-arabic-samples.png", animations="disabled")
+                      await arabic.get_by_role("link", name="احكِ لي عن مشروعك").click()
+                      await arabic.get_by_label("مين رح يستخدمه؟").fill("موظفو مركز التدريب")
+                      await arabic.get_by_label("شو المهمة اللي بدك تسهّلها؟").fill("تنظيم حجوزات الدورات")
+                      await arabic.get_by_role("button", name="جهّز مسودة الرسالة").click()
+                      await arabic.locator("#brief-preview").wait_for()
+                      await arabic.locator("#brief-form").screenshot(path=f"qa-artifacts/{label}-arabic-project-brief.png", animations="disabled")
                       await arabic.close()
                   for label, width, height in [("landscape", 844, 390), ("short-phone", 320, 480)]:
                       compact = await browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
