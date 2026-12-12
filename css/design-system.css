@@ -1381,6 +1381,17 @@ button:focus-visible {
   color: var(--accent-dark);
 }
 
+/* Plain-language captions explain the screen, not just its name. */
+.lightbox-footer { gap: .65rem; flex-wrap: wrap; }
+.lightbox-caption { min-width: 0; }
+.lightbox-view-description {
+  max-width: 46ch;
+  margin: .35rem 0 0;
+  color: var(--text);
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
 /* The dialog must remain usable with browser chrome, landscape, or zoom. */
 body.lightbox-open { touch-action: auto; }
 .lightbox-backdrop { touch-action: none; }

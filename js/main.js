@@ -144,6 +144,7 @@ const lightboxPrevBtn = document.getElementById('lightbox-prev-btn');
 const lightboxNextBtn = document.getElementById('lightbox-next-btn');
 const lightboxCounter = document.getElementById('lightbox-counter');
 const lightboxViewLabel = document.getElementById('lightbox-view-label');
+const lightboxViewDescription = document.getElementById('lightbox-view-description');
 const lightboxImageState = document.getElementById('lightbox-image-state');
 const lightboxImageStateTitle = document.getElementById('lightbox-image-state-title');
 const lightboxImageStateNote = document.getElementById('lightbox-image-state-note');
@@ -178,6 +179,10 @@ function updateLightboxImage() {
   const currentItem = currentGallery[currentGalleryIndex];
   const request = ++lightboxRequest;
   lightboxImg.hidden = true;
+  if (lightboxViewDescription) {
+    lightboxViewDescription.hidden = true;
+    lightboxViewDescription.textContent = '';
+  }
   setLightboxImageState('Loading screenshot…');
   lightboxImg.style.opacity = '0';
   lightboxImg.style.transform = 'scale(0.98)';
@@ -190,6 +195,10 @@ function updateLightboxImage() {
     lightboxImg.style.opacity = '1';
     lightboxImg.style.transform = 'scale(1)';
     lightboxImg.hidden = false;
+    if (lightboxViewDescription && currentItem.description) {
+      lightboxViewDescription.textContent = currentItem.description;
+      lightboxViewDescription.hidden = false;
+    }
     setLightboxImageState('');
   };
   tempImg.onerror = () => {
@@ -355,12 +364,14 @@ if (lightbox) {
       }
 
       const labels = cardImgAnchor.dataset.imageLabels?.split('|') || [];
+      const descriptions = cardImgAnchor.dataset.imageDescriptions?.split('|') || [];
       const mediaType = card.querySelector('.project-media-type')?.textContent.trim();
       const gallery = customImages.map((src, i) => ({
         src,
         alt: labels[i] ? `${titleEl?.textContent.trim() || 'Project'}: ${labels[i]}` :
           (imgEl?.alt && i === 0 ? imgEl.alt : `${titleEl?.textContent.trim() || 'Project'} preview ${i + 1}`),
         label: labels[i] || mediaType,
+        description: descriptions[i]?.trim(),
       }));
 
       openLightbox(gallery, 0, {

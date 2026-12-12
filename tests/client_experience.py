@@ -406,6 +406,7 @@ async def main():
             await noor.get_by_role("link", name="Preview Noor Al-Huda sign-in").click()
             noor_preview = page.get_by_role("dialog", name="Noor Al-Huda")
             await expect(noor_preview.get_by_text("Sign-in screen", exact=True)).to_be_visible()
+            await expect(noor_preview.locator("#lightbox-view-description")).to_be_hidden()
             await expect(noor_preview.get_by_role("link", name="Open sign-in page")).to_have_attribute(
                 "href", "https://nooralhodaa.vercel.app/login"
             )
@@ -425,12 +426,16 @@ async def main():
             await expect(page.get_by_role("link", name="Visit project website")).to_be_focused()
             await expect(page.locator("#lightbox-img")).to_be_visible()
             await expect(page.locator("#lightbox-img")).to_have_attribute("src", "images/live/2wash.webp")
+            gallery_description = page.locator("#lightbox-view-description")
+            await expect(gallery_description).to_be_visible()
+            await expect(gallery_description).to_have_text("Customers can browse local car care and start a booking.")
             assert await page.locator("#lightbox-img").evaluate("async (img) => { await img.decode(); return img.naturalWidth > 0; }")
             image_box = await page.locator("#lightbox-img").bounding_box()
             nav_box = await page.get_by_role("group", name="Screenshot navigation").bounding_box()
             assert image_box and nav_box and image_box["y"] + image_box["height"] <= nav_box["y"] + 1
             await page.keyboard.press("ArrowRight")
             await expect(page.locator("#lightbox-counter")).to_have_text("2 / 2")
+            await expect(gallery_description).to_have_text("Partners can see the current queue and upcoming bookings.")
             await expect(page.locator("#lightbox-img")).to_have_attribute("src", "images/live/2wash-partner-dashboard.webp")
             await expect(page.locator("#lightbox-view-label")).to_have_text("Screenshot 2 of 2: Partner dashboard")
             await page.get_by_role("button", name="Previous screenshot").click()
@@ -445,6 +450,7 @@ async def main():
             await preview.click()
             unavailable = page.get_by_text("Screenshot unavailable", exact=True)
             await expect(unavailable).to_be_visible()
+            await expect(gallery_description).to_be_hidden()
             await expect(page.locator("#lightbox-img")).not_to_be_visible()
             await expect(page.get_by_role("link", name="Visit project website")).to_be_visible()
             await page.get_by_role("button", name="Next screenshot").click()
