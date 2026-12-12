@@ -347,8 +347,25 @@ async def main():
             await expect(page.locator("#contact-example")).to_contain_text("2Wash")
             contextual = parse_qs(urlsplit(await email.get_attribute("href")).query)
             assert "I saw 2Wash in your portfolio" in contextual["body"][0]
+            draft_copy = page.get_by_role("button", name="Copy message draft")
+            assert (await draft_copy.bounding_box())["height"] >= 44
+            await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+                configurable: true, value: {writeText: async (value) => { window.qaMessageDraft = value; }}
+            })""")
+            await draft_copy.focus()
+            await page.keyboard.press("Enter")
+            await expect(page.locator("#contact-draft-status")).to_contain_text("Draft copied")
+            assert await page.evaluate("window.qaMessageDraft") == contextual["body"][0]
+            await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+                configurable: true, value: {writeText: async () => { throw new Error('clipboard denied'); }}
+            })""")
+            await draft_copy.click()
+            manual_draft = page.get_by_role("textbox", name="Copy this message into your email")
+            await expect(manual_draft).to_be_focused()
+            await expect(manual_draft).to_have_value(contextual["body"][0].replace("\r\n", "\n"))
             assert "Who will use it?" in contextual["body"][0]
             await page.get_by_role("button", name="Remove reference").click()
+            await expect(manual_draft).to_be_hidden()
             await expect(email).to_be_focused()
             assert parse_qs(urlsplit(await email.get_attribute("href")).query) == payload
             share_case = case.get_by_role("button", name="Copy case link")

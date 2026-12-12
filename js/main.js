@@ -761,10 +761,44 @@ const exampleNote = document.getElementById('contact-example');
 const exampleName = document.getElementById('contact-example-name');
 const exampleClear = document.getElementById('contact-example-clear');
 const projectEmail = document.querySelector('.contact-primary-email');
+const draftCopyButton = document.getElementById('contact-draft-btn');
+const draftCopyStatus = document.getElementById('contact-draft-status');
+const draftCopyFallback = document.getElementById('contact-draft-manual');
+const draftCopyField = document.getElementById('contact-draft-field');
+let draftCopyVersion = 0;
+
+function hidePreviousDraft() {
+  draftCopyVersion += 1;
+  if (draftCopyStatus) draftCopyStatus.textContent = '';
+  if (draftCopyFallback) draftCopyFallback.hidden = true;
+  if (draftCopyField) draftCopyField.value = '';
+}
+
+if (projectEmail && draftCopyButton && draftCopyStatus && draftCopyFallback && draftCopyField) {
+  draftCopyButton.hidden = false;
+  draftCopyButton.addEventListener('click', async () => {
+    const version = ++draftCopyVersion;
+    const message = new URL(projectEmail.href).searchParams.get('body') || '';
+    try {
+      await navigator.clipboard.writeText(message);
+      if (version !== draftCopyVersion) return;
+      draftCopyStatus.textContent = 'Draft copied. Paste it into your email and edit it before sending.';
+      draftCopyFallback.hidden = true;
+    } catch {
+      if (version !== draftCopyVersion) return;
+      draftCopyStatus.textContent = 'Copy the selected draft and paste it into your email.';
+      draftCopyField.value = message;
+      draftCopyFallback.hidden = false;
+      draftCopyField.focus();
+      draftCopyField.select();
+    }
+  });
+}
 
 if (exampleNote && exampleName && exampleClear && projectEmail) {
   const originalEmail = projectEmail.getAttribute('href');
   function selectContactExample(name = '') {
+    hidePreviousDraft();
     exampleName.textContent = name;
     exampleNote.hidden = !name;
     const mail = new URL(originalEmail);
