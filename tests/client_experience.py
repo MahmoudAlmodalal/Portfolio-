@@ -403,6 +403,23 @@ async def main():
             await expect(page.get_by_role("link", name="Start a project email")).to_be_visible()
             print(f"{width}px: keyboard skip, complete gallery and contact without JavaScript passed")
             await page.close()
+        for width in (390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844})
+            failures = []
+            page.on("pageerror", lambda error: failures.append(str(error)))
+            await page.route("https://**/*", lambda route: route.abort())
+            await page.goto(URL)
+            await expect(page.locator(".hero-word.revealed")).to_have_count(4)
+            await expect(page.locator(".hero-actions")).to_have_css("opacity", "1")
+            await page.get_by_role("link", name="See selected work").click()
+            await expect(page).to_have_url(URL + "#projects")
+            await page.get_by_role("button", name="Business tools").click()
+            await expect(page.get_by_role("button", name="Business tools")).to_have_attribute("aria-pressed", "true")
+            await page.get_by_role("link", name="View 2Wash screenshots").click()
+            await expect(page.get_by_role("dialog", name="2Wash")).to_be_visible()
+            assert not failures, failures
+            print(f"{width}px: local animation, navigation and projects with external services blocked passed")
+            await page.close()
         await browser.close()
 
 

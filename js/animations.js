@@ -26,15 +26,6 @@
   document.documentElement.classList.add('js-anim');
 
   const isMobile = window.innerWidth < 768;
-  const hasGSAP = typeof window.gsap !== 'undefined';
-  // GSAP animates words with yPercent. The CSS fallback uses translateY(115%).
-  // Never combine the two: GSAP otherwise preserves the CSS percentage as a
-  // pixel y offset, leaving every word hidden below its overflow mask.
-  if (hasGSAP) document.documentElement.classList.add('gsap-enabled');
-  if (hasGSAP && window.ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
-  }
-
   // ---------------------------------------------------------------------------
   // 1. Navigation: Scroll Blur/Shadow & Sliding Underline Indicator
   // ---------------------------------------------------------------------------
@@ -127,8 +118,8 @@
     const drawnUnderline = document.querySelector('.drawn-underline');
     const heroFadeUps = Array.from(document.querySelectorAll('.hero-fade-up'));
 
-    if (!hasGSAP) {
-      // CSS Fallback
+    // Compose the entrance with CSS transitions; no network dependency.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
       heroWords.forEach((word, idx) => {
         setTimeout(() => word.classList.add('revealed'), idx * 35);
       });
@@ -138,53 +129,7 @@
       setTimeout(() => {
         if (drawnUnderline) drawnUnderline.classList.add('active');
       }, heroWords.length * 35 + 60);
-      return;
-    }
-
-    // GSAP Orchestrated Staggered Entrance
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-    if (heroWords.length) {
-      tl.fromTo(
-        heroWords,
-        { yPercent: 115, opacity: 0 },
-        {
-          yPercent: 0,
-          opacity: 1,
-          duration: 0.45,
-          stagger: 0.03,
-          onComplete: () => {
-            heroWords.forEach((word) => word.classList.add('revealed'));
-            // Return presentation ownership to CSS after the one-shot tween.
-            // No persistent inline transform should obscure the headline.
-            gsap.set(heroWords, { clearProps: 'transform,opacity' });
-          },
-        }
-      );
-    }
-
-    if (drawnUnderline) {
-      tl.add(() => {
-        drawnUnderline.classList.add('active');
-      }, '-=0.25');
-    }
-
-    if (heroFadeUps.length) {
-      tl.fromTo(
-        heroFadeUps,
-        { opacity: 0, y: 16 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.42,
-          stagger: 0.06,
-          onComplete: () => {
-            heroFadeUps.forEach((el) => el.classList.add('is-visible', 'revealed'));
-          },
-        },
-        '-=0.3'
-      );
-    }
+    }));
   }
 
   // ---------------------------------------------------------------------------
@@ -223,24 +168,44 @@
   // 4. Featured Work: Subtle Image Parallax on Desktop
   // ---------------------------------------------------------------------------
   function initFeaturedProjects() {
-    if (isMobile || !hasGSAP) return;
+    if (!('IntersectionObserver' in window)) return;
 
-    const featuredCards = document.querySelectorAll('.featured-project');
-    featuredCards.forEach((card) => {
-      const img = card.querySelector('.project-card-img img');
-      if (!img) return;
-
-      ScrollTrigger.create({
-        trigger: card,
-        start: 'top bottom',
-        end: 'bottom top',
-        scrub: true,
-        onUpdate: (self) => {
-          const y = (self.progress - 0.5) * 24;
-          img.style.setProperty('--parallax-y', `${y.toFixed(1)}px`);
-        },
-      });
+    const visibleCards = new Set();
+    let framePending = false;
+    function updateParallax() {
+      framePending = false;
+      const viewport = window.innerHeight;
+      const wide = window.innerWidth >= 800;
+      for (const card of visibleCards) {
+        const image = card.querySelector('.project-card-img img');
+        if (!image) continue;
+        if (!wide) {
+          image.style.removeProperty('--parallax-y');
+          continue;
+        }
+        const bounds = card.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, (viewport - bounds.top) / (viewport + bounds.height)));
+        image.style.setProperty('--parallax-y', ((progress - .5) * 16).toFixed(1) + 'px');
+      }
+    }
+    function scheduleParallax() {
+      if (framePending || visibleCards.size === 0) return;
+      framePending = true;
+      requestAnimationFrame(updateParallax);
+    }
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visibleCards.add(entry.target);
+        else {
+          visibleCards.delete(entry.target);
+          entry.target.querySelector('.project-card-img img')?.style.removeProperty('--parallax-y');
+        }
+      }
+      scheduleParallax();
     });
+    document.querySelectorAll('.featured-project').forEach(card => observer.observe(card));
+    window.addEventListener('scroll', scheduleParallax, { passive: true });
+    window.addEventListener('resize', scheduleParallax, { passive: true });
   }
 
   // ---------------------------------------------------------------------------

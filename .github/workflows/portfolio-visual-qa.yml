@@ -56,7 +56,6 @@ jobs:
                       headline = await page.evaluate("""() => {
                           const words = [...document.querySelectorAll('#hero-title .hero-word')];
                           return {
-                              gsap: !!window.gsap,
                               words: words.map(word => {
                                   const mask = word.closest('.hero-word-mask');
                                   const w = word.getBoundingClientRect();
@@ -70,8 +69,8 @@ jobs:
                       }""")
                       assert headline['words'], f"{label}: headline words missing"
                       failures = [w for w in headline['words'] if float(w['opacity']) < .99 or w['inFrame'] < .82]
-                      assert not failures, f"{label}: hero words hidden after animation (GSAP={headline['gsap']}): {failures}"
-                      print(f"{label}: {len(headline['words'])} words visible after hero animation, GSAP={headline['gsap']}")
+                      assert not failures, f"{label}: hero words hidden after animation: {failures}"
+                      print(f"{label}: {len(headline['words'])} words visible after hero animation")
                       await page.add_style_tag(content="html{scroll-behavior:auto!important} *{animation:none!important;transition:none!important} .hero-fade-up,.scroll-reveal,.fade-in,.hero-word{opacity:1!important;transform:none!important;visibility:visible!important}")
                       await page.wait_for_timeout(500)
                       await page.screenshot(path=f"qa-artifacts/{label}-hero.png",animations="disabled")
@@ -228,6 +227,19 @@ jobs:
                       await compact.locator("#lightbox-img").evaluate("(img) => img.decode()")
                       await compact.screenshot(path=f"qa-artifacts/{label}-lightbox.png", animations="disabled")
                       await compact.close()
+                  for label, width, height in [("desktop", 1440, 900), ("mobile", 390, 844)]:
+                      local = await browser.new_page(viewport={"width": width, "height": height})
+                      await local.route("https://**/*", lambda route: route.abort())
+                      await local.goto(url)
+                      await local.wait_for_function("""() =>
+                          [...document.querySelectorAll('#hero-title .hero-word')].every(word => {
+                              const mask = word.closest('.hero-word-mask').getBoundingClientRect();
+                              const box = word.getBoundingClientRect();
+                              return word.classList.contains('revealed') && box.top < mask.bottom;
+                          }) && getComputedStyle(document.querySelector('.hero-actions')).opacity === '1'
+                      """)
+                      await local.screenshot(path=f"qa-artifacts/{label}-local-motion.png", animations="disabled")
+                      await local.close()
                   plain = await browser.new_page(viewport={"width": 390, "height": 844}, java_script_enabled=False, reduced_motion="reduce")
                   await plain.goto(url)
                   await plain.keyboard.press("Tab")
