@@ -1,0 +1,68 @@
+"""Serve the recovery page for a nested missing path and test its real links."""
+import asyncio
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class RecoveryHandler(SimpleHTTPRequestHandler):
+    def send_error(self, code, message=None, explain=None):
+        if code != 404:
+            return super().send_error(code, message, explain)
+        body = (ROOT / "404.html").read_bytes()
+        self.send_response(404)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    with ThreadingHTTPServer(("127.0.0.1", 0), partial(RecoveryHandler, directory=str(ROOT))) as server:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        origin = f"http://127.0.0.1:{server.server_port}"
+        try:
+            async with async_playwright() as playwright:
+                browser = await playwright.chromium.launch(args=["--no-sandbox"])
+                for width in (320, 390, 768, 1440):
+                    page = await browser.new_page(viewport={"width": width, "height": 844}, java_script_enabled=False)
+                    response = await page.goto(origin + "/old/projects/removed.html")
+                    assert response.status == 404
+                    await expect(page.get_by_role("heading", level=1)).to_have_text("This page isn’t here.")
+                    assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                    browse = page.get_by_role("link", name="Browse projects")
+                    assert (await browse.bounding_box())["height"] >= 44
+                    await page.keyboard.press("Tab")
+                    await expect(browse).to_be_focused()
+                    if width in (390, 1440):
+                        await page.screenshot(path=output / f"portfolio-not-found-{width}.png", animations="disabled")
+                    await page.keyboard.press("Enter")
+                    await expect(page).to_have_url(origin + "/#projects")
+                    await expect(page.locator("#projects h2")).to_be_visible()
+                    await page.go_back()
+                    await page.get_by_role("link", name="شوف الأعمال بالعربي").click()
+                    await expect(page).to_have_url(origin + "/ar.html#samples")
+                    await expect(page.locator("#samples h2")).to_be_visible()
+                    await page.go_back()
+                    await page.get_by_role("link", name="Get in touch").click()
+                    await expect(page).to_have_url(origin + "/#contact")
+                    await expect(page.get_by_role("link", name="Start a project email")).to_be_visible()
+                    print(f"{width}px: nested 404, keyboard and three recovery routes passed")
+                    await page.close()
+                await browser.close()
+        finally:
+            server.shutdown()
+            thread.join()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
