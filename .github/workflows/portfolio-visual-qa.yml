@@ -97,7 +97,7 @@ jobs:
                       await andalusia_site.locator("img").evaluate("(img) => img.decode()")
                       await andalusia_site.screenshot(path=f"qa-artifacts/{label}-andalusia-client-card.png", animations="disabled")
                       await andalusia_site.get_by_role("link", name="Plan a similar website").click()
-                      await page.locator("#contact-example-name").get_by_text("Andalusia CMS", exact=True).wait_for()
+                      await page.locator("#contact-example").get_by_text("Andalusia CMS", exact=True).wait_for()
                       await page.locator(".contact-card").evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 110, behavior:'instant'})")
                       await page.wait_for_timeout(220)
                       await page.screenshot(path=f"qa-artifacts/{label}-website-plan-reference.png", animations="disabled")
