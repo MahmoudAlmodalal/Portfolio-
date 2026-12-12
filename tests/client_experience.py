@@ -36,6 +36,10 @@ async def main():
             assert await page.locator("img[fetchpriority=high]").count() == 1
             await expect(page.locator(".hero-art img")).to_have_attribute("fetchpriority", "high")
             await expect(page.locator("#case-2wash img")).to_have_attribute("loading", "lazy")
+            noor = page.locator("#case-noor-al-huda")
+            await expect(noor.get_by_role("link", name="Open sign-in page")).to_have_attribute(
+                "href", "https://nooralhodaa.vercel.app/login"
+            )
             assert await page.locator("#lightbox-img").get_attribute("src") is None
             dock = page.get_by_role("navigation", name="Mobile bottom navigation")
             if await dock.is_visible():
@@ -348,6 +352,17 @@ async def main():
             await expect(detail.locator(".project-facts")).to_contain_text("Manage queues and payouts")
             await page.keyboard.press("Enter")
             await expect(detail.locator(".project-facts")).not_to_be_visible()
+            await noor.get_by_text("About Noor Al-Huda", exact=True).click()
+            await expect(noor.locator(".case-access-note")).to_contain_text("don’t show student records or a public demo")
+            await expect(noor.locator("dt")).to_have_text(["01 · Record", "02 · Review", "03 · Share"])
+            await noor.get_by_role("link", name="Preview Noor Al-Huda sign-in").click()
+            noor_preview = page.get_by_role("dialog", name="Noor Al-Huda")
+            await expect(noor_preview.get_by_text("Sign-in screen", exact=True)).to_be_visible()
+            await expect(noor_preview.get_by_role("link", name="Open sign-in page")).to_have_attribute(
+                "href", "https://nooralhodaa.vercel.app/login"
+            )
+            await expect(noor_preview.get_by_role("button", name="Next screenshot")).to_have_count(0)
+            await noor_preview.get_by_role("button", name="Close visual preview").click()
             preview = page.get_by_role("link", name="View 2Wash screenshots")
             await preview.focus()
             await page.keyboard.press("Enter")

@@ -225,8 +225,8 @@ function openLightbox(gallery, initialIndex = 0, meta = {}) {
       lightboxLink.style.display = 'inline-flex';
       if (lightboxLinkText) {
         const host = lightboxLink.hostname;
-        lightboxLinkText.textContent = host === 'github.com' ? 'View on GitHub' :
-          (host === 'mostaql.com' ? 'View portfolio entry' : 'Visit project website');
+        lightboxLinkText.textContent = meta.linkLabel || (host === 'github.com' ? 'View on GitHub' :
+          (host === 'mostaql.com' ? 'View portfolio entry' : 'Visit project website'));
       }
     } else {
       lightboxLink.style.display = 'none';
@@ -368,6 +368,7 @@ if (lightbox) {
         title: cardImgAnchor.dataset.title || (titleEl ? titleEl.textContent.trim() : ''),
         kicker: cardImgAnchor.dataset.kicker || (kickerEl ? kickerEl.textContent.trim() : 'CASE STUDY PREVIEW'),
         link: cardImgAnchor.dataset.link || (primaryLink ? primaryLink.href : ''),
+        linkLabel: cardImgAnchor.dataset.linkLabel,
       });
     });
   });

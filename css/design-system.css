@@ -764,6 +764,17 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   letter-spacing: .06em;
 }
 .case-role h4 { margin: 0; font-size: .99rem; color: var(--text); }
+.case-access-note {
+  margin: .75rem 0 0;
+  padding: .6rem .7rem;
+  border-inline-start: 2px solid var(--accent-dark);
+  background: var(--surface-quiet);
+  color: var(--muted);
+  font-size: .86rem;
+  line-height: 1.55;
+}
+.case-access-note strong { color: var(--text); }
+
 .project-detail-body .project-facts {
   margin-bottom: 0;
 }
