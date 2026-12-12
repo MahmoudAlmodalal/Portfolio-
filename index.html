@@ -53,7 +53,7 @@
   </ul>
 </nav>
 
-<main id="main-content">
+<main id="main-content" tabindex="-1">
 <section id="hero" aria-labelledby="hero-title">
   <div class="hero-shell">
     <div class="hero-copy">
@@ -106,7 +106,7 @@
         <button type="button" id="project-search-clear" disabled>Clear</button>
       </div>
     </div>
-    <div class="project-filter-tools scroll-reveal">
+    <div class="project-filter-tools scroll-reveal" data-project-enhancement>
       <div class="filter-bar" role="group" aria-label="Project categories">
         <span class="filter-indicator" aria-hidden="true"></span>
         <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
@@ -503,7 +503,7 @@
       </div>
     </div>
 
-    <div class="projects-expand-wrapper">
+    <div class="projects-expand-wrapper" data-project-enhancement>
       <button type="button" id="projects-toggle-btn" class="projects-toggle-btn magnet-target" aria-expanded="false" aria-controls="additional-projects-grid">
         <span class="toggle-btn-text">Show more projects</span>
         <svg class="toggle-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>

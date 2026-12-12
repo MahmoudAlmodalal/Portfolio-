@@ -580,6 +580,7 @@ projectNoResults?.querySelectorAll('[data-project-recovery]').forEach(button => 
 
 // Initial render of projects pagination & filter
 renderProjectsState();
+if (filterBar && filterButtons.length) document.documentElement.classList.add('projects-enhanced');
 
 // ---------------------------------------------------------------------------
 // 7. Mobile bottom navigation follows the section in view.

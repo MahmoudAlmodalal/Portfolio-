@@ -382,6 +382,26 @@ async def main():
             await expect(page.get_by_role("heading", level=1)).to_have_accessible_name("Software for busy teams.")
             print(f"{width}px: Arabic overview, contact anchor and language return passed")
             await page.close()
+        for width in (390, 1440):
+            page = await browser.new_page(
+                viewport={"width": width, "height": 844}, java_script_enabled=False,
+                reduced_motion="reduce",
+            )
+            await page.goto(URL)
+            skip = page.get_by_role("link", name="Skip to content")
+            await page.keyboard.press("Tab")
+            await expect(skip).to_be_focused()
+            await page.keyboard.press("Enter")
+            await expect(page.locator("#main-content")).to_be_focused()
+            await expect(page.get_by_role("group", name="Project categories")).to_have_count(0)
+            await expect(page.get_by_role("button", name="Show more projects")).to_have_count(0)
+            await expect(page.locator(".project-card:visible")).to_have_count(24)
+            contact = page.get_by_role("navigation", name="Mobile bottom navigation").get_by_role("link", name="Contact") if width < 801 else page.get_by_role("link", name="Let’s talk")
+            await contact.click()
+            await expect(page).to_have_url(URL + "#contact")
+            await expect(page.get_by_role("link", name="Start a project email")).to_be_visible()
+            print(f"{width}px: keyboard skip, complete gallery and contact without JavaScript passed")
+            await page.close()
         await browser.close()
 
 
