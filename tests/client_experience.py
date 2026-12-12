@@ -29,6 +29,10 @@ async def main():
             await expect(page.locator(".hero-actions .btn-primary")).to_have_css("background-color", "rgb(43, 29, 20)")
             assert await page.locator("#hero-title").evaluate("(h) => h.scrollWidth <= h.clientWidth + 1")
             await expect(page.locator(".hero-art img")).to_be_visible()
+            if width <= 390:
+                buttons = [await page.locator(f".hero-actions .{kind}").bounding_box() for kind in ("btn-primary", "btn-ghost")]
+                assert all(box and box["height"] >= 44 for box in buttons)
+                assert abs(buttons[0]["y"] - buttons[1]["y"]) <= 1
             dock = page.get_by_role("navigation", name="Mobile bottom navigation")
             if await dock.is_visible():
                 await expect(dock.locator('[aria-current="location"]')).to_have_count(0)

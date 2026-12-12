@@ -1236,3 +1236,41 @@ body.lightbox-open { touch-action: auto; }
   text-decoration: underline;
   text-underline-offset: .22em;
 }
+
+
+/* Keep the first mobile screen useful: both actions, language and a face. */
+#hero .hero-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 .85rem;
+}
+#hero .hero-availability { display: inline-flex; align-items: center; gap: .35rem; padding-inline: 0; }
+#hero .hero-availability .status-dot { padding: 0; width: .42rem; height: .42rem; border-radius: 50%; }
+@media (max-width: 520px) {
+  #hero { padding-top: 1.35rem; }
+  #hero .hero-shell { gap: .8rem; }
+  #hero .hero-kicker { margin-bottom: .65rem; }
+  #hero h1 { font-size: clamp(2.15rem, 10vw, 3.1rem); }
+  #hero .hero-desc { margin-top: .65rem; line-height: 1.5; }
+  #hero .hero-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: .42rem;
+  }
+  #hero .hero-actions .btn {
+    width: 100%;
+    min-height: 44px;
+    padding: .5rem .4rem;
+    font-size: .68rem;
+    line-height: 1.2;
+    white-space: normal;
+    justify-content: center;
+    text-align: center;
+  }
+  #hero .hero-actions .btn-arrow { flex: none; }
+  #hero .hero-note { margin-top: .4rem; font-size: .77rem; }
+  #hero .hero-art-stage { aspect-ratio: 1.8; }
+  #hero .hero-art-portrait { width: min(42%, 155px); aspect-ratio: 1 / 1.05; }
+  #hero .hero-art-stamp { font-size: 1.1rem; }
+}
