@@ -492,6 +492,36 @@ h2 em,
   }
 }
 
+.project-contribution p { margin: 0 0 .45rem; }
+.project-contribution .project-contribution-label {
+  color: var(--text);
+  font-weight: 700;
+  margin-top: .8rem;
+}
+.project-contribution ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 .55rem;
+  border-inline-start: 2px solid var(--line-strong);
+}
+.project-contribution li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-bottom: .4rem;
+}
+.project-contribution li a {
+  display: inline-flex;
+  gap: .25rem;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-dark);
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  font-weight: 650;
+}
+.project-contribution li > span { margin-top: -.15rem; }
+
 .project-badge-pill {
   background: rgba(197, 71, 22, 0.08);
   color: var(--accent);

@@ -261,6 +261,15 @@ async def main():
             await expect(page.locator("#lightbox-view-label")).to_have_text("Concept illustration")
             await expect(page.get_by_role("link", name="View portfolio entry")).to_be_visible()
             await page.keyboard.press("Escape")
+            await search.fill("Itqan Quranic CMS")
+            itqan = page.locator(".project-card:visible")
+            await expect(itqan.get_by_text("Concept illustration", exact=True)).to_be_visible()
+            await expect(itqan.get_by_text("My contributions, merged by Itqan")).to_be_visible()
+            for link_text, pr in (("App usage tracking", 453), ("Resource version specification", 455)):
+                link = itqan.get_by_role("link", name=link_text)
+                await expect(link).to_have_attribute("href", f"https://github.com/Itqan-community/cms-backend/pull/{pr}")
+                await link.scroll_into_view_if_needed()
+                assert (await link.bounding_box())["height"] >= 44
             assert not errors, errors
             print(f"{width}px: contact, categories, gallery, keyboard, and layout passed")
             await page.close()
