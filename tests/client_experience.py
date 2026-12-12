@@ -143,6 +143,18 @@ async def main():
             await question.focus()
             await page.keyboard.press("Enter")
             await expect(questions.locator("details[open]")).to_have_count(0)
+            handover = questions.get_by_text("What happens when it’s ready?", exact=True)
+            await handover.focus()
+            await page.keyboard.press("Enter")
+            checklist = questions.locator(".process-handover")
+            await expect(checklist).to_be_visible()
+            await expect(checklist.locator("li")).to_have_text([
+                "Try it: Send a test enquiry and check where it arrives.",
+                "Update it: Change opening hours and confirm the new times show up.",
+                "Keep access: Know who manages the domain and website accounts.",
+            ])
+            await page.keyboard.press("Enter")
+            await expect(checklist).to_be_hidden()
             await expect(page.get_by_role("link", name="Tell me what you need")).to_have_attribute("href", "#contact")
             await expect(page.locator("#prototype-switcher, #architecture-canvas, [data-arch-trigger]")).to_have_count(0)
             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")

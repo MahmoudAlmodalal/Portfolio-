@@ -1334,6 +1334,30 @@ button:focus-visible {
   font-size: .9rem;
   line-height: 1.55;
 }
+.process-handover {
+  margin: 0 .85rem .85rem;
+  padding: .65rem .8rem;
+  border-inline-start: 2px solid var(--accent-on-dark);
+  background: var(--bg-deep);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.process-questions-list .process-handover p {
+  padding: 0;
+  opacity: 1;
+}
+
+.process-handover ul {
+  display: grid;
+  gap: .4rem;
+  margin: .5rem 0 0;
+  padding-inline-start: 1.25rem;
+}
+
+.process-handover li::marker { color: var(--accent-on-dark); }
+.process-handover strong { color: var(--accent-on-dark); }
+
 .process-repair-example {
   margin: 0 .85rem .85rem;
   padding: .7rem .8rem .25rem;
