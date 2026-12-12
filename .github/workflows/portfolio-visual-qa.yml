@@ -346,6 +346,17 @@ jobs:
                       await missing.screenshot(path=f"qa-artifacts/{label}-missing-thumbnail.png", animations="disabled")
                       await page.close()
                   for label, width, height in [("desktop", 1440, 900), ("mobile", 390, 844)]:
+                      top_view = await browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
+                      await top_view.goto(url + "#projects")
+                      button = top_view.get_by_role("button", name="Back to top")
+                      await button.wait_for()
+                      await button.focus()
+                      await top_view.keyboard.press("Enter")
+                      await top_view.wait_for_function("() => scrollY <= 1 && document.activeElement.id === 'hero-title'")
+                      await top_view.wait_for_timeout(190)
+                      await top_view.screenshot(path=f"qa-artifacts/{label}-returned-to-top.png", animations="disabled")
+                      await top_view.close()
+                  for label, width, height in [("desktop", 1440, 900), ("mobile", 390, 844)]:
                       media_inquiry = await browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
                       await media_inquiry.goto(url)
                       await media_inquiry.get_by_role("link", name="View EduTracker screenshot").click()

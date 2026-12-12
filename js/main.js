@@ -122,9 +122,11 @@ onWindowScroll();
 
 if (backToTopBtn) {
   backToTopBtn.addEventListener('click', () => {
+    document.getElementById('hero-title')?.focus({ preventScroll: true });
+    if (window.location.hash) history.replaceState(history.state, '', '#hero-title');
     window.scrollTo({
       top: 0,
-      behavior: reducedMotion.matches ? 'auto' : 'smooth',
+      behavior: reducedMotion.matches ? 'instant' : 'smooth',
     });
   });
 }

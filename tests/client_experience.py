@@ -575,6 +575,23 @@ async def main():
         for width in (390, 1440):
             page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
             await page.goto(URL)
+            back = page.get_by_role("button", name="Back to top")
+            await expect(back).to_have_count(0)
+            await page.get_by_role("link", name="See selected work").click()
+            await expect(back).to_be_visible()
+            assert (await back.bounding_box())["height"] >= 44
+            await back.focus()
+            await page.keyboard.press("Enter")
+            await expect(page).to_have_url(URL + "#hero-title")
+            await expect(page.locator("#hero-title")).to_be_focused()
+            assert await page.evaluate("window.scrollY <= 1")
+            await expect(back).to_have_count(0)
+            await page.keyboard.press("Tab")
+            await expect(page.get_by_role("link", name="Tell me about your project")).to_be_focused()
+            await page.close()
+        for width in (390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            await page.goto(URL)
             await page.get_by_role("link", name="View EduTracker screenshot").click()
             gallery = page.get_by_role("dialog", name="EduTracker")
             enquiry = gallery.get_by_role("link", name="Discuss a similar project")
@@ -759,6 +776,9 @@ async def main():
             await contact.click()
             await expect(page).to_have_url(URL + "#contact")
             await expect(page.get_by_role("link", name="Start a project email")).to_be_visible()
+            await page.get_by_role("link", name="Back to top").click()
+            await expect(page).to_have_url(URL + "#hero-title")
+            await expect(page.locator("#hero-title")).to_be_in_viewport()
             print(f"{width}px: keyboard skip, complete gallery and contact without JavaScript passed")
             await page.close()
         for width in (390, 1440):

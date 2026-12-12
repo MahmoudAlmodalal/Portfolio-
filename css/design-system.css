@@ -1259,6 +1259,21 @@ footer {
   html, body { overflow-x: clip; }
 }
 #site-nav #primary-nav-links a:not(.nav-project-cta)[aria-current="location"] { color: var(--accent-dark); }
+.back-to-top { visibility: hidden; width: 44px; height: 44px; }
+.back-to-top.visible { visibility: visible; }
+#hero-title:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 5px;
+}
+.footer-top-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-inline: .75rem;
+  color: var(--accent-on-dark);
+  text-underline-offset: .2em;
+}
+
 /* Scroll progress and focus: Terracotta only. */
 .scroll-progress-bar {
   background: var(--accent);
