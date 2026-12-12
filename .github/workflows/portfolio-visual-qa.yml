@@ -232,7 +232,7 @@ jobs:
                   await plain.goto(url)
                   await plain.keyboard.press("Tab")
                   await plain.screenshot(path="qa-artifacts/mobile-keyboard-skip.png", animations="disabled")
-                  await plain.get_by_role("navigation", name="Mobile bottom navigation").get_by_role("link", name="Work").click()
+                  await plain.get_by_role("navigation", name="Mobile bottom navigation").get_by_role("link", name="Work", exact=True).click()
                   await plain.locator(".featured-project").first.locator("img").scroll_into_view_if_needed()
                   await plain.screenshot(path="qa-artifacts/mobile-projects-without-js.png", animations="disabled")
                   await plain.close()
