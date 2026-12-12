@@ -197,7 +197,7 @@ jobs:
                       for picture in await samples.locator("img").all():
                           await picture.evaluate("(img) => img.decode()")
                       if label == "mobile":
-                          await samples.locator("article").first.screenshot(path="qa-artifacts/mobile-arabic-sample.png", animations="disabled")
+                          await samples.get_by_role("article", name="أندلسيا").screenshot(path="qa-artifacts/mobile-arabic-sample.png", animations="disabled")
                       else:
                           await samples.screenshot(path="qa-artifacts/desktop-arabic-samples.png", animations="disabled")
                       await arabic.get_by_role("link", name="احكِ لي عن مشروعك").click()

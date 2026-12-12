@@ -328,12 +328,22 @@ async def main():
             await page.get_by_role("link", name="شوف أمثلة").click()
             samples = page.locator("#samples")
             await expect(samples.locator("figure figcaption")).to_have_count(2)
-            for name, site in (("EduTracker", "https://edutracker.site/"),
-                               ("Summit", "https://mahmoudalmodalal.github.io/summit-creative-studio/")):
-                site_link = samples.get_by_role("link", name=f"افتح موقع {name}")
-                await expect(site_link).to_have_attribute("href", site)
-                await site_link.scroll_into_view_if_needed()
-                assert (await site_link.bounding_box())["height"] >= 44
+            edutracker = samples.get_by_role("link", name="افتح موقع EduTracker")
+            await expect(edutracker).to_have_attribute("href", "https://edutracker.site/")
+            await edutracker.scroll_into_view_if_needed()
+            assert (await edutracker.bounding_box())["height"] >= 44
+            andalusia = samples.get_by_role("article", name="أندلسيا")
+            await expect(andalusia.get_by_role("link", name="كبّر لقطة أندلسيا")).to_have_attribute(
+                "href", "images/live/andalusia-cms.webp"
+            )
+            image = andalusia.get_by_role("img", name="الصفحة الرئيسية العربية لموقع أندلسيا الثقافي")
+            await image.scroll_into_view_if_needed()
+            assert await image.evaluate("async (img) => { await img.decode(); return img.naturalWidth === 1200; }")
+            if width == 390:
+                await andalusia.get_by_role("link", name="التفاصيل بالإنجليزي").click()
+                await expect(page.get_by_role("searchbox", name="Find a project")).to_have_value("Andalusia CMS")
+                await expect(page.locator(".project-card:visible .project-title")).to_have_text(["Andalusia CMS"])
+                await page.go_back()
             await page.get_by_role("link", name="احكِ لي عن مشروعك").click()
             await expect(page.get_by_role("link", name="ghg17273@gmail.com")).to_have_attribute("href", "mailto:ghg17273@gmail.com")
             await page.get_by_label("مين رح يستخدمه؟").fill("الموظفين")
