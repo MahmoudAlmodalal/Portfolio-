@@ -258,6 +258,28 @@ if (lightbox) {
     }
   });
 
+  // Keep card text and its destination usable if a thumbnail cannot load.
+  document.querySelectorAll('.project-card .project-card-img img').forEach(img => {
+    const frame = img.closest('.project-card-img');
+    const card = img.closest('.project-card');
+    const title = card?.querySelector('.project-title')?.textContent.trim() || 'Project';
+    function showThumbnailFallback() {
+      if (frame.classList.contains('preview-unavailable')) return;
+      frame.classList.add('preview-unavailable');
+      if (frame.matches('a[href]')) frame.setAttribute('aria-label', 'Open ' + title + ' link');
+      const fallback = document.createElement('span');
+      fallback.className = 'card-image-fallback';
+      const name = document.createElement('strong');
+      name.textContent = title;
+      const note = document.createElement('span');
+      note.textContent = 'Preview image unavailable';
+      fallback.append(name, note);
+      frame.append(fallback);
+    }
+    img.addEventListener('error', showThumbnailFallback);
+    if (img.complete && img.getAttribute('src') && img.naturalWidth === 0) showThumbnailFallback();
+  });
+
   // Attach Lightbox triggers to all project card visual containers
   document.querySelectorAll('.project-card').forEach((card) => {
     const cardImgAnchor = card.querySelector('.project-card-img');
@@ -265,6 +287,7 @@ if (lightbox) {
 
     cardImgAnchor.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      if (cardImgAnchor.classList.contains('preview-unavailable')) return;
       e.preventDefault();
       e.stopPropagation();
 

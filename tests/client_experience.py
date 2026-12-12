@@ -339,6 +339,15 @@ async def main():
                 await expect(link).to_have_attribute("href", f"https://github.com/Itqan-community/cms-backend/pull/{pr}")
                 await link.scroll_into_view_if_needed()
                 assert (await link.bounding_box())["height"] >= 44
+            await search.fill("Summit Creative Studio")
+            summit = page.locator(".project-card:visible")
+            await summit.locator("img").scroll_into_view_if_needed()
+            await summit.locator("img").evaluate("(img) => { img.src = 'images/qa-unavailable-thumbnail.webp'; }")
+            await expect(summit.get_by_text("Preview image unavailable")).to_be_visible()
+            await expect(summit.get_by_role("link", name="Open Summit Creative Studio link")).to_have_attribute(
+                "href", "https://mahmoudalmodalal.github.io/summit-creative-studio/"
+            )
+            await expect(summit.get_by_role("heading", name="Summit Creative Studio")).to_be_visible()
             assert not errors, errors
             print(f"{width}px: contact, categories, gallery, keyboard, and layout passed")
             await page.close()
