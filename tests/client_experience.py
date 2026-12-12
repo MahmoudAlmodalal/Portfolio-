@@ -58,6 +58,10 @@ async def main():
             assert size == [1200, 630]
             await expect(page.locator(".service-card")).to_have_count(3)
             await expect(page.locator(".process-steps li")).to_have_count(3)
+            await expect(page.get_by_role("heading", name="I build products and teach programming.")).to_have_count(1)
+            await expect(page.locator(".about-note")).to_have_count(2)
+            await expect(page.get_by_role("link", name="View my CV")).to_have_attribute("href", "professional-cv.html")
+            await expect(page.get_by_role("heading", name="Professional experience")).to_have_count(1)
             await expect(page.locator(".process-deliverable")).to_have_count(3)
             for step in await page.locator(".process-steps li").all():
                 await expect(step.locator(".process-deliverable")).to_be_visible()
