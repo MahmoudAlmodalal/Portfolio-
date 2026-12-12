@@ -1,0 +1,45 @@
+name: Portfolio release review
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["design/portfolio-dec12"]
+    paths:
+      - ".github/workflows/portfolio-release-review.yml"
+      - "tests/release_comparison.py"
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out candidate only for review
+        uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - name: Check out the main branch as a read-only baseline
+        uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
+          path: baseline
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Prepare Chromium
+        run: |
+          python -m pip install "playwright==1.56.0"
+          python -m playwright install --with-deps chromium
+      - name: Compare exact revisions at the same screen sizes
+        run: python candidate/tests/release_comparison.py baseline candidate
+      - name: Upload read-only screenshots and revision details
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-release-comparison
+          path: comparison-artifacts/
+          retention-days: 7
