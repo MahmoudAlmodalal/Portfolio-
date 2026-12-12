@@ -41,6 +41,7 @@
     margin: 0;
     overflow-wrap: anywhere;
   }
+  .text-resume .header { grid-template-columns: minmax(0, 1fr); }
   .avatar {
     position: static;
     grid-column: 2;

@@ -9,6 +9,7 @@ on:
       - "404.html"
       - "ar.html"
       - "professional-cv.html"
+      - "resume.html"
       - "css/**"
       - "js/**"
       - "tests/**"
@@ -472,6 +473,18 @@ jobs:
                           pdf = await resume.pdf(prefer_css_page_size=True)
                           assert len(re.findall(rb"/Type /Page\b", pdf)) == 2, "Print CV must stay at two pages"
                           print("CV PDF print check: 2 pages")
+                      await resume.get_by_role("link", name="Text-only CV").press("Enter")
+                      assert resume.url == pathlib.Path("resume.html").resolve().as_uri()
+                      assert await resume.evaluate("document.documentElement.scrollWidth === innerWidth")
+                      assert await resume.get_by_role("img").count() == 0
+                      await resume.get_by_role("heading", level=1).wait_for()
+                      if width in (390, 1440):
+                          await resume.screenshot(path=f"qa-artifacts/text-cv-{width}.png", animations="disabled")
+                      if width == 1440:
+                          text_pdf = await resume.pdf(prefer_css_page_size=True)
+                          assert len(re.findall(rb"/Type /Page\b", text_pdf)) == 2, "Text CV must still print on two pages"
+                      await resume.get_by_role("link", name="CV with portrait").press("Enter")
+                      assert resume.url == pathlib.Path("professional-cv.html").resolve().as_uri()
                       await button.click()
                       await resume.get_by_role("heading", level=1, name="Software for busy teams.").wait_for()
                       print(f"CV at {width}px: view fits, back link works")
