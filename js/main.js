@@ -102,6 +102,7 @@ const lightboxImg = document.getElementById('lightbox-img');
 const lightboxTitle = document.getElementById('lightbox-title');
 const lightboxKicker = document.getElementById('lightbox-kicker');
 const lightboxLink = document.getElementById('lightbox-link');
+const lightboxLinkText = document.getElementById('lightbox-link-text');
 const lightboxNav = document.getElementById('lightbox-gallery-nav');
 const lightboxPrevBtn = document.getElementById('lightbox-prev-btn');
 const lightboxNextBtn = document.getElementById('lightbox-next-btn');
@@ -173,6 +174,11 @@ function openLightbox(gallery, initialIndex = 0, meta = {}) {
     if (meta.link) {
       lightboxLink.href = meta.link;
       lightboxLink.style.display = 'inline-flex';
+      if (lightboxLinkText) {
+        const host = lightboxLink.hostname;
+        lightboxLinkText.textContent = host === 'github.com' ? 'View on GitHub' :
+          (host === 'mostaql.com' ? 'View portfolio entry' : 'Visit project website');
+      }
     } else {
       lightboxLink.style.display = 'none';
     }
@@ -275,11 +281,12 @@ if (lightbox) {
       }
 
       const labels = cardImgAnchor.dataset.imageLabels?.split('|') || [];
+      const mediaType = card.querySelector('.project-media-type')?.textContent.trim();
       const gallery = customImages.map((src, i) => ({
         src,
         alt: labels[i] ? `${titleEl?.textContent.trim() || 'Project'}: ${labels[i]}` :
           (imgEl?.alt && i === 0 ? imgEl.alt : `${titleEl?.textContent.trim() || 'Project'} preview ${i + 1}`),
-        label: labels[i],
+        label: labels[i] || mediaType,
       }));
 
       openLightbox(gallery, 0, {

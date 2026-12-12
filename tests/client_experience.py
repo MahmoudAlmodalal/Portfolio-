@@ -167,6 +167,22 @@ async def main():
             await expect(unavailable).not_to_be_visible()
             await page.keyboard.press("Escape")
             await expect(preview).to_be_focused()
+            media_types = {
+                "Summit Creative Studio": "Website screenshot",
+                "Real Estate Landing Page": "Concept illustration",
+                "BookHaven": "Presentation mockup",
+            }
+            assert await page.locator(".project-media-type").count() == 24
+            for name, label in media_types.items():
+                await search.fill(name)
+                card = page.locator(".project-card:visible")
+                await expect(card.locator(".project-media-type")).to_have_text(label)
+            await search.fill("Real Estate Landing Page")
+            real_estate = page.get_by_role("link", name="Open Real Estate Landing Page project")
+            await real_estate.click()
+            await expect(page.locator("#lightbox-view-label")).to_have_text("Concept illustration")
+            await expect(page.get_by_role("link", name="View portfolio entry")).to_be_visible()
+            await page.keyboard.press("Escape")
             assert not errors, errors
             print(f"{width}px: contact, categories, gallery, keyboard, and layout passed")
             await page.close()
