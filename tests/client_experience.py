@@ -65,6 +65,16 @@ async def main():
             await expect(page.locator(".process-deliverable")).to_have_count(3)
             for step in await page.locator(".process-steps li").all():
                 await expect(step.locator(".process-deliverable")).to_be_visible()
+            questions = page.locator(".process-questions-list")
+            await expect(questions.locator("details")).to_have_count(3)
+            question = questions.get_by_text("I already have a site or tool.", exact=True)
+            await question.scroll_into_view_if_needed()
+            assert (await question.bounding_box())["height"] >= 44
+            await question.focus()
+            await page.keyboard.press("Enter")
+            await expect(questions.locator("details[open] p")).to_contain_text("without assuming you need to start over")
+            await page.keyboard.press("Enter")
+            await expect(questions.locator("details[open]")).to_have_count(0)
             await expect(page.get_by_role("link", name="Tell me what you need")).to_have_attribute("href", "#contact")
             await expect(page.locator("#prototype-switcher, #architecture-canvas, [data-arch-trigger]")).to_have_count(0)
             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
