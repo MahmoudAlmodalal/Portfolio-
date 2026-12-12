@@ -701,6 +701,25 @@ projectNoResults?.querySelectorAll('[data-project-recovery]').forEach(button => 
 
 // Initial render of projects pagination & filter
 renderProjectsState();
+const directProject = [...featuredCards, ...additionalCards]
+  .find(card => card.id && '#' + card.id === window.location.hash);
+if (directProject?.style.display === 'none') {
+  // A shared case is the destination; keep any filters that still let it show.
+  if (searchField && !projectMatchesQuery(directProject)) {
+    searchField.value = '';
+    applyProjectQuery();
+  }
+  if (activeCategory !== 'all' && directProject.dataset.category !== activeCategory) {
+    const allButton = filterBar?.querySelector('[data-filter="all"]');
+    if (allButton) applyProjectCategory(allButton);
+  }
+  renderProjectsState();
+  if (directProject.classList.contains('is-collapsed')) {
+    isProjectsExpanded = true;
+    renderProjectsState();
+  }
+  requestAnimationFrame(() => directProject.scrollIntoView({ behavior: 'instant', block: 'start' }));
+}
 if (filterBar && filterButtons.length) document.documentElement.classList.add('projects-enhanced');
 
 // ---------------------------------------------------------------------------

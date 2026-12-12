@@ -560,6 +560,24 @@ async def main():
             assert not errors, errors
             print(f"{width}px: contact, categories, gallery, keyboard, and layout passed")
             await page.close()
+        for width in (390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            conflicting_url = URL + "?work=ai-automation&find=clientMORE#case-summit"
+            await page.goto(conflicting_url)
+            for _ in range(2):
+                await expect(page).to_have_url(conflicting_url)
+                await expect(page.locator("#case-summit")).to_be_in_viewport()
+                await expect(page.locator("#case-summit")).to_have_css("outline-style", "solid")
+                await expect(page.get_by_role("searchbox", name="Find a project")).to_have_value("")
+                await expect(page.get_by_role("button", name="All", exact=True)).to_have_attribute("aria-pressed", "true")
+                await page.reload()
+            matching_url = URL + "?work=web-design&find=Summit+Creative+Studio#case-summit"
+            await page.goto(matching_url)
+            await expect(page.get_by_role("searchbox", name="Find a project")).to_have_value("Summit Creative Studio")
+            await expect(page.get_by_role("button", name="Web & design")).to_have_attribute("aria-pressed", "true")
+            await expect(page.locator("#case-summit")).to_be_visible()
+            print(f"{width}px: case links recover from conflicting filters and keep matching filters")
+            await page.close()
         for width, height in ((844, 390), (320, 480)):
             page = await browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
             await page.goto(URL)

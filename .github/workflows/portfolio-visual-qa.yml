@@ -343,6 +343,14 @@ jobs:
                       await missing.screenshot(path=f"qa-artifacts/{label}-missing-thumbnail.png", animations="disabled")
                       await page.close()
                   for label, width, height in [("desktop", 1440, 900), ("mobile", 390, 844)]:
+                      direct = await browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
+                      await direct.goto(url + "?work=ai-automation&find=clientMORE#case-summit")
+                      exact_case = direct.locator("#case-summit")
+                      await exact_case.locator("img").evaluate("(img) => img.decode()")
+                      await direct.wait_for_timeout(260)
+                      await direct.screenshot(path=f"qa-artifacts/{label}-case-link-recovery.png", animations="disabled")
+                      await direct.close()
+                  for label, width, height in [("desktop", 1440, 900), ("mobile", 390, 844)]:
                       arabic = await browser.new_page(viewport={"width": width, "height": height})
                       await arabic.goto(pathlib.Path("ar.html").resolve().as_uri())
                       await arabic.get_by_role("heading", level=1).wait_for()
