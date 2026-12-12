@@ -122,7 +122,21 @@ async def main():
             assert (await question.bounding_box())["height"] >= 44
             await question.focus()
             await page.keyboard.press("Enter")
-            await expect(questions.locator("details[open] p")).to_contain_text("without assuming you need to start over")
+            await expect(questions.locator("details[open] p").first).to_contain_text("without assuming you need to start over")
+            await expect(questions.get_by_text("booking went through.", exact=False)).to_be_visible()
+            repair_email = questions.get_by_role("link", name="Draft an email about the issue")
+            assert (await repair_email.bounding_box())["height"] >= 44
+            await page.keyboard.press("Tab")
+            await expect(repair_email).to_be_focused()
+            draft = urlsplit(await repair_email.get_attribute("href"))
+            payload = parse_qs(draft.query)
+            assert (draft.scheme, draft.path) == ("mailto", "ghg17273@gmail.com")
+            assert payload["subject"] == ["Improve an existing site or tool"]
+            assert all(item in payload["body"][0] for item in (
+                "Public link, if available", "What happens now?", "What should happen instead?",
+                "Which device or browser?"
+            ))
+            await question.focus()
             await page.keyboard.press("Enter")
             await expect(questions.locator("details[open]")).to_have_count(0)
             await expect(page.get_by_role("link", name="Tell me what you need")).to_have_attribute("href", "#contact")
@@ -535,6 +549,10 @@ async def main():
             await expect(page.locator("#main-content")).to_be_focused()
             await expect(page.get_by_role("group", name="Project categories")).to_have_count(0)
             await expect(page.get_by_role("button", name="Show more projects")).to_have_count(0)
+            await page.get_by_text("I already have a site or tool.", exact=True).click()
+            issue_email = page.get_by_role("link", name="Draft an email about the issue")
+            await expect(issue_email).to_be_visible()
+            assert urlsplit(await issue_email.get_attribute("href")).scheme == "mailto"
             await expect(page.get_by_text("Browse the full list and follow the project links to learn more.")).to_be_visible()
             await expect(page.locator(".project-card:visible")).to_have_count(24)
             contact = page.get_by_role("navigation", name="Mobile bottom navigation").get_by_role("link", name="Contact") if width < 801 else page.get_by_role("link", name="Let’s talk")
