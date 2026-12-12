@@ -434,7 +434,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 .case-index ul {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: .45rem;
   list-style: none;
   padding: 0;
@@ -460,14 +460,10 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .case-index small { color: var(--muted); font-size: .72rem; }
 .case-index a > span:last-child { color: var(--accent-dark); }
 @media (max-width: 600px) {
-  .case-index ul { gap: .3rem; }
+  .case-index ul { gap: .3rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-index a { min-height: 52px; padding: .35rem .4rem; gap: .2rem; }
   .case-index strong { font-size: .76rem; }
   .case-index small { font-size: .68rem; }
-}
-@media (max-width: 359px) {
-  .case-index ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .case-index li:last-child { grid-column: 1 / -1; }
 }
 /* Find a specific case study by name without scrolling the full gallery. */
 .project-search-ui {
@@ -541,7 +537,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 
 /* A shared case is independent of the portfolio's current filters. */
-.featured-project:target { outline: 2px solid var(--accent); outline-offset: 3px; }
+:is(.featured-project, #case-summit):target { outline: 2px solid var(--accent); outline-offset: 3px; }
+#case-summit { scroll-margin-top: 92px; }
 .featured-project .case-actions { display: grid; gap: .4rem; }
 .case-main-actions,
 .case-secondary-actions {
@@ -1554,7 +1551,7 @@ body.lightbox-open { touch-action: auto; }
   .project-share-btn,
   .case-share-btn { border-color: ButtonText; }
   .lightbox-backdrop { background: Canvas; opacity: .75; }
-  .featured-project:target { outline: 2px solid LinkText; }
+  :is(.featured-project, #case-summit):target { outline: 2px solid LinkText; }
 }
 
 /* Text can wrap inside the same layout when visitors enlarge their font. */

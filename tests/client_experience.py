@@ -204,14 +204,25 @@ async def main():
             await expect(page.locator("#case-2wash")).to_be_visible()
             await expect(page.get_by_role("button", name="All", exact=True)).to_have_attribute("aria-pressed", "true")
             index = page.get_by_role("navigation", name="Start by project need")
-            await expect(index.get_by_role("link")).to_have_count(3)
+            await expect(index.get_by_role("link")).to_have_count(4)
             await index.scroll_into_view_if_needed()
             links = [await link.bounding_box() for link in await index.get_by_role("link").all()]
             assert all(box and box["height"] >= 44 and box["x"] >= 0 and box["x"] + box["width"] <= width for box in links)
-            if width == 390:
-                assert abs(links[0]["y"] - links[2]["y"]) <= 1
-            if width == 320:
+            if width <= 390:
+                assert abs(links[0]["y"] - links[1]["y"]) <= 1
+                assert abs(links[2]["y"] - links[3]["y"]) <= 1
                 assert links[2]["y"] >= links[0]["y"] + links[0]["height"] - 1
+            else:
+                assert abs(links[0]["y"] - links[3]["y"]) <= 1
+            await page.get_by_role("button", name="AI & automation").click()
+            await page.get_by_role("searchbox", name="Find a project").fill("clientMORE")
+            business = index.get_by_role("link", name="Business website Summit Creative Studio")
+            await business.focus()
+            await page.keyboard.press("Enter")
+            await expect(page).to_have_url(URL + "#case-summit")
+            await expect(page.locator("#case-summit")).to_be_visible()
+            await expect(page.get_by_role("searchbox", name="Find a project")).to_have_value("")
+            await expect(page.locator("#case-summit")).to_have_css("outline-style", "solid")
             await page.get_by_role("button", name="Web & design").click()
             jump = index.get_by_role("link", name="Document answers clientMORE")
             assert (await jump.bounding_box())["height"] >= 44
@@ -570,6 +581,9 @@ async def main():
             assert urlsplit(await issue_email.get_attribute("href")).scheme == "mailto"
             await expect(page.get_by_text("Browse the full list and follow the project links to learn more.")).to_be_visible()
             await expect(page.locator(".project-card:visible")).to_have_count(24)
+            await page.get_by_role("link", name="Business website Summit Creative Studio").click()
+            await expect(page).to_have_url(URL + "#case-summit")
+            await expect(page.locator("#case-summit")).to_be_visible()
             contact = page.get_by_role("navigation", name="Mobile bottom navigation").get_by_role("link", name="Contact") if width < 801 else page.get_by_role("link", name="Let’s talk")
             await contact.click()
             await expect(page).to_have_url(URL + "#contact")
