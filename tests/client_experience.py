@@ -671,6 +671,35 @@ async def main():
             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
             print(f"{width}px: current section, back navigation and no overflow passed")
             await page.close()
+        for width in (801, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
+            await page.goto(URL)
+            nav = page.get_by_role("navigation", name="Primary navigation")
+            cta = nav.get_by_role("link", name="Let’s talk")
+            await cta.hover()
+            await expect(cta).to_have_css("background-color", "rgb(159, 54, 0)")
+            await expect(cta).to_have_css("color", "rgb(255, 248, 237)")
+            await cta.focus()
+            await page.keyboard.press("Enter")
+            await expect(page).to_have_url(URL + "#contact")
+            await page.mouse.move(5, 120)
+            await expect(cta).to_have_attribute("aria-current", "location")
+            await expect(cta).to_have_css("text-decoration-line", "underline")
+            contrast = await cta.evaluate(r"""el => {
+                const rgb = value => value.match(/\d+/g).slice(0, 3).map(Number);
+                const luminance = color => rgb(color).reduce((sum, n, i) => {
+                    const v = n / 255;
+                    const linear = v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+                    return sum + linear * [.2126, .7152, .0722][i];
+                }, 0);
+                const style = getComputedStyle(el);
+                const a = luminance(style.color);
+                const b = luminance(style.backgroundColor);
+                return (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+            }""")
+            assert contrast >= 4.5, contrast
+            print(f"{width}px: desktop contact button contrast {contrast:.2f}:1 and active underline")
+            await page.close()
         for width, height in ((390, 844), (1440, 900)):
             page = await browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
             await page.emulate_media(forced_colors="active")

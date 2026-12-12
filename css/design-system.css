@@ -135,9 +135,14 @@ body {
 }
 
 #site-nav a.nav-project-cta:not(.logo):hover,
-#site-nav a.nav-project-cta:not(.logo).active {
+#site-nav a.nav-project-cta:not(.logo)[aria-current="location"] {
   color: var(--cream);
-  background: var(--accent);
+  background: var(--accent-dark);
+}
+
+#site-nav a.nav-project-cta:not(.logo)[aria-current="location"] {
+  text-decoration: underline;
+  text-underline-offset: .24em;
 }
 
 /* ==========================================================================
@@ -1193,7 +1198,7 @@ footer {
   /* Clipping avoids a nested scroll container that disables sticky positioning. */
   html, body { overflow-x: clip; }
 }
-#site-nav #primary-nav-links a[aria-current="location"] { color: var(--accent-dark); }
+#site-nav #primary-nav-links a:not(.nav-project-cta)[aria-current="location"] { color: var(--accent-dark); }
 /* Scroll progress and focus: Terracotta only. */
 .scroll-progress-bar {
   background: var(--accent);
