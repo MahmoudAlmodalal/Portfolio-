@@ -120,7 +120,7 @@
           <h3 class="project-title">2Wash</h3>
           <p class="project-outcome">Book car care without calling around.</p>
         </div>
-        <a class="project-card-img tilt-box project-preview-link project-live-preview" href="https://2wash.app/" target="_blank" rel="noopener noreferrer" aria-label="View 2Wash screenshots" data-domain="2wash.app" data-lightbox="true" data-title="2Wash" data-kicker="Booking &amp; local services · Saudi Arabia" data-images="images/live/2wash.webp,images/live/2wash-partner-dashboard.webp" data-link="https://2wash.app/">
+        <a class="project-card-img tilt-box project-preview-link project-live-preview" href="https://2wash.app/" target="_blank" rel="noopener noreferrer" aria-label="View 2Wash screenshots" data-domain="2wash.app" data-lightbox="true" data-title="2Wash" data-kicker="Booking &amp; local services · Saudi Arabia" data-images="images/live/2wash.webp,images/live/2wash-partner-dashboard.webp" data-image-labels="Customer booking screen|Partner dashboard" data-link="https://2wash.app/">
           <img loading="eager" fetchpriority="high" decoding="async" width="1200" height="750" src="images/live/2wash.webp" alt="2Wash car care marketplace home page, captured from the live website" />
           <div class="img-glare" aria-hidden="true"></div>
           <span class="lightbox-trigger-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg> See screenshots</span>
@@ -793,14 +793,14 @@
     </div>
     <div class="lightbox-media-container">
       <img id="lightbox-img" class="lightbox-image" src="images/live/2wash.webp" alt="Expanded project view" />
-      <div id="lightbox-gallery-nav" class="lightbox-gallery-nav" hidden>
-        <button type="button" id="lightbox-prev-btn" class="lightbox-nav-btn prev" aria-label="Previous screenshot">&#8592;</button>
-        <span id="lightbox-counter" class="lightbox-counter">1 / 2</span>
-        <button type="button" id="lightbox-next-btn" class="lightbox-nav-btn next" aria-label="Next screenshot">&#8594;</button>
-      </div>
+    </div>
+    <div id="lightbox-gallery-nav" class="lightbox-gallery-nav" role="group" aria-label="Screenshot navigation" hidden>
+      <button type="button" id="lightbox-prev-btn" class="lightbox-nav-btn prev" aria-label="Previous screenshot"><span aria-hidden="true">&#8592;</span> Previous</button>
+      <span id="lightbox-counter" class="lightbox-counter" aria-hidden="true">1 / 2</span>
+      <button type="button" id="lightbox-next-btn" class="lightbox-nav-btn next" aria-label="Next screenshot">Next <span aria-hidden="true">&#8594;</span></button>
     </div>
     <div class="lightbox-footer">
-      <div id="lightbox-view-label" class="lightbox-view-label"></div>
+      <div id="lightbox-view-label" class="lightbox-view-label" role="status" aria-live="polite" aria-atomic="true"></div>
       <a id="lightbox-link" class="btn btn-primary btn-sm magnet-target" href="https://2wash.app/" target="_blank" rel="noopener noreferrer">
         Visit project website <span class="btn-arrow arrow-diag" aria-hidden="true">&nearr;</span>
       </a>

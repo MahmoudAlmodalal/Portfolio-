@@ -692,6 +692,46 @@ button:focus-visible {
   color: var(--accent-on-dark);
 }
 
+/* Keep screenshot navigation out of the image, including on phones. */
+.lightbox-panel {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+.lightbox-media-container {
+  min-height: 0;
+  flex: 0 0 auto;
+}
+.lightbox-image {
+  max-height: min(64vh, calc(92dvh - 225px));
+}
+.lightbox-gallery-nav {
+  position: static;
+  display: flex;
+  justify-content: space-between;
+  gap: .4rem;
+  padding: .4rem .85rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 0;
+  border-radius: 0;
+  backdrop-filter: none;
+}
+.lightbox-nav-btn {
+  gap: .35rem;
+  border-color: var(--border);
+  background: var(--paper-strong);
+  color: var(--text);
+  border-radius: var(--radius-2);
+  padding-inline: .45rem;
+  font-size: .83rem;
+}
+.lightbox-nav-btn:hover,
+.lightbox-nav-btn:focus-visible {
+  background: var(--surface-raised);
+  border-color: var(--accent-dark);
+  color: var(--accent-dark);
+}
+
 /* Timeline dot and spine progress: Terracotta only. */
 .tl-dot {
   border: 2px solid var(--accent);

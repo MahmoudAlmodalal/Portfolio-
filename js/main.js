@@ -111,15 +111,18 @@ const lightboxViewLabel = document.getElementById('lightbox-view-label');
 let currentGallery = [];
 let currentGalleryIndex = 0;
 let lastActiveElement = null;
+let lightboxRequest = 0;
 
 function updateLightboxImage() {
   if (!currentGallery.length || !lightboxImg) return;
   const currentItem = currentGallery[currentGalleryIndex];
+  const request = ++lightboxRequest;
   lightboxImg.style.opacity = '0';
   lightboxImg.style.transform = 'scale(0.98)';
 
   const tempImg = new Image();
   tempImg.onload = () => {
+    if (request !== lightboxRequest) return;
     lightboxImg.src = currentItem.src;
     lightboxImg.alt = currentItem.alt || (lightboxTitle ? lightboxTitle.textContent : 'Project visual');
     lightboxImg.style.opacity = '1';
@@ -131,7 +134,8 @@ function updateLightboxImage() {
     lightboxCounter.textContent = `${currentGalleryIndex + 1} / ${currentGallery.length}`;
   }
   if (lightboxViewLabel) {
-    lightboxViewLabel.textContent = currentItem.label || (currentGallery.length > 1 ? `View ${currentGalleryIndex + 1} of ${currentGallery.length}` : 'Production preview');
+    const position = currentGallery.length > 1 ? `Screenshot ${currentGalleryIndex + 1} of ${currentGallery.length}: ` : '';
+    lightboxViewLabel.textContent = position + (currentItem.label || 'Project preview');
   }
 }
 
@@ -171,6 +175,7 @@ function openLightbox(gallery, initialIndex = 0, meta = {}) {
 
 function closeLightbox() {
   if (!lightbox || !lightbox.classList.contains('active')) return;
+  lightboxRequest++;
   lightbox.classList.remove('active');
   document.body.classList.remove('lightbox-open');
   if (lastActiveElement && typeof lastActiveElement.focus === 'function') {
@@ -218,10 +223,10 @@ if (lightbox) {
       }
     }
     if (e.key === 'ArrowLeft') {
-      if (lightboxPrevBtn && currentGallery.length > 1) lightboxPrevBtn.click();
+      if (lightboxPrevBtn && currentGallery.length > 1) { e.preventDefault(); lightboxPrevBtn.click(); }
     }
     if (e.key === 'ArrowRight') {
-      if (lightboxNextBtn && currentGallery.length > 1) lightboxNextBtn.click();
+      if (lightboxNextBtn && currentGallery.length > 1) { e.preventDefault(); lightboxNextBtn.click(); }
     }
   });
 
@@ -247,10 +252,12 @@ if (lightbox) {
         customImages = [imgEl.src];
       }
 
+      const labels = cardImgAnchor.dataset.imageLabels?.split('|') || [];
       const gallery = customImages.map((src, i) => ({
         src,
-        alt: `${titleEl ? titleEl.textContent.trim() : 'Project'} preview ${i + 1}`,
-        label: i === 0 && customImages.length > 1 ? 'Customer website' : (i === 1 && customImages.length > 1 ? 'Partner dashboard' : 'Project preview'),
+        alt: labels[i] ? `${titleEl?.textContent.trim() || 'Project'}: ${labels[i]}` :
+          (imgEl?.alt && i === 0 ? imgEl.alt : `${titleEl?.textContent.trim() || 'Project'} preview ${i + 1}`),
+        label: labels[i],
       }));
 
       openLightbox(gallery, 0, {
