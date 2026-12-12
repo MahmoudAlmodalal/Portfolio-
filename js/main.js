@@ -215,7 +215,7 @@ function updateLightboxImage() {
     lightboxCounter.textContent = `${currentGalleryIndex + 1} / ${currentGallery.length}`;
   }
   if (lightboxViewLabel) {
-    const position = currentGallery.length > 1 ? `Screenshot ${currentGalleryIndex + 1} of ${currentGallery.length}: ` : '';
+    const position = currentGallery.length > 1 ? `Preview ${currentGalleryIndex + 1} of ${currentGallery.length}: ` : '';
     lightboxViewLabel.textContent = position + (currentItem.label || 'Project preview');
   }
 }

@@ -25,7 +25,7 @@ async def main():
             search = page.get_by_role("searchbox", name="Find a project")
             await search.fill("2Wash")
             await expect(page.locator(".project-card:visible .project-title")).to_have_text(["2Wash"])
-            trigger = page.get_by_role("link", name="View 2Wash screenshots")
+            trigger = page.get_by_role("link", name="View 2Wash previews")
             await trigger.focus()
             await page.keyboard.press("Enter")
             gallery = page.get_by_role("dialog", name="2Wash")
@@ -33,7 +33,7 @@ async def main():
             assert await page.locator("#main-content").evaluate("(el) => el.inert")
             await page.keyboard.press("ArrowRight")
             image = gallery.locator("#lightbox-img")
-            await expect(image).to_have_attribute("src", "images/live/2wash-partner-dashboard.webp")
+            await expect(image).to_have_attribute("src", "images/illustrations/car-care-queue.svg")
             assert await image.evaluate("async img => { await img.decode(); return img.naturalWidth > 0; }")
             if label == "desktop":
                 await page.screenshot(path=ARTIFACTS / "firefox-desktop-gallery.png", animations="disabled")
