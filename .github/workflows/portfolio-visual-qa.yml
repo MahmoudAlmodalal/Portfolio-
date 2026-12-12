@@ -3,10 +3,13 @@ name: Portfolio visual QA
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, "design/portfolio-dec12"]
     paths:
       - "index.html"
       - "css/style.css"
+      - "css/design-system.css"
+      - "js/main.js"
+      - "tests/**"
       - "js/animations.js"
       - ".github/workflows/portfolio-visual-qa.yml"
 
@@ -14,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: portfolio-visual-qa
+  group: portfolio-visual-qa-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -24,6 +27,8 @@ jobs:
     steps:
       - name: Checkout portfolio
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -72,6 +77,8 @@ jobs:
                       await page.locator("#projects").scroll_into_view_if_needed()
                       await page.wait_for_timeout(250)
                       await page.screenshot(path=f"qa-artifacts/{label}-projects.png",animations="disabled")
+                      if await page.locator("#skills .service-card").count():
+                          await page.locator("#skills").screenshot(path=f"qa-artifacts/{label}-capabilities.png", animations="disabled")
                       # Validate the additional gallery, not just featured case studies.
                       gallery_card = page.locator(".additional-projects-grid .project-card:not(.spotlight-project)").first
                       await gallery_card.scroll_into_view_if_needed()
@@ -90,7 +97,12 @@ jobs:
                   await browser.close()
           asyncio.run(main())
           PY
+      - name: Run portfolio interaction checks
+        run: |
+          python tests/audit_suite.py
+          python tests/client_experience.py
       - name: Upload preview screenshots
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-visual-qa
