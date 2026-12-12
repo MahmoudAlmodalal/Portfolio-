@@ -467,6 +467,15 @@ async def main():
             assert parse_qs(urlsplit(draft_link).query) == {
                 "subject": ["استفسار عن مشروع"], "body": ["نص معدّل & موعد الخميس"]
             }
+            await page.get_by_role("article", name="أندلسيا").get_by_role("link", name="بدي مشروع مشابه").click()
+            await expect(page.locator("#brief-example-title")).to_have_text("أندلسيا")
+            await expect(draft).to_have_value("نص معدّل & موعد الخميس")
+            await page.get_by_role("button", name="جهّز مسودة الرسالة").click()
+            assert "شفت مثال أندلسيا" in await draft.input_value()
+            await page.get_by_role("button", name="شيل المثال").click()
+            await expect(page.get_by_label("مين رح يستخدمه؟")).to_be_focused()
+            await page.get_by_role("button", name="جهّز مسودة الرسالة").click()
+            assert "أندلسيا" not in await draft.input_value()
             await page.get_by_role("link", name="English").click()
             await expect(page.get_by_role("heading", level=1)).to_have_accessible_name("Software for busy teams.")
             print(f"{width}px: Arabic overview, contact anchor and language return passed")

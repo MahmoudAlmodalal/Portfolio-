@@ -5,6 +5,26 @@ const draft = document.getElementById('brief-draft');
 const preview = document.getElementById('brief-preview');
 const mail = document.getElementById('brief-email');
 const directMail = document.getElementById('arabic-contact-email');
+const briefExample = document.getElementById('brief-example');
+const briefExampleTitle = document.getElementById('brief-example-title');
+const briefExampleClear = document.getElementById('brief-example-clear');
+let selectedExample = '';
+
+if (brief && briefExample && briefExampleTitle && briefExampleClear) {
+  document.querySelectorAll('[data-brief-example]').forEach(link => {
+    link.addEventListener('click', () => {
+      selectedExample = link.dataset.briefExample || '';
+      briefExampleTitle.textContent = selectedExample;
+      briefExample.hidden = !selectedExample;
+    });
+  });
+  briefExampleClear.addEventListener('click', () => {
+    selectedExample = '';
+    briefExample.hidden = true;
+    document.getElementById('brief-audience')?.focus();
+  });
+}
+
 
 if (brief && audience && need && draft && preview && mail && directMail) {
   const subject = 'استفسار عن مشروع';
@@ -26,6 +46,7 @@ if (brief && audience && need && draft && preview && mail && directMail) {
     }
     draft.value = [
       'مرحباً محمود،', '',
+      ...(selectedExample ? ['شفت مثال ' + selectedExample + ' وبدي أحكي عن مشروع مشابه.', ''] : []),
       'مين رح يستخدم المشروع؟ ' + audience.value.trim(),
       'شو المهمة اللي بدنا نسهّلها؟ ' + need.value.trim(), '',
       'الموعد أو مثال (اختياري):', '',

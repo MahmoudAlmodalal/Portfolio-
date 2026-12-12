@@ -100,6 +100,28 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border: 1px solid #785b49;
   border-radius: 6px;
 }
+.brief-example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem .8rem;
+  margin: 0 0 .7rem;
+  padding: .45rem .65rem;
+  border-inline-start: 3px solid #ffc0a4;
+  background: #392820;
+}
+.brief-example[hidden] { display: none; }
+.brief-example p { margin: 0; }
+.brief-example small { display: block; color: #e3c7b6; }
+#brief-example-clear {
+  padding: .4rem .55rem;
+  color: var(--surface);
+  background: transparent;
+  border: 1px solid #b88d73;
+  border-radius: 4px;
+}
+.sample-enquiry { font-weight: 700; }
 .brief-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-bottom: .85rem; }
 .brief-fields label, .brief-preview label { display: block; font-weight: 700; }
 .brief-fields input, .brief-preview textarea {
