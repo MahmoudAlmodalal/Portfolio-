@@ -1,0 +1,63 @@
+.cv-site-nav {
+  width: min(210mm, 100%);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: .4rem 1rem 0;
+  font-size: .9rem;
+  color: var(--muted);
+}
+.cv-site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+@media (max-width: 830px) {
+  .page, .page.two {
+    width: min(100% - 1rem, 210mm);
+    min-height: 0;
+    padding: clamp(.95rem, 3.8vw, 2rem);
+    margin: .55rem auto 1rem;
+    overflow: visible;
+  }
+  .header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: .45rem .75rem;
+    padding: 0;
+    min-height: 0;
+    margin-bottom: 1.25rem;
+  }
+  .name {
+    font-size: clamp(1.55rem, 4.3vw, 2.1rem);
+    white-space: normal;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .avatar {
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    width: clamp(48px, 12vw, 80px);
+    height: clamp(48px, 12vw, 80px);
+    border-width: 3px;
+  }
+  .subtitle, .contact { grid-column: 1 / -1; margin: 0; }
+  .contact { overflow-wrap: anywhere; font-size: .9rem; }
+  .contact .sep { display: none; }
+  .profile, .jobdesc, .project p, .skill, .edu, .cert, .refs {
+    font-size: .94rem;
+    line-height: 1.5;
+  }
+  .role { flex-wrap: wrap; font-size: 1rem; gap: .1rem .4rem; }
+  .jobmeta, .earlier, .tech { font-size: .85rem; }
+  .job { margin-bottom: .9rem; }
+  .page section { overflow-wrap: anywhere; }
+}

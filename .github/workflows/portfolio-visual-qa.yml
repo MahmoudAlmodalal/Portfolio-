@@ -7,6 +7,7 @@ on:
     paths:
       - "index.html"
       - "ar.html"
+      - "professional-cv.html"
       - "css/**"
       - "js/**"
       - "tests/**"
@@ -406,6 +407,24 @@ jobs:
                   await plain.locator(".featured-project").first.locator("img").scroll_into_view_if_needed()
                   await plain.screenshot(path="qa-artifacts/mobile-projects-without-js.png", animations="disabled")
                   await plain.close()
+                  for width in (320, 390, 768, 1440):
+                      resume = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+                      await resume.goto(pathlib.Path("professional-cv.html").resolve().as_uri())
+                      await resume.get_by_role("heading", level=1).wait_for()
+                      assert await resume.evaluate("document.documentElement.scrollWidth === innerWidth")
+                      button = resume.get_by_role("link", name="Back to portfolio")
+                      assert (await button.bounding_box())["height"] >= 44
+                      if width in (390, 1440):
+                          await resume.screenshot(path=f"qa-artifacts/cv-readable-{width}.png", animations="disabled")
+                      if width == 1440:
+                          import re
+                          pdf = await resume.pdf(prefer_css_page_size=True)
+                          assert len(re.findall(rb"/Type /Page\b", pdf)) == 2, "Print CV must stay at two pages"
+                          print("CV PDF print check: 2 pages")
+                      await button.click()
+                      await resume.get_by_role("heading", level=1, name="Software for busy teams.").wait_for()
+                      print(f"CV at {width}px: view fits, back link works")
+                      await resume.close()
                   await browser.close()
           asyncio.run(main())
           PY
