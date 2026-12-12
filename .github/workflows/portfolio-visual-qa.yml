@@ -81,6 +81,13 @@ jobs:
                       await filters.evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 140, behavior:'instant'})")
                       await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
                       await page.screenshot(path=f"qa-artifacts/{label}-filters.png", animations="disabled")
+                      search = page.get_by_role("searchbox", name="Find a project")
+                      await search.fill("EduTracker")
+                      await search.evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 98, behavior:'instant'})")
+                      await page.locator("#case-edutracker img").evaluate("(img) => img.decode().catch(() => {})")
+                      await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                      await page.screenshot(path=f"qa-artifacts/{label}-search.png", animations="disabled")
+                      await search.fill("")
                       first_case = page.locator(".featured-project").first
                       await first_case.evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 78, behavior:'instant'})")
                       await first_case.locator("img").evaluate("(img) => img.decode().catch(() => {})")

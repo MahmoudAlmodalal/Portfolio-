@@ -312,6 +312,23 @@ const toggleProjectsBtn = document.getElementById('projects-toggle-btn');
 
 let isProjectsExpanded = false;
 let activeCategory = 'all';
+let projectSearchTerms = [];
+const searchField = document.getElementById('project-search');
+const searchClear = document.getElementById('project-search-clear');
+const searchUI = document.getElementById('project-search-ui');
+const projectNoResults = document.getElementById('project-no-results');
+const moreExamplesHead = document.querySelector('.additional-projects-head');
+const featuredGrid = document.querySelector('.featured-projects');
+const projectSearchText = new Map([...featuredCards, ...additionalCards].map(card => [
+  card,
+  card.textContent.toLowerCase().replace(/\s+/g, ' '),
+]));
+
+function projectMatches(card) {
+  if (activeCategory !== 'all' && card.dataset.category !== activeCategory) return false;
+  return projectSearchTerms.every(word => (projectSearchText.get(card) || '').includes(word));
+}
+
 const INITIAL_VISIBLE_COUNT = 6;
 
 function updateFilterIndicator(btn) {
@@ -324,18 +341,21 @@ function updateVisibleProjectCount() {
   const status = document.getElementById('project-count');
   if (!status) return;
   const cards = [...featuredCards, ...additionalCards];
-  const matches = cards.filter(card => activeCategory === 'all' || card.dataset.category === activeCategory);
+  const matches = cards.filter(projectMatches);
   const visible = matches.filter(card => card.style.display !== 'none').length;
   const noun = matches.length === 1 ? 'project' : 'projects';
-  status.textContent = `Showing ${visible} of ${matches.length} ${noun}`;
+  status.textContent = matches.length ? `Showing ${visible} of ${matches.length} ${noun}` : 'No matching projects';
+  if (projectNoResults) projectNoResults.hidden = matches.length !== 0;
 }
 
 function renderProjectsState() {
   // 1. Featured projects filter (always visible, filtered by category)
   featuredCards.forEach((card) => {
-    const matches = activeCategory === 'all' || card.dataset.category === activeCategory;
+    const matches = projectMatches(card);
     card.style.display = matches ? '' : 'none';
   });
+
+  if (featuredGrid) featuredGrid.hidden = !featuredCards.some(projectMatches);
 
   // 2. Additional projects grid: filter + limit to 6 if collapsed
   if (!additionalCards.length) {
@@ -343,12 +363,12 @@ function renderProjectsState() {
     return;
   }
 
-  const matchingAdditional = additionalCards.filter((card) => 
-    activeCategory === 'all' || card.dataset.category === activeCategory
-  );
+  const matchingAdditional = additionalCards.filter(projectMatches);
+  if (moreExamplesHead) moreExamplesHead.hidden = matchingAdditional.length === 0;
+  if (additionalGrid) additionalGrid.hidden = matchingAdditional.length === 0;
 
   additionalCards.forEach((card) => {
-    const matches = activeCategory === 'all' || card.dataset.category === activeCategory;
+    const matches = projectMatches(card);
     if (!matches) {
       card.style.display = 'none';
       card.classList.remove('is-collapsed');
@@ -408,7 +428,13 @@ document.querySelectorAll('.service-proof-link').forEach((link) => {
   link.addEventListener('click', () => {
     const target = document.getElementById(link.hash.slice(1));
     if (target?.style.display === 'none') {
-      filterBar?.querySelector('[data-filter="all"]')?.click();
+      if (searchField && searchField.value) {
+        searchField.value = '';
+        searchField.dispatchEvent(new Event('input'));
+      }
+      if (target.style.display === 'none') {
+        filterBar?.querySelector('[data-filter="all"]')?.click();
+      }
     }
   });
 });
@@ -439,6 +465,21 @@ if (filterBar && filterButtons.length) {
       activeCategory = btn.dataset.filter || 'all';
       renderProjectsState();
     });
+  });
+}
+
+if (searchField && searchUI && searchClear) {
+  searchUI.hidden = false;
+  searchField.addEventListener('input', () => {
+    projectSearchTerms = searchField.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    searchClear.disabled = !searchField.value;
+    isProjectsExpanded = false;
+    renderProjectsState();
+  });
+  searchClear.addEventListener('click', () => {
+    searchField.value = '';
+    searchField.dispatchEvent(new Event('input'));
+    searchField.focus();
   });
 }
 

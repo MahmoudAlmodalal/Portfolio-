@@ -99,6 +99,13 @@
       <p class="projects-heading-note">See what customers and teams can do with each product. Open a preview to see the screens, or filter by the kind of work you need.</p>
     </div>
 
+    <div class="project-search-ui scroll-reveal" id="project-search-ui" role="search" aria-label="Search the portfolio" hidden>
+      <label for="project-search">Find a project</label>
+      <div class="project-search-row">
+        <input type="search" id="project-search" placeholder="Try EduTracker or booking" autocomplete="off" />
+        <button type="button" id="project-search-clear" disabled>Clear</button>
+      </div>
+    </div>
     <div class="project-filter-tools scroll-reveal">
       <div class="filter-bar" role="group" aria-label="Project categories">
         <span class="filter-indicator" aria-hidden="true"></span>
@@ -109,6 +116,8 @@
       </div>
       <p class="project-count" id="project-count" role="status" aria-live="polite" aria-atomic="true"></p>
     </div>
+
+    <p class="project-no-results" id="project-no-results" hidden>No projects match. Try a shorter search or select All.</p>
 
     <div class="projects-grid featured-projects">
       <article id="case-2wash" class="project-card featured-project scroll-reveal" data-category="backend" data-tilt="true">

@@ -368,6 +368,50 @@ h2 em,
   }
 }
 
+/* Find a specific case study by name without scrolling the full gallery. */
+.project-search-ui {
+  margin-bottom: .85rem;
+  max-width: 33rem;
+}
+.project-search-ui label {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: .35rem;
+}
+.project-search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .4rem;
+}
+#project-search,
+#project-search-clear {
+  min-height: 44px;
+  font: inherit;
+  color: var(--text);
+  background: var(--paper-strong);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2);
+  padding: .4rem .65rem;
+}
+#project-search { min-width: 0; width: 100%; }
+#project-search-clear { cursor: pointer; }
+#project-search-clear:disabled { opacity: .55; cursor: default; }
+.project-no-results {
+  padding: .85rem 1rem;
+  background: var(--surface);
+  color: var(--text);
+  border-inline-start: 2px solid var(--accent);
+  margin-block: 0 1.25rem;
+}
+.project-search-ui[hidden],
+.project-no-results[hidden],
+.featured-projects[hidden],
+.additional-projects-head[hidden],
+.additional-projects-grid[hidden] {
+  display: none;
+}
+
 /* Project cards: 2px radius, flat, hairline border. */
 .additional-projects-grid .project-card {
   border: 1px solid var(--border);
