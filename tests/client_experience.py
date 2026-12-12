@@ -41,6 +41,10 @@ async def main():
             assert size == [1200, 630]
             await expect(page.locator(".service-card")).to_have_count(3)
             await expect(page.locator(".process-steps li")).to_have_count(3)
+            await expect(page.locator(".process-deliverable")).to_have_count(3)
+            for step in await page.locator(".process-steps li").all():
+                await expect(step.locator(".process-deliverable")).to_be_visible()
+            await expect(page.get_by_role("link", name="Tell me what you need")).to_have_attribute("href", "#contact")
             await expect(page.locator("#prototype-switcher, #architecture-canvas, [data-arch-trigger]")).to_have_count(0)
             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
             cta = page.get_by_role("link", name="Tell me about your project")

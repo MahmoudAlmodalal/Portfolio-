@@ -666,6 +666,32 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+/* The process shows a tangible handoff at each step. */
+.process-steps li {
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: .9rem;
+}
+.process-steps li > span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--accent-on-dark);
+  border-radius: var(--radius-2);
+  padding: 0;
+}
+.process-steps .process-deliverable {
+  color: var(--cream);
+  background: rgba(255, 248, 237, .065);
+  border-inline-start: 2px solid var(--accent-on-dark);
+  padding: .45rem .6rem;
+  margin-top: .65rem;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+.process-deliverable strong {
+  color: var(--accent-on-dark);
+}
+
 /* Timeline dot and spine progress: Terracotta only. */
 .tl-dot {
   border: 2px solid var(--accent);
