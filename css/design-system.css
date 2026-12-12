@@ -520,6 +520,38 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 
 /* A shared case is independent of the portfolio's current filters. */
 .featured-project:target { outline: 2px solid var(--accent); outline-offset: 3px; }
+.featured-project .case-actions { display: grid; gap: .4rem; }
+.case-main-actions,
+.case-secondary-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem .7rem;
+}
+.case-main-actions .project-link {
+  justify-content: center;
+  padding: .4rem .7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-2);
+  color: var(--accent-dark);
+  font: 650 .82rem/1.2 var(--sans);
+}
+.case-main-actions .project-link::after { display: none; }
+.case-main-actions .project-link:first-child {
+  background: var(--bg-deep);
+  color: var(--cream);
+  border-color: var(--bg-deep);
+}
+.case-main-actions .project-link:hover { border-color: var(--accent-dark); }
+.case-main-actions .project-link:first-child:hover { background: var(--accent-dark); }
+@media (max-width: 520px) {
+  .case-main-actions {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: .4rem;
+  }
+  .case-main-actions .project-link { white-space: normal; text-align: center; height: 100%; }
+}
 .case-share-btn {
   min-height: 44px;
   padding: .4rem .65rem;

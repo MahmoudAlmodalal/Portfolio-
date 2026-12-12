@@ -238,6 +238,13 @@ async def main():
             await page.get_by_role("button", name="All", exact=True).click()
             await page.get_by_role("button", name="Clear", exact=True).click()
             case = page.locator("#case-2wash")
+            await case.locator(".case-main-actions").scroll_into_view_if_needed()
+            main_actions = case.get_by_role("group", name="Explore or discuss this project")
+            buttons = await main_actions.get_by_role("link").all()
+            bounds = [await button.bounding_box() for button in buttons]
+            assert len(bounds) == 2 and all(box and box["height"] >= 44 for box in bounds)
+            secondary = await case.get_by_role("button", name="Copy case link").bounding_box()
+            assert secondary and secondary["y"] >= max(box["y"] + box["height"] for box in bounds) - 1
             await case.get_by_role("link", name="Discuss a similar project").click()
             await expect(page).to_have_url(URL + "#contact")
             await expect(page.locator("#contact-example")).to_contain_text("2Wash")
