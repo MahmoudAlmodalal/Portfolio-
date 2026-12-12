@@ -101,3 +101,14 @@ footer { padding-block: 1rem; color: var(--quiet); font-size: .88rem; }
   .hero, .sample-grid { grid-template-columns: 1fr; }
   .wrap { width: min(1120px, calc(100% - 2rem)); }
 }
+
+@media (forced-colors: active) {
+  :is(a, button, input, textarea):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
+  .primary, .sample-site, .brief-fields input, .brief-preview textarea {
+    border-color: ButtonText;
+  }
+  .outline, .sample-grid article, .brief-form { border-color: CanvasText; }
+}

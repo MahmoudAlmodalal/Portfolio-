@@ -1403,3 +1403,31 @@ body.lightbox-open { touch-action: auto; }
   #hero .hero-art-portrait { width: min(42%, 155px); aspect-ratio: 1 / 1.05; }
   #hero .hero-art-stamp { font-size: 1.1rem; }
 }
+
+/* In system high contrast, selected states must not depend on color fills. */
+@media (forced-colors: active) {
+  :is(a, button, input, summary):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
+  #site-nav a[aria-current="location"],
+  .mobile-dock a[aria-current="location"] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: .22em;
+  }
+  .filter-btn[aria-pressed="true"],
+  #mobile-dock a[aria-current="location"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .filter-btn[aria-pressed="true"] { font-weight: 700; }
+  .lightbox-panel,
+  .process-questions-list,
+  .case-index a,
+  .case-main-actions a,
+  .project-share-btn,
+  .case-share-btn { border-color: ButtonText; }
+  .lightbox-backdrop { background: Canvas; opacity: .75; }
+  .featured-project:target { outline: 2px solid LinkText; }
+}
