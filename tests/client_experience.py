@@ -21,7 +21,7 @@ async def main():
             page.on("pageerror", lambda error: errors.append(str(error)))
             await page.goto(URL)
             await expect(page.get_by_role("heading", level=1)).to_have_accessible_name(
-                "Websites and tools that make work easier."
+                "Software that makes work easier."
             )
             await expect(page.locator(".hero-art img")).to_be_visible()
             await expect(page.locator(".service-card")).to_have_count(3)
@@ -29,6 +29,12 @@ async def main():
             await expect(page.locator("#prototype-switcher, #architecture-canvas, [data-arch-trigger]")).to_have_count(0)
             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
             cta = page.get_by_role("link", name="Tell me about your project")
+            await expect(cta).to_have_attribute("href", "#contact")
+            work = page.get_by_role("link", name="See selected work")
+            await expect(work).to_have_attribute("href", "#projects")
+            await work.click()
+            await expect(page).to_have_url(URL + "#projects")
+            await page.goto(URL)
             assert (await cta.bounding_box())["y"] < 700
             await cta.click()
             await expect(page).to_have_url(URL + "#contact")
