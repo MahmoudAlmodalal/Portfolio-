@@ -35,6 +35,11 @@ async def main():
                     "hero_heading": await page.locator("h1").inner_text(),
                     "horizontal_overflow": overflow,
                 }
+                distance = await page.evaluate("""() => Math.round(
+                  document.querySelector('.featured-project').getBoundingClientRect().top -
+                  document.querySelector('#projects h2').getBoundingClientRect().top
+                )""")
+                entry["viewports"][str(width)]["heading_to_first_case_px"] = distance
                 if label == "candidate":
                     assert not overflow, f"Candidate has horizontal overflow at {width}px"
                 projects = page.locator("#projects")

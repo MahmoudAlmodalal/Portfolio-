@@ -145,8 +145,15 @@ async def main():
             await expect(page.get_by_role("button", name="All", exact=True)).to_have_attribute("aria-pressed", "true")
             index = page.get_by_role("navigation", name="Start by project need")
             await expect(index.get_by_role("link")).to_have_count(3)
+            await index.scroll_into_view_if_needed()
+            links = [await link.bounding_box() for link in await index.get_by_role("link").all()]
+            assert all(box and box["height"] >= 44 and box["x"] >= 0 and box["x"] + box["width"] <= width for box in links)
+            if width == 390:
+                assert abs(links[0]["y"] - links[2]["y"]) <= 1
+            if width == 320:
+                assert links[2]["y"] >= links[0]["y"] + links[0]["height"] - 1
             await page.get_by_role("button", name="Web & design").click()
-            jump = index.get_by_role("link", name="Find answers in team documents clientMORE")
+            jump = index.get_by_role("link", name="Document answers clientMORE")
             assert (await jump.bounding_box())["height"] >= 44
             await jump.focus()
             await page.keyboard.press("Enter")

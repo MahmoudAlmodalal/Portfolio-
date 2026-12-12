@@ -102,34 +102,36 @@
     <nav class="case-index" aria-label="Start by project need">
       <p class="case-index-title">Start with what you need</p>
       <ul>
-        <li><a href="#case-2wash" data-case-jump><span><strong>Take bookings online</strong><small>2Wash</small></span><span aria-hidden="true">↓</span></a></li>
-        <li><a href="#case-edutracker" data-case-jump><span><strong>Keep daily work organized</strong><small>EduTracker</small></span><span aria-hidden="true">↓</span></a></li>
-        <li><a href="#case-clientmore" data-case-jump><span><strong>Find answers in team documents</strong><small>clientMORE</small></span><span aria-hidden="true">↓</span></a></li>
+        <li><a href="#case-2wash" data-case-jump><span><strong>Online booking</strong><small>2Wash</small></span><span aria-hidden="true">↓</span></a></li>
+        <li><a href="#case-edutracker" data-case-jump><span><strong>Team workflows</strong><small>EduTracker</small></span><span aria-hidden="true">↓</span></a></li>
+        <li><a href="#case-clientmore" data-case-jump><span><strong>Document answers</strong><small>clientMORE</small></span><span aria-hidden="true">↓</span></a></li>
       </ul>
     </nav>
-    <div class="project-search-ui scroll-reveal" id="project-search-ui" role="search" aria-label="Search the portfolio" hidden>
-      <label for="project-search">Find a project</label>
-      <div class="project-search-row">
-        <input type="search" id="project-search" maxlength="120" placeholder="Try EduTracker or booking" autocomplete="off" />
-        <button type="button" id="project-search-clear" disabled>Clear</button>
+    <div class="project-discovery" data-project-enhancement>
+      <div class="project-search-ui scroll-reveal" id="project-search-ui" role="search" aria-label="Search the portfolio" hidden>
+        <label for="project-search">Find a project</label>
+        <div class="project-search-row">
+          <input type="search" id="project-search" maxlength="120" placeholder="Try EduTracker or booking" autocomplete="off" />
+          <button type="button" id="project-search-clear" disabled>Clear</button>
+        </div>
       </div>
-    </div>
-    <div class="project-filter-tools scroll-reveal" data-project-enhancement>
-      <div class="filter-bar" role="group" aria-label="Project categories">
-        <span class="filter-indicator" aria-hidden="true"></span>
-        <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-        <button class="filter-btn" data-filter="backend" aria-pressed="false">Business tools</button>
-        <button class="filter-btn" data-filter="frontend" aria-pressed="false">Web &amp; design</button>
-        <button class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; automation</button>
-      </div>
-      <div class="project-filter-summary">
-        <p class="project-count" id="project-count" role="status" aria-live="polite" aria-atomic="true"></p>
-        <button class="project-share-btn" type="button" id="project-share-btn" hidden>Copy results link</button>
-      </div>
-      <p class="project-share-status" id="project-share-status" role="status" hidden></p>
-      <div class="project-share-fallback" id="project-share-fallback" hidden>
-        <label for="project-share-url">Copy this link</label>
-        <input id="project-share-url" type="url" readonly />
+      <div class="project-filter-tools scroll-reveal">
+        <div class="filter-bar" role="group" aria-label="Project categories">
+          <span class="filter-indicator" aria-hidden="true"></span>
+          <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" data-filter="backend" aria-pressed="false">Business tools</button>
+          <button class="filter-btn" data-filter="frontend" aria-pressed="false">Web &amp; design</button>
+          <button class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; automation</button>
+        </div>
+        <div class="project-filter-summary">
+          <p class="project-count" id="project-count" role="status" aria-live="polite" aria-atomic="true"></p>
+          <button class="project-share-btn" type="button" id="project-share-btn" hidden>Copy results link</button>
+        </div>
+        <p class="project-share-status" id="project-share-status" role="status" hidden></p>
+        <div class="project-share-fallback" id="project-share-fallback" hidden>
+          <label for="project-share-url">Copy this link</label>
+          <input id="project-share-url" type="url" readonly />
+        </div>
       </div>
     </div>
 

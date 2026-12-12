@@ -2,6 +2,11 @@ name: Portfolio release review
 
 on:
   workflow_dispatch:
+    inputs:
+      baseline_ref:
+        description: "Read-only revision for the before view; defaults to main"
+        default: "refs/heads/main"
+        type: string
   push:
     branches: ["design/portfolio-dec12"]
     paths:
@@ -21,10 +26,10 @@ jobs:
         with:
           path: candidate
           persist-credentials: false
-      - name: Check out the main branch as a read-only baseline
+      - name: Check out the read-only baseline
         uses: actions/checkout@v4
         with:
-          ref: refs/heads/main
+          ref: ${{ inputs.baseline_ref || github.event.before || 'refs/heads/main' }}
           path: baseline
           persist-credentials: false
       - name: Set up Python
