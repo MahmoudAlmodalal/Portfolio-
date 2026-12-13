@@ -50,6 +50,9 @@ jobs:
           else
             python -m playwright install --with-deps chromium firefox webkit
           fi
+      - name: Verify the mobile hero and wordmark with enlarged text
+        if: matrix.check == 'focused'
+        run: python tests/enlarged_mobile_hero.py
       - name: Verify resetting gallery search and category
         if: matrix.check == 'focused'
         run: python tests/reset_project_search.py

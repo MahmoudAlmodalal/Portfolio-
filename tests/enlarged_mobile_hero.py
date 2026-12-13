@@ -1,0 +1,65 @@
+"""Verify full names, whole headline words, and reachable actions at enlarged text."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = (ROOT / "index.html").as_uri()
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for width, scale in ((320, 100), (320, 200), (390, 200)):
+                page = await browser.new_page(viewport={"width": width, "height": 850},
+                                              reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                await page.goto(URL)
+                if scale == 200:
+                    await page.add_style_tag(content="html { font-size: 200% !important; }")
+                bar = page.get_by_role("navigation", name="Primary navigation")
+                name = bar.get_by_role("link", name="Mahmoud Almodalal home")
+                language = bar.get_by_role("link", name="نبذة بالعربي")
+                await expect(name).to_be_in_viewport(ratio=1)
+                await expect(language).to_be_in_viewport(ratio=1)
+                assert await name.evaluate("""el => {
+                    const name = el.querySelector('span').getBoundingClientRect();
+                    const logo = el.getBoundingClientRect();
+                    const link = document.querySelector('.nav-language-link').getBoundingClientRect();
+                    return name.left >= 0 && name.right <= innerWidth && logo.height >= 44 &&
+                        link.height >= 44 && (logo.right <= link.left || logo.bottom <= link.top);
+                }""")
+                hero = page.locator("#hero")
+                words = hero.locator("#hero-title .hero-word")
+                await expect(words).to_have_text(["Software", "for", "busy", "teams."])
+                for word in await words.all():
+                    assert await word.evaluate("""el => {
+                        const range = document.createRange();
+                        range.selectNodeContents(el);
+                        const lines = Array.from(range.getClientRects());
+                        return lines.length === 1 && lines[0].left >= 0 && lines[0].right <= innerWidth;
+                    }""")
+                main = hero.get_by_role("link", name="Tell me about your project")
+                samples = hero.get_by_role("link", name="See selected work")
+                for link in (main, samples):
+                    await expect(link).to_be_visible()
+                    assert (await link.bounding_box())["height"] >= 44
+                if scale == 200:
+                    assert (await samples.bounding_box())["y"] >= (await main.bounding_box())["y"] + (await main.bounding_box())["height"]
+                    assert await hero.locator("h1").evaluate("el => parseFloat(getComputedStyle(el).fontSize) >= 42")
+                if engine.name == "webkit" and width == 320:
+                    await page.screenshot(path=output / f"mobile-hero-readable-320-{scale}.png")
+                await samples.press("Enter")
+                await expect(page).to_have_url(URL + "#projects")
+                await expect(page.locator("#projects h2")).to_be_in_viewport()
+                await page.close()
+                print(f"{engine.name} {width}px text={scale}%: full name and language link, whole words and work route")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
