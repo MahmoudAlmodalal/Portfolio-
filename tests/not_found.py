@@ -42,6 +42,8 @@ async def main():
                     browse = page.get_by_role("link", name="Browse projects")
                     assert (await browse.bounding_box())["height"] >= 44
                     await page.keyboard.press("Tab")
+                    await expect(page.get_by_role("link", name="المساعدة بالعربي")).to_be_focused()
+                    await page.keyboard.press("Tab")
                     await expect(browse).to_be_focused()
                     if width in (390, 1440):
                         await page.screenshot(path=output / f"portfolio-not-found-{width}.png", animations="disabled")
@@ -68,6 +70,35 @@ async def main():
                     print(f"{width}px: nested 404, keyboard and four recovery routes passed")
                     await page.close()
                 await browser.close()
+                for engine in (playwright.chromium, playwright.firefox, playwright.webkit):
+                    browser = await engine.launch()
+                    page = await browser.new_page(viewport={"width": 320, "height": 480},
+                                                  java_script_enabled=False)
+                    response = await page.goto(origin + "/old/ar/broken-link")
+                    assert response.status == 404
+                    arabic_jump = page.get_by_role("link", name="المساعدة بالعربي")
+                    await expect(arabic_jump).to_be_in_viewport(ratio=1)
+                    assert await arabic_jump.evaluate("link => link.offsetHeight") >= 44
+                    await page.keyboard.press("Tab")
+                    await expect(arabic_jump).to_be_focused()
+                    if engine.name == "chromium":
+                        await page.screenshot(path=output / "not-found-arabic-shortcut-320.png", animations="disabled")
+                    await page.keyboard.press("Enter")
+                    await expect(page).to_have_url(origin + "/old/ar/broken-link#recovery-ar-title")
+                    title = page.get_by_role("heading", name="الرابط مش موجود.")
+                    await expect(title).to_be_focused()
+                    await expect(title).to_be_in_viewport(ratio=1)
+                    await page.keyboard.press("Tab")
+                    work = page.get_by_role("link", name="شوف الأعمال بالعربي")
+                    await expect(work).to_be_focused()
+                    await expect(work).to_be_in_viewport(ratio=1)
+                    if engine.name == "chromium":
+                        await page.screenshot(path=output / "not-found-arabic-arrival-320.png", animations="disabled")
+                    await page.keyboard.press("Enter")
+                    await expect(page).to_have_url(origin + "/ar.html#samples")
+                    assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                    print(f"{engine.name}: 320x480 Arabic recovery is visible, keyboard reachable and works without scripts")
+                    await browser.close()
         finally:
             server.shutdown()
             thread.join()

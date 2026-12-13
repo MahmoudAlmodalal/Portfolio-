@@ -20,7 +20,24 @@ body {
   border: 1px solid #d7c8b8;
   border-block-start: 4px solid #9f3600;
 }
-.name { margin: 0 0 clamp(1.5rem, 5vw, 4rem); font-weight: 750; }
+.recovery-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .2rem .6rem;
+  margin-block-end: clamp(.85rem, 4vw, 3.7rem);
+}
+.name { margin: 0; font-weight: 750; }
+.recovery-language {
+  gap: .35rem;
+  padding-inline: .25rem;
+  font: 700 .88rem/1.45 Tahoma, Arial, sans-serif;
+  text-align: start;
+}
+@media (max-height: 550px) {
+  .recovery-masthead { margin-block-end: .6rem; }
+}
 .name em { color: #9f3600; font: italic 1.1em Georgia, serif; }
 .code {
   margin: 0 0 .5rem;
