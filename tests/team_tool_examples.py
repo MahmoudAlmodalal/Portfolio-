@@ -42,8 +42,17 @@ async def main():
                     await expect(page).to_have_url(re.compile(r"#" + re.escape(slug) + r"$"))
                     heading = target.get_by_role("heading", name=title, exact=True)
                     try:
-                        await expect(heading).to_be_in_viewport()
-                    except AssertionError:
+                        # WebKit can report a stale intersection for content-visibility cards.
+                        # Require the real title to be on-screen and hit-testable instead.
+                        await page.wait_for_function("""el => {
+                            const box = el.getBoundingClientRect();
+                            const x = box.left + box.width / 2;
+                            const y = box.top + box.height / 2;
+                            return box.width > 0 && box.height > 0 &&
+                                x > 0 && x < innerWidth && y > 0 && y < innerHeight &&
+                                el.contains(document.elementFromPoint(x, y));
+                        }""", arg=await heading.element_handle(), timeout=5000)
+                    except Exception:
                         await page.screenshot(path=output / f"team-jump-failure-{browser_type.name}-{width}.png")
                         print({"browser": browser_type.name, "width": width, "title": title,
                                "heading": await heading.bounding_box(), "card": await target.bounding_box(),
