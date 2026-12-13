@@ -1960,6 +1960,32 @@ async def main():
                 await page.screenshot(path="qa-artifacts/noor-offline-contribution-390.png", animations="disabled")
             print(f"{width}px: the Noor case separates the merged offline fix from its sign-in screenshot")
             await page.close()
+        for width in (320, 390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844},
+                                          java_script_enabled=False, reduced_motion="reduce")
+            await page.goto((ROOT / "ar.html").as_uri())
+            choices = page.get_by_role("complementary", name="نبدأ بمشكلة واضحة")
+            for idx, (text, slug, title) in enumerate((
+                ("مواعيد متفرقة", "booking", "2Wash"),
+                ("ملفات متابعة كثيرة", "edutracker", "EduTracker"),
+                ("شغل يتكرر كل يوم", "clientmore", "clientMORE"),
+            )):
+                link = choices.get_by_role("link", name=text, exact=True)
+                assert (await link.bounding_box())["height"] >= 44
+                await link.focus()
+                if width in (390, 1440) and idx == 0:
+                    await choices.evaluate("el => el.scrollIntoView({block: 'center', behavior: 'instant'})")
+                    await page.screenshot(path=f"qa-artifacts/arabic-intro-need-links-{width}.png", animations="disabled")
+                await page.keyboard.press("Enter")
+                await expect(page).to_have_url((ROOT / "ar.html").as_uri() + "#example-" + slug + "-ar")
+                case = page.get_by_role("article", name=title, exact=True)
+                await expect(case).to_be_focused()
+                await expect(case).to_be_in_viewport()
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                await page.go_back()
+                await expect(page).to_have_url((ROOT / "ar.html").as_uri())
+            print(f"{width}px: three Arabic first-page needs link directly to matching examples without scripts")
+            await page.close()
         await browser.close()
 
 

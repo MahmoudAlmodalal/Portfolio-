@@ -63,6 +63,14 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .outline dl { margin: 1rem 0 0; }
 .outline dl > div { padding-block: .6rem; border-top: 1px solid var(--line); }
 .outline dt { font-weight: 700; }
+.outline dt a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .4em;
+  text-underline-offset: .2em;
+}
+.outline dt a:hover { color: var(--ink); }
 .outline dd { margin: 0; color: var(--quiet); }
 .samples { border-top: 1px solid var(--line); padding-block: 2.2rem 3rem; }
 .sample-shortcuts ul {
