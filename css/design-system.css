@@ -2056,12 +2056,13 @@ body.lightbox-open { touch-action: auto; }
   }
   #hero .hero-desc { margin-top: .65rem; line-height: 1.5; }
   #hero .hero-actions {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     gap: .42rem;
   }
   #hero .hero-actions .btn {
-    width: 100%;
+    flex: 1 1 min(100%, 8rem);
+    width: auto;
     min-height: 44px;
     padding: .5rem .4rem;
     font-size: .68rem;
@@ -2137,7 +2138,6 @@ body.lightbox-open { touch-action: auto; }
   }
   #site-nav .logo { flex-wrap: wrap; max-inline-size: 100%; }
   #site-nav a.nav-language-link:not(.logo) { margin-inline-start: auto; }
-  #hero .hero-shell { container: narrow-hero / inline-size; }
   #hero .hero-line-mask { white-space: normal; }
   #hero .hero-word-mask { max-inline-size: 100%; }
   #hero .hero-word { max-inline-size: 100%; white-space: nowrap; overflow-wrap: normal; }
@@ -2146,11 +2146,6 @@ body.lightbox-open { touch-action: auto; }
   .case-index strong, .case-index small { overflow-wrap: anywhere; }
   .contact-copy { min-width: 0; }
   .contact-link { overflow-wrap: anywhere; min-width: 0; }
-}
-
-/* At enlarged text sizes, preserve whole words and fit the action labels. */
-@container narrow-hero (max-width: 13rem) {
-  #hero .hero-actions { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* In landscape or a short window, don't stack two large anchor offsets. */
