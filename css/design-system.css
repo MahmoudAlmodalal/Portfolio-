@@ -1473,6 +1473,38 @@ footer {
   color: rgba(255, 248, 237, 0.48);
 }
 
+/* An optional example gives first-time clients a place to start. */
+.contact-message-example {
+  margin-block: .65rem .85rem;
+  border: 1px solid rgba(255, 248, 237, .24);
+  border-radius: var(--radius-2);
+  color: var(--cream);
+  background: rgba(255, 248, 237, .045);
+  padding-inline: .8rem;
+}
+.contact-message-example summary {
+  min-height: 44px;
+  padding-block: .63rem;
+  cursor: pointer;
+  color: #ffc1a7;
+  font-weight: 650;
+}
+.contact-message-example summary:focus-visible { outline-offset: -3px; }
+.contact-example-label {
+  color: #f0cfb9;
+  font-size: .8rem;
+  margin: .25rem 0 .45rem;
+}
+.contact-message-example blockquote {
+  margin: 0 0 .85rem;
+  padding-inline-start: .65rem;
+  border-inline-start: 2px solid #ffc1a7;
+  color: var(--cream);
+  max-width: 55ch;
+  font-size: .92rem;
+  line-height: 1.6;
+}
+
 /* Keep the dock and its safe areas on the same breakpoint. */
 @media (max-width: 800px) {
   #mobile-dock {
