@@ -30,6 +30,13 @@ async def main():
                 await expect(group).to_be_in_viewport(ratio=1)
                 await group.screenshot(path=output / "chromium-filter-default-text-390.png", animations="disabled")
             await page.add_style_tag(content="html { font-size: 200% !important; }")
+            await page.wait_for_function(
+                """el => {
+                    const box = getComputedStyle(el);
+                    return box.gridTemplateColumns.trim().split(/\s+/).length === 2;
+                }""",
+                arg=await group.element_handle(),
+            )
             boxes = await options.evaluate_all(layout)
             assert boxes[2]["y"] >= boxes[0]["y"] + boxes[0]["height"], (name, boxes)
             assert all(b["width"] >= 44 and b["height"] >= 44 for b in boxes), (name, boxes)
