@@ -333,6 +333,7 @@ if (lightbox) {
     function showThumbnailFallback() {
       if (frame.classList.contains('preview-unavailable')) return;
       frame.classList.add('preview-unavailable');
+      frame.removeAttribute('aria-haspopup');
       if (frame.matches('a[href]')) frame.setAttribute('aria-label', 'Open ' + title + ' link');
       const fallback = document.createElement('span');
       fallback.className = 'card-image-fallback';
@@ -350,7 +351,17 @@ if (lightbox) {
   // Attach Lightbox triggers to all project card visual containers
   document.querySelectorAll('.project-card').forEach((card) => {
     const cardImgAnchor = card.querySelector('.project-card-img');
-    if (!cardImgAnchor) return;
+    if (!cardImgAnchor || cardImgAnchor.classList.contains('preview-unavailable')) return;
+    cardImgAnchor.setAttribute('aria-haspopup', 'dialog');
+    if (card.closest('.additional-projects-grid')) {
+      const title = card.querySelector('.project-title')?.textContent.trim();
+      if (title) cardImgAnchor.setAttribute('aria-label', 'Enlarge preview of ' + title);
+      const badge = document.createElement('span');
+      badge.className = 'lightbox-trigger-badge additional-preview-badge';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.textContent = 'Enlarge preview';
+      cardImgAnchor.append(badge);
+    }
 
     cardImgAnchor.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;

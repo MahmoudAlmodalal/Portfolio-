@@ -659,6 +659,21 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 
 /* A missing thumbnail is a labelled fallback, not a broken image icon. */
+/* Explain what a thumbnail does before the visitor clicks or taps it. */
+.additional-projects-grid .additional-preview-badge {
+  opacity: 1;
+  transform: none;
+  background: #2b1d14;
+  color: #fff8ed;
+  font: 600 .75rem/1.25 system-ui, sans-serif;
+  letter-spacing: normal;
+  padding: .32rem .55rem;
+}
+.additional-projects-grid .project-card-img:focus-visible .additional-preview-badge {
+  outline: 2px solid #fff8ed;
+  outline-offset: 2px;
+}
+
 .project-card-img.preview-unavailable { position: relative; min-height: 7.5rem; }
 .project-card-img.preview-unavailable img,
 .project-card-img.preview-unavailable .lightbox-trigger-badge { visibility: hidden; }

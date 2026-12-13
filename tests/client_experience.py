@@ -1,6 +1,7 @@
 """Browser checks for the public portfolio. Requires Python Playwright and Chromium."""
 import asyncio
 import os
+import re
 from urllib.parse import parse_qs, urlsplit
 from pathlib import Path
 
@@ -559,7 +560,7 @@ async def main():
                 assert badge["x"] > number["x"] and badge["width"] < meta["width"], (width, name, meta, number, badge)
                 assert abs(badge["y"] + badge["height"] / 2 - number["y"] - number["height"] / 2) <= 1
             await search.fill("Real Estate Landing Page")
-            real_estate = page.get_by_role("link", name="Open Real Estate Landing Page project")
+            real_estate = page.get_by_role("link", name="Enlarge preview of Real Estate Landing Page")
             await real_estate.click()
             await expect(page.locator("#lightbox-view-label")).to_have_text("Concept illustration")
             await expect(page.get_by_role("link", name="View portfolio entry")).to_be_visible()
@@ -920,6 +921,52 @@ async def main():
             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
             print(f"{width}px: 200% root text scale with English navigation and Arabic contact passed")
             await page.close()
+        for width in (390, 1440):
+            page = await browser.new_page(
+                viewport={"width": width, "height": 844}, reduced_motion="reduce", has_touch=width == 390
+            )
+            await page.goto(URL)
+            await page.get_by_role("searchbox", name="Find a project").fill("Andalusia")
+            card = page.locator("#case-andalusia")
+            preview = card.get_by_role("link", name="Enlarge preview of Andalusia CMS")
+            badge = preview.locator(".additional-preview-badge")
+            await expect(badge).to_have_css("opacity", "1")
+            await expect(badge).to_have_text("Enlarge preview")
+            await expect(preview).to_have_attribute("aria-haspopup", "dialog")
+            await expect(card.get_by_role("link", name="View website")).to_have_attribute(
+                "href", "https://cms-drab-eight.vercel.app/"
+            )
+            await preview.locator("img").scroll_into_view_if_needed()
+            assert await preview.locator("img").evaluate("async img => { await img.decode(); return img.naturalWidth > 0; }")
+            await badge.scroll_into_view_if_needed()
+            Path("qa-artifacts").mkdir(exist_ok=True)
+            await page.screenshot(path=f"qa-artifacts/enlarge-preview-{width}.png", animations="disabled")
+            if width == 390:
+                await preview.tap()
+            else:
+                await preview.focus()
+                await expect(badge).to_have_css("outline-style", "solid")
+                await page.keyboard.press("Enter")
+            dialog = page.get_by_role("dialog", name="Andalusia CMS")
+            await expect(dialog).to_be_visible()
+            await expect(dialog.get_by_role("link", name="Visit project website")).to_have_attribute(
+                "href", "https://cms-drab-eight.vercel.app/"
+            )
+            await expect(dialog.locator("img#lightbox-img")).to_have_attribute("src", re.compile(r"andalusia-cms\.webp$"))
+            await dialog.locator("img#lightbox-img").evaluate("img => img.decode()")
+            if width == 390:
+                await page.screenshot(path="qa-artifacts/enlarge-preview-open-390.png", animations="disabled")
+            await page.keyboard.press("Escape")
+            await expect(dialog).to_be_hidden()
+            await expect(preview).to_be_focused()
+            await page.close()
+        plain = await browser.new_page(java_script_enabled=False)
+        await plain.goto(URL)
+        preview = plain.locator("#case-andalusia .project-card-img")
+        await expect(preview).to_have_attribute("href", "https://cms-drab-eight.vercel.app/")
+        await expect(preview.locator(".additional-preview-badge")).to_have_count(0)
+        await plain.close()
+        print("Additional project preview: 390px touch, 1440px keyboard, separate site link and no-JS fallback passed")
         await browser.close()
 
 
