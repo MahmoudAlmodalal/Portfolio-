@@ -1900,3 +1900,19 @@ body.lightbox-open { touch-action: auto; }
 @media (max-height: 450px) and (max-width: 800px) {
   html { scroll-padding-top: 60px; }
 }
+
+/* On phones, keep reading and keyboard order aligned: result, preview, details. */
+@media (max-width: 800px) {
+  .featured-project,
+  .featured-project:nth-child(even) {
+    grid-template-areas:
+      "kicker"
+      "heading"
+      "image"
+      "details"
+      "actions";
+  }
+  .featured-project .featured-card-heading { grid-area: heading; }
+  .featured-project .project-details { grid-area: details; }
+  .featured-project .project-card-img { margin-block: .2rem 0; }
+}

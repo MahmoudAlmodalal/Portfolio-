@@ -1657,6 +1657,39 @@ async def main():
                 await case.screenshot(path="qa-artifacts/same-tab-case-link-1440.png", animations="disabled")
             print(f"{width}px: same-document case link recovers from conflicting filters without disturbing compatible search")
             await page.close()
+        for width in (320, 390, 768):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            await page.goto(URL + "#case-edutracker")
+            card = page.locator("#case-edutracker")
+            preview = card.get_by_role("link", name="View EduTracker screenshot")
+            details = card.get_by_text("About EduTracker", exact=True)
+            await preview.locator("img").evaluate("img => img.decode()")
+            await page.evaluate("() => document.fonts.ready")
+            gap = """el => Math.round(el.querySelector('.project-card-img').getBoundingClientRect().top -
+                                   el.querySelector('.project-title').getBoundingClientRect().top)"""
+            prior = await page.add_style_tag(content="""#case-edutracker {
+                grid-template-areas: "kicker" "meta" "title" "desc" "facts" "image" "actions" !important;
+                }
+                #case-edutracker .featured-card-heading, #case-edutracker .project-details { grid-area: auto !important; }
+                #case-edutracker .project-card-img { margin-block: var(--space-4) !important; }""")
+            before = await card.evaluate(gap)
+            Path("qa-artifacts").mkdir(exist_ok=True)
+            if width == 390:
+                await card.screenshot(path="qa-artifacts/mobile-case-preview-before.png", animations="disabled")
+            await prior.evaluate("el => el.remove()")
+            after = await card.evaluate(gap)
+            assert before - after >= 50, (width, before, after)
+            area = await preview.bounding_box()
+            detail_box = await details.bounding_box()
+            assert area["y"] + area["height"] <= detail_box["y"] + 1
+            await preview.focus()
+            await page.keyboard.press("Tab")
+            await expect(details).to_be_focused()
+            if width == 390:
+                await card.screenshot(path="qa-artifacts/mobile-case-preview-after.png", animations="disabled")
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            print(f"{width}px: featured project title to preview {before}px before, {after}px after")
+            await page.close()
         await browser.close()
 
 
