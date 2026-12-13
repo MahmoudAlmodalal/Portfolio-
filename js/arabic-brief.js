@@ -128,3 +128,21 @@ if (introShare && introShareStatus && introShareManual && introShareUrl) {
     }
   });
 }
+
+
+// A failed screenshot shouldn't leave a broken-looking card or link.
+document.querySelectorAll('[data-sample-image]').forEach(img => {
+  const caption = img.closest('figure')?.querySelector('figcaption');
+  const original = img.closest('article')?.querySelector('[data-sample-original]');
+  if (!caption) return;
+
+  function showImageFallback() {
+    img.hidden = true;
+    caption.textContent = 'الصورة مش متاحة الآن. بتقدر تقرأ تفاصيل المشروع تحت.';
+    caption.classList.add('sample-image-unavailable');
+    if (original) original.hidden = true;
+  }
+
+  img.addEventListener('error', showImageFallback);
+  if (img.complete && img.naturalWidth === 0) showImageFallback();
+});

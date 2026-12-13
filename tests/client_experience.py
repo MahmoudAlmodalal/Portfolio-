@@ -1202,6 +1202,28 @@ async def main():
             await expect(arabic.get_by_text("المثال هون عن الحضور.", exact=False)).to_be_visible()
             print(f"{width}px: attendance example distinguishes offline task and public preview in English and Arabic")
             await page.close()
+        for width in (390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            await page.goto((ROOT / "ar.html").as_uri() + "#samples")
+            andalusia = page.locator("#example-andalusia-ar")
+            edu = page.locator("#example-edutracker-ar")
+            for card, name in ((andalusia, "andalusia"), (edu, "edutracker")):
+                img = card.locator("img")
+                await img.scroll_into_view_if_needed()
+                await img.evaluate("img => img.decode()")
+                await img.evaluate("(img, name) => { img.src = 'images/qa-not-present-' + name + '.webp'; }", name)
+                await expect(card.locator("figcaption")).to_contain_text("الصورة مش متاحة الآن")
+                await expect(img).to_be_hidden()
+                await expect(card.get_by_role("link", name="التفاصيل بالإنجليزي")).to_be_visible()
+            await expect(andalusia.get_by_role("link", name="كبّر لقطة أندلسيا")).to_have_count(0)
+            await expect(edu.get_by_role("link", name="افتح موقع EduTracker")).to_be_visible()
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            Path("qa-artifacts").mkdir(exist_ok=True)
+            await page.locator("#samples").screenshot(path=f"qa-artifacts/arabic-previews-unavailable-{width}.png", animations="disabled")
+            await andalusia.get_by_role("link", name="بدي مشروع مشابه").click()
+            await expect(page.locator("#brief-example-title")).to_have_text("أندلسيا")
+            print(f"{width}px: missing Arabic previews preserve project details, public site and enquiry")
+            await page.close()
         await browser.close()
 
 
