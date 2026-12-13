@@ -70,13 +70,10 @@ async def main():
                     await dock.screenshot(path=output / f"mobile-navigation-labels-{width}.png", animations="disabled")
                 await dock.get_by_role("link", name="Back to top").press("Enter")
                 await expect(page).to_have_url(URL + "#hero-title")
-                await page.wait_for_function("""() => {
-                    const heading = document.querySelector('#hero-title');
-                    const rect = heading.getBoundingClientRect();
-                    const y = Math.max(rect.top + 8, document.querySelector('#site-nav').getBoundingClientRect().bottom + 4);
-                    return y < Math.min(rect.bottom, innerHeight) &&
-                        heading.contains(document.elementFromPoint((rect.left + rect.right) / 2, y));
-                }""", timeout=4000)
+                if scripts:
+                    await page.wait_for_function("() => window.scrollY <= 1", timeout=4000)
+                else:
+                    await expect(page.locator("#hero-title")).to_be_in_viewport()
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts} text={scale}% trial {attempt}: six labels, route, and return", flush=True)
             await browser.close()

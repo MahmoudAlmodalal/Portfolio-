@@ -993,6 +993,12 @@ if (mobileDock) {
       for (const delay of checks) {
         window.setTimeout(() => {
           if (clickedDock !== pair || location.hash !== pair.link.hash || !mobileDock.getClientRects().length) return;
+          if (pair.link.hash === '#hero-title') {
+            // Top means the actual start of the page, not just the start of
+            // a possibly wrapped title below the fixed header.
+            if (window.scrollY > 1) window.scrollTo({ top: 0, behavior: 'instant' });
+            return;
+          }
           const rect = heading.getBoundingClientRect();
           const header = document.getElementById('site-nav')?.getBoundingClientRect().bottom || 0;
           const dockTop = mobileDock.getBoundingClientRect().top;
@@ -1001,8 +1007,7 @@ if (mobileDock) {
           const visible = y < Math.min(dockTop, rect.bottom) &&
             heading.contains(document.elementFromPoint(x, y));
           if (!visible) {
-            const top = pair.link.hash === '#hero-title' ? 0 : window.scrollY + rect.top - header - 20;
-            window.scrollTo({ top, behavior: 'instant' });
+            window.scrollTo({ top: window.scrollY + rect.top - header - 20, behavior: 'instant' });
           }
         }, delay);
       }
