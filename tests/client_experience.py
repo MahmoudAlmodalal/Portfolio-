@@ -233,7 +233,7 @@ async def main():
             assert await page.locator("#project-count").inner_text() != counts_before
             await expect(page.get_by_role("button", name="AI & automation")).to_have_attribute("aria-pressed", "true")
             await expect(page.locator(".featured-project:visible .project-title")).to_have_text("clientMORE")
-            await page.get_by_role("link", name="See the 2Wash example").click()
+            await page.locator("#skills").get_by_role("link", name="Online booking 2Wash").click()
             await expect(page).to_have_url(URL + "#case-2wash")
             await expect(page.locator("#case-2wash")).to_be_visible()
             await expect(page.get_by_role("button", name="All", exact=True)).to_have_attribute("aria-pressed", "true")
@@ -346,7 +346,7 @@ async def main():
             await expect(page.locator(".project-card:visible .project-title")).to_have_text(["EduTracker"])
             await expect(page.get_by_role("button", name="All", exact=True)).to_have_attribute("aria-pressed", "true")
             await page.get_by_role("button", name="Web & design").click()
-            await page.get_by_role("link", name="See the 2Wash example").click()
+            await page.locator("#skills").get_by_role("link", name="Online booking 2Wash").click()
             await expect(search).to_have_value("")
             await expect(page.locator("#case-2wash")).to_be_visible()
             await page.get_by_role("button", name="Web & design").click()
@@ -1096,6 +1096,34 @@ async def main():
                     await card.locator("img").evaluate("img => img.decode()")
                     await card.screenshot(path="qa-artifacts/project-search-by-detail-390.png", animations="disabled")
             print(f"{width}px: search uses project details and aliases, ignores repeated action text")
+            await page.close()
+        for width, with_js in ((320, False), (390, True), (1440, True)):
+            page = await browser.new_page(
+                viewport={"width": width, "height": 844}, java_script_enabled=with_js, reduced_motion="reduce"
+            )
+            await page.goto(URL)
+            if with_js:
+                await page.get_by_role("button", name="AI & automation").click()
+                await page.get_by_role("searchbox", name="Find a project").fill("clientMORE")
+            card = page.locator("#skills .service-card").filter(has_text="Help customers take the next step")
+            site = card.get_by_role("link", name="Service website Summit Creative Studio")
+            booking = card.get_by_role("link", name="Online booking 2Wash")
+            for control in (site, booking):
+                assert (await control.bounding_box())["height"] >= 44
+            if width in (390, 1440):
+                Path("qa-artifacts").mkdir(exist_ok=True)
+                await card.screenshot(path=f"qa-artifacts/business-website-paths-{width}.png", animations="disabled")
+            await site.press("Enter")
+            await expect(page).to_have_url(URL + "#case-summit")
+            await expect(page.locator("#case-summit")).to_be_visible()
+            if with_js:
+                await expect(page.get_by_role("searchbox", name="Find a project")).to_have_value("")
+                await expect(page.get_by_role("button", name="All", exact=True)).to_have_attribute("aria-pressed", "true")
+            await booking.press("Enter")
+            await expect(page).to_have_url(URL + "#case-2wash")
+            await expect(page.locator("#case-2wash")).to_be_visible()
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            print(f"{width}px: service-website and booking examples reached, JS={with_js}")
             await page.close()
         await browser.close()
 
