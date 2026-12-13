@@ -61,6 +61,7 @@ async def main():
                         ("noor-al-huda", "Noor Al-Huda", "Open sign-in page"),
                         ("quick-tasks", "Quick Tasks", "View on GitHub"),
                     ):
+                        await page.goto(f"http://127.0.0.1:{server.server_port}/#case-{slug}")
                         trigger = page.locator("#case-" + slug).locator(".project-card-img")
                         await trigger.evaluate("el => el.dataset.images = 'test-preview.webp'")
                         await trigger.press("Enter")
