@@ -384,6 +384,29 @@ jobs:
                       await direct.wait_for_timeout(260)
                       await direct.screenshot(path=f"qa-artifacts/{label}-case-link-recovery.png", animations="disabled")
                       await direct.close()
+                  for width, height in ((320, 540), (390, 600)):
+                      short_ar = await browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
+                      await short_ar.goto(pathlib.Path("ar.html").resolve().as_uri())
+                      actions = short_ar.locator(".hero .actions")
+                      sizes = await actions.evaluate("""el => [...el.querySelectorAll('a')].map(a => {
+                          const b = a.getBoundingClientRect();
+                          return {top: b.top, bottom: b.bottom, height: b.height};
+                      })""")
+                      assert all(b["top"] >= 0 and b["bottom"] < height and b["height"] >= 44 for b in sizes), sizes
+                      assert await short_ar.evaluate("document.documentElement.scrollWidth === innerWidth")
+                      await short_ar.screenshot(path=f"qa-artifacts/arabic-short-home-{width}.png", animations="disabled")
+                      former = await actions.evaluate("""el => {
+                          const style = document.createElement('style');
+                          style.textContent = '.top {padding-block:.8rem;gap:.45rem 1.2rem} .hero {padding-block:clamp(2.5rem,8vw,6rem);gap:clamp(1.5rem,5vw,4.5rem)} .hero .lead{margin-block:1em;line-height:1.75} .hero .actions{margin-top:1.4rem;column-gap:1rem}';
+                          document.head.append(style);
+                          const previousBottom = el.getBoundingClientRect().bottom;
+                          style.remove();
+                          return previousBottom;
+                      }""")
+                      gain = former - max(b["bottom"] for b in sizes)
+                      assert gain >= 20, gain
+                      print(f"Arabic {width}x{height}: both first actions visible, {gain:.0f}px higher against prior spacing")
+                      await short_ar.close()
                   for label, width, height in [("desktop", 1440, 900), ("mobile", 390, 844)]:
                       arabic = await browser.new_page(viewport={"width": width, "height": height})
                       await arabic.goto(pathlib.Path("ar.html").resolve().as_uri())
