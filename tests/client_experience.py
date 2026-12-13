@@ -782,7 +782,7 @@ async def main():
             issue_email = page.get_by_role("link", name="Draft an email about the issue")
             await expect(issue_email).to_be_visible()
             assert urlsplit(await issue_email.get_attribute("href")).scheme == "mailto"
-            await expect(page.get_by_text("Browse the full list and follow the project links to learn more.")).to_be_visible()
+            await expect(page.get_by_text("Browse the full list and follow the project links.")).to_be_visible()
             await expect(page.locator(".project-card:visible")).to_have_count(24)
             await page.get_by_role("link", name="Business website Summit Creative Studio").click()
             await expect(page).to_have_url(URL + "#case-summit")
