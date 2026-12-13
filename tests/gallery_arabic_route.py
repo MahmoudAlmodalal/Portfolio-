@@ -37,7 +37,7 @@ async def main():
                     await arabic.focus()
                     if engine.name == "chromium" and slug == "andalusia" and width == 390:
                         await expect(dialog.locator("#lightbox-img")).to_be_visible()
-                        await dialog.locator("#lightbox-actions, .lightbox-actions").screenshot(
+                        await dialog.locator(".lightbox-footer").screenshot(
                             path=output / "gallery-arabic-switch-390.png", animations="disabled"
                         )
                     await arabic.press("Enter")

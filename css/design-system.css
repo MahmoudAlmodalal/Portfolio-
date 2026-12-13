@@ -1832,6 +1832,7 @@ button:focus-visible {
   letter-spacing: normal;
   white-space: nowrap;
 }
+#lightbox-arabic { margin-block-start: .4rem; }
 .lightbox-enquiry[hidden] { display: none; }
 #lightbox-copy-example, #lightbox-retry { background: var(--paper-strong); font-family: inherit; cursor: pointer; }
 .lightbox-copy-status, .lightbox-copy-field { flex-basis: 100%; font-size: .85rem; }
