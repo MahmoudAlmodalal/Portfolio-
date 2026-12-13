@@ -1,6 +1,7 @@
 const brief = document.getElementById('brief-form');
 const audience = document.getElementById('brief-audience');
 const need = document.getElementById('brief-need');
+const extra = document.getElementById('brief-extra');
 const draft = document.getElementById('brief-draft');
 const preview = document.getElementById('brief-preview');
 const mail = document.getElementById('brief-email');
@@ -55,7 +56,7 @@ if (brief && audience && need && draft && preview && mail && directMail) {
       ...(selectedExample ? ['شفت مثال ' + selectedExample + ' وبدي أحكي عن مشروع مشابه.', ''] : []),
       'مين رح يستخدم المشروع؟ ' + audience.value.trim(),
       'شو المهمة اللي بدنا نسهّلها؟ ' + need.value.trim(), '',
-      'الموعد أو مثال (اختياري):', '',
+      'الموعد أو مثال (اختياري):' + (extra?.value.trim() ? ' ' + extra.value.trim() : ''), '',
       'شكراً!'
     ].join('\n');
     refreshEmailLink();

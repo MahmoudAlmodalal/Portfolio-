@@ -1020,6 +1020,33 @@ async def main():
             await expect(page.get_by_role("link", name="ghg17273@gmail.com")).to_be_visible()
             print(f"{width}px: Arabic process order and contact work without JavaScript")
             await page.close()
+        for width in (320, 390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            await page.goto((ROOT / "ar.html").as_uri() + "#contact")
+            await page.get_by_label("مين رح يستخدمه؟").fill("موظفو مركز التدريب")
+            await page.get_by_label("شو المهمة اللي بدك تسهّلها؟").fill("حجز الدورات من الموقع")
+            extra = page.get_by_label("موعد أو رابط مثال اختياري")
+            assert (await extra.bounding_box())["height"] >= 44
+            submit = page.get_by_role("button", name="جهّز مسودة الرسالة")
+            await submit.click()
+            draft = page.locator("#brief-draft")
+            assert "الموعد أو مثال (اختياري):\n" in await draft.input_value()
+            concrete = "قبل ٢٠ يناير، مثال: https://example.org/?page=booking&lang=ar"
+            await extra.fill("  " + concrete + "  ")
+            assert "example.org" not in await draft.input_value()
+            await submit.click()
+            mailto = await page.locator("#brief-email").get_attribute("href")
+            assert parse_qs(urlsplit(mailto).query)["body"][0] == (await draft.input_value()).replace("\n", "\r\n")
+            assert concrete in await draft.input_value()
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            if width == 390:
+                Path("qa-artifacts").mkdir(exist_ok=True)
+                await page.locator("#brief-form").screenshot(path="qa-artifacts/arabic-optional-brief-390.png", animations="disabled")
+            await extra.fill("   ")
+            await submit.click()
+            assert "example.org" not in await draft.input_value()
+            print(f"{width}px: Arabic optional date/link drafting and mailto encoding passed")
+            await page.close()
         await browser.close()
 
 
