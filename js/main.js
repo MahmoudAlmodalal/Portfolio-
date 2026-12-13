@@ -985,6 +985,21 @@ if (mobileDock) {
           event.ctrlKey || event.altKey || event.shiftKey) return;
       clickedDock = pair;
       setDockCurrent(pair);
+      // The native fragment remains in charge of focus and history. If a late
+      // layout pass displaces the heading, restore it only for this dock click.
+      const heading = pair.target.querySelector('h2') || pair.target;
+      const checks = reducedMotion.matches ? [60, 240, 650, 1200] : [500, 850, 1400];
+      for (const delay of checks) {
+        window.setTimeout(() => {
+          if (clickedDock !== pair || location.hash !== pair.link.hash || !mobileDock.getClientRects().length) return;
+          const rect = heading.getBoundingClientRect();
+          const header = document.getElementById('site-nav')?.getBoundingClientRect().bottom || 0;
+          const dockTop = mobileDock.getBoundingClientRect().top;
+          if (rect.top >= dockTop - 24 || rect.bottom <= header + 16) {
+            window.scrollTo({ top: window.scrollY + rect.top - header - 20, behavior: 'instant' });
+          }
+        }, delay);
+      }
     });
   }
   function followReadingPosition() {
