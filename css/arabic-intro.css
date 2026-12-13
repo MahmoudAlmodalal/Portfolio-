@@ -301,6 +301,25 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   color: var(--ink);
   font: inherit;
 }
+.contact-profile-link {
+  border-block-start: 1px solid #9b725b;
+  margin-block-start: .8rem;
+  padding-block-start: .35rem;
+}
+.contact-profile-link a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+  color: #ffc0a4;
+  font-weight: 700;
+}
+.contact-profile-link p {
+  margin: 0;
+  color: #ead5c8;
+  font-size: .88rem;
+}
 .contact :focus-visible { outline-color: #ffc0a4; }
 .plan-access {
   background: var(--surface);
