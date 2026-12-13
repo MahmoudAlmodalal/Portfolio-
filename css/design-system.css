@@ -2091,7 +2091,20 @@ body.lightbox-open { touch-action: auto; }
   .case-main-actions a,
   .project-share-btn,
   .case-share-btn { border-color: ButtonText; }
+  .lightbox-panel { border: 2px solid ButtonText; }
   .lightbox-backdrop { background: Canvas; opacity: .75; }
+  .lightbox-header, .lightbox-footer { border-color: CanvasText; }
+  .lightbox-close, .lightbox-nav-btn, .lightbox-enquiry, #lightbox-link {
+    border: 1px solid ButtonText;
+  }
+  .lightbox-panel a[href] {
+    text-decoration: underline;
+    text-underline-offset: .22em;
+  }
+  .lightbox-panel :is(a, button, input):focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
   :is(.featured-project, .additional-projects-grid > .project-card):target { outline: 2px solid LinkText; }
 }
 
