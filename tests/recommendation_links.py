@@ -20,7 +20,7 @@ async def check(origin):
             browser = await engine.launch()
             for width, scale in ((390, 100), (320, 200), (1440, 100)):
                 page = await browser.new_page(viewport={"width": width, "height": 844},
-                                              java_script_enabled=False, reduced_motion="reduce")
+                                              java_script_enabled=(scale == 200), reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
                 page.set_default_timeout(10000)
                 print(f"Checking {engine.name} {width}px text={scale}%", flush=True)
