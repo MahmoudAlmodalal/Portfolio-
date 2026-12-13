@@ -1690,6 +1690,34 @@ async def main():
             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
             print(f"{width}px: featured project title to preview {before}px before, {after}px after")
             await page.close()
+        demos = (
+            ("doc-sorter", "Doc-sorter", "Demo page screenshot", "Open demo page", "docu-sort"),
+            ("taskflow-workspace", "TaskFlow Workspace", "Demo page screenshot", "Open demo page", "taskflow-workspace"),
+            ("mysellproject-shell", "MySellProject (Shell)", "Project guide screenshot", "Read project guide", "myshell-c"),
+        )
+        for width in (390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            await page.goto(URL)
+            finder = page.get_by_role("searchbox", name="Find a project")
+            for slug, title, label, action, path in demos:
+                await finder.fill(title)
+                card = page.locator("#case-" + slug)
+                await expect(card.locator(".project-media-type")).to_have_text(label)
+                link = card.get_by_role("link", name=action)
+                await expect(link).to_have_attribute("href", "https://mahmoudalmodalal.github.io/" + path + "/")
+                await card.get_by_role("link", name="Enlarge preview of " + title).click()
+                dialog = page.get_by_role("dialog", name=title)
+                await expect(dialog.get_by_text(label, exact=True)).to_be_visible()
+                await expect(dialog.get_by_role("link", name=action)).to_have_attribute("href", "https://mahmoudalmodalal.github.io/" + path + "/")
+                await expect(dialog.get_by_role("link", name="Visit project website")).to_have_count(0)
+                if (width, slug) in ((390, "taskflow-workspace"), (1440, "mysellproject-shell")):
+                    await expect(dialog.locator("img")).to_be_visible()
+                    await dialog.locator("img").evaluate("img => img.decode()")
+                    Path("qa-artifacts").mkdir(exist_ok=True)
+                    await dialog.locator(".lightbox-panel").screenshot(path=f"qa-artifacts/project-demo-label-{width}.png", animations="disabled")
+                await page.keyboard.press("Escape")
+            print(f"{width}px: 3 demo and guide cards accurately label the same original destination")
+            await page.close()
         await browser.close()
 
 
