@@ -1519,6 +1519,25 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   .contact-card { padding: 1rem; }
 }
 
+.contact-links .contact-link {
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  padding: .5rem .75rem;
+  font: 600 .82rem/1.35 var(--sans);
+  overflow-wrap: anywhere;
+}
+.contact-link .contact-tab-tag, .contact-link small {
+  font-size: .86em;
+  font-weight: 500;
+}
+.contact-link .contact-tab-tag {
+  padding: .14em .4em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.contact-link small { margin-inline-start: .25em; }
 .contact-link-accent {
   background: rgba(197, 71, 22, 0.2);
   border-color: var(--accent);

@@ -50,6 +50,9 @@ jobs:
           else
             python -m playwright install --with-deps chromium firefox webkit
           fi
+      - name: Verify contact destination and CV labels
+        if: matrix.check == 'focused'
+        run: python tests/contact_destinations.py
       - name: Verify the bilingual event update example
         if: matrix.check == 'focused'
         run: python tests/andalusia_event_journey.py
