@@ -1476,6 +1476,17 @@ button:focus-visible {
 
 .process-handover li::marker { color: var(--accent-on-dark); }
 .process-handover strong { color: var(--accent-on-dark); }
+.process-estimate-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+  padding-block: .25rem;
+  color: var(--accent-on-dark);
+  font-weight: 600;
+}
+.process-estimate-link:focus-visible { outline-color: var(--accent-on-dark); }
+
 
 .process-repair-example {
   margin: 0 .85rem .85rem;

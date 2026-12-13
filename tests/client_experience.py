@@ -121,7 +121,7 @@ async def main():
             for step in await page.locator(".process-steps li").all():
                 await expect(step.locator(".process-deliverable")).to_be_visible()
             questions = page.locator(".process-questions-list")
-            await expect(questions.locator("details")).to_have_count(3)
+            await expect(questions.locator("details")).to_have_count(4)
             question = questions.get_by_text("I already have a site or tool.", exact=True)
             await question.scroll_into_view_if_needed()
             assert (await question.bounding_box())["height"] >= 44
@@ -147,7 +147,7 @@ async def main():
             handover = questions.get_by_text("What happens when it’s ready?", exact=True)
             await handover.focus()
             await page.keyboard.press("Enter")
-            checklist = questions.locator(".process-handover")
+            checklist = handover.locator("..").locator(".process-handover")
             await expect(checklist).to_be_visible()
             await expect(checklist.locator("li")).to_have_text([
                 "Try it: Send a test enquiry and check where it arrives.",
@@ -1223,6 +1223,28 @@ async def main():
             await andalusia.get_by_role("link", name="بدي مشروع مشابه").click()
             await expect(page.locator("#brief-example-title")).to_have_text("أندلسيا")
             print(f"{width}px: missing Arabic previews preserve project details, public site and enquiry")
+            await page.close()
+        for width in (390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, java_script_enabled=False)
+            await page.goto(URL + "#process")
+            question = page.get_by_text("What do you need to estimate my project?", exact=True)
+            wrapper = question.locator("..")
+            action = wrapper.get_by_role("link", name="Tell me what your first version needs")
+            await expect(action).to_have_count(0)
+            await question.press("Enter")
+            await expect(wrapper.locator("li")).to_have_count(2)
+            await expect(wrapper.locator("li").nth(1)).to_contain_text("Taking payments or connecting a calendar")
+            await expect(action).to_be_visible()
+            assert (await action.bounding_box())["height"] >= 44
+            await page.keyboard.press("Tab")
+            await expect(action).to_be_focused()
+            Path("qa-artifacts").mkdir(exist_ok=True)
+            await wrapper.screenshot(path=f"qa-artifacts/project-estimate-guide-{width}.png", animations="disabled")
+            await page.keyboard.press("Enter")
+            await expect(page).to_have_url(URL + "#contact")
+            await expect(page.get_by_role("link", name="Start a project email")).to_be_visible()
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            print(f"{width}px: estimation guide opens with keyboard and links to contact without JavaScript")
             await page.close()
         await browser.close()
 
