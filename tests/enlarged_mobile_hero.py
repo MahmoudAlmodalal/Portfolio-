@@ -37,12 +37,16 @@ async def main():
                 words = hero.locator("#hero-title .hero-word")
                 await expect(words).to_have_text(["Software", "for", "busy", "teams."])
                 for word in await words.all():
-                    assert await word.evaluate("""el => {
+                    geometry = await word.evaluate("""el => {
                         const range = document.createRange();
                         range.selectNodeContents(el);
                         const lines = Array.from(range.getClientRects());
-                        return lines.length === 1 && lines[0].left >= 0 && lines[0].right <= innerWidth;
+                        return {word: el.textContent, lines: lines.map(r => [r.left, r.right]),
+                                font: getComputedStyle(el).fontSize, width: innerWidth};
                     }""")
+                    assert len(geometry["lines"]) == 1 and 0 <= geometry["lines"][0][0] and (
+                        geometry["lines"][0][1] <= width
+                    ), (engine.name, scale, geometry)
                 main = hero.get_by_role("link", name="Tell me about your project")
                 samples = hero.get_by_role("link", name="See selected work")
                 for link in (main, samples):
