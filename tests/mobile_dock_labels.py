@@ -44,16 +44,22 @@ async def main():
                 await process.focus()
                 await page.keyboard.press("Enter")
                 await expect(page).to_have_url(URL + "#process")
+                heading_in_view = """() => {
+                    const title = document.querySelector('#process-title');
+                    const box = title.getBoundingClientRect();
+                    const x = (box.left + box.right) * .5;
+                    const y = box.top + Math.min(14, box.height * .5);
+                    return box.width > 0 && box.height > 0 &&
+                        x >= 0 && x < innerWidth && y >= 0 && y < innerHeight &&
+                        title.contains(document.elementFromPoint(x, y));
+                }"""
                 try:
-                    await page.wait_for_function("""() => {
-                        const title = document.querySelector('#process-title');
-                        const box = title.getBoundingClientRect();
-                        const x = (box.left + box.right) * .5;
-                        const y = box.top + Math.min(14, box.height * .5);
-                        return box.width > 0 && box.height > 0 &&
-                            x >= 0 && x < innerWidth && y >= 0 && y < innerHeight &&
-                            title.contains(document.elementFromPoint(x, y));
-                    }""", timeout=4000)
+                    await page.wait_for_function(heading_in_view, timeout=4000)
+                    if engine.name == "webkit" and scale == 200:
+                        # Wait out the delayed mobile layout checks and verify
+                        # that the heading stays in view, not just one frame.
+                        await page.wait_for_timeout(1500)
+                        assert await page.evaluate(heading_in_view)
                 except Exception:
                     print({"heading": await page.locator("#process-title").bounding_box(),
                            "section": await page.locator("#process").bounding_box(),
@@ -65,7 +71,8 @@ async def main():
                     await expect(process).to_have_attribute("aria-current", "location")
                     await expect(process.locator(".dock-label")).to_have_css("text-decoration-line", "underline")
                 if engine.name == "webkit" and scale == 200 and attempt == 2:
-                    await page.screenshot(path=output / "phone-process-320-webkit-enlarged.png", animations="disabled")
+                    await page.screenshot(path=output / "phone-process-320-webkit-enlarged.png")
+                    assert await page.evaluate(heading_in_view)
                 if engine.name == "chromium" and scripts and scale == 100:
                     await dock.screenshot(path=output / f"mobile-navigation-labels-{width}.png", animations="disabled")
                 await dock.get_by_role("link", name="Back to top").press("Enter")
