@@ -38,6 +38,9 @@ async def main():
                 await expect(page).to_have_url(re.compile(r"#case-phone-sales$"))
                 await expect(catalogue.get_by_role("heading")).to_be_in_viewport()
                 if scripts:
+                    # Test discovery from the search page independently of the prior case anchor.
+                    await page.goto(URL + "#projects")
+                    await page.reload()
                     await page.get_by_role("searchbox", name="Find a project").fill("متجر متعدد البائعين")
                     await expect(market).to_be_visible()
                     await expect(catalogue).to_be_hidden()
