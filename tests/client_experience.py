@@ -1594,10 +1594,23 @@ async def main():
         for width in (390, 1440):
             page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
             await page.goto(URL + "?find=doc-sorter")
+            case = page.locator("#case-doc-sorter")
+            await expect(case.locator(".case-access-note")).to_contain_text("without uploading or changing them")
+            await expect(case.get_by_role("link", name="Read setup instructions")).to_have_attribute(
+                "href", "https://github.com/MahmoudAlmodalal/docu-sort#quick-start"
+            )
+            await expect(case.get_by_role("link", name="Open demo page")).to_have_attribute(
+                "href", "https://mahmoudalmodalal.github.io/docu-sort/"
+            )
+            if width == 390:
+                await case.locator("img").scroll_into_view_if_needed()
+                await case.locator("img").evaluate("img => img.decode()")
+                await case.screenshot(path="qa-artifacts/doc-sorter-demo-vs-local-390.png", animations="disabled")
             await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard',
                 {configurable: true, value: {writeText: async value => { window.sharedExample = value; }}})""")
             await page.get_by_role("link", name="Enlarge preview of Doc-sorter").click()
             dialog = page.get_by_role("dialog", name="Doc-sorter")
+            await expect(dialog.locator("#lightbox-view-description")).to_contain_text("without uploading or changing them")
             button = dialog.get_by_role("button", name="Copy example link")
             assert (await button.bounding_box())["height"] >= 44
             await button.click()
