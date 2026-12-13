@@ -1802,6 +1802,46 @@ async def main():
                     await result.screenshot(path=f"qa-artifacts/plain-example-{slug}-390.png", animations="disabled")
             print(f"{width}px: six everyday English and Arabic searches locate the intended cases")
             await page.close()
+        for width, slug, title in (
+            (390, "doc-sorter", "Doc-sorter"),
+            (1440, "bookhaven", "BookHaven"),
+        ):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            await page.route("https://**/*", lambda route: route.abort())
+            await page.goto(URL + "#projects")
+            await page.get_by_role("searchbox", name="Find a project").fill(title)
+            case = page.locator("#case-" + slug)
+            await case.locator(".project-card-img").press("Enter")
+            dialog = page.get_by_role("dialog", name=title)
+            start = dialog.get_by_role("link", name="Discuss a similar project")
+            await expect(start).to_have_attribute("href", "#contact")
+            if width == 390:
+                await dialog.locator("img").evaluate("img => img.decode()")
+                await start.scroll_into_view_if_needed()
+                await page.screenshot(path="qa-artifacts/extra-example-enquiry-preview-390.png", animations="disabled")
+            await start.press("Enter")
+            await expect(dialog).to_be_hidden()
+            await expect(page).to_have_url(URL + "#contact")
+            email = page.get_by_role("link", name="Start a project email")
+            await expect(email).to_be_focused()
+            body = parse_qs(urlsplit(await email.get_attribute("href")).query)["body"][0]
+            assert f"I saw {title} in your portfolio" in body
+            reference = page.locator("#contact-example")
+            await expect(reference.locator("#contact-example-name")).to_have_text(title)
+            review = reference.get_by_role("link", name="Review this example")
+            await expect(review).to_have_attribute("href", "#case-" + slug)
+            if width == 390:
+                await reference.screenshot(path="qa-artifacts/extra-example-enquiry-reference-390.png", animations="disabled")
+            await review.press("Enter")
+            await expect(page).to_have_url(URL + "#case-" + slug)
+            await expect(case).to_be_in_viewport()
+            await page.go_back()
+            await expect(page).to_have_url(URL + "#contact")
+            await expect(reference).to_be_visible()
+            await reference.get_by_role("button", name="Remove reference").click()
+            assert title not in parse_qs(urlsplit(await email.get_attribute("href")).query)["body"][0]
+            print(f"{width}px: {title} preview adds removable reference to editable email")
+            await page.close()
         await browser.close()
 
 

@@ -467,7 +467,7 @@ if (lightbox) {
         kicker: cardImgAnchor.dataset.kicker || (kickerEl ? kickerEl.textContent.trim() : 'CASE STUDY PREVIEW'),
         link: cardImgAnchor.dataset.link || (primaryLink ? primaryLink.href : ''),
         linkLabel: cardImgAnchor.dataset.linkLabel,
-        enquiry: card.querySelector('[data-contact-example]') ? titleEl?.textContent.trim() : '',
+        enquiry: card.id ? titleEl?.textContent.trim() : '',
         caseId: card.id,
       });
     });
