@@ -740,7 +740,8 @@ if (exampleShortcuts) {
 
 // A direct example link must still work after a visitor selects a filter.
 document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link) => {
-  link.addEventListener('click', () => {
+  link.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button > 0) return;
     const target = document.getElementById(link.hash.slice(1));
     if (target?.style.display === 'none') {
       if (searchField && searchField.value) {
@@ -751,6 +752,13 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
         filterBar?.querySelector('[data-filter="all"]')?.click();
       }
     }
+    // A native hash jump can use stale grid positions just after a filter clears.
+    // Keep native history but align the visible card again after layout settles.
+    requestAnimationFrame(() => {
+      if (!target?.getClientRects().length || window.location.hash !== link.hash) return;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    });
   });
 });
 
