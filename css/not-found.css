@@ -47,7 +47,16 @@ a {
   text-underline-offset: .23em;
 }
 nav a { border: 1px solid #d7c8b8; border-radius: 3px; }
-nav a[lang="ar"] { font-family: Tahoma, Arial, sans-serif; }
+.recovery-ar {
+  margin-block-start: 1rem;
+  padding: .65rem .75rem .8rem;
+  background: #f9f7f0;
+  border-inline-start: 3px solid #9f3600;
+  font: 100%/1.6 Tahoma, Arial, sans-serif;
+}
+.recovery-ar h2 { margin: 0; font-size: 1.08rem; }
+.recovery-ar p { margin: .25rem 0 .55rem; color: #53473f; font-size: .9rem; }
+.recovery-ar a { background: #fffdf8; font-size: .85rem; }
 nav .main-action { gap: .4rem; background: #2b1d14; color: #fff8ed; border-color: #2b1d14; text-decoration: none; }
 nav a:hover { border-color: #9f3600; }
 .home { margin-top: .45rem; padding-inline: 0; }
