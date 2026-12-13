@@ -1570,6 +1570,12 @@ footer {
     min-height: 44px;
     min-width: 0;
   }
+  #mobile-dock .dock-label {
+    font: 600 min(.72rem, 3.6vw, 14px)/1.12 Tahoma, Arial, sans-serif;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  #mobile-dock .mobile-dock-item:focus-visible { outline-offset: -2px; }
   #back-to-top { display: none; }
   #hero-title { scroll-margin-top: 60px; }
   .mobile-dock-item[aria-current="location"] {
@@ -1578,6 +1584,8 @@ footer {
   }
   .mobile-dock-item[aria-current="location"] .dock-label {
     color: var(--accent-dark);
+    text-decoration: underline;
+    text-underline-offset: .15em;
   }
   body {
     padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
