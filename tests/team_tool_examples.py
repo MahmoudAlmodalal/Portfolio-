@@ -21,15 +21,14 @@ async def main():
         for browser_type in (p.chromium, p.firefox, p.webkit):
             browser = await browser_type.launch()
             for width, scripts in ((390, True), (390, False), (1440, True)):
-                page = await browser.new_page(viewport={"width": width, "height": 844},
-                                              java_script_enabled=scripts, reduced_motion="reduce")
-                await page.route("https://**/*", lambda route: route.abort())
-                card = page.locator(".service-card").filter(has=page.get_by_role(
-                    "heading", name="Less admin for busy teams"
-                ))
                 for label, slug, title in CASES:
-                    # A new document re-applies the original conflicting filter for each shortcut.
-                    await page.goto("about:blank")
+                    # Isolate each shortcut from the last visit's filter and history.
+                    page = await browser.new_page(viewport={"width": width, "height": 844},
+                                                  java_script_enabled=scripts, reduced_motion="reduce")
+                    await page.route("https://**/*", lambda route: route.abort())
+                    card = page.locator(".service-card").filter(has=page.get_by_role(
+                        "heading", name="Less admin for busy teams"
+                    ))
                     await page.goto(ENTRY)
                     link = card.get_by_role("link", name=label, exact=True)
                     target = page.get_by_role("article", name=title, exact=True)
@@ -47,9 +46,9 @@ async def main():
                         await target.locator("img").evaluate("img => img.decode()")
                         await expect(target.get_by_text("Demo page screenshot")).to_be_visible()
                         await target.screenshot(path=output / "team-tools-archive-destination-390.png", animations="disabled")
-                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                    assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                    await page.close()
                 print(f"{browser_type.name} {width}px scripts={scripts}: all 3 service examples opened from keyboard")
-                await page.close()
             await browser.close()
 
 
