@@ -81,6 +81,8 @@ async def main():
             page = await browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
+            # Keep this anchor/geometry test independent of third-party font timing.
+            await page.route("https://fonts.googleapis.com/**", lambda route: route.abort())
             await page.goto(URL)
             await expect(page.get_by_role("heading", level=1)).to_have_accessible_name(
                 "Software for busy teams."
