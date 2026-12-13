@@ -345,7 +345,12 @@ if (lightbox) {
       if (frame.classList.contains('preview-unavailable')) return;
       frame.classList.add('preview-unavailable');
       frame.removeAttribute('aria-haspopup');
-      if (frame.matches('a[href]')) frame.setAttribute('aria-label', 'Open ' + title + ' link');
+      if (frame.hasAttribute('data-local-preview')) {
+        frame.removeAttribute('href');
+        frame.removeAttribute('aria-label');
+      } else if (frame.matches('a[href]')) {
+        frame.setAttribute('aria-label', 'Open ' + title + ' link');
+      }
       const fallback = document.createElement('span');
       fallback.className = 'card-image-fallback';
       const name = document.createElement('strong');
