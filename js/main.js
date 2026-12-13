@@ -954,6 +954,18 @@ if (mobileDock) {
     for (const pair of pairs) {
       if (pair.target.getBoundingClientRect().top <= readingLine) current = pair;
     }
+    // A native jump may position a section below the scroll-reading line
+    // once large type and the fixed navigation offsets are accounted for.
+    const destination = pairs.find(pair => pair.link.hash === location.hash);
+    if (destination && destination !== current) {
+      const heading = destination.target.querySelector('h2') || destination.target;
+      const box = heading.getBoundingClientRect();
+      const headerBottom = document.getElementById('site-nav')?.getBoundingClientRect().bottom || 0;
+      if (box.top >= headerBottom && box.top < window.innerHeight * .75 &&
+          box.top < mobileDock.getBoundingClientRect().top) {
+        current = destination;
+      }
+    }
     const last = pairs.at(-1);
     const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
     if (atPageEnd && last && last.target.getBoundingClientRect().top < window.innerHeight - 60) {
