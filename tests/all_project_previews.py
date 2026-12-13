@@ -22,6 +22,12 @@ async def check_gallery(browser, width):
     await page.keyboard.press("Enter")
     await expect(guide.locator("dt")).to_have_text(["Website screenshot", "Concept illustration", "Presentation mockup"])
     await expect(guide.locator("dl")).to_be_visible()
+    guide_labels = set(await guide.locator("[data-guide-label]").all_text_contents())
+    card_labels = set(await cards.locator(".project-media-type").all_text_contents())
+    assert guide_labels == card_labels and len(guide_labels) == 7, (guide_labels, card_labels)
+    await expect(guide.locator("li").filter(has_text="Sign-in screen")).to_contain_text("not private records or a demo")
+    await expect(guide.locator("li").filter(has_text="Project guide screenshot")).to_contain_text("not a running app")
+    print(f"{width}px: guide explains all {len(guide_labels)} labels shown by the 24 cards")
     if width in (390, 1440):
         await guide.screenshot(path=ROOT / "qa-artifacts" / f"preview-label-guide-{width}.png", animations="disabled")
     await page.keyboard.press("Enter")

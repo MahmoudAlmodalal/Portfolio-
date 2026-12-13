@@ -478,6 +478,16 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 .preview-guide dt { font-weight: 700; color: var(--text); }
 .preview-guide dd { margin: .2rem 0 0; line-height: 1.45; }
+.preview-guide-captures { grid-column: 1 / -1; }
+.preview-guide-captures p { margin: 0; }
+.preview-label-variants {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .4rem 1.3rem;
+  margin: .55rem 0 .1rem;
+  padding-inline-start: 1.1rem;
+}
+.preview-label-variants strong { color: var(--text); }
 
 .case-index-panel > summary { display: none; }
 @media (max-width: 600px) {
