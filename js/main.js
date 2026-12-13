@@ -552,6 +552,7 @@ const projectRecoveryAllCategories = document.getElementById('project-recovery-a
 const moreExamplesHead = document.querySelector('.additional-projects-head');
 const featuredGrid = document.querySelector('.featured-projects');
 const projectShareBtn = document.getElementById('project-share-btn');
+const projectResultsToggle = document.getElementById('project-results-toggle');
 const projectShareStatus = document.getElementById('project-share-status');
 const projectShareFallback = document.getElementById('project-share-fallback');
 const projectShareUrl = document.getElementById('project-share-url');
@@ -712,9 +713,14 @@ function renderProjectsState() {
     }
   });
 
-  // 3. Update toggle button visibility and text
+  // Both controls reflect the same open state and the currently selected filters.
+  const remainingCount = matchingAdditional.length - INITIAL_VISIBLE_COUNT;
+  if (projectResultsToggle) {
+    projectResultsToggle.hidden = remainingCount <= 0;
+    projectResultsToggle.setAttribute('aria-expanded', String(remainingCount > 0 && isProjectsExpanded));
+    projectResultsToggle.textContent = isProjectsExpanded ? 'Show fewer results' : 'Show all results';
+  }
   if (toggleProjectsBtn) {
-    const remainingCount = matchingAdditional.length - INITIAL_VISIBLE_COUNT;
     if (remainingCount <= 0) {
       toggleProjectsBtn.setAttribute('aria-expanded', 'false');
       toggleProjectsBtn.style.display = 'none';
@@ -741,6 +747,11 @@ function revealProjectHeading(heading, container = heading) {
   heading.focus({ preventScroll: true });
   container.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'start' });
 }
+
+projectResultsToggle?.addEventListener('click', () => {
+  isProjectsExpanded = !isProjectsExpanded;
+  renderProjectsState();
+});
 
 if (toggleProjectsBtn) {
   toggleProjectsBtn.addEventListener('click', () => {
