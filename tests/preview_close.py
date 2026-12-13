@@ -51,6 +51,33 @@ async def main():
                 assert await panel.evaluate("panel => panel.scrollWidth <= panel.clientWidth + 1")
                 if name == "chromium" and height == 600:
                     await page.screenshot(path=output / "preview-close-after-390.png", animations="disabled")
+                if height == 600:
+                    header = dialog.locator(".lightbox-header")
+                    header_kicker = header.locator(".lightbox-kicker")
+                    footer_kicker = dialog.locator("#lightbox-footer-kicker")
+                    title = header.get_by_role("heading", name="2Wash")
+                    await expect(title).to_be_visible()
+                    await expect(header_kicker).to_be_hidden()
+                    await expect(footer_kicker).to_have_text("Booking & local services · Saudi Arabia")
+                    await expect(footer_kicker).to_have_css("display", "block")
+                    compact = round((await header.bounding_box())["height"])
+                    # Disable only the new container rules to render the previous sticky header.
+                    old = await page.add_style_tag(content='.lightbox-panel { container: none; }')
+                    await expect(header_kicker).to_be_visible()
+                    await expect(footer_kicker).to_be_hidden()
+                    await panel.evaluate(BOTTOM)
+                    expanded = round((await header.bounding_box())["height"])
+                    assert expanded - compact >= 60, (name, expanded, compact)
+                    if name == "chromium":
+                        await page.screenshot(path=output / "preview-header-before-390.png", animations="disabled")
+                    await old.evaluate("style => style.remove()")
+                    await expect(header_kicker).to_be_hidden()
+                    await panel.evaluate(BOTTOM)
+                    assert await dialog.get_by_role("button", name="Copy example link").evaluate(HIT), name
+                    assert await close.evaluate(HIT)
+                    if name == "chromium":
+                        await page.screenshot(path=output / "preview-header-after-390.png", animations="disabled")
+                    print(f"{name} compact preview 390x600: header {expanded}px -> {compact}px")
                 # A click without Playwright auto-scrolling proves the control really remains on screen.
                 bounds = await close.bounding_box()
                 await page.mouse.click(bounds["x"] + bounds["width"]/2, bounds["y"] + bounds["height"]/2)

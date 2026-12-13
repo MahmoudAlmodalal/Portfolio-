@@ -1748,7 +1748,8 @@ button:focus-visible {
 /* The dialog must remain usable with browser chrome, landscape, or zoom. */
 body.lightbox-open { touch-action: auto; }
 .lightbox-backdrop { touch-action: none; }
-.lightbox-panel { touch-action: pan-y pinch-zoom; }
+.lightbox-panel { touch-action: pan-y pinch-zoom; container: preview / inline-size; }
+.lightbox-footer-kicker { display: none; margin: 0 0 .22rem; }
 /* Keep dismissal within reach even when larger text makes a tall preview scroll. */
 .lightbox-header {
   position: sticky;
@@ -1787,6 +1788,15 @@ body.lightbox-open { touch-action: auto; }
     gap: .55rem;
   }
 }
+/* Give actions more space if the panel is narrow relative to the chosen text size. */
+@container preview (max-width: 12rem) {
+  .lightbox-header { gap: .4rem; padding: .3rem .55rem; }
+  .lightbox-header .lightbox-kicker { display: none; }
+  .lightbox-info { min-width: 0; overflow-wrap: anywhere; }
+  .lightbox-close { flex: none; }
+  .lightbox-footer-kicker { display: block; }
+}
+
 /* A client-facing introduction, separate from detailed career records. */
 .about-brief {
   display: grid;

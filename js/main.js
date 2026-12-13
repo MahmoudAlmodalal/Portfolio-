@@ -142,6 +142,7 @@ const lightbox = document.getElementById('project-lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
 const lightboxTitle = document.getElementById('lightbox-title');
 const lightboxKicker = document.getElementById('lightbox-kicker');
+const lightboxFooterKicker = document.getElementById('lightbox-footer-kicker');
 const lightboxKeys = document.getElementById('lightbox-keys');
 const lightboxLink = document.getElementById('lightbox-link');
 const lightboxLinkText = document.getElementById('lightbox-link-text');
@@ -268,7 +269,9 @@ function openLightbox(gallery, initialIndex = 0, meta = {}) {
   currentGalleryIndex = initialIndex;
 
   if (lightboxTitle) lightboxTitle.textContent = meta.title || '';
-  if (lightboxKicker) lightboxKicker.textContent = meta.kicker || 'PROJECT PREVIEW';
+  const kicker = meta.kicker || 'PROJECT PREVIEW';
+  if (lightboxKicker) lightboxKicker.textContent = kicker;
+  if (lightboxFooterKicker) lightboxFooterKicker.textContent = kicker;
   if (lightboxLink) {
     if (meta.link) {
       lightboxLink.href = meta.link;
