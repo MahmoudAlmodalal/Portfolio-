@@ -1331,6 +1331,41 @@ async def main():
             assert "I saw EduTracker" not in parse_qs(urlsplit(await email.get_attribute("href")).query)["body"][0]
             print(f"{width}px: enquiry → review exact case → browser Back preserves reference; remove clears it")
             await page.close()
+        for width in (390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            address = (ROOT / "ar.html").as_uri()
+            await page.goto(address + "?temporary=1#samples")
+            await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard',
+                {configurable: true, value: {writeText: async value => { window.copiedSample = value; }}})""")
+            edu = page.get_by_role("article", name="EduTracker")
+            await edu.get_by_role("button", name="انسخ رابط المثال").click()
+            await expect(edu.locator("[data-sample-share-status]")).to_have_text("تم نسخ رابط المثال.")
+            copied = await page.evaluate("window.copiedSample")
+            assert copied == address + "#example-edutracker-ar"
+            await page.goto(copied)
+            await expect(edu).to_have_css("outline-style", "solid")
+            await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard',
+                {configurable: true, value: {writeText: async () => { throw Error('denied'); }}})""")
+            andalusia = page.get_by_role("article", name="أندلسيا")
+            button = andalusia.get_by_role("button", name="انسخ رابط المثال")
+            assert (await button.bounding_box())["height"] >= 44
+            await button.press("Enter")
+            field = andalusia.get_by_role("textbox", name="رابط المثال للنسخ")
+            await expect(field).to_have_value(address + "#example-andalusia-ar")
+            await expect(field).to_be_focused()
+            assert await field.evaluate("(el) => el.selectionStart === 0 && el.selectionEnd === el.value.length")
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            Path("qa-artifacts").mkdir(exist_ok=True)
+            await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard',
+                {configurable: true, value: {writeText: async () => {}}})""")
+            target = edu if width == 1440 else andalusia
+            await target.get_by_role("button", name="انسخ رابط المثال").click()
+            await expect(target.locator("[data-sample-share-status]")).to_have_text("تم نسخ رابط المثال.")
+            await target.locator("img").scroll_into_view_if_needed()
+            await target.locator("img").evaluate("img => img.decode()")
+            await target.screenshot(path=f"qa-artifacts/arabic-example-share-{width}.png", animations="disabled")
+            print(f"{width}px: copied Arabic deep link opens exact card; denied clipboard falls back to selected URL")
+            await page.close()
         await browser.close()
 
 

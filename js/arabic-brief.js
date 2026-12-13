@@ -130,6 +130,33 @@ if (introShare && introShareStatus && introShareManual && introShareUrl) {
 }
 
 
+// A shared example points to its card, not the visitor's current scroll or query.
+document.querySelectorAll('.sample-grid article[id]').forEach(card => {
+  const button = card.querySelector('[data-sample-share]');
+  const status = card.querySelector('[data-sample-share-status]');
+  const fallback = card.querySelector('[data-sample-share-manual]');
+  const field = fallback?.querySelector('input');
+  if (!button || !status || !fallback || !field) return;
+  button.hidden = false;
+
+  button.addEventListener('click', async () => {
+    const link = new URL(window.location.href);
+    link.search = '';
+    link.hash = card.id;
+    try {
+      await navigator.clipboard.writeText(link.href);
+      status.textContent = 'تم نسخ رابط المثال.';
+      fallback.hidden = true;
+    } catch {
+      status.textContent = 'النسخ التلقائي غير متاح. الرابط محدّد للنسخ.';
+      field.value = link.href;
+      fallback.hidden = false;
+      field.focus();
+      field.select();
+    }
+  });
+});
+
 // A failed screenshot shouldn't leave a broken-looking card or link.
 document.querySelectorAll('[data-sample-image]').forEach(img => {
   const caption = img.closest('figure')?.querySelector('figcaption');
