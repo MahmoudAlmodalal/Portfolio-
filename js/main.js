@@ -143,6 +143,7 @@ const lightboxLink = document.getElementById('lightbox-link');
 const lightboxLinkText = document.getElementById('lightbox-link-text');
 const lightboxEnquiry = document.getElementById('lightbox-enquiry');
 const lightboxOriginal = document.getElementById('lightbox-original');
+const lightboxRetry = document.getElementById('lightbox-retry');
 const lightboxCopyExample = document.getElementById('lightbox-copy-example');
 const lightboxCopyStatus = document.getElementById('lightbox-copy-status');
 const lightboxCopyField = document.getElementById('lightbox-copy-field');
@@ -195,10 +196,13 @@ function setLightboxImageState(title, note = '') {
   lightboxImageStateNote.textContent = note;
 }
 
-function updateLightboxImage() {
+function updateLightboxImage(retry = false) {
   if (!currentGallery.length || !lightboxImg) return;
   const currentItem = currentGallery[currentGalleryIndex];
   const request = ++lightboxRequest;
+  const source = new URL(currentItem.src, document.baseURI);
+  if (retry) source.searchParams.set('preview_retry', String(Date.now()));
+  if (lightboxRetry) lightboxRetry.hidden = true;
   lightboxImg.hidden = true;
   if (lightboxOriginal) {
     if (document.activeElement === lightboxOriginal) lightboxNextBtn?.focus();
@@ -209,20 +213,20 @@ function updateLightboxImage() {
     lightboxViewDescription.hidden = true;
     lightboxViewDescription.textContent = '';
   }
-  setLightboxImageState('Loading screenshot…');
+  setLightboxImageState('Loading preview…');
   lightboxImg.style.opacity = '0';
   lightboxImg.style.transform = 'scale(0.98)';
 
   const tempImg = new Image();
   tempImg.onload = () => {
     if (request !== lightboxRequest) return;
-    lightboxImg.src = currentItem.src;
+    lightboxImg.src = retry ? source.href : currentItem.src;
     lightboxImg.alt = currentItem.alt || (lightboxTitle ? lightboxTitle.textContent : 'Project visual');
     lightboxImg.style.opacity = '1';
     lightboxImg.style.transform = 'scale(1)';
     lightboxImg.hidden = false;
     if (lightboxOriginal) {
-      lightboxOriginal.href = tempImg.src;
+      lightboxOriginal.href = retry ? source.href : currentItem.src;
       lightboxOriginal.hidden = false;
     }
     if (lightboxViewDescription && currentItem.description) {
@@ -238,8 +242,9 @@ function updateLightboxImage() {
       ? (hasWebsite ? 'Try another screenshot or open the project website below.' : 'Use the arrows to try another screenshot.')
       : (hasWebsite ? 'You can still open the project website below.' : 'You can close this preview and keep browsing.');
     setLightboxImageState('Screenshot unavailable', note);
+    if (lightboxRetry) lightboxRetry.hidden = false;
   };
-  tempImg.src = currentItem.src;
+  tempImg.src = source.href;
 
   if (lightboxCounter) {
     lightboxCounter.textContent = `${currentGalleryIndex + 1} / ${currentGallery.length}`;
@@ -310,6 +315,10 @@ function closeLightbox() {
 }
 
 if (lightbox) {
+  lightboxRetry?.addEventListener('click', () => {
+    lightbox.querySelector('.lightbox-close')?.focus({ preventScroll: true });
+    updateLightboxImage(true);
+  });
   lightboxCopyExample?.addEventListener('click', async () => {
     if (!lightboxCopyStatus || !lightboxCopyField || !lightboxCopyExample.dataset.caseId) return;
     const version = ++lightboxCopyVersion;

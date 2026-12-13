@@ -1641,7 +1641,7 @@ button:focus-visible {
 .lightbox-enquiry:hover { border-color: var(--accent-dark); }
 #lightbox-original { gap: .3rem; }
 .lightbox-enquiry[hidden] { display: none; }
-#lightbox-copy-example { background: var(--paper-strong); font-family: inherit; cursor: pointer; }
+#lightbox-copy-example, #lightbox-retry { background: var(--paper-strong); font-family: inherit; cursor: pointer; }
 .lightbox-copy-status, .lightbox-copy-field { flex-basis: 100%; font-size: .85rem; }
 .lightbox-copy-status { margin: 0; }
 .lightbox-copy-status:empty { display: none; }
