@@ -806,11 +806,9 @@ if (exampleShortcuts) {
 // A direct example link must still work after a visitor selects a filter.
 document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link) => {
   link.addEventListener('click', (event) => {
-    if (event.defaultPrevented || event.metaKey || event.ctrlKey ||
-        event.altKey || event.shiftKey || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button > 0) return;
     const target = document.getElementById(link.hash.slice(1));
-    if (!target) return;
-    if (target.style.display === 'none') {
+    if (target?.style.display === 'none') {
       if (searchField && searchField.value) {
         searchField.value = '';
         searchField.dispatchEvent(new Event('input'));
@@ -819,28 +817,27 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
         filterBar?.querySelector('[data-filter="all"]')?.click();
       }
     }
-    if (!target.getClientRects().length) return;
-    event.preventDefault();
-    if (location.hash !== link.hash) history.pushState(history.state, '', link.hash);
-    // Focus during this click. A delayed focus can steal the visitor's next
-    // keystroke when they tab straight to the reciprocal example link.
-    target.focus({ preventScroll: true });
-    target.scrollIntoView({ behavior: 'instant', block: 'start' });
-    const title = target.querySelector('.project-title');
-    function alignTitle() {
-      if (!title || window.location.hash !== link.hash || document.activeElement !== target) return;
-      const box = title.getBoundingClientRect();
-      const header = document.getElementById('site-nav')?.getBoundingClientRect().bottom || 0;
-      const dock = document.getElementById('mobile-dock');
-      const bottom = dock?.getClientRects().length ? dock.getBoundingClientRect().top : innerHeight;
-      const x = box.left + box.width / 2;
-      const y = box.top + box.height / 2;
-      if (box.bottom > bottom || box.top < header || !title.contains(document.elementFromPoint(x, y))) {
+    // The reciprocal catalogue/market links are often activated in quick
+    // succession: move focus now rather than in the earlier link's callback.
+    if (link.hasAttribute('data-paired-example') && target?.getClientRects().length) {
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(history.state, '', link.hash);
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      return;
+    }
+    // A native hash jump can use stale grid positions just after a filter clears.
+    // Keep native history but align the visible card again after layout settles.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!target?.getClientRects().length || window.location.hash !== link.hash) return;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      const title = target.querySelector('.project-title');
+      const box = title?.getBoundingClientRect();
+      if (box && (box.bottom > window.innerHeight || box.top < 0)) {
         title.scrollIntoView({ behavior: 'instant', block: 'center' });
       }
-    }
-    requestAnimationFrame(() => requestAnimationFrame(alignTitle));
-    setTimeout(alignTitle, 280);
+    }));
   });
 });
 

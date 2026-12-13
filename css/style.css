@@ -2344,8 +2344,6 @@ a.project-preview-link:focus-visible{outline:3px solid var(--accent);outline-off
 .project-card-img img {color:transparent;}
 .additional-projects-grid .project-card { content-visibility:auto; contain-intrinsic-size: 280px; }
 .featured-projects .featured-project { content-visibility:auto; contain-intrinsic-size: 530px; }
-.additional-projects-grid .project-card:focus-within,
-.featured-projects .featured-project:focus-within { content-visibility: visible; }
 /* The fixed phone navigation can jump past the gallery before its cards are
    visited. Use their real sizes there so text reflow cannot move the target.
    Individual preview images still load lazily. */
