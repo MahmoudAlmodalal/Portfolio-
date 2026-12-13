@@ -58,7 +58,7 @@ async def main():
                     if engine.name == "webkit" and scale == 200:
                         # Wait out the delayed mobile layout checks and verify
                         # that the heading stays in view, not just one frame.
-                        await page.wait_for_timeout(1500)
+                        await page.wait_for_timeout(2850)
                         assert await page.evaluate(heading_in_view)
                 except Exception:
                     print({"heading": await page.locator("#process-title").bounding_box(),

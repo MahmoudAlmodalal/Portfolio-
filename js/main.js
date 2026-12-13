@@ -991,12 +991,27 @@ if (mobileDock) {
       const isTop = pair.link.hash === '#hero-title';
       const heading = pair.target.querySelector('h2') || pair.target;
       pair.target.focus({ preventScroll: true });
-      requestAnimationFrame(() => requestAnimationFrame(() => {
+      function place(behavior, force = false) {
         if (clickedDock !== pair || location.hash !== pair.link.hash) return;
-        const behavior = reducedMotion.matches ? 'instant' : 'smooth';
-        if (isTop) window.scrollTo({ top: 0, behavior });
-        else heading.scrollIntoView({ block: 'center', behavior });
-      }));
+        if (isTop) {
+          if (window.scrollY > 1) window.scrollTo({ top: 0, behavior });
+          return;
+        }
+        const box = heading.getBoundingClientRect();
+        const top = document.getElementById('site-nav')?.getBoundingClientRect().bottom || 0;
+        const y = Math.max(box.top + 8, top + 4);
+        const x = (box.left + box.right) / 2;
+        const visible = y < Math.min(box.bottom, mobileDock.getBoundingClientRect().top) &&
+          heading.contains(document.elementFromPoint(x, y));
+        if (force || !visible) heading.scrollIntoView({ block: 'center', behavior });
+      }
+      requestAnimationFrame(() => requestAnimationFrame(
+        () => place(reducedMotion.matches ? 'instant' : 'smooth', true)
+      ));
+      // Ignore later callbacks as soon as the visitor starts navigating or scrolling.
+      for (const delay of [450, 1050, 1850, 2450]) {
+        setTimeout(() => place('instant'), delay);
+      }
     });
   }
   function followReadingPosition() {
