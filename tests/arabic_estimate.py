@@ -30,7 +30,15 @@ async def main():
                 await expect(card).to_have_attribute("open", "")
                 await expect(card.locator("li").nth(0)).to_contain_text("طلب حجز")
                 await expect(card.locator("li").nth(1)).to_contain_text("الدفع من الموقع")
-                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                overflow = await page.evaluate("""() => {
+                    if (document.documentElement.scrollWidth === innerWidth) return [];
+                    return [...document.querySelectorAll('body *')].flatMap(el => {
+                        const box = el.getBoundingClientRect();
+                        return box.width && (box.left < -1 || box.right > innerWidth + 1)
+                            ? [[el.tagName, el.id, String(el.className), Math.round(box.left), Math.round(box.right)]] : [];
+                    }).slice(0, 12);
+                }""")
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth"), overflow
                 if engine.name == "chromium" and width in (390, 1440):
                     await card.screenshot(path=output / f"arabic-estimate-{width}.png", animations="disabled")
                 await page.keyboard.press("Tab")
