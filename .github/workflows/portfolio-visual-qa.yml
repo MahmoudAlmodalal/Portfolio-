@@ -540,6 +540,7 @@ jobs:
           python tests/client_experience.py
           python tests/firefox_smoke.py
           python tests/not_found.py
+          python tests/all_project_previews.py
       - name: Upload preview screenshots
         if: always()
         uses: actions/upload-artifact@v4
