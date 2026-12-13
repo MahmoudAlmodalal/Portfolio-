@@ -712,6 +712,16 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   border-radius: var(--radius-1);
 }
 
+/* Keep devices and interface edges intact in composed mockups. */
+.additional-projects-grid .project-card:has([data-preview-type="mockup"]) > .project-card-img {
+  background: var(--surface-quiet);
+}
+.additional-projects-grid .project-card:has([data-preview-type="mockup"]) > .project-card-img img {
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+}
+
 .additional-projects-grid .project-card:hover {
   transform: translateY(-4px);
   border-color: var(--line-strong);

@@ -36,15 +36,38 @@ async def check_gallery(browser, width):
         dimensions = await image.evaluate("""async img => {
             await img.decode();
             const b = img.getBoundingClientRect();
-            return {width: img.naturalWidth, height: img.naturalHeight, left: b.left, right: b.right};
+            return {
+                width: img.naturalWidth, height: img.naturalHeight, left: b.left, right: b.right,
+                declaredWidth: Number(img.getAttribute('width')), declaredHeight: Number(img.getAttribute('height')),
+                fit: getComputedStyle(img).objectFit
+            };
         }""")
         assert dimensions["width"] and dimensions["height"], (title, dimensions)
         assert 0 <= dimensions["left"] and dimensions["right"] <= width + 1, (title, dimensions)
         assert (await image.get_attribute("alt")).strip(), title
-        assert await card.locator(".project-media-type").get_attribute("data-preview-type") in LABELS, title
+        kind = await card.locator(".project-media-type").get_attribute("data-preview-type")
+        assert kind in LABELS, title
+        if kind == "mockup":
+            assert dimensions["fit"] == "contain", (title, dimensions)
+            assert (dimensions["declaredWidth"], dimensions["declaredHeight"]) == (dimensions["width"], dimensions["height"]), (title, dimensions)
         checked.append(title)
     assert len(set(checked)) == 24
     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+    if width == 390:
+        frame = page.locator("#case-electricalpower-voltgrid .project-card-img")
+        await frame.scroll_into_view_if_needed()
+        await frame.locator("img").evaluate("img => img.decode()")
+        art = await frame.locator("img").evaluate("""img => {
+            const r = img.getBoundingClientRect();
+            return {height: r.height, width: r.width, aspect: img.naturalWidth / img.naturalHeight};
+        }""")
+        clipped = 1 - art["height"] / (art["width"] / art["aspect"])
+        assert clipped > .15, (art, clipped)
+        cover = await page.add_style_tag(content="#case-electricalpower-voltgrid .project-card-img img{ object-fit: cover!important }")
+        await frame.screenshot(path=ROOT / "qa-artifacts" / "mockup-crop-before-390.png", animations="disabled")
+        await cover.evaluate("el => el.remove()")
+        await frame.screenshot(path=ROOT / "qa-artifacts" / "mockup-crop-after-390.png", animations="disabled")
+        print(f"VoltGrid at 390px: old cover crop removed {clipped:.1%} of source height; new contain shows full image")
     if width in (390, 1440):
         example = cards.filter(has=page.get_by_role("heading", name="Itqan Quranic CMS", exact=True))
         await example.screenshot(path=ROOT / "qa-artifacts" / f"complete-gallery-{width}.png", animations="disabled")
