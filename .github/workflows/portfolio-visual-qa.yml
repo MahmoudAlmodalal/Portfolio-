@@ -50,6 +50,9 @@ jobs:
           else
             python -m playwright install --with-deps chromium firefox webkit
           fi
+      - name: Verify resetting gallery search and category
+        if: matrix.check == 'focused'
+        run: python tests/reset_project_search.py
       - name: Verify preview controls in system high contrast
         if: matrix.check == 'focused'
         run: python tests/preview_system_contrast.py

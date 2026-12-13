@@ -577,6 +577,7 @@ const projectRecoveryAllCategories = document.getElementById('project-recovery-a
 const moreExamplesHead = document.querySelector('.additional-projects-head');
 const featuredGrid = document.querySelector('.featured-projects');
 const projectShareBtn = document.getElementById('project-share-btn');
+const projectResetBtn = document.getElementById('project-reset-btn');
 const projectResultsToggle = document.getElementById('project-results-toggle');
 const projectShareStatus = document.getElementById('project-share-status');
 const projectShareFallback = document.getElementById('project-share-fallback');
@@ -689,6 +690,7 @@ function updateVisibleProjectCount() {
     ? 'There’s a match in another category. Keep your search and look across all categories.'
     : 'Start over or try one of these examples.';
   if (projectShareBtn) projectShareBtn.hidden = !matches.length || !(activeCategory !== 'all' || projectSearchTerms.length);
+  if (projectResetBtn) projectResetBtn.hidden = activeCategory === 'all' || !projectSearchTerms.length;
   // A clipboard permission prompt may settle after the visitor changes the results.
   // Ignore responses for old results or older copy attempts.
   projectShareVersion++;
@@ -891,6 +893,25 @@ projectRecoveryAllCategories?.addEventListener('click', () => {
   const allButton = filterBar?.querySelector('[data-filter="all"]');
   if (!allButton || !searchField) return;
   applyProjectCategory(allButton);
+  renderProjectsState();
+  searchField.focus();
+});
+
+projectResetBtn?.addEventListener('click', () => {
+  const allButton = filterBar?.querySelector('[data-filter="all"]');
+  if (!allButton || !searchField) return;
+  applyProjectCategory(allButton);
+  searchField.value = '';
+  applyProjectQuery();
+  isProjectsExpanded = false;
+  // Clear the settings of an opened results link, retaining unrelated URL
+  // parameters and the current section. Reload now keeps the default view.
+  const url = new URL(location.href);
+  if (url.searchParams.has('work') || url.searchParams.has('find')) {
+    url.searchParams.delete('work');
+    url.searchParams.delete('find');
+    history.replaceState(history.state, '', url.href);
+  }
   renderProjectsState();
   searchField.focus();
 });
