@@ -827,16 +827,20 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
     target.focus({ preventScroll: true });
     target.scrollIntoView({ behavior: 'instant', block: 'start' });
     const title = target.querySelector('.project-title');
-    requestAnimationFrame(() => requestAnimationFrame(() => {
+    function alignTitle() {
       if (!title || window.location.hash !== link.hash || document.activeElement !== target) return;
       const box = title.getBoundingClientRect();
       const header = document.getElementById('site-nav')?.getBoundingClientRect().bottom || 0;
       const dock = document.getElementById('mobile-dock');
       const bottom = dock?.getClientRects().length ? dock.getBoundingClientRect().top : innerHeight;
-      if (box.bottom > bottom || box.top < header) {
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      if (box.bottom > bottom || box.top < header || !title.contains(document.elementFromPoint(x, y))) {
         title.scrollIntoView({ behavior: 'instant', block: 'center' });
       }
-    }));
+    }
+    requestAnimationFrame(() => requestAnimationFrame(alignTitle));
+    setTimeout(alignTitle, 280);
   });
 });
 
