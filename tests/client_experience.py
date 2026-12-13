@@ -1941,6 +1941,25 @@ async def main():
             await expect(trigger).to_be_focused()
             print(f"{width}px: arrow keys stay with the URL field or browse previews based on keyboard focus")
             await page.close()
+        for width in (390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844},
+                                          java_script_enabled=False, reduced_motion="reduce")
+            await page.route("https://**/*", lambda route: route.abort())
+            await page.goto(URL + "#case-noor-al-huda")
+            case = page.locator("#case-noor-al-huda")
+            await case.get_by_text("About Noor Al-Huda", exact=True).press("Enter")
+            contribution = case.get_by_role("complementary", name="Make offline changes ready to sync")
+            await expect(contribution).to_contain_text("it won’t be shown as saved")
+            await expect(contribution).to_contain_text("A local save still isn’t confirmation from the server.")
+            proof = contribution.get_by_role("link", name="See the merged fix")
+            await expect(proof).to_have_attribute("href", "https://github.com/MahmoudAlmodalal/noor_alhoda/pull/19")
+            await expect(case.get_by_text("They don’t show student records or a public demo.", exact=False)).to_be_visible()
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            if width == 390:
+                await contribution.evaluate("el => el.scrollIntoView({block: 'center', behavior: 'instant'})")
+                await page.screenshot(path="qa-artifacts/noor-offline-contribution-390.png", animations="disabled")
+            print(f"{width}px: the Noor case separates the merged offline fix from its sign-in screenshot")
+            await page.close()
         await browser.close()
 
 
