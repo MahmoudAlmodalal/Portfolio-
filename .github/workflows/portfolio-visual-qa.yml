@@ -53,6 +53,8 @@ jobs:
         run: python tests/full_marketplace_preview.py
       - name: Verify the client message example
         run: python tests/first_message_example.py
+      - name: Verify desktop project spacing
+        run: python tests/desktop_work_spacing.py
       - name: Render desktop and mobile
         run: |
           python - <<'PY'

@@ -1,0 +1,71 @@
+"""At wide widths, make room for the projects while retaining their discovery controls."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = (ROOT / "index.html").as_uri() + "#projects"
+MEASURE = """() => Math.round(
+    document.querySelector('#case-2wash').getBoundingClientRect().top -
+    document.querySelector('#projects h2').getBoundingClientRect().top
+)"""
+OLD_LAYOUT = """#projects .projects-heading { margin-bottom: 1rem; }
+.case-index { display: block; margin: 0 0 .8rem; }
+.case-index-title { margin: 0 0 .55rem; }
+.project-discovery { margin-bottom: 1.65rem; }
+.project-share-status:empty:not([hidden]) { display: block; }
+"""
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            page = await browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+            await page.route("https://**/*", lambda route: route.abort())
+            await page.goto(URL)
+            await page.evaluate("document.fonts.ready")
+            heading = page.get_by_role("heading", name="Explore the work.")
+            shortcuts = page.get_by_role("navigation", name="Start by project need")
+            search = page.get_by_role("searchbox", name="Find a project")
+            categories = page.get_by_role("group", name="Project categories")
+            await expect(shortcuts.get_by_role("link")).to_have_count(4)
+            await expect(categories.get_by_role("button")).to_have_count(4)
+            await expect(search).to_be_visible()
+            photo = page.locator("#case-2wash img")
+
+            async def snapshot(kind):
+                await heading.evaluate("""el => window.scrollTo({
+                    top: el.getBoundingClientRect().top + window.scrollY - 106, behavior:'instant'
+                })""")
+                if engine.name == "chromium":
+                    await page.wait_for_function("img => img.complete && img.naturalWidth > 0",
+                                                 arg=await photo.element_handle())
+                    await page.screenshot(path=output / f"desktop-work-{kind}-1440.png", animations="disabled")
+                return await page.evaluate(MEASURE)
+
+            old = await page.add_style_tag(content=OLD_LAYOUT)
+            before = await snapshot("before")
+            await old.evaluate("el => el.remove()")
+            after = await snapshot("after")
+            assert before - after >= 30, (engine.name, before, after)
+            print(f"{engine.name} desktop heading to first case: {before}px -> {after}px")
+            for control in (search, categories, shortcuts):
+                await expect(control).to_be_in_viewport()
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+
+            zoom = await page.add_style_tag(content="html { font-size: 200% !important; }")
+            for link in await shortcuts.get_by_role("link").all():
+                assert await link.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            await zoom.evaluate("style => style.remove()")
+            await shortcuts.get_by_role("link", name="Online booking 2Wash").press("Enter")
+            await expect(page.locator("#case-2wash")).to_be_focused()
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

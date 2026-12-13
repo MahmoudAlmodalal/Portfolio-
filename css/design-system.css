@@ -562,6 +562,21 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .case-index strong { font-size: .86rem; line-height: 1.2; }
 .case-index small { color: var(--muted); font-size: .72rem; }
 .case-index a > span:last-child { color: var(--accent-dark); }
+/* Promote the actual work without hiding search, filters or example shortcuts. */
+@media (min-width: 1200px) {
+  #projects .projects-heading { margin-bottom: .85rem; }
+  .case-index {
+    display: grid;
+    grid-template-columns: minmax(8rem, 14%) minmax(0, 1fr);
+    align-items: center;
+    gap: .65rem;
+    margin-block-end: .55rem;
+  }
+  .case-index-title { margin: 0; }
+  .project-discovery { margin-bottom: 1rem; }
+  .project-share-status:empty { display: none; }
+}
+
 @media (max-width: 600px) {
   .case-index ul { gap: .3rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-index a { min-height: 52px; padding: .35rem .4rem; gap: .2rem; }
