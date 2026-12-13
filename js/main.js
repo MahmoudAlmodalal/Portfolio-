@@ -754,11 +754,16 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
     }
     // A native hash jump can use stale grid positions just after a filter clears.
     // Keep native history but align the visible card again after layout settles.
-    requestAnimationFrame(() => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
       if (!target?.getClientRects().length || window.location.hash !== link.hash) return;
       target.focus({ preventScroll: true });
       target.scrollIntoView({ behavior: 'instant', block: 'start' });
-    });
+      const title = target.querySelector('.project-title');
+      const box = title?.getBoundingClientRect();
+      if (box && (box.bottom > window.innerHeight || box.top < 0)) {
+        title.scrollIntoView({ behavior: 'instant', block: 'center' });
+      }
+    }));
   });
 });
 

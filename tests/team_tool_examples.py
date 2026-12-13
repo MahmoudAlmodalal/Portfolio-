@@ -40,7 +40,15 @@ async def main():
                         await card.screenshot(path=output / "team-tools-choices-390.png", animations="disabled")
                     await link.press("Enter")
                     await expect(page).to_have_url(re.compile(r"#" + re.escape(slug) + r"$"))
-                    await expect(target.get_by_role("heading", name=title, exact=True)).to_be_in_viewport()
+                    heading = target.get_by_role("heading", name=title, exact=True)
+                    try:
+                        await expect(heading).to_be_in_viewport()
+                    except AssertionError:
+                        await page.screenshot(path=output / f"team-jump-failure-{browser_type.name}-{width}.png")
+                        print({"browser": browser_type.name, "width": width, "title": title,
+                               "heading": await heading.bounding_box(), "card": await target.bounding_box(),
+                               "scroll": await page.evaluate("window.scrollY")})
+                        raise
                     if scripts:
                         await expect(target).to_be_focused()
                     if browser_type.name == "chromium" and width == 390 and scripts and slug == "case-doc-sorter":
