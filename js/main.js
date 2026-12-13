@@ -534,6 +534,7 @@ const projectShareBtn = document.getElementById('project-share-btn');
 const projectShareStatus = document.getElementById('project-share-status');
 const projectShareFallback = document.getElementById('project-share-fallback');
 const projectShareUrl = document.getElementById('project-share-url');
+let projectShareVersion = 0;
 const projectCategorySlugs = new Map([
   ['backend', 'business'], ['frontend', 'web-design'], ['ai', 'ai-automation']
 ]);
@@ -579,12 +580,15 @@ function currentProjectShareUrl() {
 if (projectShareBtn && projectShareStatus && projectShareFallback && projectShareUrl) {
   projectShareStatus.hidden = false;
   projectShareBtn.addEventListener('click', async () => {
+    const version = ++projectShareVersion;
     const url = currentProjectShareUrl();
     try {
       await navigator.clipboard.writeText(url);
+      if (version !== projectShareVersion) return;
       projectShareFallback.hidden = true;
       projectShareStatus.textContent = 'Results link copied.';
     } catch {
+      if (version !== projectShareVersion) return;
       projectShareStatus.textContent = 'Copy the link below.';
       projectShareUrl.value = url;
       projectShareFallback.hidden = false;
@@ -638,8 +642,12 @@ function updateVisibleProjectCount() {
     ? 'There’s a match in another category. Keep your search and look across all categories.'
     : 'Start over or try one of these examples.';
   if (projectShareBtn) projectShareBtn.hidden = !matches.length || !(activeCategory !== 'all' || projectSearchTerms.length);
+  // A clipboard permission prompt may settle after the visitor changes the results.
+  // Ignore responses for old results or older copy attempts.
+  projectShareVersion++;
   if (projectShareStatus) projectShareStatus.textContent = '';
   if (projectShareFallback) projectShareFallback.hidden = true;
+  if (projectShareUrl) projectShareUrl.value = '';
 }
 
 function renderProjectsState() {

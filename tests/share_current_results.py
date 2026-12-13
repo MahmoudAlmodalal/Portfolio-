@@ -1,0 +1,69 @@
+"""An old clipboard response must not announce or show a stale results link."""
+import asyncio
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            page = await browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+            await page.route("https://**/*", lambda route: route.abort())
+            await page.goto((ROOT / "index.html").as_uri() + "?find=appointment#projects")
+            await page.evaluate("""() => {
+                window.shareAttempts = [];
+                Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+                    writeText: value => new Promise((resolve, reject) => {
+                        window.shareAttempts.push({value, resolve, deny: () => reject(new Error('QA permission denied'))});
+                    })
+                }});
+            }""")
+            button = page.get_by_role("button", name="Copy results link")
+            search = page.get_by_role("searchbox", name="Find a project")
+            status = page.locator("#project-share-status")
+            fallback = page.locator("#project-share-fallback")
+            field = page.locator("#project-share-url")
+
+            await button.click()
+            await page.wait_for_function("window.shareAttempts.length === 1")
+            await search.fill("حضور")
+            await expect(page.locator("#case-edutracker")).to_be_visible()
+            assert parse_qs(urlsplit(await page.evaluate("window.shareAttempts[0].value")).query) == {
+                "find": ["appointment"]
+            }
+            await page.evaluate("window.shareAttempts[0].deny()")
+            await expect(fallback).to_be_hidden()
+            await expect(status).to_be_empty()
+            await expect(search).to_be_focused()
+
+            # If two requests are pending, even an older success must not hide the latest fallback.
+            await button.click()
+            await page.wait_for_function("window.shareAttempts.length === 2")
+            await button.click()
+            await page.wait_for_function("window.shareAttempts.length === 3")
+            await page.evaluate("window.shareAttempts[2].deny()")
+            await expect(fallback).to_be_visible()
+            await expect(field).to_be_focused()
+            current = await field.input_value()
+            assert parse_qs(urlsplit(current).query) == {"find": ["حضور"]}
+            await page.evaluate("window.shareAttempts[1].resolve()")
+            await expect(fallback).to_be_visible()
+            await expect(status).to_have_text("Copy the link below.")
+            await expect(field).to_have_value(current)
+            if engine.name == "chromium":
+                finder = page.locator(".project-discovery")
+                await finder.scroll_into_view_if_needed()
+                await finder.screenshot(path=output / "share-current-results-390.png", animations="disabled")
+            print(f"{engine.name}: ignores stale success/failure; manual link and focus match the current Arabic search")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
