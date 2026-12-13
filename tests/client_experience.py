@@ -19,7 +19,7 @@ async def main():
             args=["--no-sandbox"],
         )
         for width in (390, 1440):
-            page = await browser.new_page(viewport={"width": width, "height": 844}, java_script_enabled=False)
+            page = await browser.new_page(viewport={"width": width, "height": 844}, java_script_enabled=False, reduced_motion="reduce")
             await page.route("https://**/*", lambda route: route.abort())
             for lang, address, question, example in (
                 ("en", URL + "#process", "Do I need to share access or real data?", "made-up customer and appointment"),
@@ -36,7 +36,9 @@ async def main():
                 await expect(summary).to_be_focused()
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 if width == 390:
-                    await detail.screenshot(path=f"qa-artifacts/before-sharing-access-{lang}-390.png", animations="disabled")
+                    await detail.evaluate("el => el.scrollIntoView({block: 'center', behavior: 'instant'})")
+                    await expect(body).to_be_in_viewport()
+                    await page.screenshot(path=f"qa-artifacts/before-sharing-access-{lang}-390.png", animations="disabled")
                 await summary.press("Enter")
                 await expect(body).to_be_hidden()
             print(f"{width}px: bilingual access guidance opens and closes by keyboard without JavaScript")
