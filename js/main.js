@@ -977,40 +977,26 @@ if (mobileDock) {
     if (pendingDockFrame === null) pendingDockFrame = requestAnimationFrame(updateMobileDock);
   }
 
-  // Native links keep the fragment URL, keyboard behavior and browser history.
-  // Keep the clicked route selected while the browser performs the native jump.
-  // Release it on user scroll intent, so later reading follows the viewport again.
+  // Keep real links for no-script browsing, new tabs, and copying. An
+  // ordinary activation places the heading after WebKit's layout pass, rather
+  // than asking the browser to resolve the fragment and scroll mid-reflow.
   for (const pair of destinations) {
     pair.link.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
           event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      if (location.hash !== pair.link.hash) history.pushState(history.state, '', pair.link.hash);
       clickedDock = pair;
       setDockCurrent(pair);
-      // The native fragment remains in charge of focus and history. If a late
-      // layout pass displaces the heading, restore it only for this dock click.
+      const isTop = pair.link.hash === '#hero-title';
       const heading = pair.target.querySelector('h2') || pair.target;
-      const checks = reducedMotion.matches ? [60, 240, 650, 1200] : [500, 850, 1400];
-      for (const delay of checks) {
-        window.setTimeout(() => {
-          if (clickedDock !== pair || location.hash !== pair.link.hash || !mobileDock.getClientRects().length) return;
-          if (pair.link.hash === '#hero-title') {
-            // Top means the actual start of the page, not just the start of
-            // a possibly wrapped title below the fixed header.
-            if (window.scrollY > 1) window.scrollTo({ top: 0, behavior: 'instant' });
-            return;
-          }
-          const rect = heading.getBoundingClientRect();
-          const header = document.getElementById('site-nav')?.getBoundingClientRect().bottom || 0;
-          const dockTop = mobileDock.getBoundingClientRect().top;
-          const y = Math.max(rect.top + 8, header + 4);
-          const x = (rect.left + rect.right) / 2;
-          const visible = y < Math.min(dockTop, rect.bottom) &&
-            heading.contains(document.elementFromPoint(x, y));
-          if (!visible) {
-            window.scrollTo({ top: window.scrollY + rect.top - header - 20, behavior: 'instant' });
-          }
-        }, delay);
-      }
+      pair.target.focus({ preventScroll: true });
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (clickedDock !== pair || location.hash !== pair.link.hash) return;
+        const behavior = reducedMotion.matches ? 'instant' : 'smooth';
+        if (isTop) window.scrollTo({ top: 0, behavior });
+        else heading.scrollIntoView({ block: 'center', behavior });
+      }));
     });
   }
   function followReadingPosition() {
