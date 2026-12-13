@@ -14,7 +14,10 @@ async def main():
     async with async_playwright() as p:
         for engine in (p.chromium, p.firefox, p.webkit):
             browser = await engine.launch()
-            for width, scripts, scale in ((320, True, 100), (320, True, 200), (390, False, 100), (390, True, 100)):
+            cases = [(320, True, 100), (320, True, 200), (390, False, 100), (390, True, 100)]
+            if engine.name == "webkit":
+                cases.extend([(320, True, 200)] * 4)
+            for attempt, (width, scripts, scale) in enumerate(cases, start=1):
                 page = await browser.new_page(viewport={"width": width, "height": 750}, java_script_enabled=scripts,
                                               reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
@@ -61,13 +64,15 @@ async def main():
                 if scripts:
                     await expect(process).to_have_attribute("aria-current", "location")
                     await expect(process.locator(".dock-label")).to_have_css("text-decoration-line", "underline")
+                if engine.name == "webkit" and scale == 200 and attempt == 2:
+                    await page.screenshot(path=output / "phone-process-320-webkit-enlarged.png", animations="disabled")
                 if engine.name == "chromium" and scripts and scale == 100:
                     await dock.screenshot(path=output / f"mobile-navigation-labels-{width}.png", animations="disabled")
                 await dock.get_by_role("link", name="Back to top").press("Enter")
                 await expect(page).to_have_url(URL + "#hero-title")
                 await expect(page.locator("#hero-title")).to_be_in_viewport()
                 await page.close()
-                print(f"{engine.name} {width}px scripts={scripts} text={scale}%: six labels, route, and return")
+                print(f"{engine.name} {width}px scripts={scripts} text={scale}% trial {attempt}: six labels, route, and return", flush=True)
             await browser.close()
 
 
