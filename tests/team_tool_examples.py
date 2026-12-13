@@ -34,7 +34,8 @@ async def main():
                     target = page.get_by_role("article", name=title, exact=True)
                     if scripts:
                         await expect(target).to_be_hidden()
-                    assert (await link.bounding_box())["height"] >= 44
+                    await link.scroll_into_view_if_needed()
+                    assert await link.evaluate("el => el.offsetHeight") >= 44, (browser_type.name, width, scripts, label)
                     if browser_type.name == "chromium" and width == 390 and scripts and slug == "case-edutracker":
                         await card.screenshot(path=output / "team-tools-choices-390.png", animations="disabled")
                     await link.press("Enter")
