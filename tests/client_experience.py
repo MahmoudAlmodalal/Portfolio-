@@ -326,6 +326,21 @@ async def main():
             await expect(page.locator("#case-summit")).to_be_visible()
             await expect(page.get_by_role("searchbox", name="Find a project")).to_have_value("")
             await expect(page.locator("#case-summit")).to_have_css("outline-style", "solid")
+            summit = page.get_by_role("article", name="Summit Creative Studio")
+            journey = summit.get_by_role("list", name="From browsing to getting in touch")
+            await expect(journey.get_by_role("listitem")).to_have_text([
+                "See what’s offered. Start with Services.",
+                "Check the fit. Browse Selected work.",
+                "Take the next step. Find Start a project in the header.",
+            ])
+            await summit.locator("img").scroll_into_view_if_needed()
+            await summit.locator("img").evaluate("img => img.decode()")
+            if width in (390, 1440):
+                await summit.screenshot(path=f"qa-artifacts/summit-client-journey-{width}.png", animations="disabled")
+            await summit.get_by_role("link", name="Enlarge preview of Summit Creative Studio").press("Enter")
+            modal = page.get_by_role("dialog", name="Summit Creative Studio")
+            await expect(modal.locator("#lightbox-view-description")).to_contain_text("Start a project")
+            await page.keyboard.press("Escape")
             for slug, title in (("summit", "Summit Creative Studio"), ("andalusia", "Andalusia CMS")):
                 action = page.locator(f"#case-{slug}").get_by_role("link", name="Plan a similar website")
                 await action.scroll_into_view_if_needed()

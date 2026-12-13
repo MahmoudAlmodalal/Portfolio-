@@ -916,6 +916,19 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 
 .comparison-example p { margin: 0; }
+.studio-journey {
+  margin: .35rem 0 .55rem;
+  padding: .65rem .75rem;
+  border-inline-start: 2px solid var(--accent-dark);
+  background: var(--surface-quiet);
+  color: var(--text);
+  font-size: .87rem;
+  line-height: 1.5;
+}
+.studio-journey p { margin: 0; font-weight: 700; }
+.studio-journey ol { padding-inline-start: 1.3em; margin: .3rem 0 0; }
+.studio-journey li + li { margin-block-start: .2rem; }
+
 .comparison-example .comparison-price-note {
   margin-top: .35rem;
   color: var(--muted);
