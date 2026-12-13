@@ -2055,6 +2055,45 @@ async def main():
                 await expect(page.locator("#contact-example-name")).to_have_text("BookHaven")
             print(f"{width}px scripts={scripts}: BookHaven identifies design-only work and opens contact")
             await page.close()
+        for width in (320, 360, 390, 580, 768):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            await page.route("https://**/*", lambda route: route.abort())
+            await page.goto(URL + "#projects")
+            filters = page.get_by_role("group", name="Project categories")
+            items = filters.get_by_role("button")
+            await expect(items).to_have_count(4)
+            boxes = [await control.bounding_box() for control in await items.all()]
+            assert all(box["height"] >= 44 and box["width"] >= 44 for box in boxes)
+            for control in await items.all():
+                assert await control.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+            within_band = 360 <= width <= 580
+            if within_band:
+                assert max(box["y"] for box in boxes) - min(box["y"] for box in boxes) <= 1
+            if width == 320:
+                assert boxes[2]["y"] >= boxes[0]["y"] + boxes[0]["height"]
+            if width == 390:
+                measure = """() => Math.round(document.querySelector('#case-2wash').getBoundingClientRect().top
+                    - document.querySelector('#projects h2').getBoundingClientRect().top)"""
+                scroll = """el => window.scrollTo({top:el.getBoundingClientRect().top + window.scrollY - 75,behavior:'instant'})"""
+                after = await page.evaluate(measure)
+                prior = await page.add_style_tag(content="""
+                    .project-filter-tools .filter-bar {grid-template-columns: repeat(2,minmax(0,1fr))}
+                    .project-filter-tools .filter-btn {padding-inline: .4rem}
+                """)
+                before = await page.evaluate(measure)
+                await page.locator("#projects").evaluate(scroll)
+                await page.screenshot(path="qa-artifacts/project-filter-two-rows-390.png", animations="disabled")
+                await prior.evaluate("el => el.remove()")
+                await page.locator("#projects").evaluate(scroll)
+                await page.screenshot(path="qa-artifacts/project-filter-one-row-390.png", animations="disabled")
+                assert before - after >= 44, (before, after)
+                print(f"390px: project heading to first case {before}px before and {after}px after")
+            ai = filters.get_by_role("button", name="AI & automation")
+            await ai.press("Enter")
+            await expect(ai).to_have_attribute("aria-pressed", "true")
+            await expect(page.locator("#case-clientmore")).to_be_visible()
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            await page.close()
         await browser.close()
 
 
