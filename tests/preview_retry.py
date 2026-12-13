@@ -4,6 +4,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
+from time import sleep
 from urllib.parse import urlsplit
 
 from playwright.async_api import async_playwright, expect
@@ -15,6 +16,18 @@ OUTPUT = ROOT / "qa-artifacts"
 class TemporaryImageHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         asset = urlsplit(self.path)
+        if asset.path.startswith("/retry-repeated-"):
+            if "preview_retry=" not in asset.query:
+                self.send_error(503, "Initial preview unavailable")
+                return
+            attempts = getattr(self.server, "preview_attempts", {})
+            self.server.preview_attempts = attempts
+            attempts[asset.path] = attempts.get(asset.path, 0) + 1
+            sleep(.35)
+            if attempts[asset.path] == 1:
+                self.send_error(503, "Still unavailable")
+                return
+            self.path = "/images/live/edutracker.webp"
         if asset.path == "/test-preview.webp":
             if "preview_retry=" not in asset.query:
                 self.send_error(503, "Temporary preview failure")
@@ -36,7 +49,7 @@ async def main():
                     await page.route("https://**/*", lambda route: route.abort())
                     await page.goto(f"http://127.0.0.1:{server.server_port}/")
                     trigger = page.get_by_role("link", name="View EduTracker screenshot")
-                    await trigger.evaluate("el => el.dataset.images = 'test-preview.webp'")
+                    await trigger.evaluate("(el, image) => el.dataset.images = image", f"retry-repeated-{width}.webp")
                     await trigger.press("Enter")
                     dialog = page.get_by_role("dialog", name="EduTracker")
                     retry = dialog.get_by_role("button", name="Try loading the preview again")
@@ -46,12 +59,21 @@ async def main():
                     if width == 390:
                         await page.screenshot(path=OUTPUT / "preview-retry-error-390.png", animations="disabled")
                     await retry.press("Enter")
+                    waiting = dialog.get_by_role("button", name="Retrying preview…")
+                    await expect(waiting).to_be_focused()
+                    await expect(waiting).to_have_attribute("aria-disabled", "true")
+                    await expect(retry).to_be_visible()
+                    await expect(retry).to_be_focused()
+                    await expect(dialog.get_by_text("Preview unavailable")).to_be_visible()
+                    if width == 390:
+                        await page.screenshot(path=OUTPUT / "preview-retry-keeps-focus-390.png", animations="disabled")
+                    await retry.press("Enter")
                     await expect(dialog.get_by_text("Preview unavailable")).to_have_count(0)
                     await expect(retry).to_have_count(0)
                     photo = dialog.locator("#lightbox-img")
                     await expect(photo).to_be_visible()
                     assert await photo.evaluate("async img => { await img.decode(); return img.naturalWidth > 0; }")
-                    await expect(dialog.get_by_role("button", name="Close visual preview")).to_be_focused()
+                    await expect(dialog.get_by_role("link", name="Open original image")).to_be_focused()
                     if width == 390:
                         await page.screenshot(path=OUTPUT / "preview-retry-recovered-390.png", animations="disabled")
                     await page.keyboard.press("Escape")
@@ -78,7 +100,7 @@ async def main():
                             await page.screenshot(path=OUTPUT / "guide-preview-fallback-390.png", animations="disabled")
                         await page.keyboard.press("Escape")
                         await expect(trigger).to_be_focused()
-                    print(f"{width}px: actual HTTP 503 recovered by retry; three fallback types name the exact action")
+                    print(f"{width}px: actual HTTP 503 retry keeps focus until the preview recovers; three fallback types name the exact action")
                     await page.close()
                 await browser.close()
         finally:

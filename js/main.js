@@ -207,7 +207,18 @@ function updateLightboxImage(retry = false) {
   const request = ++lightboxRequest;
   const source = new URL(currentItem.src, document.baseURI);
   if (retry) source.searchParams.set('preview_retry', String(Date.now()));
-  if (lightboxRetry) lightboxRetry.hidden = true;
+  if (lightboxRetry) {
+    if (!retry && document.activeElement === lightboxRetry) lightboxNextBtn?.focus();
+    lightboxRetry.hidden = !retry;
+    if (retry) {
+      lightboxRetry.setAttribute('aria-busy', 'true');
+      lightboxRetry.setAttribute('aria-disabled', 'true');
+    } else {
+      lightboxRetry.removeAttribute('aria-busy');
+      lightboxRetry.removeAttribute('aria-disabled');
+    }
+    lightboxRetry.textContent = retry ? 'Retrying preview…' : 'Try loading the preview again';
+  }
   lightboxImg.hidden = true;
   if (lightboxOriginal) {
     if (document.activeElement === lightboxOriginal) lightboxNextBtn?.focus();
@@ -238,6 +249,12 @@ function updateLightboxImage(retry = false) {
       lightboxViewDescription.textContent = currentItem.description;
       lightboxViewDescription.hidden = false;
     }
+    if (lightboxRetry) {
+      if (document.activeElement === lightboxRetry) lightboxOriginal?.focus();
+      lightboxRetry.hidden = true;
+      lightboxRetry.removeAttribute('aria-busy');
+      lightboxRetry.removeAttribute('aria-disabled');
+    }
     setLightboxImageState('');
   };
   tempImg.onerror = () => {
@@ -248,7 +265,12 @@ function updateLightboxImage(retry = false) {
     const alternative = linkAction ? `You can still choose “${linkAction}” below.` :
       'You can close this preview and keep browsing.';
     setLightboxImageState('Preview unavailable', [nextAction, alternative].filter(Boolean).join(' '));
-    if (lightboxRetry) lightboxRetry.hidden = false;
+    if (lightboxRetry) {
+      lightboxRetry.textContent = 'Try loading the preview again';
+      lightboxRetry.removeAttribute('aria-busy');
+      lightboxRetry.removeAttribute('aria-disabled');
+      lightboxRetry.hidden = false;
+    }
   };
   tempImg.src = source.href;
 
@@ -324,8 +346,7 @@ function closeLightbox() {
 
 if (lightbox) {
   lightboxRetry?.addEventListener('click', () => {
-    lightbox.querySelector('.lightbox-close')?.focus({ preventScroll: true });
-    updateLightboxImage(true);
+    if (lightboxRetry.getAttribute('aria-disabled') !== 'true') updateLightboxImage(true);
   });
   lightboxCopyExample?.addEventListener('click', async () => {
     if (!lightboxCopyStatus || !lightboxCopyField || !lightboxCopyExample.dataset.caseId) return;
