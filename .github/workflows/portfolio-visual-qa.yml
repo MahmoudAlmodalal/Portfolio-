@@ -24,8 +24,13 @@ concurrency:
 
 jobs:
   preview:
+    name: Portfolio QA (${{ matrix.check }})
     runs-on: ubuntu-24.04
     timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [focused, renders, interactions]
     steps:
       - name: Checkout portfolio
         uses: actions/checkout@v4
@@ -35,41 +40,63 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install Chromium, Firefox, and WebKit
+      - name: Install browsers for this group
+        env:
+          GROUP: ${{ matrix.check }}
         run: |
           python -m pip install "playwright==1.56.0"
-          python -m playwright install --with-deps chromium firefox webkit
+          if [[ "$GROUP" == renders ]]; then
+            python -m playwright install --with-deps chromium
+          else
+            python -m playwright install --with-deps chromium firefox webkit
+          fi
       - name: Verify Arabic introduction in landscape
+        if: matrix.check == 'focused'
         run: python tests/arabic_landscape.py
       - name: Verify the independent booking illustration link
+        if: matrix.check == 'focused'
         run: python tests/booking_workflow_link.py
       - name: Verify Arabic contact profile shortcut
+        if: matrix.check == 'focused'
         run: python tests/arabic_contact_profile.py
       - name: Verify gallery expansion from the count
+        if: matrix.check == 'focused'
         run: python tests/results_toggle.py
       - name: Verify CV print controls
+        if: matrix.check == 'focused'
         run: python tests/cv_print_action.py
       - name: Verify keyboard focus on a preview retry
+        if: matrix.check == 'focused'
         run: python tests/preview_retry.py
       - name: Verify teaching sample and outline link
+        if: matrix.check == 'focused'
         run: python tests/teaching_sample.py
       - name: Verify desktop project spacing
+        if: matrix.check == 'focused'
         run: python tests/desktop_work_spacing.py
       - name: Verify current portfolio search sharing
+        if: matrix.check == 'focused'
         run: python tests/share_current_results.py
       - name: Verify team tool examples
+        if: matrix.check == 'focused'
         run: python tests/team_tool_examples.py
       - name: Verify Arabic footer navigation
+        if: matrix.check == 'focused'
         run: python tests/arabic_footer.py
       - name: Verify native thumbnail destinations
+        if: matrix.check == 'focused'
         run: python tests/native_preview_destinations.py
       - name: Verify catalogue and marketplace paths
+        if: matrix.check == 'focused'
         run: python tests/marketplace_examples.py
       - name: Verify the uncropped marketplace preview
+        if: matrix.check == 'focused'
         run: python tests/full_marketplace_preview.py
       - name: Verify the client message example
+        if: matrix.check == 'focused'
         run: python tests/first_message_example.py
       - name: Render desktop and mobile
+        if: matrix.check == 'renders'
         run: |
           python - <<'PY'
           import asyncio, pathlib
@@ -611,10 +638,13 @@ jobs:
           asyncio.run(main())
           PY
       - name: Verify both contact language routes
+        if: matrix.check == 'focused'
         run: python tests/contact_languages.py
       - name: Verify Arabic existing-site enquiries
+        if: matrix.check == 'focused'
         run: python tests/arabic_existing_site.py
       - name: Run portfolio interaction checks
+        if: matrix.check == 'interactions'
         run: |
           python tests/audit_suite.py
           python tests/filter_text_scaling.py
@@ -625,10 +655,24 @@ jobs:
           python tests/not_found.py
           python tests/preview_close.py
           python tests/direct_case_routes.py
-      - name: Upload preview screenshots
-        if: always()
+      - name: Upload this group's preview screenshots
+        if: always() && !cancelled()
         uses: actions/upload-artifact@v4
         with:
-          name: portfolio-visual-qa
+          name: portfolio-visual-qa-${{ matrix.check }}
           path: qa-artifacts/*.png
+          retention-days: 2
+
+  collect:
+    name: Collect portfolio screenshots
+    needs: preview
+    if: always() && !cancelled()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Keep one download for all browser evidence
+        uses: actions/upload-artifact/merge@v4
+        with:
+          name: portfolio-visual-qa
+          pattern: portfolio-visual-qa-*
           retention-days: 2
