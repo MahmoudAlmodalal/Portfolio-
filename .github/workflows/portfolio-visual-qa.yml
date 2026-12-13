@@ -586,6 +586,7 @@ jobs:
           python tests/webkit_smoke.py
           python tests/not_found.py
           python tests/preview_retry.py
+          python tests/preview_close.py
           python tests/direct_case_routes.py
       - name: Upload preview screenshots
         if: always()

@@ -1749,15 +1749,16 @@ button:focus-visible {
 body.lightbox-open { touch-action: auto; }
 .lightbox-backdrop { touch-action: none; }
 .lightbox-panel { touch-action: pan-y pinch-zoom; }
+/* Keep dismissal within reach even when larger text makes a tall preview scroll. */
+.lightbox-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
 @media (max-height: 530px) {
   .project-lightbox { padding: .55rem; }
   .lightbox-panel { max-height: calc(100dvh - 1.1rem); }
-  .lightbox-header {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    padding: .5rem .65rem;
-  }
+  .lightbox-header { padding: .5rem .65rem; }
   .lightbox-image { max-height: max(100px, calc(100dvh - 205px)); }
   .lightbox-footer { padding: .45rem .65rem; }
 }
