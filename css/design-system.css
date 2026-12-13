@@ -1922,6 +1922,22 @@ body.lightbox-open { touch-action: auto; }
   color: var(--accent-dark);
   font: 500 .72rem var(--mono);
 }
+.about-teaching-sample {
+  margin-top: .65rem;
+  padding: .55rem .75rem;
+  border-inline-start: 2px solid var(--accent-dark);
+  background: var(--paper-strong);
+}
+.about-note .about-teaching-sample p { margin: 0; }
+.about-teaching-sample a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  color: var(--accent-dark);
+  font-size: .87rem;
+  text-underline-offset: .2em;
+}
 .about-note h3 {
   color: var(--text);
   font: 600 1.33rem var(--sans);
