@@ -613,7 +613,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 
 /* A shared case is independent of the portfolio's current filters. */
-:is(.featured-project, #case-summit, #case-andalusia):target { outline: 2px solid var(--accent); outline-offset: 3px; }
+:is(.featured-project, .additional-projects-grid > .project-card):target { outline: 2px solid var(--accent); outline-offset: 3px; }
 #case-summit, #case-andalusia { scroll-margin-top: 92px; }
 .featured-project .case-actions { display: grid; gap: .4rem; }
 .case-main-actions,
@@ -1641,6 +1641,11 @@ button:focus-visible {
 .lightbox-enquiry:hover { border-color: var(--accent-dark); }
 #lightbox-original { gap: .3rem; }
 .lightbox-enquiry[hidden] { display: none; }
+#lightbox-copy-example { background: var(--paper-strong); font-family: inherit; cursor: pointer; }
+.lightbox-copy-status, .lightbox-copy-field { flex-basis: 100%; font-size: .85rem; }
+.lightbox-copy-status { margin: 0; }
+.lightbox-copy-status:empty { display: none; }
+.lightbox-copy-field { min-height: 44px; min-width: 0; padding: .4rem .55rem; }
 .lightbox-view-description {
   max-width: 46ch;
   margin: .35rem 0 0;
@@ -1837,7 +1842,7 @@ body.lightbox-open { touch-action: auto; }
   .project-share-btn,
   .case-share-btn { border-color: ButtonText; }
   .lightbox-backdrop { background: Canvas; opacity: .75; }
-  :is(.featured-project, #case-summit, #case-andalusia):target { outline: 2px solid LinkText; }
+  :is(.featured-project, .additional-projects-grid > .project-card):target { outline: 2px solid LinkText; }
 }
 
 /* Text can wrap inside the same layout when visitors enlarge their font. */

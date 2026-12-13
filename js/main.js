@@ -143,6 +143,23 @@ const lightboxLink = document.getElementById('lightbox-link');
 const lightboxLinkText = document.getElementById('lightbox-link-text');
 const lightboxEnquiry = document.getElementById('lightbox-enquiry');
 const lightboxOriginal = document.getElementById('lightbox-original');
+const lightboxCopyExample = document.getElementById('lightbox-copy-example');
+const lightboxCopyStatus = document.getElementById('lightbox-copy-status');
+const lightboxCopyField = document.getElementById('lightbox-copy-field');
+let lightboxCopyVersion = 0;
+
+function resetLightboxCopy(caseId = '') {
+  lightboxCopyVersion++;
+  if (lightboxCopyExample) {
+    lightboxCopyExample.dataset.caseId = caseId;
+    lightboxCopyExample.hidden = !caseId;
+  }
+  if (lightboxCopyStatus) lightboxCopyStatus.textContent = '';
+  if (lightboxCopyField) {
+    lightboxCopyField.hidden = true;
+    lightboxCopyField.value = '';
+  }
+}
 const lightboxNav = document.getElementById('lightbox-gallery-nav');
 const lightboxPrevBtn = document.getElementById('lightbox-prev-btn');
 const lightboxNextBtn = document.getElementById('lightbox-next-btn');
@@ -236,6 +253,7 @@ function updateLightboxImage() {
 function openLightbox(gallery, initialIndex = 0, meta = {}) {
   if (!lightbox) return;
   lastActiveElement = meta.trigger || document.activeElement;
+  resetLightboxCopy(meta.caseId);
   currentGallery = gallery;
   currentGalleryIndex = initialIndex;
 
@@ -280,6 +298,7 @@ function openLightbox(gallery, initialIndex = 0, meta = {}) {
 function closeLightbox() {
   if (!lightbox || !lightbox.classList.contains('active')) return;
   lightboxRequest++;
+  resetLightboxCopy();
   lightbox.classList.remove('active');
   document.body.classList.remove('lightbox-open');
   restoreLightboxBackground();
@@ -291,6 +310,27 @@ function closeLightbox() {
 }
 
 if (lightbox) {
+  lightboxCopyExample?.addEventListener('click', async () => {
+    if (!lightboxCopyStatus || !lightboxCopyField || !lightboxCopyExample.dataset.caseId) return;
+    const version = ++lightboxCopyVersion;
+    const url = new URL(location.href);
+    url.search = '';
+    url.hash = lightboxCopyExample.dataset.caseId;
+    try {
+      await navigator.clipboard.writeText(url.href);
+      if (version !== lightboxCopyVersion) return;
+      lightboxCopyStatus.textContent = 'Example link copied.';
+      lightboxCopyField.hidden = true;
+    } catch {
+      if (version !== lightboxCopyVersion) return;
+      lightboxCopyStatus.textContent = 'Copy the selected example link manually.';
+      lightboxCopyField.value = url.href;
+      lightboxCopyField.hidden = false;
+      lightboxCopyField.focus();
+      lightboxCopyField.select();
+    }
+  });
+
   lightbox.querySelectorAll('[data-close="lightbox"]').forEach((el) => {
     el.addEventListener('click', closeLightbox);
   });
@@ -315,7 +355,7 @@ if (lightbox) {
     if (!lightbox.classList.contains('active')) return;
     if (e.key === 'Escape') closeLightbox();
     if (e.key === 'Tab') {
-      const controls = [...lightbox.querySelectorAll('button, a[href]')].filter((el) => el.getClientRects().length);
+      const controls = [...lightbox.querySelectorAll('button, a[href], input')].filter((el) => el.getClientRects().length);
       const first = controls[0];
       const last = controls.at(-1);
       if (!first) return;

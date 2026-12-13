@@ -1501,6 +1501,41 @@ async def main():
                 await page.screenshot(path="qa-artifacts/contact-skip-arrival-en.png", animations="disabled")
             print(f"{width}px {locale}: second Tab offers contact shortcut; Enter and Tab reach the first contact action")
             await page.close()
+        for width in (390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            await page.goto(URL + "?find=doc-sorter")
+            await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard',
+                {configurable: true, value: {writeText: async value => { window.sharedExample = value; }}})""")
+            await page.get_by_role("link", name="Enlarge preview of Doc-sorter").click()
+            dialog = page.get_by_role("dialog", name="Doc-sorter")
+            button = dialog.get_by_role("button", name="Copy example link")
+            assert (await button.bounding_box())["height"] >= 44
+            await button.click()
+            await expect(dialog.get_by_text("Example link copied.", exact=True)).to_be_visible()
+            assert await page.evaluate("window.sharedExample") == URL + "#case-doc-sorter"
+            Path("qa-artifacts").mkdir(exist_ok=True)
+            if width == 390:
+                await dialog.locator("img").evaluate("img => img.decode()")
+                await page.screenshot(path="qa-artifacts/english-share-example-390.png", animations="disabled")
+            await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard',
+                {configurable: true, value: {writeText: async () => { throw Error('denied'); }}})""")
+            await button.click()
+            manual = dialog.get_by_role("textbox", name="Copy this example link")
+            await expect(manual).to_be_focused()
+            await expect(manual).to_have_value(URL + "#case-doc-sorter")
+            await page.keyboard.press("Tab")
+            await expect(dialog.get_by_role("button", name="Close visual preview")).to_be_focused()
+            await page.keyboard.press("Escape")
+            await page.goto(URL + "#case-doc-sorter")
+            case = page.locator("#case-doc-sorter")
+            await expect(case).to_be_visible()
+            await expect(case).to_be_in_viewport()
+            await expect(case).to_have_css("outline-style", "solid")
+            if width == 1440:
+                await case.locator("img").evaluate("img => img.decode()")
+                await case.screenshot(path="qa-artifacts/english-share-target-1440.png", animations="disabled")
+            print(f"{width}px: English example link, denied clipboard and direct route passed")
+            await page.close()
         await browser.close()
 
 
