@@ -1179,6 +1179,29 @@ async def main():
             assert "شفت مثال" not in await draft.input_value()
             await page.close()
         print("Arabic brief: changes show a notice, reverting clears it, and manual edits survive until requested rebuild")
+        for width in (390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            await page.goto(URL + "#case-edutracker")
+            card = page.locator("#case-edutracker")
+            await card.get_by_text("About EduTracker", exact=True).click()
+            await expect(card.locator(".case-access-note")).to_contain_text("not tuition or messaging")
+            await expect(card.locator(".project-media-type")).to_have_text("Public home page")
+            Path("qa-artifacts").mkdir(exist_ok=True)
+            if width == 390:
+                await card.locator(".project-details").screenshot(path="qa-artifacts/attendance-example-390.png", animations="disabled")
+            await card.get_by_role("link", name="View EduTracker screenshot").click()
+            overlay = page.get_by_role("dialog", name="EduTracker")
+            await expect(overlay.get_by_text("This is the public site, not a demo of classroom attendance or student records.")).to_be_visible()
+            await overlay.locator("#lightbox-img").evaluate("img => img.decode()")
+            if width == 1440:
+                await overlay.locator(".lightbox-panel").screenshot(path="qa-artifacts/attendance-public-preview.png", animations="disabled")
+            await page.keyboard.press("Escape")
+            await card.get_by_role("link", name="المثال بالعربي").click()
+            arabic = page.locator("#example-edutracker-ar")
+            await expect(arabic.locator("figcaption")).to_contain_text("مش من سجلّ الطلاب")
+            await expect(arabic.get_by_text("المثال هون عن الحضور.", exact=False)).to_be_visible()
+            print(f"{width}px: attendance example distinguishes offline task and public preview in English and Arabic")
+            await page.close()
         await browser.close()
 
 
