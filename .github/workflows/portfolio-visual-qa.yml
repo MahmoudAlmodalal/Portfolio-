@@ -85,6 +85,17 @@ jobs:
                       await page.locator("#projects").scroll_into_view_if_needed()
                       await page.wait_for_timeout(250)
                       await page.screenshot(path=f"qa-artifacts/{label}-projects.png",animations="disabled")
+                      if label == "mobile":
+                          await page.locator("#projects").evaluate("(el) => window.scrollTo({top:el.getBoundingClientRect().top + window.scrollY - 95,behavior:'instant'})")
+                          await page.wait_for_timeout(220)
+                          distance = await page.evaluate("""() => Math.round(
+                              document.querySelector('.featured-project').getBoundingClientRect().top -
+                              document.querySelector('#projects h2').getBoundingClientRect().top)
+                          """)
+                          assert distance < 530, distance
+                          print(f"Compact mobile finder: heading to first project {distance}px")
+                          await page.screenshot(path="qa-artifacts/mobile-compact-projects.png", animations="disabled")
+                          await page.get_by_text("Jump to an example", exact=True).click()
                       case_index = page.get_by_role("navigation", name="Start by project need")
                       await case_index.evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 205, behavior:'instant'})")
                       await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")

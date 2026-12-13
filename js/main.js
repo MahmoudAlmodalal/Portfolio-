@@ -634,6 +634,17 @@ if (toggleProjectsBtn) {
   });
 }
 
+const exampleShortcuts = document.querySelector('.case-index-panel');
+if (exampleShortcuts) {
+  const compactShortcuts = window.matchMedia('(max-width: 600px)');
+  const adaptShortcuts = () => {
+    const focusInside = exampleShortcuts.querySelector('nav')?.contains(document.activeElement);
+    exampleShortcuts.open = !compactShortcuts.matches || focusInside;
+  };
+  adaptShortcuts();
+  compactShortcuts.addEventListener('change', adaptShortcuts);
+}
+
 // A direct example link must still work after a visitor selects a filter.
 document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link) => {
   link.addEventListener('click', () => {

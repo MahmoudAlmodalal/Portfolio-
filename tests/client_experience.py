@@ -236,6 +236,13 @@ async def main():
             await expect(page).to_have_url(URL + "#case-2wash")
             await expect(page.locator("#case-2wash")).to_be_visible()
             await expect(page.get_by_role("button", name="All", exact=True)).to_have_attribute("aria-pressed", "true")
+            shortcut_toggle = page.get_by_text("Jump to an example", exact=True)
+            if width <= 390:
+                await expect(shortcut_toggle).to_be_visible()
+                assert (await shortcut_toggle.bounding_box())["height"] >= 44
+                await expect(page.get_by_role("navigation", name="Start by project need")).to_have_count(0)
+                await shortcut_toggle.focus()
+                await page.keyboard.press("Enter")
             index = page.get_by_role("navigation", name="Start by project need")
             await expect(index.get_by_role("link")).to_have_count(4)
             await index.scroll_into_view_if_needed()
@@ -901,6 +908,8 @@ async def main():
                     });
             }""")
             await page.get_by_role("link", name="See selected work").click()
+            if width == 390:
+                await page.get_by_text("Jump to an example", exact=True).click()
             await page.get_by_role("navigation", name="Start by project need").get_by_role("link", name="Online booking 2Wash").click()
             await expect(page.locator("#case-2wash")).to_be_visible()
             await page.get_by_role("link", name="نبذة بالعربي").click()

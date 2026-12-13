@@ -468,6 +468,25 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .preview-guide dt { font-weight: 700; color: var(--text); }
 .preview-guide dd { margin: .2rem 0 0; line-height: 1.45; }
 
+.case-index-panel > summary { display: none; }
+@media (max-width: 600px) {
+  .case-index-panel { margin-bottom: .65rem; }
+  .case-index-panel > summary {
+    display: list-item;
+    min-height: 44px;
+    padding: .6rem .75rem;
+    color: var(--accent-dark);
+    background: var(--paper-strong);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-2);
+    font-size: .85rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .case-index-panel > summary:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+  .case-index-panel .case-index-title { display: none; }
+  .case-index-panel .case-index { margin: .4rem 0 0; }
+}
 .case-index { margin: 0 0 .8rem; }
 .case-index-title {
   color: var(--accent-dark);
