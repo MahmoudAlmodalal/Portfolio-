@@ -101,7 +101,7 @@ async def check_contact(browser, engine):
                         f"{engine}-contact-switch-to-{language}-390.png"
                     )
                     await page.screenshot(path=output / filename, animations="disabled")
-                await page.keyboard.press("Enter")
+                await link.press("Enter")
                 await expect(page).to_have_url(target)
                 await expect(page.locator("html")).to_have_attribute("lang", language)
                 await expect(contact.get_by_role("heading", name=heading, exact=True)).to_be_in_viewport()
