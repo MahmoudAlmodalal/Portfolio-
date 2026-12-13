@@ -43,6 +43,8 @@ jobs:
         run: python tests/team_tool_examples.py
       - name: Verify Arabic footer navigation
         run: python tests/arabic_footer.py
+      - name: Verify native thumbnail destinations
+        run: python tests/native_preview_destinations.py
       - name: Render desktop and mobile
         run: |
           python - <<'PY'

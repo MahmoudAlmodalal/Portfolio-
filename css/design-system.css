@@ -709,6 +709,10 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   letter-spacing: normal;
   padding: .32rem .55rem;
 }
+/* When the dialog is available, its Enlarge preview badge replaces the native destination. */
+.additional-projects-grid .project-card-img[aria-haspopup="dialog"] .native-preview-badge {
+  display: none;
+}
 .additional-projects-grid .project-card-img:focus-visible .additional-preview-badge {
   outline: 2px solid #fff8ed;
   outline-offset: 2px;
