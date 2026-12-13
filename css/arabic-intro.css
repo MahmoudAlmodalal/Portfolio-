@@ -182,6 +182,14 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   margin-top: .5rem;
   font-weight: 700;
 }
+.estimate-scope {
+  padding: .65rem .85rem;
+  border-inline-start: 3px solid var(--brick);
+  background: var(--surface);
+}
+.estimate-scope p:first-child { margin-block-start: 0; }
+.estimate-scope ul { margin-block: .35rem 0; padding-inline-start: 1.25em; }
+.estimate-scope li + li { margin-block-start: .25rem; }
 @media (max-width: 760px) {
   .plan-steps { grid-template-columns: 1fr; }
 }

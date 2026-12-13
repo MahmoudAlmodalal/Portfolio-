@@ -53,6 +53,9 @@ jobs:
       - name: Verify preview controls in system high contrast
         if: matrix.check == 'focused'
         run: python tests/preview_system_contrast.py
+      - name: Check the Arabic project estimate example
+        if: matrix.check == 'focused'
+        run: python tests/arabic_estimate.py
       - name: Check the existing-site service route
         if: matrix.check == 'focused'
         run: python tests/existing_site_route.py
