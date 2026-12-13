@@ -628,6 +628,9 @@ async def main():
             await expect(page).to_have_url(URL + "#hero-title")
             await expect(page.locator("#hero-title")).to_be_focused()
             await expect(page.locator("#hero-title")).to_be_in_viewport()
+            heading_box = await page.locator("#hero-title").bounding_box()
+            nav_box = await page.locator("#site-nav").bounding_box()
+            assert heading_box["y"] >= nav_box["y"] + nav_box["height"] - 1, (heading_box, nav_box)
             if scripts:
                 assert await page.evaluate("window.scrollY <= 1")
             await expect(floating).to_have_count(0)
@@ -821,7 +824,7 @@ async def main():
             await contact.click()
             await expect(page).to_have_url(URL + "#contact")
             await expect(page.get_by_role("link", name="Start a project email")).to_be_visible()
-            await page.get_by_role("link", name="Back to top").click()
+            await page.locator("footer").get_by_role("link", name="Back to top").click()
             await expect(page).to_have_url(URL + "#hero-title")
             await expect(page.locator("#hero-title")).to_be_in_viewport()
             print(f"{width}px: keyboard skip, complete gallery and contact without JavaScript passed")

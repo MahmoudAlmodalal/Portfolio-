@@ -366,7 +366,8 @@ jobs:
                   for label, width, height in [("desktop", 1440, 900), ("mobile", 390, 844)]:
                       top_view = await browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
                       await top_view.goto(url + "#projects")
-                      button = top_view.get_by_role("button", name="Back to top")
+                      button = (top_view.locator("#mobile-back-to-top") if label == "mobile"
+                                else top_view.get_by_role("button", name="Back to top"))
                       await button.wait_for()
                       await button.focus()
                       await top_view.keyboard.press("Enter")

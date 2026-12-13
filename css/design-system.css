@@ -1397,6 +1397,7 @@ footer {
     min-width: 0;
   }
   #back-to-top { display: none; }
+  #hero-title { scroll-margin-top: 60px; }
   .mobile-dock-item[aria-current="location"] {
     background: var(--surface-raised);
     color: var(--accent-dark);
