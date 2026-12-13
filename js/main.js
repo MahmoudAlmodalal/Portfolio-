@@ -443,7 +443,7 @@ if (lightbox) {
       const imgEl = cardImgAnchor.querySelector('img');
       const titleEl = card.querySelector('.project-title');
       const kickerEl = card.querySelector('.project-kicker') || card.querySelector('.project-kicker-row');
-      const primaryLink = card.querySelector('.project-link');
+      const primaryLink = card.querySelector('.project-link[href]:not([href^="#"])');
 
       let customImages = [];
       if (cardImgAnchor.dataset.images) {

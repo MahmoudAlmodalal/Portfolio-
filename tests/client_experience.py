@@ -1468,6 +1468,7 @@ async def main():
             await page.keyboard.press("Enter")
             dialog = page.get_by_role("dialog", name="BookHaven")
             await expect(dialog.get_by_text("Presentation mockup", exact=True)).to_be_visible()
+            await expect(dialog.get_by_text("It does not open a working storefront or checkout.", exact=False)).to_be_visible()
             await expect(dialog.get_by_role("link", name="Visit project website")).to_have_count(0)
             original = dialog.get_by_role("link", name="Open original image")
             await expect(original).to_have_attribute("href", re.compile(r"v2-mockup-bookhaven\.webp$"))
