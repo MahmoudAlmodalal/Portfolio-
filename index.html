@@ -1142,13 +1142,14 @@
         <p id="lightbox-view-description" class="lightbox-view-description" hidden></p>
       </div>
       <div class="lightbox-actions">
-        <a class="lightbox-enquiry" id="lightbox-original" target="_blank" rel="noopener noreferrer" hidden>Open original image <span aria-hidden="true">&nearr;</span></a>
+        <a class="lightbox-enquiry" id="lightbox-original" target="_blank" rel="noopener noreferrer" aria-describedby="lightbox-new-tab" hidden>Open original image <span class="lightbox-new-tab-tag" aria-hidden="true">New tab</span></a>
         <button class="lightbox-enquiry" id="lightbox-retry" type="button" hidden>Try loading the preview again</button>
         <button class="lightbox-enquiry" id="lightbox-copy-example" type="button" hidden>Copy example link</button>
         <a class="lightbox-enquiry" id="lightbox-enquiry" href="#contact" hidden>Discuss a similar project</a>
-        <a id="lightbox-link" class="btn btn-primary btn-sm magnet-target" href="https://2wash.app/" target="_blank" rel="noopener noreferrer">
-          <span id="lightbox-link-text">Visit project website</span> <span class="btn-arrow arrow-diag" aria-hidden="true">&nearr;</span>
+        <a id="lightbox-link" class="btn btn-primary btn-sm magnet-target" href="https://2wash.app/" target="_blank" rel="noopener noreferrer" aria-describedby="lightbox-new-tab">
+          <span id="lightbox-link-text">Visit project website</span> <span class="lightbox-new-tab-tag" aria-hidden="true">New tab</span>
         </a>
+        <span id="lightbox-new-tab" hidden>Opens in a new tab.</span>
       </div>
       <p class="lightbox-copy-status" id="lightbox-copy-status" role="status"></p>
       <input class="lightbox-copy-field" id="lightbox-copy-field" type="url" aria-label="Copy this example link" readonly hidden>

@@ -1703,7 +1703,15 @@ button:focus-visible {
   text-decoration: none;
 }
 .lightbox-enquiry:hover { border-color: var(--accent-dark); }
-#lightbox-original { gap: .3rem; }
+#lightbox-original, #lightbox-link { gap: .35rem .5rem; flex-wrap: wrap; }
+.lightbox-new-tab-tag {
+  border-inline-start: 1px solid currentColor;
+  padding-inline-start: .38rem;
+  font: 500 .72rem/1.2 var(--sans);
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
 .lightbox-enquiry[hidden] { display: none; }
 #lightbox-copy-example, #lightbox-retry { background: var(--paper-strong); font-family: inherit; cursor: pointer; }
 .lightbox-copy-status, .lightbox-copy-field { flex-basis: 100%; font-size: .85rem; }

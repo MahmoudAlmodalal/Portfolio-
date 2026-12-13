@@ -1053,8 +1053,15 @@ async def main():
             await dialog.locator("img#lightbox-img").evaluate("img => img.decode()")
             original = dialog.get_by_role("link", name="Open original image")
             await expect(original).to_have_attribute("href", re.compile(r"andalusia-cms\.webp$"))
-            await expect(original).to_have_attribute("target", "_blank")
-            assert (await original.bounding_box())["height"] >= 44
+            external = dialog.get_by_role("link", name="Visit project website")
+            internal = dialog.get_by_role("link", name="Discuss a similar project")
+            for action in (original, external):
+                await expect(action).to_have_attribute("target", "_blank")
+                await expect(action).to_have_accessible_description("Opens in a new tab.")
+                await expect(action.get_by_text("New tab", exact=True)).to_be_visible()
+                assert (await action.bounding_box())["height"] >= 44
+            await expect(internal.get_by_text("New tab", exact=True)).to_have_count(0)
+            await expect(internal).not_to_have_attribute("target", "_blank")
             if width == 390:
                 await page.screenshot(path="qa-artifacts/lightbox-original-link-390.png", animations="disabled")
                 async with page.expect_popup() as popup_info:
