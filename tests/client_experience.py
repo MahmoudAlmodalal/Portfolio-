@@ -1558,6 +1558,37 @@ async def main():
             await expect(page).to_have_url(URL)
             print(f"{width}px: first-screen Arabic switch and return work without JavaScript")
             await page.close()
+        page = await browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+        font_requested = asyncio.Event()
+        release_fonts = asyncio.Event()
+
+        async def slow_fonts(route):
+            font_requested.set()
+            await release_fonts.wait()
+            await route.fulfill(status=200, content_type="text/css", body="/* deferred font stylesheet fixture */")
+
+        await page.route("https://fonts.googleapis.com/**", slow_fonts)
+        try:
+            await page.goto(URL, wait_until="domcontentloaded")
+            await asyncio.wait_for(font_requested.wait(), timeout=10)
+            font_tag = page.locator("#portfolio-web-fonts")
+            await expect(font_tag).to_have_attribute("media", "print")
+            await expect(page.get_by_role("heading", level=1)).to_be_visible()
+            assert await page.evaluate("document.fonts.status === 'loaded'")
+            Path("qa-artifacts").mkdir(exist_ok=True)
+            await page.screenshot(path="qa-artifacts/deferred-fonts-home-390.png", animations="disabled")
+            await page.get_by_role("link", name="See selected work").click()
+            await page.get_by_role("searchbox", name="Find a project").fill("EduTracker")
+            await expect(page.locator(".project-card:visible .project-title")).to_have_text(["EduTracker"])
+            await expect(font_tag).to_have_attribute("media", "print")
+            await page.locator("#case-edutracker img").scroll_into_view_if_needed()
+            await page.locator("#case-edutracker img").evaluate("img => img.decode()")
+            await page.screenshot(path="qa-artifacts/deferred-fonts-work-390.png", animations="disabled")
+        finally:
+            release_fonts.set()
+        await expect(font_tag).to_have_attribute("media", "all")
+        await page.close()
+        print("390px: page rendered and project search worked with the third-party font stylesheet held")
         await browser.close()
 
 

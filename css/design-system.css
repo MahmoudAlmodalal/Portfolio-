@@ -1790,6 +1790,7 @@ body.lightbox-open { touch-action: auto; }
 #site-nav a.nav-language-link:hover { border-color: var(--accent-dark); }
 @media (min-width: 801px) {
   #site-nav #primary-nav-links { margin-inline-start: auto; }
+  #site-nav a.nav-language-link:not(.logo) { margin-inline: 0 .7rem; }
 }
 
 /* Keep the first mobile screen useful: both actions and a face. */
