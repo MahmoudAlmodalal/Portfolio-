@@ -1,0 +1,54 @@
+"""Service shortcuts open the right saved example, including without scripts."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+ENTRY = (ROOT / "index.html").as_uri() + "?work=ai-automation&find=clientMORE#skills"
+CASES = (
+    ("School attendance EduTracker", "case-edutracker", "EduTracker"),
+    ("Library loans BookFlow LMS", "case-bookflow-lms", "BookFlow LMS"),
+    ("File archiving Doc-sorter", "case-doc-sorter", "Doc-sorter"),
+)
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for browser_type in (p.chromium, p.firefox, p.webkit):
+            browser = await browser_type.launch()
+            for width, scripts in ((390, True), (390, False), (1440, True)):
+                page = await browser.new_page(viewport={"width": width, "height": 844},
+                                              java_script_enabled=scripts, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                card = page.locator(".service-card").filter(has=page.get_by_role(
+                    "heading", name="Less admin for busy teams"
+                ))
+                for label, slug, title in CASES:
+                    await page.goto(ENTRY)
+                    link = card.get_by_role("link", name=label, exact=True)
+                    target = page.get_by_role("article", name=title, exact=True)
+                    if scripts:
+                        await expect(target).to_be_hidden()
+                    assert (await link.bounding_box())["height"] >= 44
+                    if browser_type.name == "chromium" and width == 390 and scripts and slug == "case-edutracker":
+                        await card.screenshot(path=output / "team-tools-choices-390.png", animations="disabled")
+                    await link.press("Enter")
+                    await expect(page).to_have_url(lambda url: url.endswith("#" + slug))
+                    await expect(target.get_by_role("heading", name=title, exact=True)).to_be_in_viewport()
+                    if scripts:
+                        await expect(target).to_be_focused()
+                    if browser_type.name == "chromium" and width == 390 and scripts and slug == "case-doc-sorter":
+                        await target.locator("img").evaluate("img => img.decode()")
+                        await expect(target.get_by_text("Demo page screenshot")).to_be_visible()
+                        await target.screenshot(path=output / "team-tools-archive-destination-390.png", animations="disabled")
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                print(f"{browser_type.name} {width}px scripts={scripts}: all 3 service examples opened from keyboard")
+                await page.close()
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
