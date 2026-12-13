@@ -1455,6 +1455,25 @@ async def main():
             await expect(page).to_have_url(URL + "#case-2wash")
             print(f"{width}px: Arabic booking example, public preview, enquiry and reciprocal case links passed")
             await page.close()
+        for width, scripts in ((390, True), (1440, False)):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, java_script_enabled=scripts,
+                                          reduced_motion="reduce")
+            await page.goto(URL + "#contact")
+            start = page.get_by_role("link", name="Start a project email")
+            await expect(start).to_have_accessible_description(
+                "Opens an editable draft in your email app. Nothing is sent from this page."
+            )
+            assert urlsplit(await start.get_attribute("href")).scheme == "mailto"
+            await expect(page.locator(".contact-first-message-note")).to_contain_text("Leave out passwords and customer records.")
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            if scripts:
+                await expect(page.get_by_role("button", name="Copy message draft")).to_be_visible()
+            else:
+                await expect(page.get_by_role("button", name="Copy message draft")).to_have_count(0)
+            Path("qa-artifacts").mkdir(exist_ok=True)
+            await page.locator(".contact-card").screenshot(path=f"qa-artifacts/contact-expectations-{width}.png", animations="disabled")
+            print(f"{width}px: email explains edit-before-send and no sensitive data in first message; scripts={scripts}")
+            await page.close()
         await browser.close()
 
 

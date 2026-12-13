@@ -1291,6 +1291,14 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   color: var(--cream);
 }
 .contact-copy-status:empty { margin: 0; }
+.contact-email-note, .contact-first-message-note {
+  margin: .6rem 0 0;
+  color: var(--cream);
+  opacity: .88;
+  font-size: .85rem;
+  line-height: 1.45;
+}
+.contact-first-message-note { margin: -.4rem 0 1.15rem; }
 .contact-copy-manual input,
 .contact-copy-manual textarea {
   display: block;
