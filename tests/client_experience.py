@@ -1474,6 +1474,33 @@ async def main():
             await page.locator(".contact-card").screenshot(path=f"qa-artifacts/contact-expectations-{width}.png", animations="disabled")
             print(f"{width}px: email explains edit-before-send and no sensitive data in first message; scripts={scripts}")
             await page.close()
+        for width, locale, scripts in ((390, "en", False), (390, "ar", True), (1440, "en", True)):
+            page = await browser.new_page(
+                viewport={"width": width, "height": 844}, java_script_enabled=scripts, reduced_motion="reduce"
+            )
+            address = URL if locale == "en" else (ROOT / "ar.html").as_uri()
+            await page.goto(address)
+            common = page.get_by_role("link", name="Skip to content" if locale == "en" else "انتقل إلى المحتوى")
+            direct = page.get_by_role("link", name="Skip to contact" if locale == "en" else "انتقل إلى التواصل")
+            await page.keyboard.press("Tab")
+            await expect(common).to_be_focused()
+            await page.keyboard.press("Tab")
+            await expect(direct).to_be_focused()
+            await expect(direct).to_be_in_viewport()
+            Path("qa-artifacts").mkdir(exist_ok=True)
+            if locale == "ar":
+                await page.screenshot(path="qa-artifacts/contact-skip-focused-ar.png", animations="disabled")
+            await page.keyboard.press("Enter")
+            await expect(page).to_have_url(address + "#contact")
+            await expect(page.locator("section#contact")).to_be_focused()
+            await page.keyboard.press("Tab")
+            target = (page.get_by_role("link", name="Start a project email") if locale == "en"
+                      else page.get_by_label("مين رح يستخدمه؟"))
+            await expect(target).to_be_focused()
+            if locale == "en" and width == 390:
+                await page.screenshot(path="qa-artifacts/contact-skip-arrival-en.png", animations="disabled")
+            print(f"{width}px {locale}: second Tab offers contact shortcut; Enter and Tab reach the first contact action")
+            await page.close()
         await browser.close()
 
 
