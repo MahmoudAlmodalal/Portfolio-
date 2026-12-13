@@ -709,8 +709,26 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   letter-spacing: normal;
   padding: .32rem .55rem;
 }
+/* Keep the full marketplace screenshot readable; its preview action lives below the image. */
+#projects .additional-projects-grid .project-live-preview--full {
+  aspect-ratio: auto;
+}
+#projects .additional-projects-grid .project-live-preview--full img {
+  box-sizing: content-box;
+  height: auto;
+  object-fit: contain;
+}
+#projects .additional-projects-grid .project-live-preview--full :is(.additional-preview-badge, .native-preview-badge) {
+  position: static;
+  display: flex;
+  min-height: 2.25rem;
+  justify-content: end;
+  border-radius: 0;
+  border: 0;
+  padding-inline: .75rem;
+}
 /* When the dialog is available, its Enlarge preview badge replaces the native destination. */
-.additional-projects-grid .project-card-img[aria-haspopup="dialog"] .native-preview-badge {
+#projects .additional-projects-grid .project-card-img[aria-haspopup="dialog"] .native-preview-badge {
   display: none;
 }
 .additional-projects-grid .project-card-img:focus-visible :is(.additional-preview-badge, .native-preview-badge) {
