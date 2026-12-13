@@ -19,10 +19,14 @@ async def main():
             group = page.get_by_role("group", name="Project categories")
             options = group.get_by_role("button")
             await expect(options).to_have_count(4)
-            small = [await b.bounding_box() for b in await options.all()]
+            layout = """buttons => buttons.map(b => {
+                const box = b.getBoundingClientRect();
+                return {x: box.x, y: box.y, width: box.width, height: box.height};
+            })"""
+            small = await options.evaluate_all(layout)
             assert max(b["y"] for b in small) - min(b["y"] for b in small) <= 1, (name, small)
             await page.add_style_tag(content="html { font-size: 200% !important; }")
-            boxes = [await b.bounding_box() for b in await options.all()]
+            boxes = await options.evaluate_all(layout)
             assert boxes[2]["y"] >= boxes[0]["y"] + boxes[0]["height"], (name, boxes)
             assert all(b["width"] >= 44 and b["height"] >= 44 for b in boxes), (name, boxes)
             for option in await options.all():
