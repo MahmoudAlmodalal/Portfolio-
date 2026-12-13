@@ -28,6 +28,8 @@ async def main():
                     "heading", name="Less admin for busy teams"
                 ))
                 for label, slug, title in CASES:
+                    # A new document re-applies the original conflicting filter for each shortcut.
+                    await page.goto("about:blank")
                     await page.goto(ENTRY)
                     link = card.get_by_role("link", name=label, exact=True)
                     target = page.get_by_role("article", name=title, exact=True)
