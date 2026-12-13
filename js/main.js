@@ -120,16 +120,20 @@ window.addEventListener('resize', updatePrimaryLocation, { passive: true });
 window.addEventListener('hashchange', updatePrimaryLocation);
 onWindowScroll();
 
-if (backToTopBtn) {
-  backToTopBtn.addEventListener('click', () => {
-    document.getElementById('hero-title')?.focus({ preventScroll: true });
-    if (window.location.hash) history.replaceState(history.state, '', '#hero-title');
-    window.scrollTo({
-      top: 0,
-      behavior: reducedMotion.matches ? 'instant' : 'smooth',
-    });
+function returnToTop() {
+  document.getElementById('hero-title')?.focus({ preventScroll: true });
+  if (window.location.hash) history.replaceState(history.state, '', '#hero-title');
+  window.scrollTo({
+    top: 0,
+    behavior: reducedMotion.matches ? 'instant' : 'smooth',
   });
 }
+backToTopBtn?.addEventListener('click', returnToTop);
+document.getElementById('mobile-back-to-top')?.addEventListener('click', (event) => {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  returnToTop();
+});
 
 // ---------------------------------------------------------------------------
 // 3. Interactive Visual Lightbox Controller ("الصور تفتح عدل")

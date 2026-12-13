@@ -592,20 +592,45 @@ async def main():
             assert not errors, errors
             print(f"{width}px: contact, categories, gallery, keyboard, and layout passed")
             await page.close()
-        for width in (390, 1440):
-            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+        for width, scripts in ((320, True), (390, True), (390, False), (1440, True)):
+            page = await browser.new_page(viewport={"width": width, "height": 844},
+                                          java_script_enabled=scripts, reduced_motion="reduce")
+            await page.route("https://**/*", lambda route: route.abort())
             await page.goto(URL)
-            back = page.get_by_role("button", name="Back to top")
-            await expect(back).to_have_count(0)
+            mobile = width <= 800
+            dock = page.get_by_role("navigation", name="Mobile bottom navigation")
+            back = dock.get_by_role("link", name="Back to top") if mobile else page.get_by_role("button", name="Back to top")
+            floating = page.get_by_role("button", name="Back to top")
+            await expect(floating).to_have_count(0)
             await page.get_by_role("link", name="See selected work").click()
             await expect(back).to_be_visible()
             assert (await back.bounding_box())["height"] >= 44
+            if mobile:
+                await expect(floating).to_have_count(0)
+                hit_areas = dock.locator("a")
+                await expect(hit_areas).to_have_count(6)
+                for item in await hit_areas.all():
+                    box = await item.bounding_box()
+                    assert box["width"] >= 44, box
+                    assert await item.locator(".dock-label").evaluate(
+                        "el => el.scrollWidth <= el.parentElement.clientWidth"
+                    )
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
             await back.focus()
+            if mobile and scripts:
+                first = page.locator("#case-2wash")
+                await first.locator("img").scroll_into_view_if_needed()
+                await first.locator("img").evaluate("img => img.decode()")
+                await back.focus()
+                Path("qa-artifacts").mkdir(exist_ok=True)
+                await page.screenshot(path=f"qa-artifacts/mobile-top-in-dock-{width}.png", animations="disabled")
             await page.keyboard.press("Enter")
             await expect(page).to_have_url(URL + "#hero-title")
             await expect(page.locator("#hero-title")).to_be_focused()
-            assert await page.evaluate("window.scrollY <= 1")
-            await expect(back).to_have_count(0)
+            await expect(page.locator("#hero-title")).to_be_in_viewport()
+            if scripts:
+                assert await page.evaluate("window.scrollY <= 1")
+            await expect(floating).to_have_count(0)
             await page.keyboard.press("Tab")
             await expect(page.get_by_role("link", name="Tell me about your project")).to_be_focused()
             await page.close()
