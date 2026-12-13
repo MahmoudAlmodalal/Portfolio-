@@ -1653,19 +1653,26 @@ h2 em,
 .reference-row p {
   margin-bottom: 0;
   color: var(--ink-soft);
-  font-size: .76rem;
+  font-size: .9rem;
+  overflow-wrap: anywhere;
 }
 
 .reference-row > a {
-  flex: 0 0 auto;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: .45em;
+  min-height: 44px;
+  padding: .4em .75em;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
   color: var(--accent-dark);
-  font: 500 .62rem var(--mono);
-  text-decoration: none;
-  transition: color 150ms var(--ease);
+  font-weight: 700;
+  text-underline-offset: .2em;
 }
 
 .reference-row > a:hover {
-  color: var(--accent);
+  border-color: currentColor;
 }
 
 /* ==========================================================================
