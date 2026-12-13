@@ -577,12 +577,12 @@ jobs:
       - name: Run portfolio interaction checks
         run: |
           python tests/audit_suite.py
+          python tests/all_project_previews.py
           python tests/client_experience.py
           python tests/firefox_smoke.py
           python tests/webkit_smoke.py
           python tests/not_found.py
           python tests/preview_retry.py
-          python tests/all_project_previews.py
           python tests/direct_case_routes.py
       - name: Upload preview screenshots
         if: always()

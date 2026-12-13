@@ -634,6 +634,8 @@ async def main():
             itqan = page.locator(".project-card:visible")
             await expect(itqan.get_by_text("Concept illustration", exact=True)).to_be_visible()
             diagram = itqan.get_by_role("img", name="Concept diagram: a shared Quranic library supplies text and recitations to connected apps")
+            await diagram.scroll_into_view_if_needed()
+            await page.wait_for_function("img => img.complete && img.naturalWidth > 0", arg=await diagram.element_handle())
             assert await diagram.evaluate("async img => { await img.decode(); return img.naturalWidth === 1200 && img.naturalHeight === 750; }")
             await expect(itqan.get_by_text("My contributions, merged by Itqan")).to_be_visible()
             for link_text, pr in (("App usage tracking", 453), ("Resource version specification", 455)):
