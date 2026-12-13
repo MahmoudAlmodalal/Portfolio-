@@ -45,6 +45,8 @@ jobs:
         run: python tests/arabic_footer.py
       - name: Verify native thumbnail destinations
         run: python tests/native_preview_destinations.py
+      - name: Verify catalogue and marketplace paths
+        run: python tests/marketplace_examples.py
       - name: Render desktop and mobile
         run: |
           python - <<'PY'

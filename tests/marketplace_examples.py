@@ -1,0 +1,51 @@
+"""Distinguish a catalogue from a multi-seller marketplace without a live checkout."""
+import asyncio
+import re
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = (ROOT / "index.html").as_uri()
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for scripts in (True, False):
+                page = await browser.new_page(viewport={"width": 390, "height": 844},
+                                              java_script_enabled=scripts, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                await page.goto(URL + "?work=web-design&find=Phone+Sales#case-phone-sales")
+                catalogue = page.get_by_role("article", name="Phone Sales", exact=True)
+                market = page.get_by_role("article", name="Souqi — Marketplace")
+                if scripts:
+                    await expect(market).to_be_hidden()
+                await catalogue.get_by_role("link", name="Need several sellers? See Souqi").press("Enter")
+                await expect(page).to_have_url(re.compile(r"#case-souqi-marketplace$"))
+                await expect(market.get_by_role("heading")).to_be_in_viewport()
+                await expect(market.get_by_text("browse the harvest collection", exact=False)).to_be_visible()
+                await expect(market.get_by_text("does not show a completed order or payment.", exact=False)).to_be_visible()
+                if engine.name == "chromium" and scripts:
+                    photo = market.locator("img")
+                    await photo.scroll_into_view_if_needed()
+                    await asyncio.wait_for(photo.evaluate("img => img.decode()"), timeout=10)
+                    await market.screenshot(path=output / "souqi-marketplace-story-390.png", animations="disabled")
+                await market.get_by_role("link", name="Just need a product catalogue? See Phone Sales").press("Enter")
+                await expect(page).to_have_url(re.compile(r"#case-phone-sales$"))
+                await expect(catalogue.get_by_role("heading")).to_be_in_viewport()
+                if scripts:
+                    await page.get_by_role("searchbox", name="Find a project").fill("متجر متعدد البائعين")
+                    await expect(market).to_be_visible()
+                    await expect(catalogue).to_be_hidden()
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                await page.close()
+                print(f"{engine.name} scripts={scripts}: correct catalogue and marketplace paths")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
