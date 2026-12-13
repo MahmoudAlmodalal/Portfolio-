@@ -1872,6 +1872,40 @@ async def main():
                     await page.screenshot(path="qa-artifacts/empty-search-example-arrival-390.png", animations="disabled")
             print(f"{width}px: the three empty-search shortcuts focus their exact project")
             await page.close()
+        for width in (390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            await page.route("https://**/*", lambda route: route.abort())
+            await page.goto(URL)
+            await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+                configurable: true, value: {writeText: async () => { throw Error('denied'); }}
+            })""")
+            trigger = page.get_by_role("link", name="View 2Wash previews")
+            await trigger.press("Enter")
+            dialog = page.get_by_role("dialog", name="2Wash")
+            label = dialog.locator("#lightbox-view-label")
+            await expect(label).to_have_text("Preview 1 of 2: Customer booking screen")
+            await dialog.get_by_role("button", name="Copy example link").press("Enter")
+            field = dialog.get_by_role("textbox", name="Copy this example link")
+            await expect(field).to_be_focused()
+            await expect(field).to_have_value(URL + "#case-2wash")
+            await field.evaluate("el => el.setSelectionRange(5, 5)")
+            await page.keyboard.press("ArrowRight")
+            assert await field.evaluate("el => el.selectionStart") == 6
+            await page.keyboard.press("Shift+ArrowLeft")
+            assert await field.evaluate("el => [el.selectionStart, el.selectionEnd]") == [5, 6]
+            await expect(label).to_have_text("Preview 1 of 2: Customer booking screen")
+            if width == 390:
+                await dialog.locator("img").evaluate("img => img.decode()")
+                await field.scroll_into_view_if_needed()
+                await page.screenshot(path="qa-artifacts/gallery-copy-caret-390.png", animations="disabled")
+            await dialog.get_by_role("button", name="Next screenshot").focus()
+            await page.keyboard.press("ArrowRight")
+            await expect(label).to_have_text("Preview 2 of 2: Partner workflow illustration")
+            await page.keyboard.press("Escape")
+            await expect(dialog).to_be_hidden()
+            await expect(trigger).to_be_focused()
+            print(f"{width}px: arrow keys edit the URL selection or browse previews based on keyboard focus")
+            await page.close()
         await browser.close()
 
 

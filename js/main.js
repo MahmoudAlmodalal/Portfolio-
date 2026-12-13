@@ -380,7 +380,8 @@ if (lightbox) {
         first.focus();
       }
     }
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    // Arrow keys stay with the share field while the visitor selects the URL.
+    if (e.target === lightboxCopyField || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'ArrowLeft') {
       if (lightboxPrevBtn && currentGallery.length > 1) { e.preventDefault(); lightboxPrevBtn.click(); }
     }
