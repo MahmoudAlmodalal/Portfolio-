@@ -18,6 +18,40 @@ async def main():
             executable_path=os.getenv("CHROMIUM_PATH"),
             args=["--no-sandbox"],
         )
+        arabic_url = (ROOT / "ar.html").as_uri()
+        for width, scripts in ((320, False), (390, True), (1440, True)):
+            page = await browser.new_page(viewport={"width": width, "height": 900},
+                                          java_script_enabled=scripts, reduced_motion="reduce")
+            await page.route("https://**/*", lambda route: route.abort())
+            await page.goto(arabic_url + "#samples")
+            link = page.get_by_role("navigation", name="أمثلة حسب احتياجك").get_by_role("link", name="دعم العملاء")
+            await link.press("Enter")
+            sample_url = arabic_url + "#example-clientmore-ar"
+            await expect(page).to_have_url(sample_url)
+            example = page.get_by_role("article", name="clientMORE", exact=True)
+            await expect(example).to_be_focused()
+            await expect(example.get_by_text("فبيروح لموظف", exact=False)).to_be_visible()
+            await expect(example.locator("figcaption")).to_contain_text("ليست لوحة محادثات العملاء")
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            if width == 390:
+                await example.locator("img").scroll_into_view_if_needed()
+                await example.locator("img").evaluate("img => img.decode()")
+                await example.screenshot(path="qa-artifacts/arabic-clientmore-case-390.png", animations="disabled")
+            await example.get_by_role("link", name="التفاصيل بالإنجليزي").press("Enter")
+            await expect(page).to_have_url(URL + "#case-clientmore")
+            english = page.locator("#case-clientmore")
+            await english.get_by_role("link", name="المثال بالعربي").press("Enter")
+            await expect(page).to_have_url(sample_url)
+            await example.get_by_role("link", name="بدي مشروع مشابه").click()
+            await expect(page).to_have_url(arabic_url + "#contact")
+            if scripts:
+                await expect(page.locator("#brief-example-title")).to_have_text("clientMORE")
+                await page.locator("#brief-audience").fill("فريق الدعم")
+                await page.locator("#brief-need").fill("الرد على أسئلة المتجر")
+                await page.get_by_role("button", name="جهّز مسودة الرسالة").click()
+                await expect(page.locator("#brief-draft")).to_have_value(re.compile("clientMORE"))
+            print(f"{width}px scripts={scripts}: Arabic support case, reciprocal link, and contact path")
+            await page.close()
         for width in (320, 390, 768, 1440):
             page = await browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
             errors = []
@@ -727,7 +761,7 @@ async def main():
             await expect(share_field).to_have_value((ROOT / "ar.html").as_uri())
             await page.get_by_role("link", name="شوف أمثلة").click()
             samples = page.locator("#samples")
-            await expect(samples.locator("figure figcaption")).to_have_count(3)
+            await expect(samples.locator("figure figcaption")).to_have_count(4)
             edutracker = samples.get_by_role("link", name="افتح موقع EduTracker")
             await expect(edutracker).to_have_attribute("href", "https://edutracker.site/")
             await edutracker.scroll_into_view_if_needed()
@@ -1634,7 +1668,7 @@ async def main():
             address = (ROOT / "ar.html").as_uri()
             await page.goto(address + "#samples")
             index = page.get_by_role("navigation", name="أمثلة حسب احتياجك")
-            for label, slug in (("إدارة مدرسة", "edutracker"), ("موقع بلغتين", "andalusia"), ("حجز خدمات", "booking")):
+            for label, slug in (("إدارة مدرسة", "edutracker"), ("موقع بلغتين", "andalusia"), ("حجز خدمات", "booking"), ("دعم العملاء", "clientmore")):
                 link = index.get_by_role("link", name=label)
                 await link.focus()
                 assert (await link.bounding_box())["height"] >= 44
@@ -1650,7 +1684,7 @@ async def main():
                 if width == 390 and slug == "edutracker":
                     await case.locator("img").evaluate("img => img.decode()")
                     await case.screenshot(path="qa-artifacts/arabic-project-jump-target-390.png", animations="disabled")
-            print(f"{width}px: all three Arabic example shortcuts reach the exact card without JavaScript")
+            print(f"{width}px: all four Arabic example shortcuts reach the exact card without JavaScript")
             await page.close()
         for width in (390, 1440):
             page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
@@ -1767,40 +1801,6 @@ async def main():
                     await result.locator("img").evaluate("img => img.decode()")
                     await result.screenshot(path=f"qa-artifacts/plain-example-{slug}-390.png", animations="disabled")
             print(f"{width}px: six everyday English and Arabic searches locate the intended cases")
-            await page.close()
-        arabic_url = (ROOT / "ar.html").as_uri()
-        for width, scripts in ((320, False), (390, True), (1440, True)):
-            page = await browser.new_page(viewport={"width": width, "height": 900},
-                                          java_script_enabled=scripts, reduced_motion="reduce")
-            await page.route("https://**/*", lambda route: route.abort())
-            await page.goto(arabic_url + "#samples")
-            link = page.get_by_role("navigation", name="أمثلة حسب احتياجك").get_by_role("link", name="دعم العملاء")
-            await link.press("Enter")
-            sample_url = arabic_url + "#example-clientmore-ar"
-            await expect(page).to_have_url(sample_url)
-            example = page.get_by_role("article", name="clientMORE", exact=True)
-            await expect(example).to_be_focused()
-            await expect(example.get_by_text("فبيروح لموظف", exact=False)).to_be_visible()
-            await expect(example.locator("figcaption")).to_contain_text("ليست لوحة محادثات العملاء")
-            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
-            if width == 390:
-                await example.locator("img").scroll_into_view_if_needed()
-                await example.locator("img").evaluate("img => img.decode()")
-                await example.screenshot(path="qa-artifacts/arabic-clientmore-case-390.png", animations="disabled")
-            await example.get_by_role("link", name="التفاصيل بالإنجليزي").press("Enter")
-            await expect(page).to_have_url(URL + "#case-clientmore")
-            english = page.locator("#case-clientmore")
-            await english.get_by_role("link", name="المثال بالعربي").press("Enter")
-            await expect(page).to_have_url(sample_url)
-            await example.get_by_role("link", name="بدي مشروع مشابه").click()
-            await expect(page).to_have_url(arabic_url + "#contact")
-            if scripts:
-                await expect(page.locator("#brief-example-title")).to_have_text("clientMORE")
-                await page.locator("#brief-audience").fill("فريق الدعم")
-                await page.locator("#brief-need").fill("الرد على أسئلة المتجر")
-                await page.get_by_role("button", name="جهّز مسودة الرسالة").click()
-                await expect(page.locator("#brief-draft")).to_have_value(re.compile("clientMORE"))
-            print(f"{width}px scripts={scripts}: Arabic support case, reciprocal link, and contact path")
             await page.close()
         await browser.close()
 
