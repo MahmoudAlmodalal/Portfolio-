@@ -36,7 +36,7 @@
     <section class="hero wrap" aria-labelledby="hero-title">
       <div>
         <p class="kicker">تطوير مواقع ومنتجات رقمية</p>
-        <h1 id="hero-title">خلّي الشغل اليومي <em>أسهل.</em></h1>
+        <h1 id="hero-title" tabindex="-1">خلّي الشغل اليومي <em>أسهل.</em></h1>
         <p class="lead">ببني مواقع للحجز وأدوات بتسهّل متابعة الشغل وتخفّف الإدخال اليدوي. عندك فكرة جديدة أو نظام بدّه تحسين؟ بنبدأ بالمهمة اللي بتاخد وقتك كل يوم.</p>
         <div class="actions"><a class="primary" href="#contact">احكِ لي عن مشروعك</a><a href="#samples">شوف أمثلة</a></div>
         <div class="intro-share">
@@ -67,7 +67,7 @@
         </ul>
       </aside>
     </section>
-    <section class="samples wrap" id="samples" aria-labelledby="samples-heading">
+    <section class="samples wrap" id="samples" tabindex="-1" aria-labelledby="samples-heading">
       <p class="kicker">من أعمالي</p>
       <h2 id="samples-heading">كيف بتبان الفكرة على أرض الواقع؟</h2>
       <nav class="sample-shortcuts" aria-label="أمثلة حسب احتياجك">
@@ -252,7 +252,16 @@
       </div>
     </section>
   </main>
-  <footer class="wrap">محمود المدلل · تطوير منتجات رقمية</footer>
+  <footer class="site-footer-ar">
+    <div class="wrap footer-inner">
+      <p><strong>محمود المدلل</strong><span>تطوير منتجات رقمية</span></p>
+      <nav aria-label="روابط آخر الصفحة">
+        <a href="#hero-title">ارجع لبداية الصفحة <span aria-hidden="true">↑</span></a>
+        <a href="#samples">أمثلة الأعمال بالعربي</a>
+        <a href="index.html#projects" hreflang="en">معرض الأعمال الكامل بالإنجليزي</a>
+      </nav>
+    </div>
+  </footer>
   <script src="js/arabic-brief.js" defer></script>
 </body>
 </html>

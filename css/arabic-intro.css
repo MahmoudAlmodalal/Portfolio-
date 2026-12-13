@@ -335,7 +335,28 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 }
 .plan-repair #repair-email-note { font-size: .9rem; color: var(--quiet); }
 @media (max-width: 600px) { .brief-fields { grid-template-columns: 1fr; } }
-footer { padding-block: 1rem; color: var(--quiet); font-size: .88rem; }
+.site-footer-ar {
+  border-block-start: 1px solid var(--line);
+  color: var(--quiet);
+  background: var(--surface);
+  font-size: .9rem;
+}
+.site-footer-ar .footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .55rem 1.1rem;
+  padding-block: .85rem;
+}
+.site-footer-ar p { display: grid; gap: .08rem; margin: 0; }
+.site-footer-ar strong { color: var(--ink); }
+.site-footer-ar nav { display: flex; flex-wrap: wrap; gap: .15rem .9rem; }
+.site-footer-ar a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; }
+@media (max-width: 480px) {
+  .site-footer-ar nav { width: 100%; display: grid; }
+  .site-footer-ar a { border-block-start: 1px solid var(--line); }
+}
 @media (max-width: 700px) {
   .hero, .sample-grid { grid-template-columns: 1fr; }
   .wrap { width: min(1120px, calc(100% - 2rem)); }

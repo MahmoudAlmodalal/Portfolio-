@@ -41,6 +41,8 @@ jobs:
           python -m playwright install --with-deps chromium firefox webkit
       - name: Verify team tool examples
         run: python tests/team_tool_examples.py
+      - name: Verify Arabic footer navigation
+        run: python tests/arabic_footer.py
       - name: Render desktop and mobile
         run: |
           python - <<'PY'
