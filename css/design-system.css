@@ -231,6 +231,8 @@ h2 em,
   box-shadow: var(--shadow-1);
 }
 
+.hero-art-portrait picture { display: block; width: 100%; height: 100%; }
+
 .hero-art-stamp {
   background: var(--accent);
   color: var(--cream);

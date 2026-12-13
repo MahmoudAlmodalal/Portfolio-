@@ -1047,6 +1047,30 @@ async def main():
             assert "example.org" not in await draft.input_value()
             print(f"{width}px: Arabic optional date/link drafting and mailto encoding passed")
             await page.close()
+        for width, ratio, expected in (
+            (390, 3, "mahmoud-headshot-mobile.webp"),
+            (1440, 2, "mahmoud-headshot.jpg"),
+        ):
+            page = await browser.new_page(
+                viewport={"width": width, "height": 844}, device_scale_factor=ratio, reduced_motion="reduce"
+            )
+            portrait_requests = []
+            page.on("request", lambda request: portrait_requests.append(urlsplit(request.url).path.rsplit("/", 1)[-1])
+                    if "mahmoud-headshot" in request.url else None)
+            await page.goto(URL)
+            photo = page.locator(".hero-art img")
+            await photo.evaluate("img => img.decode()")
+            assert await photo.evaluate("img => img.currentSrc.split('/').pop()") == expected
+            assert portrait_requests == [expected], portrait_requests
+            if width == 390:
+                assert await photo.evaluate("img => img.naturalWidth >= img.getBoundingClientRect().width * devicePixelRatio")
+                await expect(photo).to_have_css("object-fit", "cover")
+                assert (ROOT / "images" / expected).stat().st_size < (ROOT / "images" / "mahmoud-headshot.jpg").stat().st_size * .6
+            Path("qa-artifacts").mkdir(exist_ok=True)
+            await page.locator(".hero-art").screenshot(path=f"qa-artifacts/hero-portrait-sizes-{width}.png",
+                                                      animations="disabled", scale="css")
+            print(f"{width}px at {ratio}x: requested only {expected}, decoded and displayed")
+            await page.close()
         await browser.close()
 
 

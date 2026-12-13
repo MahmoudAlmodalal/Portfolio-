@@ -81,7 +81,12 @@
           <ellipse cx="194" cy="205" rx="148" ry="124" transform="rotate(-16 194 205)" stroke="currentColor" stroke-dasharray="4 5"/>
           <path d="M330 55v34m-17-17h34M61 299v26m-13-13h26" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
         </svg>
-        <div class="hero-art-portrait"><img src="images/mahmoud-headshot.jpg" width="550" height="733" alt="Mahmoud Almodalal" decoding="async" fetchpriority="high"/></div>
+        <div class="hero-art-portrait">
+          <picture>
+            <source media="(max-width: 600px)" type="image/webp" srcset="images/mahmoud-headshot-mobile.webp">
+            <img src="images/mahmoud-headshot.jpg" width="550" height="733" alt="Mahmoud Almodalal" decoding="async" fetchpriority="high"/>
+          </picture>
+        </div>
         <span class="hero-art-stamp" aria-hidden="true">Built around<br/><em>people.</em></span>
       </div>
       <figcaption><span>Mahmoud Almodalal</span><span>Product Engineer</span></figcaption>
