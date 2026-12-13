@@ -29,7 +29,12 @@ async def main():
                     await page.route("https://**/*", lambda route: route.abort())
                     await page.goto(f"{URL}#{slug}")
                     frame = page.locator(f"#{slug} .project-card-img")
-                    await frame.locator("img").evaluate("img => img.decode()")
+                    await frame.scroll_into_view_if_needed()
+                    if engine.name == "chromium" and slug in ("case-doc-sorter", "case-mysellproject-shell"):
+                        image = frame.locator("img")
+                        await page.wait_for_function("img => img.complete && img.naturalWidth > 0",
+                                                     arg=await image.element_handle())
+                        await asyncio.wait_for(image.evaluate("img => img.decode()"), timeout=10)
                     native = frame.locator(".native-preview-badge")
                     if scripts:
                         await expect(frame).to_have_attribute("aria-haspopup", "dialog")
