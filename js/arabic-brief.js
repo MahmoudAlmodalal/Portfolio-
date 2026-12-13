@@ -1,4 +1,5 @@
 const brief = document.getElementById('brief-form');
+const briefFallback = document.getElementById('brief-fallback');
 const audience = document.getElementById('brief-audience');
 const need = document.getElementById('brief-need');
 const extra = document.getElementById('brief-extra');
@@ -60,7 +61,6 @@ if (brief && audience && need && draft && preview && mail && directMail) {
     mail.href = base + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 
-  brief.hidden = false;
   brief.addEventListener('submit', (event) => {
     event.preventDefault();
     for (const field of [audience, need]) {
@@ -102,6 +102,8 @@ if (brief && audience && need && draft && preview && mail && directMail) {
       }
     });
   }
+  brief.hidden = false;
+  if (briefFallback) briefFallback.hidden = true;
 }
 
 const copyAddress = document.getElementById('arabic-copy-email');

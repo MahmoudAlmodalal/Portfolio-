@@ -224,6 +224,9 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .contact { background: var(--ink); color: var(--surface); padding-block: 2.5rem; }
 .contact .kicker { color: #ffc0a4; }
 .contact .primary { background: var(--surface); color: var(--ink); }
+.brief-fallback { margin-block: .85rem 1.1rem; }
+.brief-fallback .primary { gap: .35em; }
+.brief-fallback p { color: #ead5c8; margin: .45rem 0 0; font-size: .9rem; }
 .brief-form {
   max-width: 52rem;
   margin-block: 1.25rem .8rem;
