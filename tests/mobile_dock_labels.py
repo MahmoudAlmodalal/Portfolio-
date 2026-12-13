@@ -70,12 +70,30 @@ async def main():
                 if scripts:
                     await expect(process).to_have_attribute("aria-current", "location")
                     await expect(process.locator(".dock-label")).to_have_css("text-decoration-line", "underline")
-                if engine.name == "webkit" and scale == 200 and attempt == 2:
-                    await page.screenshot(path=output / "phone-process-320-webkit-enlarged.png")
-                    assert await page.evaluate(heading_in_view)
-                if engine.name == "chromium" and scripts and scale == 100:
-                    await dock.screenshot(path=output / f"mobile-navigation-labels-{width}.png", animations="disabled")
-                await dock.get_by_role("link", name="Back to top").press("Enter")
+                if engine.name == "webkit" and scale == 200:
+                    await page.evaluate("""() => {
+                        window.qaTopEvents = [];
+                        const record = (kind, element, extra = {}) => qaTopEvents.push({
+                            kind, element, y: window.scrollY, hash: location.hash, ...extra
+                        });
+                        document.addEventListener('click', e => {
+                            const link = e.target.closest('#mobile-back-to-top');
+                            if (link) queueMicrotask(() => record('click', link.id, {
+                                button: e.button, detail: e.detail, prevented: e.defaultPrevented
+                            }));
+                        }, true);
+                        document.addEventListener('focusin', e => record('focus', e.target.id));
+                        window.addEventListener('hashchange', () => record('hash', 'window'));
+                        const scroll = Element.prototype.scrollIntoView;
+                        Element.prototype.scrollIntoView = function(...args) {
+                            record('scrollIntoView', this.id, { mode: args[0]?.behavior });
+                            return scroll.apply(this, args);
+                        };
+                    }""")
+                top_link = dock.get_by_role("link", name="Back to top")
+                await top_link.focus()
+                await expect(top_link).to_be_focused()
+                await page.keyboard.press("Enter")
                 await expect(page).to_have_url(URL + "#hero-title")
                 try:
                     await page.wait_for_function("""() => {
@@ -88,9 +106,25 @@ async def main():
                 except Exception:
                     print({"topHeading": await page.locator("#hero-title").bounding_box(),
                            "scrollY": await page.evaluate("scrollY"),
-                           "width": width, "scale": scale, "browser": engine.name}, flush=True)
+                           "width": width, "scale": scale, "browser": engine.name,
+                           "trace": await page.evaluate("window.qaTopEvents || []")}, flush=True)
                     await page.screenshot(path=output / f"dock-top-failure-{engine.name}-{scale}.png")
                     raise
+                # Collect screenshots after the interaction checks. Capturing a
+                # viewport in WebKit can itself alter a subsequent scroll.
+                if (engine.name == "webkit" and scale == 200 and attempt == 2) or (
+                    engine.name == "chromium" and scripts and scale == 100
+                ):
+                    await process.focus()
+                    await page.keyboard.press("Enter")
+                    await expect(page).to_have_url(URL + "#process")
+                    await page.wait_for_function(heading_in_view, timeout=4000)
+                    if engine.name == "webkit":
+                        await page.wait_for_timeout(2850)
+                        assert await page.evaluate(heading_in_view)
+                        await page.screenshot(path=output / "phone-process-320-webkit-enlarged.png")
+                    else:
+                        await dock.screenshot(path=output / f"mobile-navigation-labels-{width}.png", animations="disabled")
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts} text={scale}% trial {attempt}: six labels, route, and return", flush=True)
             await browser.close()
