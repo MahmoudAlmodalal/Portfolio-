@@ -53,6 +53,9 @@ jobs:
       - name: Verify preview controls in system high contrast
         if: matrix.check == 'focused'
         run: python tests/preview_system_contrast.py
+      - name: Check the Arabic introduction to Mahmoud
+        if: matrix.check == 'focused'
+        run: python tests/arabic_about.py
       - name: Verify the library demo guide and labels
         if: matrix.check == 'focused'
         run: python tests/bookflow_demo_guide.py

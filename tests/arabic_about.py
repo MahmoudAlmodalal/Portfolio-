@@ -1,0 +1,54 @@
+"""Arabic visitors can meet the developer and find the English CV without scripts."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = (ROOT / "ar.html").as_uri()
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for width, scripts, scale in ((390, False, 100), (320, True, 200), (1440, True, 100)):
+                page = await browser.new_page(viewport={"width": width, "height": 870},
+                                              java_script_enabled=scripts, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                await page.goto(URL + "#contact")
+                if scale == 200:
+                    await page.add_style_tag(content="html { font-size: 200% !important; }")
+                footer = page.get_by_role("contentinfo")
+                await footer.get_by_role("link", name="نبذة عن محمود").press("Enter")
+                await expect(page).to_have_url(URL + "#about-ar")
+                card = page.get_by_role("region", name="محمود المدلل", exact=True)
+                await expect(card).to_be_focused()
+                image = card.locator("img")
+                await image.scroll_into_view_if_needed()
+                await page.wait_for_function("img => img.complete && img.naturalWidth > 0", arg=await image.element_handle())
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                if engine.name == "chromium" and scale == 100:
+                    await card.screenshot(path=output / f"arabic-meet-mahmoud-{width}.png", animations="disabled")
+                contact = card.get_by_role("link", name="احكِ لي عن شغلك")
+                cv = card.get_by_role("link", name="السيرة الذاتية بالإنجليزي")
+                await expect(cv).to_have_attribute("hreflang", "en")
+                for link in (contact, cv):
+                    assert (await link.bounding_box())["height"] >= 44
+                await cv.press("Enter")
+                await expect(page).to_have_url((ROOT / "professional-cv.html").as_uri())
+                await expect(page.locator("html")).to_have_attribute("lang", "en")
+                await page.go_back()
+                await expect(page).to_have_url(URL + "#about-ar")
+                await contact.press("Enter")
+                await expect(page).to_have_url(URL + "#contact")
+                await expect(page.locator("#contact-heading")).to_be_in_viewport()
+                await page.close()
+                print(f"{engine.name} {width}px scripts={scripts} text={scale}%: Arabic about, English CV, contact")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
