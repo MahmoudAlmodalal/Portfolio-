@@ -27,6 +27,8 @@ async def main():
                 await catalogue.get_by_role("link", name="Need several sellers? See Souqi").press("Enter")
                 await expect(page).to_have_url(re.compile(r"#case-souqi-marketplace$"))
                 await expect(market.get_by_role("heading")).to_be_in_viewport()
+                if scripts:
+                    await expect(market).to_be_focused()
                 await expect(market.get_by_text("browse the harvest collection", exact=False)).to_be_visible()
                 await expect(market.get_by_text("does not show a completed order or payment.", exact=False)).to_be_visible()
                 if engine.name == "chromium" and scripts:
@@ -37,6 +39,11 @@ async def main():
                 await market.get_by_role("link", name="Just need a product catalogue? See Phone Sales").press("Enter")
                 await expect(page).to_have_url(re.compile(r"#case-phone-sales$"))
                 await expect(catalogue.get_by_role("heading")).to_be_in_viewport()
+                await page.go_back()
+                await expect(page).to_have_url(re.compile(r"#case-souqi-marketplace$"))
+                await expect(market.get_by_role("heading")).to_be_in_viewport()
+                await page.go_forward()
+                await expect(page).to_have_url(re.compile(r"#case-phone-sales$"))
                 if scripts:
                     # Test discovery from the search page independently of the prior case anchor.
                     await page.goto(URL + "#projects")
@@ -46,7 +53,7 @@ async def main():
                     await expect(catalogue).to_be_hidden()
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.close()
-                print(f"{engine.name} scripts={scripts}: correct catalogue and marketplace paths")
+                print(f"{engine.name} scripts={scripts}: reciprocal catalogue links and native browser history")
             await browser.close()
 
 

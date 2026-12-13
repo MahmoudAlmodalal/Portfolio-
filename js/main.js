@@ -806,9 +806,11 @@ if (exampleShortcuts) {
 // A direct example link must still work after a visitor selects a filter.
 document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link) => {
   link.addEventListener('click', (event) => {
-    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button > 0) return;
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey ||
+        event.altKey || event.shiftKey || event.button !== 0) return;
     const target = document.getElementById(link.hash.slice(1));
-    if (target?.style.display === 'none') {
+    if (!target) return;
+    if (target.style.display === 'none') {
       if (searchField && searchField.value) {
         searchField.value = '';
         searchField.dispatchEvent(new Event('input'));
@@ -817,15 +819,21 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
         filterBar?.querySelector('[data-filter="all"]')?.click();
       }
     }
-    // A native hash jump can use stale grid positions just after a filter clears.
-    // Keep native history but align the visible card again after layout settles.
+    if (!target.getClientRects().length) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(history.state, '', link.hash);
+    // Focus during this click. A delayed focus can steal the visitor's next
+    // keystroke when they tab straight to the reciprocal example link.
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    const title = target.querySelector('.project-title');
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (!target?.getClientRects().length || window.location.hash !== link.hash) return;
-      target.focus({ preventScroll: true });
-      target.scrollIntoView({ behavior: 'instant', block: 'start' });
-      const title = target.querySelector('.project-title');
-      const box = title?.getBoundingClientRect();
-      if (box && (box.bottom > window.innerHeight || box.top < 0)) {
+      if (!title || window.location.hash !== link.hash || document.activeElement !== target) return;
+      const box = title.getBoundingClientRect();
+      const header = document.getElementById('site-nav')?.getBoundingClientRect().bottom || 0;
+      const dock = document.getElementById('mobile-dock');
+      const bottom = dock?.getClientRects().length ? dock.getBoundingClientRect().top : innerHeight;
+      if (box.bottom > bottom || box.top < header) {
         title.scrollIntoView({ behavior: 'instant', block: 'center' });
       }
     }));
