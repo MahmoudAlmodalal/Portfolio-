@@ -126,6 +126,18 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .sample-copy { display: flex; flex-direction: column; flex: 1; }
 .sample-copy .kicker { color: var(--brick); font-size: .78rem; margin: 0 0 .3rem; }
 .sample-copy .sample-outcome { color: var(--ink); font-weight: 700; margin-top: .6rem; }
+.sample-copy .event-journey {
+  margin-block: .55rem .65rem;
+  padding: .65rem .75rem;
+  background: var(--paper);
+  border-inline-start: 2px solid var(--brick);
+  font-size: .88rem;
+}
+.event-journey h4 { margin: 0 0 .35rem; font-size: 1em; }
+.event-journey ol { list-style: none; margin: 0; padding: 0; }
+.event-journey li { display: grid; gap: .12em; padding-block: .35rem; border-block-start: 1px solid var(--line); }
+.event-journey li strong { color: var(--brick); }
+.event-journey > p { margin: .35rem 0 0; color: var(--quiet); font-size: .9em; }
 .sample-actions { display: flex; flex-wrap: wrap; gap: .25rem .85rem; padding-top: .4rem; margin-top: auto; }
 .sample-actions a { gap: .25rem; font-size: .85rem; }
 .sample-actions .sample-site {

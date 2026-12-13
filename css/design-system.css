@@ -968,6 +968,19 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .studio-journey ol { padding-inline-start: 1.3em; margin: .3rem 0 0; }
 .studio-journey li + li { margin-block-start: .2rem; }
 
+.event-journey {
+  margin-block: .6rem .75rem;
+  padding: .65rem .75rem;
+  background: var(--surface-quiet);
+  border-inline-start: 2px solid var(--accent-dark);
+  font-size: .88rem;
+  line-height: 1.5;
+}
+.event-journey h5 { margin: 0 0 .35rem; font-size: 1em; }
+.event-journey ol { list-style: none; margin: 0; padding: 0; }
+.event-journey li { display: grid; gap: .16em; padding-block: .4rem; border-block-start: 1px solid var(--border); }
+.event-journey li strong { color: var(--accent-dark); }
+.event-journey > p { margin: .35rem 0 0; color: var(--muted); font-size: .9em; }
 .comparison-example .comparison-price-note {
   margin-top: .35rem;
   color: var(--muted);

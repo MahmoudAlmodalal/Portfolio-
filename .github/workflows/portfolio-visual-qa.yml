@@ -50,6 +50,9 @@ jobs:
           else
             python -m playwright install --with-deps chromium firefox webkit
           fi
+      - name: Verify the bilingual event update example
+        if: matrix.check == 'focused'
+        run: python tests/andalusia_event_journey.py
       - name: Verify the Arabic go-live and handover checklist
         if: matrix.check == 'focused'
         run: python tests/arabic_handover.py
