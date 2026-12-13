@@ -1125,6 +1125,26 @@ async def main():
             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
             print(f"{width}px: service-website and booking examples reached, JS={with_js}")
             await page.close()
+        for width, locale in ((320, "en"), (390, "ar"), (801, "en"), (1440, "en")):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            await page.goto(URL if locale == "en" else (ROOT / "ar.html").as_uri())
+            icon = page.locator('link[rel="icon"]')
+            await expect(icon).to_have_attribute("href", "images/site-mark.svg")
+            nav = page.locator("#site-nav" if locale == "en" else ".top")
+            mark = nav.locator("img")
+            assert await mark.evaluate("async img => { await img.decode(); return img.naturalWidth === 32; }")
+            await expect(mark).to_have_attribute("alt", "")
+            logo = nav.get_by_role("link", name="Mahmoud Almodalal home" if locale == "en" else "محمود المدلل")
+            await expect(logo).to_be_visible()
+            assert (await logo.bounding_box())["height"] >= 44
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            if locale == "en":
+                assert await page.title() == "Mahmoud Almodalal | Websites, Business Tools & Automation"
+            if width in (390, 1440):
+                Path("qa-artifacts").mkdir(exist_ok=True)
+                await nav.screenshot(path=f"qa-artifacts/portfolio-identity-{locale}.png", animations="disabled")
+            print(f"{width}px {locale}: portfolio identity visible without increasing page width")
+            await page.close()
         await browser.close()
 
 

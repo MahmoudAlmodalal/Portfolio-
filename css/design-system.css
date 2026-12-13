@@ -1802,7 +1802,8 @@ body.lightbox-open { touch-action: auto; }
 }
 
 /* Text can wrap inside the same layout when visitors enlarge their font. */
-#site-nav .logo { flex-shrink: 0; }
+#site-nav .logo { flex-shrink: 0; align-items: center; min-height: 44px; }
+#site-nav .brand-mark { flex: none; margin-inline-end: .15rem; }
 #site-nav #primary-nav-links {
   flex-wrap: wrap;
   justify-content: flex-end;

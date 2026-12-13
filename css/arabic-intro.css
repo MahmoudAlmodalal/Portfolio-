@@ -19,6 +19,7 @@ a { color: var(--brick); text-underline-offset: .24em; }
 .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .45rem 1.2rem; border-bottom: 1px solid var(--line); padding-block: .8rem; }
 .top a, .actions a, .primary, .sample-copy a { display: inline-flex; align-items: center; min-height: 44px; }
 .top .mark { font-size: 1.14rem; text-decoration: none; font-weight: 700; color: var(--ink); gap: .25rem; }
+.mark img { flex: none; margin-inline-end: .15rem; }
 .mark span, .hero em { color: var(--brick); }
 .top nav { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .88rem; }
 .language { direction: ltr; }

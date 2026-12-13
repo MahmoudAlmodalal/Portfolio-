@@ -224,9 +224,14 @@ def check_links_and_assets():
 
     # Image alt text
     img_tags = re.findall(r'<img\b[^>]*>', html_content)
-    missing_alt = [img for img in img_tags if 'alt=' not in img or 'alt=""' in img or "alt=''" in img]
+    missing_alt = [
+        img for img in img_tags
+        if 'alt=' not in img or (
+            ('alt=""' in img or "alt=''" in img) and 'aria-hidden="true"' not in img
+        )
+    ]
     if not missing_alt:
-        record_pass("ASSETS", f"All {len(img_tags)} <img> tags have non-empty alt text")
+        record_pass("ASSETS", f"All {len(img_tags)} <img> tags have descriptive alt text or are explicitly decorative")
     else:
         record_fail("ASSETS", f"{len(missing_alt)} <img> tags missing descriptive alt text")
 
