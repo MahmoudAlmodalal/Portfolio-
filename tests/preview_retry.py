@@ -61,10 +61,12 @@ async def main():
                         ("noor-al-huda", "Noor Al-Huda", "Open sign-in page"),
                         ("quick-tasks", "Quick Tasks", "View on GitHub"),
                     ):
-                        await page.goto(f"http://127.0.0.1:{server.server_port}/#case-{slug}")
+                        await page.goto(f"http://127.0.0.1:{server.server_port}/?qa_preview={slug}#case-{slug}")
                         trigger = page.locator("#case-" + slug).locator(".project-card-img")
+                        await expect(trigger).to_have_attribute("aria-haspopup", "dialog")
+                        await expect(trigger).to_be_visible()
                         await trigger.evaluate("el => el.dataset.images = 'test-preview.webp'")
-                        await trigger.press("Enter")
+                        await trigger.click()
                         fallback = page.get_by_role("dialog", name=name, exact=True)
                         await expect(fallback.locator("#lightbox-image-state-title")).to_have_text("Preview unavailable")
                         await expect(fallback.locator("#lightbox-image-state-note")).to_have_text(
