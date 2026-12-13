@@ -951,6 +951,20 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   line-height: 1.55;
 }
 .case-access-note strong { color: var(--text); }
+/* Read what the example can do before following its actions. */
+.additional-projects-grid .project-card:has(> .case-access-note) {
+  grid-template-areas: "image" "meta" "title" "desc" "note" "actions";
+}
+.additional-projects-grid .project-card > .case-access-note {
+  grid-area: note;
+  margin: 0 var(--space-5);
+}
+@media (max-width: 600px) {
+  .additional-projects-grid .project-actions { row-gap: .3rem; column-gap: .65rem; }
+  .additional-projects-grid .project-card:has(> .case-access-note) > .project-actions {
+    margin-top: .45rem;
+  }
+}
 
 .project-detail-body .project-facts {
   margin-bottom: 0;

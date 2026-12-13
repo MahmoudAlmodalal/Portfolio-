@@ -51,6 +51,17 @@ async def check_gallery(browser, width):
         assert dimensions["width"] and dimensions["height"], (title, dimensions)
         assert 0 <= dimensions["left"] and dimensions["right"] <= width + 1, (title, dimensions)
         assert (await image.get_attribute("alt")).strip(), title
+        card_note = card.locator(":scope > .case-access-note")
+        if await card_note.count():
+            actions = card.locator(":scope > .project-actions")
+            note_box, actions_box = await card_note.bounding_box(), await actions.bounding_box()
+            assert note_box["y"] + note_box["height"] <= actions_box["y"] + 1, (title, width)
+            ordered = await card_note.evaluate(
+                "el => el.nextElementSibling.classList.contains('project-actions')"
+            )
+            assert ordered, title
+            if width <= 390:
+                assert await actions.evaluate("el => parseFloat(getComputedStyle(el).rowGap)") < 6
         for action in await card.locator(
             ".case-secondary-actions a.project-link, .project-actions:not(.case-actions) a.project-link"
         ).all():
