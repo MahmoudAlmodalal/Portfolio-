@@ -529,10 +529,17 @@ if (projectShareBtn && projectShareStatus && projectShareFallback && projectShar
   });
 }
 
-const projectSearchText = new Map([...featuredCards, ...additionalCards].map(card => [
-  card,
-  normalizeProjectSearch(`${card.textContent} ${card.dataset.searchAliases || ''}`),
-]));
+// Index what a project does, not repeated buttons and preview labels.
+const projectSearchText = new Map([...featuredCards, ...additionalCards].map(card => {
+  const info = card.querySelectorAll([
+    '.project-title', '.project-kicker', '.project-badge-pill', '.project-outcome',
+    '.project-desc', '.project-facts', '.case-role h4', '.case-role h4 + p',
+    '.case-access-note',
+  ].join(','));
+  const terms = [...info].map(part => part.textContent.trim());
+  terms.push(card.dataset.searchAliases || '');
+  return [card, normalizeProjectSearch(terms.join(' '))];
+}));
 
 function projectMatchesQuery(card) {
   return projectSearchTerms.every(word => (projectSearchText.get(card) || '').includes(word));

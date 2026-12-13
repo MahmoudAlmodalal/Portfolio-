@@ -1071,6 +1071,32 @@ async def main():
                                                       animations="disabled", scale="css")
             print(f"{width}px at {ratio}x: requested only {expected}, decoded and displayed")
             await page.close()
+        for width in (390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            await page.goto(URL)
+            search = page.get_by_role("searchbox", name="Find a project")
+            results = page.locator(".project-card:visible .project-title")
+            for term in ("enlarge preview", "copy case link"):
+                await search.fill(term)
+                await expect(results).to_have_count(0)
+                await expect(page.get_by_role("heading", name="No projects match this search.")).to_be_visible()
+                if width == 390 and term == "enlarge preview":
+                    Path("qa-artifacts").mkdir(exist_ok=True)
+                    await page.locator("#project-no-results").scroll_into_view_if_needed()
+                    await page.screenshot(path="qa-artifacts/project-search-ignore-actions-390.png", animations="disabled")
+            for term, expected in (("price drops", "Phone Sales"), ("تقدّم", "Noor Al-Huda"),
+                                   ("studio", "Summit Creative Studio")):
+                await search.fill(term)
+                await expect(results).to_have_text([expected])
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                if width == 390 and term == "price drops":
+                    Path("qa-artifacts").mkdir(exist_ok=True)
+                    card = page.locator("#case-phone-sales")
+                    await card.locator("img").scroll_into_view_if_needed()
+                    await card.locator("img").evaluate("img => img.decode()")
+                    await card.screenshot(path="qa-artifacts/project-search-by-detail-390.png", animations="disabled")
+            print(f"{width}px: search uses project details and aliases, ignores repeated action text")
+            await page.close()
         await browser.close()
 
 
