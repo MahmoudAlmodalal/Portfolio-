@@ -274,6 +274,21 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .brief-copy-status:empty { margin: 0; }
 .contact-direct a { color: #ffc0a4; display: inline-flex; min-height: 44px; align-items: center; }
 .contact :focus-visible { outline-color: #ffc0a4; }
+.plan-access {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding-inline: .8rem;
+  margin-block: 1rem .65rem;
+}
+.plan-access summary {
+  min-height: 44px;
+  padding-block: .6rem;
+  color: var(--brick);
+  font-weight: 700;
+  cursor: pointer;
+}
+.plan-access p { margin: .15rem 0 .75rem; }
 @media (max-width: 600px) { .brief-fields { grid-template-columns: 1fr; } }
 footer { padding-block: 1rem; color: var(--quiet); font-size: .88rem; }
 @media (max-width: 700px) {
