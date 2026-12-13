@@ -1,5 +1,6 @@
 """Browser checks for the public portfolio. Requires Python Playwright and Chromium."""
 import asyncio
+from base64 import b64decode
 import os
 import re
 from urllib.parse import parse_qs, urlsplit
@@ -1568,6 +1569,13 @@ async def main():
             await route.fulfill(status=200, content_type="text/css", body="/* deferred font stylesheet fixture */")
 
         await page.route("https://fonts.googleapis.com/**", slow_fonts)
+        capture = await page.context.new_cdp_session(page)
+
+        async def capture_visible_pixels(filename):
+            # Playwright's normal screenshot waits for fonts; this scenario tests before they arrive.
+            frame = await capture.send("Page.captureScreenshot", {"format": "png", "fromSurface": True})
+            (Path("qa-artifacts") / filename).write_bytes(b64decode(frame["data"]))
+
         try:
             await page.goto(URL, wait_until="domcontentloaded")
             await asyncio.wait_for(font_requested.wait(), timeout=10)
@@ -1576,14 +1584,14 @@ async def main():
             await expect(page.get_by_role("heading", level=1)).to_be_visible()
             assert await page.evaluate("document.fonts.status === 'loaded'")
             Path("qa-artifacts").mkdir(exist_ok=True)
-            await page.screenshot(path="qa-artifacts/deferred-fonts-home-390.png", animations="disabled")
+            await capture_visible_pixels("deferred-fonts-home-390.png")
             await page.get_by_role("link", name="See selected work").click()
             await page.get_by_role("searchbox", name="Find a project").fill("EduTracker")
             await expect(page.locator(".project-card:visible .project-title")).to_have_text(["EduTracker"])
             await expect(font_tag).to_have_attribute("media", "print")
             await page.locator("#case-edutracker img").scroll_into_view_if_needed()
             await page.locator("#case-edutracker img").evaluate("img => img.decode()")
-            await page.screenshot(path="qa-artifacts/deferred-fonts-work-390.png", animations="disabled")
+            await capture_visible_pixels("deferred-fonts-work-390.png")
         finally:
             release_fonts.set()
         await expect(font_tag).to_have_attribute("media", "all")
