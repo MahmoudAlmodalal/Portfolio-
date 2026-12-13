@@ -53,6 +53,9 @@ jobs:
       - name: Verify preview controls in system high contrast
         if: matrix.check == 'focused'
         run: python tests/preview_system_contrast.py
+      - name: Verify the library demo guide and labels
+        if: matrix.check == 'focused'
+        run: python tests/bookflow_demo_guide.py
       - name: Verify phone navigation labels and targets
         if: matrix.check == 'focused'
         run: python tests/mobile_dock_labels.py

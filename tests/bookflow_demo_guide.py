@@ -1,0 +1,51 @@
+"""The portfolio separates the Arabic library demo from actual inventory."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = (ROOT / "index.html").as_uri() + "#case-bookflow-lms"
+DEMO = "https://mahmoudalmodalal.github.io/bookflow-lms/"
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for scripts in (True, False):
+                page = await browser.new_page(viewport={"width": 390, "height": 844},
+                                              java_script_enabled=scripts, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                await page.goto(URL)
+                case = page.get_by_role("article", name="BookFlow LMS", exact=True)
+                await expect(case.get_by_text("Demo screenshot", exact=True)).to_be_visible()
+                await expect(case.get_by_text("search by title or author", exact=False)).to_be_visible()
+                await expect(case.get_by_text("aren’t a library’s actual inventory", exact=False)).to_be_visible()
+                demo = case.get_by_role("link", name="Open Arabic demo", exact=True)
+                await expect(demo).to_have_attribute("href", DEMO)
+                frame = case.locator(".project-card-img")
+                await frame.scroll_into_view_if_needed()
+                if scripts:
+                    await frame.press("Enter")
+                    dialog = page.get_by_role("dialog", name="BookFlow LMS")
+                    await expect(dialog.locator("#lightbox-view-description")).to_contain_text("six sample books")
+                    await expect(dialog.get_by_role("link", name="Open Arabic demo", exact=True)).to_have_attribute("href", DEMO)
+                    await page.keyboard.press("Escape")
+                    await expect(frame).to_be_focused()
+                else:
+                    await expect(frame).to_have_accessible_name("Open the BookFlow LMS demo")
+                    await expect(frame).to_have_attribute("href", DEMO)
+                if engine.name == "chromium" and not scripts:
+                    img = frame.locator("img")
+                    await page.wait_for_function("el => el.complete && el.naturalWidth > 0", arg=await img.element_handle())
+                    await case.screenshot(path=output / "bookflow-client-demo-guide-390.png", animations="disabled")
+                await page.close()
+                print(f"{engine.name} scripts={scripts}: sample scope, guide and Arabic demo destination")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

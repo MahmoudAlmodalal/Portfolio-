@@ -8,7 +8,7 @@ from playwright.async_api import async_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
 URL = (ROOT / "index.html").as_uri()
 EXAMPLES = (
-    ("case-bookflow-lms", "Visit site", "Visit BookFlow LMS website", "mahmoudalmodalal.github.io", "/bookflow-lms/"),
+    ("case-bookflow-lms", "Open Arabic demo", "Open the BookFlow LMS demo", "mahmoudalmodalal.github.io", "/bookflow-lms/"),
     ("case-doc-sorter", "Open demo page", "Open Doc-sorter demo page", "mahmoudalmodalal.github.io", "/docu-sort/"),
     ("case-mysellproject-shell", "Read project guide", "Read the MySellProject Shell guide", "mahmoudalmodalal.github.io", "/myshell-c/"),
     ("case-registration-system", "View on GitHub", "View Registration System on GitHub", "github.com", "/MahmoudAlmodalal/RegistrationSystem"),
