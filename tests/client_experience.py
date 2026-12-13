@@ -2094,6 +2094,29 @@ async def main():
             await expect(page.locator("#case-clientmore")).to_be_visible()
             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
             await page.close()
+        for width, height in ((320, 540), (390, 600), (1440, 900)):
+            page = await browser.new_page(viewport={"width": width, "height": height},
+                                          java_script_enabled=False, reduced_motion="reduce")
+            await page.route("https://**/*", lambda route: route.abort())
+            await page.goto(URL)
+            pitch = page.locator(".hero-desc")
+            await expect(pitch).to_contain_text("book online")
+            await expect(pitch).to_contain_text("one place to track work")
+            await expect(pitch).to_contain_text("same information twice")
+            await expect(pitch).to_contain_text("improve ones you already use")
+            nav = page.locator("#mobile-dock")
+            bottom = (await nav.bounding_box())["y"] if await nav.is_visible() else height
+            hero = page.locator("#hero")
+            for link in ("Tell me about your project", "See selected work"):
+                cta = hero.get_by_role("link", name=link)
+                await expect(cta).to_be_in_viewport(ratio=1)
+                box = await cta.bounding_box()
+                assert box["height"] >= 44 and box["y"] + box["height"] <= bottom, (width, box, bottom)
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            if width in (320, 1440):
+                await page.screenshot(path=f"qa-artifacts/hero-outcomes-{width}.png", animations="disabled")
+            print(f"{width}x{height}: client outcomes and both actions visible without JavaScript")
+            await page.close()
         await browser.close()
 
 
