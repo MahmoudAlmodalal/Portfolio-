@@ -1145,6 +1145,40 @@ async def main():
                 await nav.screenshot(path=f"qa-artifacts/portfolio-identity-{locale}.png", animations="disabled")
             print(f"{width}px {locale}: portfolio identity visible without increasing page width")
             await page.close()
+        for width in (390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            await page.goto((ROOT / "ar.html").as_uri())
+            await page.locator("#example-andalusia-ar").get_by_role("link", name="بدي مشروع مشابه").click()
+            audience = page.locator("#brief-audience")
+            await audience.fill("فريق حجوزات")
+            await page.locator("#brief-need").fill("تنظيم الطلبات")
+            submit = page.get_by_role("button", name="جهّز مسودة الرسالة")
+            await submit.click()
+            draft = page.locator("#brief-draft")
+            note = page.locator("#brief-update-note")
+            await expect(note).to_be_empty()
+            await draft.fill("ملاحظتي الخاصة: بدنا نجرب أول نسخة مع فريق صغير.")
+            original = await draft.input_value()
+            await audience.fill("فريق التدريب")
+            await expect(note).to_contain_text("نص المسودة ما تغيّر")
+            assert await draft.input_value() == original
+            await audience.fill("فريق حجوزات")
+            await expect(note).to_be_empty()
+            await page.get_by_role("button", name="شيل المثال").click()
+            await expect(note).to_contain_text("نص المسودة ما تغيّر")
+            assert await draft.input_value() == original
+            mailto = await page.locator("#brief-email").get_attribute("href")
+            assert parse_qs(urlsplit(mailto).query)["body"][0] == original
+            Path("qa-artifacts").mkdir(exist_ok=True)
+            await page.locator("#brief-preview").screenshot(
+                path=f"qa-artifacts/arabic-brief-edits-{width}.png", animations="disabled"
+            )
+            await submit.click()
+            await expect(note).to_be_empty()
+            assert "فريق حجوزات" in await draft.input_value()
+            assert "شفت مثال" not in await draft.input_value()
+            await page.close()
+        print("Arabic brief: changes show a notice, reverting clears it, and manual edits survive until requested rebuild")
         await browser.close()
 
 

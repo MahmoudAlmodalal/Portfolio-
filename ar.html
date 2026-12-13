@@ -142,7 +142,8 @@
           <p class="brief-note">المسودة بتتجهّز عندك فقط. الموقع ما ببعت أو بحفظ إجاباتك.</p>
           <div class="brief-preview" id="brief-preview" hidden>
             <label for="brief-draft">المسودة جاهزة. بتقدر تعدّلها أو تنسخها.</label>
-            <textarea id="brief-draft" rows="7" maxlength="750" dir="auto"></textarea>
+            <p class="brief-update-note" id="brief-update-note" role="status"></p>
+            <textarea id="brief-draft" rows="7" maxlength="750" dir="auto" aria-describedby="brief-update-note"></textarea>
             <div class="brief-actions">
               <a class="primary" id="brief-email" href="mailto:ghg17273@gmail.com">افتح المسودة في بريدك</a>
               <button class="brief-copy" type="button" id="brief-copy">انسخ نص المسودة</button>

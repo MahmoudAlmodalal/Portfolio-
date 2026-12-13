@@ -4,6 +4,7 @@ const need = document.getElementById('brief-need');
 const extra = document.getElementById('brief-extra');
 const draft = document.getElementById('brief-draft');
 const preview = document.getElementById('brief-preview');
+const draftUpdateNote = document.getElementById('brief-update-note');
 const mail = document.getElementById('brief-email');
 const directMail = document.getElementById('arabic-contact-email');
 const briefCopy = document.getElementById('brief-copy');
@@ -20,11 +21,13 @@ if (brief && briefExample && briefExampleTitle && briefExampleClear) {
       selectedExample = link.dataset.briefExample || '';
       briefExampleTitle.textContent = selectedExample;
       briefExample.hidden = !selectedExample;
+      brief.dispatchEvent(new Event('brief-example-change'));
     });
   });
   briefExampleClear.addEventListener('click', () => {
     selectedExample = '';
     briefExample.hidden = true;
+    brief.dispatchEvent(new Event('brief-example-change'));
     document.getElementById('brief-audience')?.focus();
   });
 }
@@ -33,6 +36,21 @@ if (brief && briefExample && briefExampleTitle && briefExampleClear) {
 if (brief && audience && need && draft && preview && mail && directMail) {
   const subject = 'استفسار عن مشروع';
   const base = directMail.getAttribute('href');
+  let generatedFrom = null;
+  const fields = [audience, need, extra].filter(Boolean);
+  const snapshot = () => JSON.stringify([...fields.map(field => field.value.trim()), selectedExample]);
+
+  function updateDraftNote() {
+    if (!draftUpdateNote) return;
+    const note = generatedFrom && generatedFrom !== snapshot()
+      ? 'تغيّرت بيانات النموذج، ونص المسودة ما تغيّر. عدّل النص مباشرة أو اضغط «جهّز مسودة الرسالة» لاستبداله.'
+      : '';
+    if (draftUpdateNote.textContent !== note) draftUpdateNote.textContent = note;
+  }
+
+  fields.forEach(field => field.addEventListener('input', updateDraftNote));
+  brief.addEventListener('brief-example-change', updateDraftNote);
+
 
   function refreshEmailLink() {
     briefCopyRevision += 1;
@@ -59,8 +77,10 @@ if (brief && audience && need && draft && preview && mail && directMail) {
       'الموعد أو مثال (اختياري):' + (extra?.value.trim() ? ' ' + extra.value.trim() : ''), '',
       'شكراً!'
     ].join('\n');
+    generatedFrom = snapshot();
     refreshEmailLink();
     preview.hidden = false;
+    updateDraftNote();
     draft.focus();
     draft.setSelectionRange(0, 0);
     draft.scrollTop = 0;
