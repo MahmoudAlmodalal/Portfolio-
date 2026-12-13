@@ -1,15 +1,18 @@
 """A native Arabic email draft remains available when the script cannot run."""
 import asyncio
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Thread
 from urllib.parse import parse_qs, urlsplit
 
 from playwright.async_api import async_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
-URL = (ROOT / "ar.html").as_uri() + "#contact"
 
 
-async def main():
+async def check(origin):
+    url = origin + "/ar.html#contact"
     output = ROOT / "qa-artifacts"
     output.mkdir(exist_ok=True)
     async with async_playwright() as p:
@@ -20,7 +23,7 @@ async def main():
                                               java_script_enabled=(mode != "none"), reduced_motion="reduce")
                 if mode == "blocked":
                     await page.route("**/arabic-brief.js", lambda route: route.abort())
-                await page.goto(URL)
+                await page.goto(url)
                 rest = page.locator("#brief-fallback")
                 draft = rest.get_by_role("link", name="افتح مسودة جاهزة بالبريد")
                 form = page.locator("#brief-form")
@@ -54,4 +57,12 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    handler = partial(SimpleHTTPRequestHandler, directory=str(ROOT))
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            asyncio.run(check(f"http://127.0.0.1:{server.server_port}"))
+        finally:
+            server.shutdown()
+            thread.join()
