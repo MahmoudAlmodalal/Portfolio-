@@ -1270,6 +1270,37 @@ async def main():
                     await only_result.screenshot(path=f"qa-artifacts/plain-team-tools-{i}.png", animations="disabled")
             print(f"{width}px: library loans, document filing and sign-up search match their intended projects")
             await page.close()
+        for width, height in ((667, 300), (844, 390)):
+            page = await browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
+            await page.goto(URL)
+            card = page.locator("#case-2wash")
+            title = card.get_by_role("heading", name="2Wash", exact=True)
+            await card.scroll_into_view_if_needed()
+            await card.locator("img").evaluate("img => img.decode()")
+            await page.evaluate("() => document.fonts.ready")
+            prior = await page.add_style_tag(content="html{scroll-padding-top:80px!important} #case-2wash{scroll-margin-top:84px!important}")
+            await card.evaluate("el => el.scrollIntoView({block:'start',behavior:'instant'})")
+            await page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+            before = await title.bounding_box()
+            Path("qa-artifacts").mkdir(exist_ok=True)
+            if width == 667:
+                await page.screenshot(path="qa-artifacts/short-case-before-667.png", animations="disabled")
+            await prior.evaluate("el => el.remove()")
+            jump = page.locator("#skills").get_by_role("link", name="Online booking 2Wash")
+            await jump.focus()
+            await page.keyboard.press("Enter")
+            await expect(page).to_have_url(URL + "#case-2wash")
+            await page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+            after = await title.bounding_box()
+            header = await page.locator("#site-nav").bounding_box()
+            dock = page.locator("#mobile-dock")
+            usable_bottom = (await dock.bounding_box())["y"] if await dock.is_visible() else height
+            assert before["y"] - after["y"] >= 60, (before, after)
+            assert after["y"] >= header["y"] + header["height"] - 1
+            assert after["y"] + after["height"] < usable_bottom, (after, usable_bottom)
+            await page.screenshot(path=f"qa-artifacts/short-case-after-{width}.png", animations="disabled")
+            print(f"{width}x{height}: project title starts at {before['y']:.0f}px before, {after['y']:.0f}px after")
+            await page.close()
         await browser.close()
 
 

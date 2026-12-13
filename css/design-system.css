@@ -1838,3 +1838,16 @@ body.lightbox-open { touch-action: auto; }
   .contact-copy { min-width: 0; }
   .contact-link { overflow-wrap: anywhere; min-width: 0; }
 }
+
+/* In landscape or a short window, don't stack two large anchor offsets. */
+@media (max-height: 450px) {
+  html { scroll-padding-top: 72px; }
+  main section[id],
+  .featured-project[id],
+  #additional-projects-grid > .project-card,
+  .additional-projects-head,
+  #case-summit, #case-andalusia { scroll-margin-top: .5rem; }
+}
+@media (max-height: 450px) and (max-width: 800px) {
+  html { scroll-padding-top: 60px; }
+}
