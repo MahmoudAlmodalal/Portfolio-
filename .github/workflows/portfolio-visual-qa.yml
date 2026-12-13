@@ -551,9 +551,9 @@ jobs:
                           print("CV PDF print check: 2 pages")
                       await resume.get_by_role("link", name="Text-only CV").press("Enter")
                       assert resume.url == pathlib.Path("resume.html").resolve().as_uri()
+                      await resume.get_by_role("heading", level=1).wait_for()
                       assert await resume.evaluate("document.documentElement.scrollWidth === innerWidth")
                       assert await resume.get_by_role("img").count() == 0
-                      await resume.get_by_role("heading", level=1).wait_for()
                       if width in (390, 1440):
                           await resume.screenshot(path=f"qa-artifacts/text-cv-{width}.png", animations="disabled")
                       if width == 1440:
