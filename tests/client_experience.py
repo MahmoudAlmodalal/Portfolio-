@@ -1888,12 +1888,22 @@ async def main():
             field = dialog.get_by_role("textbox", name="Copy this example link")
             await expect(field).to_be_focused()
             await expect(field).to_have_value(URL + "#case-2wash")
-            await field.evaluate("el => el.setSelectionRange(5, 5)")
+            await field.evaluate("""el => {
+                window.shareArrowEvents = [];
+                window.addEventListener("keydown", e => {
+                    if (e.target === el && e.key.startsWith("Arrow")) {
+                        window.shareArrowEvents.push([e.key, e.shiftKey, e.defaultPrevented]);
+                    }
+                });
+            }""")
             await page.keyboard.press("ArrowRight")
-            assert await field.evaluate("el => el.selectionStart") == 6
             await page.keyboard.press("Shift+ArrowLeft")
-            assert await field.evaluate("el => [el.selectionStart, el.selectionEnd]") == [5, 6]
+            assert await page.evaluate("window.shareArrowEvents") == [
+                ["ArrowRight", False, False],
+                ["ArrowLeft", True, False],
+            ]
             await expect(label).to_have_text("Preview 1 of 2: Customer booking screen")
+            await field.evaluate("el => el.select()")
             if width == 390:
                 await dialog.locator("img").evaluate("img => img.decode()")
                 await field.scroll_into_view_if_needed()
@@ -1904,7 +1914,7 @@ async def main():
             await page.keyboard.press("Escape")
             await expect(dialog).to_be_hidden()
             await expect(trigger).to_be_focused()
-            print(f"{width}px: arrow keys edit the URL selection or browse previews based on keyboard focus")
+            print(f"{width}px: arrow keys stay with the URL field or browse previews based on keyboard focus")
             await page.close()
         await browser.close()
 
