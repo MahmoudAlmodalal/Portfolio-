@@ -18,6 +18,29 @@ async def main():
             executable_path=os.getenv("CHROMIUM_PATH"),
             args=["--no-sandbox"],
         )
+        for width in (390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, java_script_enabled=False)
+            await page.route("https://**/*", lambda route: route.abort())
+            for lang, address, question, example in (
+                ("en", URL + "#process", "Do I need to share access or real data?", "made-up customer and appointment"),
+                ("ar", (ROOT / "ar.html").as_uri() + "#process-ar", "لازم أشارك بيانات أو صلاحيات؟", "اسم وموعد افتراضيين"),
+            ):
+                await page.goto(address)
+                summary = page.locator("summary").filter(has_text=question)
+                detail = summary.locator("..")
+                body = detail.get_by_text(example, exact=False)
+                await expect(body).to_be_hidden()
+                assert (await summary.bounding_box())["height"] >= 44
+                await summary.press("Enter")
+                await expect(body).to_be_visible()
+                await expect(summary).to_be_focused()
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                if width == 390:
+                    await detail.screenshot(path=f"qa-artifacts/before-sharing-access-{lang}-390.png", animations="disabled")
+                await summary.press("Enter")
+                await expect(body).to_be_hidden()
+            print(f"{width}px: bilingual access guidance opens and closes by keyboard without JavaScript")
+            await page.close()
         arabic_url = (ROOT / "ar.html").as_uri()
         for width, scripts in ((320, False), (390, True), (1440, True)):
             page = await browser.new_page(viewport={"width": width, "height": 900},
@@ -156,7 +179,7 @@ async def main():
             for step in await page.locator(".process-steps li").all():
                 await expect(step.locator(".process-deliverable")).to_be_visible()
             questions = page.locator(".process-questions-list")
-            await expect(questions.locator("details")).to_have_count(4)
+            await expect(questions.locator("details")).to_have_count(5)
             question = questions.get_by_text("I already have a site or tool.", exact=True)
             await question.scroll_into_view_if_needed()
             assert (await question.bounding_box())["height"] >= 44
@@ -1915,29 +1938,6 @@ async def main():
             await expect(dialog).to_be_hidden()
             await expect(trigger).to_be_focused()
             print(f"{width}px: arrow keys stay with the URL field or browse previews based on keyboard focus")
-            await page.close()
-        for width in (390, 1440):
-            page = await browser.new_page(viewport={"width": width, "height": 844}, java_script_enabled=False)
-            await page.route("https://**/*", lambda route: route.abort())
-            for lang, address, question, example in (
-                ("en", URL + "#process", "Do I need to share access or real data?", "made-up customer and appointment"),
-                ("ar", (ROOT / "ar.html").as_uri() + "#process-ar", "لازم أشارك بيانات أو صلاحيات؟", "اسم وموعد افتراضيين"),
-            ):
-                await page.goto(address)
-                summary = page.locator("summary").filter(has_text=question)
-                detail = summary.locator("..")
-                body = detail.get_by_text(example, exact=False)
-                await expect(body).to_be_hidden()
-                assert (await summary.bounding_box())["height"] >= 44
-                await summary.press("Enter")
-                await expect(body).to_be_visible()
-                await expect(summary).to_be_focused()
-                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
-                if width == 390:
-                    await detail.screenshot(path=f"qa-artifacts/before-sharing-access-{lang}-390.png", animations="disabled")
-                await summary.press("Enter")
-                await expect(body).to_be_hidden()
-            print(f"{width}px: bilingual access guidance opens and closes by keyboard without JavaScript")
             await page.close()
         await browser.close()
 
