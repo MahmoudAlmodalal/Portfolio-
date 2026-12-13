@@ -1247,6 +1247,29 @@ async def main():
             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
             print(f"{width}px: estimation guide opens with keyboard and links to contact without JavaScript")
             await page.close()
+        filters = (
+            ("library loans", "BookFlow LMS", "on the shelf, on loan, or sold"),
+            ("أرشفة ملفات", "Doc-sorter", "organized archive"),
+            ("student sign-ups", "Registration System", "record attendance"),
+        )
+        for width in (390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            await page.goto(URL)
+            search = page.get_by_role("searchbox", name="Find a project")
+            for i, (term, title, excerpt) in enumerate(filters):
+                await search.fill(term)
+                only_result = page.locator(".project-card:visible")
+                await expect(only_result.locator(".project-title")).to_have_text([title])
+                await expect(only_result.locator(".project-desc")).to_contain_text(excerpt)
+                assert await only_result.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1")
+                if width == 390 and i < 2:
+                    img = only_result.locator("img")
+                    await img.scroll_into_view_if_needed()
+                    await img.evaluate("img => img.decode()")
+                    Path("qa-artifacts").mkdir(exist_ok=True)
+                    await only_result.screenshot(path=f"qa-artifacts/plain-team-tools-{i}.png", animations="disabled")
+            print(f"{width}px: library loans, document filing and sign-up search match their intended projects")
+            await page.close()
         await browser.close()
 
 
