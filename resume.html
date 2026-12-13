@@ -62,7 +62,13 @@ a{text-decoration:underline;border:none}
 </style>
 <link rel="stylesheet" href="css/cv-screen.css" media="screen">
 </head><body class="text-resume">
-<nav class="cv-site-nav" aria-label="CV navigation"><a href="index.html">← Back to portfolio</a><a href="professional-cv.html">CV with portrait</a></nav>
+<nav class="cv-site-nav" aria-label="CV navigation">
+  <a href="index.html">← Back to portfolio</a>
+  <a href="professional-cv.html">CV with portrait</a>
+  <button type="button" class="cv-print" data-print-cv aria-describedby="cv-print-note" hidden>Print or save as PDF</button>
+  <span class="cv-print-note" id="cv-print-note">Use your browser’s Print menu to print or save a PDF.</span>
+</nav>
+<script src="js/cv-print.js" defer></script>
 <main>
 <section class="page one">
 <header class="header">

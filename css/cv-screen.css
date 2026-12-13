@@ -4,7 +4,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: .8rem;
+  flex-wrap: wrap;
+  gap: .2rem .8rem;
   padding: .4rem 1rem 0;
   font-size: .9rem;
   color: var(--muted);
@@ -16,6 +17,23 @@
   border: 0;
   text-decoration: underline;
   text-underline-offset: .25em;
+}
+
+.cv-print {
+  min-height: 44px;
+  padding: .35rem .65rem;
+  border: 1px solid #854124;
+  border-radius: .3rem;
+  background: #fffaf4;
+  color: #6a301e;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.cv-print:focus-visible { outline: 2px solid #854124; outline-offset: 3px; }
+.cv-print-note { flex-basis: 100%; font-size: .79rem; line-height: 1.45; }
+@media (min-width: 600px) {
+  .cv-print-note { text-align: end; }
 }
 
 @media (max-width: 830px) {
