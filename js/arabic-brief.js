@@ -104,6 +104,32 @@ if (brief && audience && need && draft && preview && mail && directMail) {
   }
 }
 
+const copyAddress = document.getElementById('arabic-copy-email');
+const copyAddressStatus = document.getElementById('arabic-copy-email-status');
+const copyAddressManual = document.getElementById('arabic-copy-email-manual');
+const copyAddressField = document.getElementById('arabic-copy-email-field');
+if (directMail && copyAddress && copyAddressStatus && copyAddressManual && copyAddressField) {
+  const address = new URL(directMail.href).pathname;
+  copyAddress.hidden = false;
+  let revision = 0;
+  copyAddress.addEventListener('click', async () => {
+    const current = ++revision;
+    try {
+      await navigator.clipboard.writeText(address);
+      if (revision !== current) return;
+      copyAddressManual.hidden = true;
+      copyAddressStatus.textContent = 'تم نسخ عنوان البريد.';
+    } catch {
+      if (revision !== current) return;
+      copyAddressField.value = address;
+      copyAddressManual.hidden = false;
+      copyAddressField.focus();
+      copyAddressField.select();
+      copyAddressStatus.textContent = 'حدّدنا عنوان البريد عشان تنسخه يدويًا.';
+    }
+  });
+}
+
 const introShare = document.getElementById('intro-share-btn');
 const introShareStatus = document.getElementById('intro-share-status');
 const introShareManual = document.getElementById('intro-share-manual');

@@ -286,6 +286,21 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .brief-copy-status { color: #ffc0a4; margin: .45rem 0 0; font-size: .88rem; }
 .brief-copy-status:empty { margin: 0; }
 .contact-direct a { color: #ffc0a4; display: inline-flex; min-height: 44px; align-items: center; }
+.contact-address-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .65rem; }
+.contact-address-actions .contact-direct { margin-block: 0; }
+#arabic-copy-email { min-height: 44px; cursor: pointer; }
+.contact-email-manual label { display: block; margin-block: .45rem .15rem; }
+.contact-email-manual input {
+  display: block;
+  width: min(100%, 24rem);
+  min-height: 44px;
+  padding: .35rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
 .contact :focus-visible { outline-color: #ffc0a4; }
 .plan-access {
   background: var(--surface);

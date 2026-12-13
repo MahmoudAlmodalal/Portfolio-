@@ -2117,6 +2117,43 @@ async def main():
                 await page.screenshot(path=f"qa-artifacts/hero-outcomes-{width}.png", animations="disabled")
             print(f"{width}x{height}: client outcomes and both actions visible without JavaScript")
             await page.close()
+        for width, scripts in ((320, False), (390, True), (1440, True)):
+            page = await browser.new_page(viewport={"width": width, "height": 844},
+                                          java_script_enabled=scripts, reduced_motion="reduce")
+            address = (ROOT / "ar.html").as_uri() + "#contact"
+            await page.goto(address)
+            direct = page.get_by_role("link", name="ghg17273@gmail.com", exact=True)
+            await expect(direct).to_have_attribute("href", "mailto:ghg17273@gmail.com")
+            button = page.get_by_role("button", name="انسخ البريد")
+            if not scripts:
+                await expect(button).to_have_count(0)
+                await page.close()
+                continue
+            assert (await button.bounding_box())["height"] >= 44
+            await page.evaluate("""() => {
+                window.copiedAddresses = [];
+                Object.defineProperty(navigator, 'clipboard', {
+                    configurable: true, value: {writeText: async v => window.copiedAddresses.push(v)}
+                });
+            }""")
+            await button.press("Enter")
+            await expect(page.locator("#arabic-copy-email-status")).to_have_text("تم نسخ عنوان البريد.")
+            assert await page.evaluate("window.copiedAddresses") == ["ghg17273@gmail.com"]
+            await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+                configurable: true, value: {writeText: async () => { throw Error('denied'); }}
+            })""")
+            await button.press("Enter")
+            field = page.get_by_role("textbox", name="عنوان البريد للنسخ اليدوي")
+            await expect(field).to_be_focused()
+            await expect(field).to_have_value("ghg17273@gmail.com")
+            assert await field.evaluate("el => el.selectionStart === 0 && el.selectionEnd === el.value.length")
+            await expect(page).to_have_url(address)
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            if width == 390:
+                await field.scroll_into_view_if_needed()
+                await page.screenshot(path="qa-artifacts/arabic-email-manual-390.png", animations="disabled")
+            print(f"{width}px: Arabic email copies or selects the address without opening the mail app")
+            await page.close()
         await browser.close()
 
 
