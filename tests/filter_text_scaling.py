@@ -1,0 +1,43 @@
+"""Keep category controls readable on a narrow page with enlarged text."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for name, engine in (("chromium", p.chromium), ("firefox", p.firefox), ("webkit", p.webkit)):
+            browser = await engine.launch()
+            page = await browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+            await page.route("https://**/*", lambda route: route.abort())
+            await page.goto((ROOT / "index.html").as_uri() + "#projects")
+            group = page.get_by_role("group", name="Project categories")
+            options = group.get_by_role("button")
+            await expect(options).to_have_count(4)
+            small = [await b.bounding_box() for b in await options.all()]
+            assert max(b["y"] for b in small) - min(b["y"] for b in small) <= 1, (name, small)
+            await page.add_style_tag(content="html { font-size: 200% !important; }")
+            boxes = [await b.bounding_box() for b in await options.all()]
+            assert boxes[2]["y"] >= boxes[0]["y"] + boxes[0]["height"], (name, boxes)
+            assert all(b["width"] >= 44 and b["height"] >= 44 for b in boxes), (name, boxes)
+            for option in await options.all():
+                assert await option.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            ai = options.get_by_text("AI & automation", exact=True)
+            await ai.press("Enter")
+            await expect(ai).to_have_attribute("aria-pressed", "true")
+            await expect(page.locator("#case-clientmore")).to_be_visible()
+            if name == "webkit":
+                await group.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
+                await page.screenshot(path=output / "webkit-filter-large-text-390.png", animations="disabled")
+            print(f"{name}: 1 row at default text, 2 rows at 200%, with all 4 targets and keyboard support")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

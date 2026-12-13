@@ -577,6 +577,7 @@ jobs:
       - name: Run portfolio interaction checks
         run: |
           python tests/audit_suite.py
+          python tests/filter_text_scaling.py
           python tests/all_project_previews.py
           python tests/client_experience.py
           python tests/firefox_smoke.py

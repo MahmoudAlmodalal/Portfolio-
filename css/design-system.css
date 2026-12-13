@@ -416,15 +416,18 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   }
 }
 
-/* Keep every category visible while making room for the first card on phones. */
+/* Only compact the filters when the space fits the visitor’s text size. */
 @media (min-width: 360px) and (max-width: 580px) {
-  .project-filter-tools .filter-bar {
-    grid-template-columns: minmax(44px, .65fr) repeat(3, minmax(0, 1fr));
+  .project-filter-tools { container: project-filters / inline-size; }
+  @container project-filters (min-width: 19rem) {
+    .project-filter-tools .filter-bar {
+      grid-template-columns: minmax(44px, .65fr) repeat(3, minmax(0, 1fr));
+    }
+    .project-filter-tools .filter-btn { padding-inline: .25rem; overflow-wrap: anywhere; }
   }
-  .project-filter-tools .filter-btn {
-    padding-inline: .25rem;
-    overflow-wrap: anywhere;
-  }
+}
+@media (max-width: 580px) {
+  .project-filter-tools .filter-btn { overflow-wrap: anywhere; }
 }
 
 .project-discovery {
