@@ -144,11 +144,7 @@ function returnToTop() {
   });
 }
 backToTopBtn?.addEventListener('click', returnToTop);
-document.getElementById('mobile-back-to-top')?.addEventListener('click', (event) => {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  returnToTop();
-});
+// The mobile Top link is handled with the other dock destinations below.
 
 // ---------------------------------------------------------------------------
 // 3. Interactive Visual Lightbox Controller ("الصور تفتح عدل")

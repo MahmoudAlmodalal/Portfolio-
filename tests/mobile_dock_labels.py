@@ -78,10 +78,10 @@ async def main():
                         });
                         document.addEventListener('click', e => {
                             const link = e.target.closest('#mobile-back-to-top');
-                            if (link) queueMicrotask(() => record('click', link.id, {
+                            if (link) record('click', link.id, {
                                 button: e.button, detail: e.detail, prevented: e.defaultPrevented
-                            }));
-                        }, true);
+                            });
+                        });
                         document.addEventListener('focusin', e => record('focus', e.target.id));
                         window.addEventListener('hashchange', () => record('hash', 'window'));
                         const scroll = Element.prototype.scrollIntoView;
