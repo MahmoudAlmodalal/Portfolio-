@@ -1971,12 +1971,18 @@ async def main():
                 ("شغل يتكرر كل يوم", "clientmore", "clientMORE"),
             )):
                 link = choices.get_by_role("link", name=text, exact=True)
-                assert (await link.bounding_box())["height"] >= 44
+                box = await link.bounding_box()
+                row = await link.locator("..").bounding_box()
+                assert box["height"] >= 60 and abs(box["width"] - row["width"]) < 1
                 await link.focus()
+                await expect(link).to_have_css("outline-offset", "-3px")
                 if width in (390, 1440) and idx == 0:
                     await choices.evaluate("el => el.scrollIntoView({block: 'center', behavior: 'instant'})")
                     await page.screenshot(path=f"qa-artifacts/arabic-intro-need-links-{width}.png", animations="disabled")
-                await page.keyboard.press("Enter")
+                if width == 390 and idx == 1:
+                    await link.locator(".outline-desc").click()
+                else:
+                    await page.keyboard.press("Enter")
                 await expect(page).to_have_url((ROOT / "ar.html").as_uri() + "#example-" + slug + "-ar")
                 case = page.get_by_role("article", name=title, exact=True)
                 await expect(case).to_be_focused()
