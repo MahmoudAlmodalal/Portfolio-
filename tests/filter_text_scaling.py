@@ -29,16 +29,25 @@ async def main():
                 await group.scroll_into_view_if_needed()
                 await expect(group).to_be_in_viewport(ratio=1)
                 await group.screenshot(path=output / "chromium-filter-default-text-390.png", animations="disabled")
-            await page.add_style_tag(content="html { font-size: 200% !important; }")
-            await page.wait_for_function(
-                """el => {
-                    const box = getComputedStyle(el);
-                    return box.gridTemplateColumns.trim().split(/\s+/).length === 2;
-                }""",
-                arg=await group.element_handle(),
-            )
+            async def text_layout(percentage, columns):
+                style = await page.add_style_tag(
+                    content=f"html {{ font-size: {percentage}% !important; }}"
+                )
+                await page.wait_for_function(
+                    r"""([el, columns]) => {
+                        const box = getComputedStyle(el);
+                        return box.gridTemplateColumns.trim().split(/\s+/).length === columns;
+                    }""",
+                    arg=[await group.element_handle(), columns],
+                )
+                return style
+
+            medium = await text_layout(150, 2)
+            await medium.evaluate("el => el.remove()")
+            await text_layout(200, 1)
             boxes = await options.evaluate_all(layout)
-            assert boxes[2]["y"] >= boxes[0]["y"] + boxes[0]["height"], (name, boxes)
+            assert all(abs(b["x"] - boxes[0]["x"]) <= 1 for b in boxes), (name, boxes)
+            assert all(b["y"] >= a["y"] + a["height"] for a, b in zip(boxes, boxes[1:])), (name, boxes)
             assert all(b["width"] >= 44 and b["height"] >= 44 for b in boxes), (name, boxes)
             for option in await options.all():
                 assert await option.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
@@ -46,12 +55,20 @@ async def main():
             ai = options.get_by_text("AI & automation", exact=True)
             await ai.press("Enter")
             await expect(ai).to_have_attribute("aria-pressed", "true")
+            assert await ai.evaluate("""button => {
+                const text = button.firstChild;
+                const end = text.textContent.length;
+                const range = document.createRange();
+                range.setStart(text, end - 'automation'.length);
+                range.setEnd(text, end);
+                return range.getClientRects().length === 1;
+            }""")
             await expect(page.locator("#case-clientmore")).to_be_visible()
             if name == "chromium":
                 await group.scroll_into_view_if_needed()
                 await expect(group).to_be_in_viewport(ratio=1)
                 await group.screenshot(path=output / "chromium-filter-large-text-390.png", animations="disabled")
-            print(f"{name}: 1 row at default text, 2 rows at 200%, with all 4 targets and keyboard support")
+            print(f"{name}: 4/2/1 columns at 100/150/200%; no word break in the selected AI filter")
             await browser.close()
 
 

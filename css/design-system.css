@@ -417,8 +417,13 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 
 /* Only compact the filters when the space fits the visitor’s text size. */
-@media (min-width: 360px) and (max-width: 580px) {
+@media (max-width: 580px) {
   .project-filter-tools { container: project-filters / inline-size; }
+  @container project-filters (max-width: 10rem) {
+    .project-filter-tools .filter-bar { grid-template-columns: minmax(0, 1fr); }
+  }
+}
+@media (min-width: 360px) and (max-width: 580px) {
   @container project-filters (min-width: 19rem) {
     .project-filter-tools .filter-bar {
       grid-template-columns: minmax(44px, .65fr) repeat(3, minmax(0, 1fr));
