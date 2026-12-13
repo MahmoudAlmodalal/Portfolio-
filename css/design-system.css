@@ -1578,6 +1578,7 @@ button:focus-visible {
   text-decoration: none;
 }
 .lightbox-enquiry:hover { border-color: var(--accent-dark); }
+#lightbox-original { gap: .3rem; }
 .lightbox-enquiry[hidden] { display: none; }
 .lightbox-view-description {
   max-width: 46ch;

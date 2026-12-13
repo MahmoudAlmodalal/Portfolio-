@@ -142,6 +142,7 @@ const lightboxKeys = document.getElementById('lightbox-keys');
 const lightboxLink = document.getElementById('lightbox-link');
 const lightboxLinkText = document.getElementById('lightbox-link-text');
 const lightboxEnquiry = document.getElementById('lightbox-enquiry');
+const lightboxOriginal = document.getElementById('lightbox-original');
 const lightboxNav = document.getElementById('lightbox-gallery-nav');
 const lightboxPrevBtn = document.getElementById('lightbox-prev-btn');
 const lightboxNextBtn = document.getElementById('lightbox-next-btn');
@@ -182,6 +183,11 @@ function updateLightboxImage() {
   const currentItem = currentGallery[currentGalleryIndex];
   const request = ++lightboxRequest;
   lightboxImg.hidden = true;
+  if (lightboxOriginal) {
+    if (document.activeElement === lightboxOriginal) lightboxNextBtn?.focus();
+    lightboxOriginal.hidden = true;
+    lightboxOriginal.removeAttribute('href');
+  }
   if (lightboxViewDescription) {
     lightboxViewDescription.hidden = true;
     lightboxViewDescription.textContent = '';
@@ -198,6 +204,10 @@ function updateLightboxImage() {
     lightboxImg.style.opacity = '1';
     lightboxImg.style.transform = 'scale(1)';
     lightboxImg.hidden = false;
+    if (lightboxOriginal) {
+      lightboxOriginal.href = tempImg.src;
+      lightboxOriginal.hidden = false;
+    }
     if (lightboxViewDescription && currentItem.description) {
       lightboxViewDescription.textContent = currentItem.description;
       lightboxViewDescription.hidden = false;

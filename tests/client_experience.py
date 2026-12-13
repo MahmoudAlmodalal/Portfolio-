@@ -534,10 +534,13 @@ async def main():
             await expect(unavailable).to_be_visible()
             await expect(gallery_description).to_be_hidden()
             await expect(page.locator("#lightbox-img")).not_to_be_visible()
+            await expect(page.locator("#lightbox-original")).to_be_hidden()
+            assert await page.locator("#lightbox-original").get_attribute("href") is None
             await expect(page.get_by_role("link", name="Visit project website")).to_be_visible()
             await page.get_by_role("button", name="Next screenshot").click()
             await expect(page.locator("#lightbox-img")).to_be_visible()
             await expect(unavailable).not_to_be_visible()
+            await expect(page.locator("#lightbox-original")).to_have_attribute("href", re.compile(r"/2wash\.webp$"))
             await page.keyboard.press("Escape")
             await expect(preview).to_be_focused()
             media_types = {
@@ -954,8 +957,25 @@ async def main():
             )
             await expect(dialog.locator("img#lightbox-img")).to_have_attribute("src", re.compile(r"andalusia-cms\.webp$"))
             await dialog.locator("img#lightbox-img").evaluate("img => img.decode()")
+            original = dialog.get_by_role("link", name="Open original image")
+            await expect(original).to_have_attribute("href", re.compile(r"andalusia-cms\.webp$"))
+            await expect(original).to_have_attribute("target", "_blank")
+            assert (await original.bounding_box())["height"] >= 44
             if width == 390:
-                await page.screenshot(path="qa-artifacts/enlarge-preview-open-390.png", animations="disabled")
+                await page.screenshot(path="qa-artifacts/lightbox-original-link-390.png", animations="disabled")
+                async with page.expect_popup() as popup_info:
+                    await original.tap()
+                popup = await popup_info.value
+                await popup.wait_for_load_state()
+                assert popup.url.endswith("/images/live/andalusia-cms.webp"), popup.url
+                raw = popup.locator("img")
+                assert await raw.evaluate("async img => { await img.decode(); return img.naturalWidth === 1200; }")
+                await popup.screenshot(path="qa-artifacts/lightbox-original-image-390.png", animations="disabled")
+                await popup.close()
+                await expect(dialog).to_be_visible()
+            else:
+                await original.focus()
+                await expect(original).to_be_focused()
             await page.keyboard.press("Escape")
             await expect(dialog).to_be_hidden()
             await expect(preview).to_be_focused()
@@ -966,7 +986,7 @@ async def main():
         await expect(preview).to_have_attribute("href", "https://cms-drab-eight.vercel.app/")
         await expect(preview.locator(".additional-preview-badge")).to_have_count(0)
         await plain.close()
-        print("Additional project preview: 390px touch, 1440px keyboard, separate site link and no-JS fallback passed")
+        print("Additional project preview: 390px touch, 1440px keyboard, separate site link, 1200px original image popup and no-JS fallback passed")
         await browser.close()
 
 
