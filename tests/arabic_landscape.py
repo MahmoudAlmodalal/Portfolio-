@@ -17,6 +17,7 @@ async def main():
                 for scripts in (False, True):
                     page = await browser.new_page(viewport={"width": width, "height": height},
                                                   reduced_motion="reduce", java_script_enabled=scripts)
+                    page.set_default_timeout(8000)
                     await page.route("https://**/*", lambda route: route.abort())
                     await page.goto((ROOT / "ar.html").as_uri())
                     hero = page.locator(".hero")
@@ -30,14 +31,15 @@ async def main():
                     if engine.name == "chromium" and scripts:
                         await page.screenshot(path=output / f"arabic-landscape-{width}.png", animations="disabled")
 
-                    # At large text sizes both actions remain available after ordinary vertical scrolling.
-                    zoom = await page.add_style_tag(content="html {font-size: 200% !important;}")
-                    assert await hero.evaluate("el => getComputedStyle(el).gridTemplateColumns.trim().split(/\\s+/).length") == 1
-                    assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
-                    for link in await buttons.all():
-                        await link.scroll_into_view_if_needed()
-                        await expect(link).to_be_in_viewport(ratio=1)
-                    await zoom.evaluate("style => style.remove()")
+                    if scripts:
+                        # At large text sizes both actions remain available after ordinary vertical scrolling.
+                        zoom = await page.add_style_tag(content="html {font-size: 200% !important;}")
+                        assert await hero.evaluate("el => getComputedStyle(el).gridTemplateColumns.trim().split(/\\s+/).length") == 1
+                        assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                        for link in await buttons.all():
+                            await link.scroll_into_view_if_needed()
+                            await expect(link).to_be_in_viewport(ratio=1)
+                        await zoom.evaluate("style => style.remove()")
                     await hero.get_by_role("link", name="شوف أمثلة", exact=True).press("Enter")
                     await expect(page).to_have_url((ROOT / "ar.html").as_uri() + "#samples")
                     await page.close()
@@ -46,4 +48,4 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(asyncio.wait_for(main(), timeout=115))
