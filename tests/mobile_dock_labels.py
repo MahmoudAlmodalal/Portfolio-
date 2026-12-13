@@ -16,7 +16,7 @@ async def main():
             browser = await engine.launch()
             cases = [(320, True, 100), (320, True, 200), (390, False, 100), (390, True, 100)]
             if engine.name == "webkit":
-                cases.extend([(320, True, 200)] * 4)
+                cases.extend([(320, True, 200)] * 6)
             for attempt, (width, scripts, scale) in enumerate(cases, start=1):
                 page = await browser.new_page(viewport={"width": width, "height": 750}, java_script_enabled=scripts,
                                               reduced_motion="reduce")
@@ -91,9 +91,13 @@ async def main():
                         };
                     }""")
                 top_link = dock.get_by_role("link", name="Back to top")
-                await top_link.focus()
-                await expect(top_link).to_be_focused()
-                await page.keyboard.press("Enter")
+                point_activation = engine.name == "webkit" and attempt > 8
+                if point_activation:
+                    await top_link.click()
+                else:
+                    await top_link.focus()
+                    await expect(top_link).to_be_focused()
+                    await page.keyboard.press("Enter")
                 await expect(page).to_have_url(URL + "#hero-title")
                 try:
                     await page.wait_for_function("""() => {
@@ -110,6 +114,14 @@ async def main():
                            "trace": await page.evaluate("window.qaTopEvents || []")}, flush=True)
                     await page.screenshot(path=output / f"dock-top-failure-{engine.name}-{scale}.png")
                     raise
+                if engine.name == "webkit" and scale == 200:
+                    trace = await page.evaluate("window.qaTopEvents")
+                    clicks = [event for event in trace if event["kind"] == "click"]
+                    scrolls = [event for event in trace if event["kind"] == "scrollIntoView"]
+                    assert len(clicks) == 1 and clicks[0]["prevented"], trace
+                    assert any(event["element"] == "hero" for event in scrolls), trace
+                    if attempt == 2:
+                        await page.screenshot(path=output / "phone-top-320-webkit-enlarged.png")
                 # Collect screenshots after the interaction checks. Capturing a
                 # viewport in WebKit can itself alter a subsequent scroll.
                 if (engine.name == "webkit" and scale == 200 and attempt == 2) or (
