@@ -423,6 +423,13 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 .project-discovery .project-search-ui { margin-bottom: 0; }
 #projects .projects-heading { margin-bottom: 1rem; }
+@media (max-width: 600px) {
+  #projects .projects-heading { gap: .35rem; margin-bottom: .6rem; }
+  #projects .projects-heading-note { font-size: .875rem; line-height: 1.45; }
+  .project-discovery { gap: .4rem; margin-bottom: .7rem; }
+  .project-filter-tools { row-gap: .35rem; }
+  .project-discovery .project-search-ui label { font-size: .875rem; margin-bottom: .2rem; }
+}
 @media (min-width: 1000px) {
   .project-discovery {
     grid-template-columns: minmax(13.5rem, .8fr) minmax(0, 1.8fr);

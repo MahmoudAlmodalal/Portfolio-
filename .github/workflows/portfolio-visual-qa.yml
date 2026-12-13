@@ -92,7 +92,10 @@ jobs:
                               document.querySelector('.featured-project').getBoundingClientRect().top -
                               document.querySelector('#projects h2').getBoundingClientRect().top)
                           """)
-                          assert distance < 530, distance
+                          assert distance <= 405, distance
+                          for key in ("Jump to an example", "Find a project"):
+                              assert await page.get_by_text(key, exact=True).is_visible(), key
+                          assert await page.get_by_role("button", name="AI & automation").is_visible()
                           print(f"Compact mobile finder: heading to first project {distance}px")
                           await page.screenshot(path="qa-artifacts/mobile-compact-projects.png", animations="disabled")
                           await page.get_by_text("Jump to an example", exact=True).click()
