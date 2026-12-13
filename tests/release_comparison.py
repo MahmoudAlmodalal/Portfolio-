@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from playwright.async_api import async_playwright
+from playwright.async_api import async_playwright, expect
 
 OUTPUT = Path("comparison-artifacts")
 BASELINE, CANDIDATE = map(Path, sys.argv[1:])
@@ -15,6 +15,37 @@ BASELINE, CANDIDATE = map(Path, sys.argv[1:])
 
 def commit(path):
     return subprocess.check_output(["git", "-C", str(path), "rev-parse", "HEAD"], text=True).strip()
+
+
+async def arabic_client_route(browser, source, width, height, label):
+    """Verify the optional Arabic client page from the exact checkout, without scripts."""
+    address = source / "ar.html"
+    if not address.is_file():
+        return {"available": False, "checked": False}
+    page = await browser.new_page(
+        viewport={"width": width, "height": height}, java_script_enabled=False, reduced_motion="reduce"
+    )
+    url = address.resolve().as_uri()
+    await page.goto(url)
+    await expect(page.locator("html")).to_have_attribute("dir", "rtl")
+    if label == "candidate":
+        choices = page.get_by_role("complementary", name="نبدأ بمشكلة واضحة")
+        shortcut = choices.get_by_role("link", name="شغل يتكرر كل يوم", exact=True)
+        await shortcut.focus()
+        await page.screenshot(path=OUTPUT / f"{label}-{width}-arabic-start.png", animations="disabled")
+        await page.keyboard.press("Enter")
+        await expect(page).to_have_url(url + "#example-clientmore-ar")
+        case = page.get_by_role("article", name="clientMORE", exact=True)
+        await expect(case).to_be_focused()
+        await expect(case).to_be_in_viewport()
+        await case.get_by_role("link", name="بدي مشروع مشابه").press("Enter")
+        await expect(page).to_have_url(url + "#contact")
+        contact = page.locator("#contact")
+        await expect(contact.get_by_role("heading")).to_be_in_viewport()
+        assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+        await page.screenshot(path=OUTPUT / f"{label}-{width}-arabic-contact.png", animations="disabled")
+    await page.close()
+    return {"available": True, "checked": label == "candidate"}
 
 
 async def main():
@@ -70,6 +101,9 @@ async def main():
                 )""")
                 await page.screenshot(path=OUTPUT / f"{label}-{width}-contact.png", animations="disabled")
                 await page.close()
+                entry["viewports"][str(width)]["arabic_client_route"] = await arabic_client_route(
+                    browser, source, width, height, label
+                )
         await browser.close()
     assert report["baseline"]["commit"] != report["candidate"]["commit"], "Expected separate revisions"
     for width in ("390", "1440"):
@@ -100,6 +134,15 @@ async def main():
             summary.append(
                 f"| {label} | {width} px | {before[key]:,} {unit} | {after[key]:,} {unit} | {delta:+,} {unit} |"
             )
+    summary += ["", "## Arabic client route (keyboard, no JavaScript)", "",
+                "| Viewport | Baseline | Candidate |", "| :--- | :--- | :--- |"]
+    for width in ("390", "1440"):
+        a = report["baseline"]["viewports"][width]["arabic_client_route"]
+        b = report["candidate"]["viewports"][width]["arabic_client_route"]
+        baseline_status = "Arabic page present" if a["available"] else "No Arabic page in this revision"
+        candidate_status = "Example and contact reached" if b["checked"] else "No Arabic page in this revision"
+        summary.append(f"| {width} px | {baseline_status} | {candidate_status} |")
+    assert all(report["candidate"]["viewports"][width]["arabic_client_route"]["checked"] for width in ("390", "1440"))
     summary += [
         "", "Negative differences mean less distance or a smaller file, not a measured speedup.",
         "Download the artifact for the exact JSON and same-width home, projects, and contact screenshots.",
