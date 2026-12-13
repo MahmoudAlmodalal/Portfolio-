@@ -811,7 +811,11 @@ projectNoResults?.querySelectorAll('[data-project-recovery]').forEach(button => 
     applyProjectCategory(allButton);
     searchField.value = button.dataset.projectRecovery;
     searchField.dispatchEvent(new Event('input'));
-    searchField.focus();
+    const selected = searchField.value && [...featuredCards, ...additionalCards].find(card =>
+      projectMatches(card) && card.style.display !== 'none'
+    );
+    if (selected) revealProjectHeading(selected.querySelector('.project-title'), selected);
+    else searchField.focus();
   });
 });
 

@@ -393,7 +393,7 @@ async def main():
             assert (await attendance.bounding_box())["height"] >= 44
             await attendance.focus()
             await page.keyboard.press("Enter")
-            await expect(search).to_be_focused()
+            await expect(page.get_by_role("heading", name="EduTracker", exact=True)).to_be_focused()
             await expect(search).to_have_value("EduTracker")
             await expect(page.locator(".project-card:visible .project-title")).to_have_text(["EduTracker"])
             await expect(page.get_by_role("button", name="All", exact=True)).to_have_attribute("aria-pressed", "true")
@@ -1841,6 +1841,36 @@ async def main():
             await reference.get_by_role("button", name="Remove reference").click()
             assert title not in parse_qs(urlsplit(await email.get_attribute("href")).query)["body"][0]
             print(f"{width}px: {title} preview adds removable reference to editable email")
+            await page.close()
+        for width in (320, 390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            await page.route("https://**/*", lambda route: route.abort())
+            await page.goto(URL)
+            search = page.get_by_role("searchbox", name="Find a project")
+            for label, expected in (
+                ("Document answers example", "clientMORE"),
+                ("Booking example", "2Wash"),
+                ("Attendance example", "EduTracker"),
+            ):
+                await page.get_by_role("button", name="Web & design").click()
+                await search.fill("no-matching-example")
+                await search.press("Enter")
+                no_results = page.locator("#project-no-results")
+                await expect(no_results.get_by_role("heading")).to_be_focused()
+                button = no_results.get_by_role("button", name=label, exact=True)
+                assert (await button.bounding_box())["height"] >= 44
+                if width == 390 and expected == "clientMORE":
+                    await no_results.screenshot(path="qa-artifacts/empty-search-example-actions-390.png", animations="disabled")
+                await button.press("Enter")
+                await expect(no_results).to_be_hidden()
+                await expect(search).to_have_value(expected)
+                await expect(page.get_by_role("button", name="All", exact=True)).to_have_attribute("aria-pressed", "true")
+                title = page.get_by_role("heading", name=expected, exact=True)
+                await expect(title).to_be_focused()
+                await expect(title).to_be_in_viewport()
+                if width == 390 and expected == "clientMORE":
+                    await page.screenshot(path="qa-artifacts/empty-search-example-arrival-390.png", animations="disabled")
+            print(f"{width}px: the three empty-search shortcuts focus their exact project")
             await page.close()
         await browser.close()
 
