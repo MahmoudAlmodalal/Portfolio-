@@ -960,9 +960,10 @@ if (mobileDock) {
     if (destination && destination !== current) {
       const heading = destination.target.querySelector('h2') || destination.target;
       const box = heading.getBoundingClientRect();
-      const headerBottom = document.getElementById('site-nav')?.getBoundingClientRect().bottom || 0;
-      if (box.top >= headerBottom && box.top < window.innerHeight * .75 &&
-          box.top < mobileDock.getBoundingClientRect().top) {
+      // Hit test avoids counting a heading covered by the fixed nav.
+      const x = (box.left + box.right) * .5;
+      const y = box.top + Math.min(14, box.height * .5);
+      if (box.width > 0 && box.height > 0 && heading.contains(document.elementFromPoint(x, y))) {
         current = destination;
       }
     }
@@ -988,6 +989,10 @@ if (mobileDock) {
   window.addEventListener('resize', queueMobileDockUpdate, { passive: true });
   window.addEventListener('hashchange', queueMobileDockUpdate);
   window.addEventListener('load', queueMobileDockUpdate, { once: true });
+  if ('ResizeObserver' in window) {
+    const layoutObserver = new ResizeObserver(queueMobileDockUpdate);
+    layoutObserver.observe(document.querySelector('main'));
+  }
   queueMobileDockUpdate();
 }
 
