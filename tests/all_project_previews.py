@@ -13,6 +13,19 @@ async def check_gallery(browser, width):
     await page.goto((ROOT / "index.html").as_uri() + "#projects")
     cards = page.locator(".project-card")
     await expect(cards).to_have_count(24)
+    guide = page.locator(".preview-guide")
+    summary = guide.locator("summary")
+    await expect(guide.locator("dl")).to_be_hidden()
+    await summary.scroll_into_view_if_needed()
+    assert (await summary.bounding_box())["height"] >= 44
+    await summary.focus()
+    await page.keyboard.press("Enter")
+    await expect(guide.locator("dt")).to_have_text(["Website screenshot", "Concept illustration", "Presentation mockup"])
+    await expect(guide.locator("dl")).to_be_visible()
+    if width in (390, 1440):
+        await guide.screenshot(path=ROOT / "qa-artifacts" / f"preview-label-guide-{width}.png", animations="disabled")
+    await page.keyboard.press("Enter")
+    await expect(guide.locator("dl")).to_be_hidden()
     await page.locator("#projects-toggle-btn").click()
     await expect(page.locator(".project-card:visible")).to_have_count(24)
     checked = []

@@ -440,6 +440,34 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   outline-offset: 4px;
 }
 
+.additional-projects-desc > p { margin: 0; }
+.preview-guide { margin-top: .4rem; max-width: 44rem; }
+.preview-guide summary {
+  width: fit-content;
+  min-height: 44px;
+  padding-block: .5rem;
+  color: var(--accent-dark);
+  font-weight: 700;
+  cursor: pointer;
+  text-underline-offset: .2em;
+}
+.preview-guide summary:hover { text-decoration: underline; }
+.preview-guide summary:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+.preview-guide dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .5rem;
+  margin: .3rem 0 0;
+}
+.preview-guide dl div {
+  padding: .55rem .65rem;
+  background: var(--paper-strong);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2);
+}
+.preview-guide dt { font-weight: 700; color: var(--text); }
+.preview-guide dd { margin: .2rem 0 0; line-height: 1.45; }
+
 .case-index { margin: 0 0 .8rem; }
 .case-index-title {
   color: var(--accent-dark);
