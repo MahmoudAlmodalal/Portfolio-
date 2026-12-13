@@ -1026,6 +1026,19 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   line-height: 1.55;
 }
 .case-access-note strong { color: var(--text); }
+.booking-workflow-note p { margin: 0; }
+.booking-workflow-note a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  color: var(--accent-dark);
+  font-weight: 650;
+  text-underline-offset: .2em;
+  margin-block: .2rem;
+}
+#booking-workflow-note { font-size: .82rem; color: var(--muted); }
+
 /* Read what the example can do before following its actions. */
 .additional-projects-grid .project-card:has(> .case-access-note) {
   grid-template-areas: "image" "meta" "title" "desc" "note" "actions";
