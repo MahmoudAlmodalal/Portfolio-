@@ -946,6 +946,16 @@ if (mobileDock) {
     target: document.getElementById(link.dataset.section),
   })).filter(pair => pair.target);
   let pendingDockFrame = null;
+  let clickedDock = null;
+
+  function setDockCurrent(current) {
+    for (const {link} of pairs) {
+      const active = link === current?.link;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
 
   function updateMobileDock() {
     pendingDockFrame = null;
@@ -954,30 +964,12 @@ if (mobileDock) {
     for (const pair of pairs) {
       if (pair.target.getBoundingClientRect().top <= readingLine) current = pair;
     }
-    // A native jump may position a section below the scroll-reading line
-    // once large type and the fixed navigation offsets are accounted for.
-    const destination = pairs.find(pair => pair.link.hash === location.hash);
-    if (destination && destination !== current) {
-      const heading = destination.target.querySelector('h2') || destination.target;
-      const box = heading.getBoundingClientRect();
-      // Hit test avoids counting a heading covered by the fixed nav.
-      const x = (box.left + box.right) * .5;
-      const y = box.top + Math.min(14, box.height * .5);
-      if (box.width > 0 && box.height > 0 && heading.contains(document.elementFromPoint(x, y))) {
-        current = destination;
-      }
-    }
     const last = pairs.at(-1);
     const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
     if (atPageEnd && last && last.target.getBoundingClientRect().top < window.innerHeight - 60) {
       current = last;
     }
-    for (const pair of pairs) {
-      const active = pair === current;
-      pair.link.classList.toggle('active', active);
-      if (active) pair.link.setAttribute('aria-current', 'location');
-      else pair.link.removeAttribute('aria-current');
-    }
+    setDockCurrent(clickedDock?.link.hash === location.hash ? clickedDock : current);
   }
 
   function queueMobileDockUpdate() {
@@ -985,14 +977,37 @@ if (mobileDock) {
   }
 
   // Native links keep the fragment URL, keyboard behavior and browser history.
+  // Keep the clicked route selected while the browser performs the native jump.
+  // Release it on user scroll intent, so later reading follows the viewport again.
+  for (const pair of pairs) {
+    pair.link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+          event.ctrlKey || event.altKey || event.shiftKey) return;
+      clickedDock = pair;
+      setDockCurrent(pair);
+    });
+  }
+  function followReadingPosition() {
+    clickedDock = null;
+    queueMobileDockUpdate();
+  }
+  window.addEventListener('wheel', followReadingPosition, { passive: true });
+  window.addEventListener('touchmove', followReadingPosition, { passive: true });
+  document.addEventListener('pointerdown', event => {
+    if (!mobileDock.contains(event.target)) followReadingPosition();
+  });
+  document.addEventListener('keydown', event => {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', 'Tab', ' '].includes(event.key)) {
+      followReadingPosition();
+    }
+  });
   window.addEventListener('scroll', queueMobileDockUpdate, { passive: true });
   window.addEventListener('resize', queueMobileDockUpdate, { passive: true });
-  window.addEventListener('hashchange', queueMobileDockUpdate);
+  window.addEventListener('hashchange', () => {
+    if (clickedDock?.link.hash !== location.hash) clickedDock = null;
+    queueMobileDockUpdate();
+  });
   window.addEventListener('load', queueMobileDockUpdate, { once: true });
-  if ('ResizeObserver' in window) {
-    const layoutObserver = new ResizeObserver(queueMobileDockUpdate);
-    layoutObserver.observe(document.querySelector('main'));
-  }
   queueMobileDockUpdate();
 }
 
