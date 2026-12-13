@@ -624,7 +624,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 
 /* A shared case is independent of the portfolio's current filters. */
 :is(.featured-project, .additional-projects-grid > .project-card):target { outline: 2px solid var(--accent); outline-offset: 3px; }
-#case-summit, #case-andalusia { scroll-margin-top: 92px; }
+#case-summit, #case-andalusia, #case-phone-sales { scroll-margin-top: 92px; }
 .featured-project .case-actions { display: grid; gap: .4rem; }
 .case-main-actions,
 .case-secondary-actions {
@@ -1949,7 +1949,7 @@ body.lightbox-open { touch-action: auto; }
   .featured-project[id],
   #additional-projects-grid > .project-card,
   .additional-projects-head,
-  #case-summit, #case-andalusia { scroll-margin-top: .5rem; }
+  #case-summit, #case-andalusia, #case-phone-sales { scroll-margin-top: .5rem; }
 }
 @media (max-height: 450px) and (max-width: 800px) {
   html { scroll-padding-top: 60px; }

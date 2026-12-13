@@ -1202,7 +1202,8 @@ async def main():
             card = page.locator("#skills .service-card").filter(has_text="Help customers take the next step")
             site = card.get_by_role("link", name="Service website Summit Creative Studio")
             booking = card.get_by_role("link", name="Online booking 2Wash")
-            for control in (site, booking):
+            catalogue = card.get_by_role("link", name="Product catalogue Phone Sales")
+            for control in (site, booking, catalogue):
                 assert (await control.bounding_box())["height"] >= 44
             if width in (390, 1440):
                 Path("qa-artifacts").mkdir(exist_ok=True)
@@ -1216,8 +1217,23 @@ async def main():
             await booking.press("Enter")
             await expect(page).to_have_url(URL + "#case-2wash")
             await expect(page.locator("#case-2wash")).to_be_visible()
+            if with_js:
+                await page.get_by_role("button", name="AI & automation").click()
+                await page.get_by_role("searchbox", name="Find a project").fill("clientMORE")
+            await catalogue.press("Enter")
+            await expect(page).to_have_url(URL + "#case-phone-sales")
+            catalogue_case = page.locator("#case-phone-sales")
+            await expect(catalogue_case).to_be_focused()
+            await expect(catalogue_case.get_by_role("heading", name="Phone Sales")).to_be_in_viewport()
+            await expect(catalogue_case.locator(".comparison-price-note")).to_contain_text("aren’t current offers")
+            if with_js:
+                await expect(page.get_by_role("searchbox", name="Find a project")).to_have_value("")
+                await expect(page.get_by_role("button", name="All", exact=True)).to_have_attribute("aria-pressed", "true")
+            if width == 390:
+                await catalogue_case.locator("img").evaluate("img => img.decode()")
+                await page.screenshot(path="qa-artifacts/catalogue-example-arrival-390.png", animations="disabled")
             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
-            print(f"{width}px: service-website and booking examples reached, JS={with_js}")
+            print(f"{width}px: service website, booking and product catalogue examples reached, JS={with_js}")
             await page.close()
         for width, locale in ((320, "en"), (390, "ar"), (801, "en"), (1440, "en")):
             page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
