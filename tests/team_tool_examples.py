@@ -1,5 +1,6 @@
 """Service shortcuts open the right saved example, including without scripts."""
 import asyncio
+import re
 from pathlib import Path
 
 from playwright.async_api import async_playwright, expect
@@ -36,7 +37,7 @@ async def main():
                     if browser_type.name == "chromium" and width == 390 and scripts and slug == "case-edutracker":
                         await card.screenshot(path=output / "team-tools-choices-390.png", animations="disabled")
                     await link.press("Enter")
-                    await expect(page).to_have_url(lambda url: url.endswith("#" + slug))
+                    await expect(page).to_have_url(re.compile(r"#" + re.escape(slug) + r"$"))
                     await expect(target.get_by_role("heading", name=title, exact=True)).to_be_in_viewport()
                     if scripts:
                         await expect(target).to_be_focused()
