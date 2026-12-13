@@ -9,6 +9,20 @@ EN = (ROOT / "index.html").as_uri() + "#contact"
 AR = (ROOT / "ar.html").as_uri() + "#contact"
 
 
+async def check_focus_spacing(link):
+    await expect(link).to_have_css("outline-style", "solid")
+    above, below = await link.evaluate("""link => {
+        const box = link.getBoundingClientRect();
+        const style = getComputedStyle(link);
+        const focusEdge = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+        const note = document.getElementById("contact-email-note").getBoundingClientRect();
+        const heading = document.getElementById("contact-brief-title").getBoundingClientRect();
+        return [box.top - focusEdge - note.bottom, heading.top - box.bottom - focusEdge];
+    }""")
+    assert min(above, below) >= 4, f"focus ring gap above/below: {above:.1f}px / {below:.1f}px"
+    return above, below
+
+
 async def check_contact(browser):
     output = ROOT / "qa-artifacts"
     output.mkdir(exist_ok=True)
@@ -31,6 +45,17 @@ async def check_contact(browser):
                 await link.scroll_into_view_if_needed()
                 await link.focus()
                 await expect(link).to_be_in_viewport(ratio=1)
+                if target == AR:
+                    gaps = await check_focus_spacing(link)
+                    print(f"{width}px scripts={scripts}: clear space around focus ring (top={gaps[0]:.1f}px, bottom={gaps[1]:.1f}px)")
+                    if width == 390 and scripts:
+                        await link.evaluate("el => el.scrollIntoView({block: 'center', behavior: 'instant'})")
+                        await page.screenshot(path=output / "contact-language-focus-spacing-390.png",
+                                              animations="disabled")
+                        zoom = await page.add_style_tag(content="html {font-size: 200% !important;}")
+                        await check_focus_spacing(link)
+                        assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                        await zoom.evaluate("style => style.remove()")
                 if width == 390 and scripts:
                     await page.screenshot(path=output / f"contact-switch-to-{language}-390.png",
                                           animations="disabled")
