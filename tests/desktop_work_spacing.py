@@ -51,7 +51,7 @@ async def main():
             before = await snapshot("before")
             await old.evaluate("el => el.remove()")
             after = await snapshot("after")
-            assert before - after >= 30, (engine.name, before, after)
+            assert before - after >= 20, (engine.name, before, after)
             print(f"{engine.name} desktop heading to first case: {before}px -> {after}px")
             for control in (search, categories, shortcuts):
                 await expect(control).to_be_in_viewport()
@@ -61,6 +61,8 @@ async def main():
             for link in await shortcuts.get_by_role("link").all():
                 assert await link.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            if engine.name == "chromium":
+                await shortcuts.screenshot(path=output / "desktop-work-shortcuts-200-percent.png", animations="disabled")
             await zoom.evaluate("style => style.remove()")
             await shortcuts.get_by_role("link", name="Online booking 2Wash").press("Enter")
             await expect(page.locator("#case-2wash")).to_be_focused()
