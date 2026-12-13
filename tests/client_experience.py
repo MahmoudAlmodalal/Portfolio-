@@ -1597,6 +1597,31 @@ async def main():
         await expect(font_tag).to_have_attribute("media", "all")
         await page.close()
         print("390px: page rendered and project search worked with the third-party font stylesheet held")
+        for width in (320, 390, 1440):
+            page = await browser.new_page(
+                viewport={"width": width, "height": 844}, java_script_enabled=False, reduced_motion="reduce"
+            )
+            address = (ROOT / "ar.html").as_uri()
+            await page.goto(address + "#samples")
+            index = page.get_by_role("navigation", name="أمثلة حسب احتياجك")
+            for label, slug in (("إدارة مدرسة", "edutracker"), ("موقع بلغتين", "andalusia"), ("حجز خدمات", "booking")):
+                link = index.get_by_role("link", name=label)
+                await link.focus()
+                assert (await link.bounding_box())["height"] >= 44
+                if width == 390 and slug == "edutracker":
+                    Path("qa-artifacts").mkdir(exist_ok=True)
+                    await page.screenshot(path="qa-artifacts/arabic-project-jump-390.png", animations="disabled")
+                await page.keyboard.press("Enter")
+                await expect(page).to_have_url(address + "#example-" + slug + "-ar")
+                case = page.locator("#example-" + slug + "-ar")
+                await expect(case).to_be_focused()
+                await expect(case).to_be_in_viewport()
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                if width == 390 and slug == "edutracker":
+                    await case.locator("img").evaluate("img => img.decode()")
+                    await case.screenshot(path="qa-artifacts/arabic-project-jump-target-390.png", animations="disabled")
+            print(f"{width}px: all three Arabic example shortcuts reach the exact card without JavaScript")
+            await page.close()
         await browser.close()
 
 
