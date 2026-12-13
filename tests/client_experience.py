@@ -820,6 +820,8 @@ async def main():
             await page.close()
         for width in (800, 801):
             page = await browser.new_page(viewport={"width": width, "height": 740}, reduced_motion="reduce")
+            # Anchor measurements should not race a late third-party font swap.
+            await page.route("https://fonts.googleapis.com/**", lambda route: route.abort())
             await page.goto(URL)
             primary = page.get_by_role("navigation", name="Primary navigation")
             dock = page.get_by_role("navigation", name="Mobile bottom navigation")
