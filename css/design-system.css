@@ -972,6 +972,19 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   color: var(--accent);
 }
 
+/* Keep project actions readable without mistaking them for card metadata. */
+.additional-projects-grid .project-actions a.project-link,
+.case-secondary-actions a.project-link {
+  font: 600 .82rem/1.35 var(--sans);
+  color: var(--accent-dark);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.additional-projects-grid .project-actions a.project-link::after,
+.case-secondary-actions a.project-link::after { display: none; }
+
 /* ==========================================================================
    Services and Process — flat, no per-card colours, no green primary
    ========================================================================== */

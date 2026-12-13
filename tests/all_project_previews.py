@@ -51,6 +51,17 @@ async def check_gallery(browser, width):
         assert dimensions["width"] and dimensions["height"], (title, dimensions)
         assert 0 <= dimensions["left"] and dimensions["right"] <= width + 1, (title, dimensions)
         assert (await image.get_attribute("alt")).strip(), title
+        for action in await card.locator(
+            ".case-secondary-actions a.project-link, .project-actions:not(.case-actions) a.project-link"
+        ).all():
+            style = await action.evaluate("""el => {
+                const css = getComputedStyle(el);
+                const box = el.getBoundingClientRect();
+                return {font: parseFloat(css.fontSize), decoration: css.textDecorationLine,
+                        height: box.height, left: box.left, right: box.right};
+            }""")
+            assert style["font"] >= 13 and "underline" in style["decoration"], (title, style)
+            assert style["height"] >= 44 and 0 <= style["left"] and style["right"] <= width + 1, (title, style)
         kind = await card.locator(".project-media-type").get_attribute("data-preview-type")
         assert kind in LABELS, title
         if kind == "mockup":
@@ -60,6 +71,10 @@ async def check_gallery(browser, width):
     assert len(set(checked)) == 24
     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
     if width == 390:
+        action_card = page.locator("#case-doc-sorter")
+        await action_card.locator("img").scroll_into_view_if_needed()
+        await action_card.locator("img").evaluate("img => img.decode()")
+        await action_card.screenshot(path=ROOT / "qa-artifacts" / "readable-project-links-390.png", animations="disabled")
         frame = page.locator("#case-electricalpower-voltgrid .project-card-img")
         await frame.scroll_into_view_if_needed()
         await frame.locator("img").evaluate("img => img.decode()")
