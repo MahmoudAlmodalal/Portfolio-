@@ -329,7 +329,7 @@ jobs:
                           [{src: 'images/qa-missing-preview.webp', label: 'Simulated missing screenshot'}],
                           0,
                           {title: 'Preview availability check', kicker: 'Browser test', link: 'https://2wash.app/'})""")
-                      await page.get_by_text("Screenshot unavailable", exact=True).wait_for()
+                      await page.get_by_text("Preview unavailable", exact=True).wait_for()
                       await page.wait_for_timeout(350)
                       await page.screenshot(path=f"qa-artifacts/{label}-image-fallback.png", animations="disabled")
                       await page.get_by_role("button", name="Close visual preview").click()

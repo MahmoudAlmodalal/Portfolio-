@@ -40,13 +40,13 @@ async def main():
                     await trigger.press("Enter")
                     dialog = page.get_by_role("dialog", name="EduTracker")
                     retry = dialog.get_by_role("button", name="Try loading the preview again")
-                    await expect(dialog.get_by_text("Screenshot unavailable")).to_be_visible()
+                    await expect(dialog.get_by_text("Preview unavailable")).to_be_visible()
                     assert (await retry.bounding_box())["height"] >= 44
                     await expect(dialog.get_by_role("link", name="Open original image")).to_have_count(0)
                     if width == 390:
                         await page.screenshot(path=OUTPUT / "preview-retry-error-390.png", animations="disabled")
                     await retry.press("Enter")
-                    await expect(dialog.get_by_text("Screenshot unavailable")).to_have_count(0)
+                    await expect(dialog.get_by_text("Preview unavailable")).to_have_count(0)
                     await expect(retry).to_have_count(0)
                     photo = dialog.locator("#lightbox-img")
                     await expect(photo).to_be_visible()
@@ -56,7 +56,26 @@ async def main():
                         await page.screenshot(path=OUTPUT / "preview-retry-recovered-390.png", animations="disabled")
                     await page.keyboard.press("Escape")
                     await expect(trigger).to_be_focused()
-                    print(f"{width}px: actual HTTP 503 recovered by retry, keyboard focus and close verified")
+                    for slug, name, action in (
+                        ("mysellproject-shell", "MySellProject (Shell)", "Read project guide"),
+                        ("noor-al-huda", "Noor Al-Huda", "Open sign-in page"),
+                        ("quick-tasks", "Quick Tasks", "View on GitHub"),
+                    ):
+                        trigger = page.locator("#case-" + slug).locator(".project-card-img")
+                        await trigger.evaluate("el => el.dataset.images = 'test-preview.webp'")
+                        await trigger.press("Enter")
+                        fallback = page.get_by_role("dialog", name=name, exact=True)
+                        await expect(fallback.locator("#lightbox-image-state-title")).to_have_text("Preview unavailable")
+                        await expect(fallback.locator("#lightbox-image-state-note")).to_have_text(
+                            f"You can still choose “{action}” below."
+                        )
+                        await expect(fallback.get_by_role("link", name=action, exact=True)).to_be_visible()
+                        await expect(fallback.get_by_role("link", name="Open original image")).to_have_count(0)
+                        if width == 390 and slug == "mysellproject-shell":
+                            await page.screenshot(path=OUTPUT / "guide-preview-fallback-390.png", animations="disabled")
+                        await page.keyboard.press("Escape")
+                        await expect(trigger).to_be_focused()
+                    print(f"{width}px: actual HTTP 503 recovered by retry; three fallback types name the exact action")
                     await page.close()
                 await browser.close()
         finally:

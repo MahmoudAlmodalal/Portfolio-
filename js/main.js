@@ -241,11 +241,12 @@ function updateLightboxImage(retry = false) {
   };
   tempImg.onerror = () => {
     if (request !== lightboxRequest) return;
-    const hasWebsite = lightboxLink?.style.display !== 'none' && Boolean(lightboxLink?.href);
-    const note = currentGallery.length > 1
-      ? (hasWebsite ? 'Try another screenshot or open the project website below.' : 'Use the arrows to try another screenshot.')
-      : (hasWebsite ? 'You can still open the project website below.' : 'You can close this preview and keep browsing.');
-    setLightboxImageState('Screenshot unavailable', note);
+    const canFollowLink = lightboxLink?.style.display !== 'none' && Boolean(lightboxLink?.href);
+    const linkAction = canFollowLink && lightboxLinkText?.textContent.trim();
+    const nextAction = currentGallery.length > 1 ? 'Use Previous or Next to try another preview.' : '';
+    const alternative = linkAction ? `You can still choose “${linkAction}” below.` :
+      'You can close this preview and keep browsing.';
+    setLightboxImageState('Preview unavailable', [nextAction, alternative].filter(Boolean).join(' '));
     if (lightboxRetry) lightboxRetry.hidden = false;
   };
   tempImg.src = source.href;

@@ -590,7 +590,7 @@ async def main():
             # Use a deliberately missing path, then move to an available screenshot.
             await preview.evaluate("(el) => el.dataset.images = 'images/qa-missing-preview.webp,images/live/2wash.webp'")
             await preview.click()
-            unavailable = page.get_by_text("Screenshot unavailable", exact=True)
+            unavailable = page.get_by_text("Preview unavailable", exact=True)
             await expect(unavailable).to_be_visible()
             await expect(gallery_description).to_be_hidden()
             await expect(page.locator("#lightbox-img")).not_to_be_visible()
