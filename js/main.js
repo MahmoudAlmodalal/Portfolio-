@@ -726,6 +726,15 @@ if (searchField && searchUI && searchClear) {
     isProjectsExpanded = false;
     renderProjectsState();
   });
+  // The mobile search action or Enter takes the visitor to what just matched.
+  searchField.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.isComposing || !projectSearchTerms.length) return;
+    event.preventDefault();
+    const first = [...featuredCards, ...additionalCards]
+      .find(card => card.style.display !== 'none');
+    if (first) revealProjectHeading(first.querySelector('.project-title'), first);
+    else if (projectNoResults) revealProjectHeading(projectNoResults.querySelector('h3'), projectNoResults);
+  });
   searchClear.addEventListener('click', () => {
     searchField.value = '';
     searchField.dispatchEvent(new Event('input'));

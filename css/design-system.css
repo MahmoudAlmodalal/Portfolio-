@@ -443,6 +443,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   scroll-margin-top: 84px;
 }
 
+.featured-project .project-title:focus,
+#project-no-results h3:focus,
 #additional-projects-grid .project-title:focus,
 .additional-projects-head h3:focus {
   outline: 2px solid var(--accent-dark);
