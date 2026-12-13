@@ -991,8 +991,8 @@ if (mobileDock) {
   // than asking the browser to resolve the fragment and scroll mid-reflow.
   for (const pair of destinations) {
     pair.link.addEventListener('click', event => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
-          event.ctrlKey || event.altKey || event.shiftKey) return;
+      if (event.defaultPrevented || (event.detail > 0 && event.button !== 0) ||
+          event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
       if (location.hash !== pair.link.hash) history.pushState(history.state, '', pair.link.hash);
       clickedDock = pair;
