@@ -841,7 +841,12 @@ function resolveDirectProject() {
       isProjectsExpanded = true;
       renderProjectsState();
     }
-    requestAnimationFrame(() => directProject.scrollIntoView({ behavior: 'instant', block: 'start' }));
+    requestAnimationFrame(() => {
+      if (window.location.hash !== '#' + directProject.id) return;
+      // The browser could not focus the card while filters kept it hidden.
+      directProject.focus({ preventScroll: true });
+      directProject.scrollIntoView({ behavior: 'instant', block: 'start' });
+    });
   }
 }
 
