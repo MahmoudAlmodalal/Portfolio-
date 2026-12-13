@@ -21,7 +21,7 @@ async def main():
                 await page.route("https://**/*", lambda route: route.abort())
                 await page.goto(URL)
                 case = page.get_by_role("article", name="BookFlow LMS", exact=True)
-                await expect(case.get_by_text("Demo screenshot", exact=True)).to_be_visible()
+                await expect(case.get_by_text("Demo page screenshot", exact=True)).to_be_visible()
                 await expect(case.get_by_text("search by title or author", exact=False)).to_be_visible()
                 await expect(case.get_by_text("aren’t a library’s actual inventory", exact=False)).to_be_visible()
                 demo = case.get_by_role("link", name="Open Arabic demo", exact=True)
