@@ -77,10 +77,20 @@ async def main():
                     await dock.screenshot(path=output / f"mobile-navigation-labels-{width}.png", animations="disabled")
                 await dock.get_by_role("link", name="Back to top").press("Enter")
                 await expect(page).to_have_url(URL + "#hero-title")
-                if scripts:
-                    await page.wait_for_function("() => window.scrollY <= 1", timeout=4000)
-                else:
-                    await expect(page.locator("#hero-title")).to_be_in_viewport()
+                try:
+                    await page.wait_for_function("""() => {
+                        const heading = document.querySelector('#hero-title');
+                        const box = heading.getBoundingClientRect();
+                        const y = Math.max(box.top + 8, document.querySelector('#site-nav').getBoundingClientRect().bottom + 4);
+                        return window.scrollY < 300 && y < Math.min(box.bottom, innerHeight) &&
+                            heading.contains(document.elementFromPoint((box.left + box.right) / 2, y));
+                    }""", timeout=4000)
+                except Exception:
+                    print({"topHeading": await page.locator("#hero-title").bounding_box(),
+                           "scrollY": await page.evaluate("scrollY"),
+                           "width": width, "scale": scale, "browser": engine.name}, flush=True)
+                    await page.screenshot(path=output / f"dock-top-failure-{engine.name}-{scale}.png")
+                    raise
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts} text={scale}% trial {attempt}: six labels, route, and return", flush=True)
             await browser.close()

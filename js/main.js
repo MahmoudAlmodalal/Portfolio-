@@ -994,7 +994,7 @@ if (mobileDock) {
       function place(behavior, force = false) {
         if (clickedDock !== pair || location.hash !== pair.link.hash) return;
         if (isTop) {
-          if (window.scrollY > 1) window.scrollTo({ top: 0, behavior });
+          if (window.scrollY > 1) document.getElementById('hero')?.scrollIntoView({ block: 'start', behavior });
           return;
         }
         const box = heading.getBoundingClientRect();
