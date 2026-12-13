@@ -16,14 +16,11 @@ A responsive portfolio for clients looking for a website, a tool their team can 
 - `.github/workflows/portfolio-visual-qa.yml` — desktop/mobile automated visual preview artifacts.
 - `resume.html` — up-to-date ATS-oriented resume; open in a browser and print to PDF when needed.
 
-## Recent portfolio updates
-
-- Added **Phone Sales** (https://phone-sales-dusky.vercel.app/) with verified stack information from the repository.
-- Added **OK FBI** (https://okfbi.com/) and **Andalusia CMS** (https://cms-drab-eight.vercel.app/).
-- Replaced 12 placeholder project images with genuine screenshots captured in a browser from the live deployments; clickable previews use lightweight browser frames.
-- Updated professional experience with Technical Manager at Washer, Training Operations Manager at MET Academy, and Teaching Assistant at Islamic University of Gaza.
-- Added the MET training-recognition certificate and official university transcript; set GPA to **90.83%**.
-- Updated the CV link to the latest HTML resume.
+## What clients can explore
+- Selected examples explain the task and result first; saved screenshots, concept illustrations, and mockups are labeled separately.
+- Search by project name or need, including common Arabic terms. Share a case or filtered view without requiring a login.
+- The Arabic page has its own project examples, work plan, and optional draft builder. Contact links open a draft; the site does not send enquiries.
+- Career and education details remain available through the portfolio and the separate résumé.
 
 ## Run locally
 
@@ -35,6 +32,8 @@ The site is static HTML, CSS and JavaScript, and can be hosted with GitHub Pages
 
 - Run `python tests/audit_suite.py` for content and accessibility checks.
 - Install Python Playwright and its Chromium browser, then run `python tests/client_experience.py` for desktop, tablet and mobile interaction checks. Set `PORTFOLIO_URL` to check an HTTP preview instead of the local file.
+- **Portfolio visual QA** runs Chromium, Firefox and WebKit tests and saves current browser screenshots. Simulated viewports are not physical-device tests.
+- **Portfolio release review** compares two exact checkouts, with a summary table and screenshots from identical browser viewports. It is a review, not a deployment. Locally, run `python tests/release_comparison.py /path/to/baseline /path/to/candidate` from a directory where you can write the comparison artifacts.
 
 ## Image performance
 

@@ -1,6 +1,7 @@
 """Capture two exact Git checkouts at identical browser dimensions; does not deploy."""
 import asyncio
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -79,6 +80,36 @@ async def main():
         )
     data = json.dumps(report, ensure_ascii=False, indent=2)
     (OUTPUT / "comparison.json").write_text(data, encoding="utf-8")
+    summary = [
+        "# Portfolio branch review", "",
+        f"Baseline: `{report['baseline']['commit'][:7]}`. Candidate: `{report['candidate']['commit'][:7]}`.", "",
+        "These are local browser snapshots. This job does not merge, deploy, or measure live-site speed.", "",
+        "| Check | Viewport | Baseline | Candidate | Difference |",
+        "| :--- | :--- | ---: | ---: | ---: |",
+    ]
+    measures = (
+        ("Heading to first project", "heading_to_first_case_px", "px"),
+        ("Heading to contact email", "contact_heading_to_mail_px", "px"),
+        ("Requested portrait file size", "requested_portrait_file_bytes", "B"),
+    )
+    for width in ("390", "1440"):
+        before = report["baseline"]["viewports"][width]
+        after = report["candidate"]["viewports"][width]
+        for label, key, unit in measures:
+            delta = after[key] - before[key]
+            summary.append(
+                f"| {label} | {width} px | {before[key]:,} {unit} | {after[key]:,} {unit} | {delta:+,} {unit} |"
+            )
+    summary += [
+        "", "Negative differences mean less distance or a smaller file, not a measured speedup.",
+        "Download the artifact for the exact JSON and same-width home, projects, and contact screenshots.",
+        "The separate **Portfolio visual QA** workflow covers interactions and browser engines.",
+    ]
+    markdown = "\n".join(summary) + "\n"
+    (OUTPUT / "review.md").write_text(markdown, encoding="utf-8")
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
+            output.write(markdown)
     print(data)
 
 
