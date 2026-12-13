@@ -1536,6 +1536,28 @@ async def main():
                 await case.screenshot(path="qa-artifacts/english-share-target-1440.png", animations="disabled")
             print(f"{width}px: English example link, denied clipboard and direct route passed")
             await page.close()
+        for width, height in ((320, 540), (390, 600), (801, 844), (1440, 900)):
+            page = await browser.new_page(
+                viewport={"width": width, "height": height}, java_script_enabled=False, reduced_motion="reduce"
+            )
+            await page.goto(URL)
+            header = page.get_by_role("navigation", name="Primary navigation")
+            switch = header.get_by_role("link", name="نبذة بالعربي")
+            await expect(switch).to_have_attribute("lang", "ar")
+            await expect(switch).to_have_attribute("hreflang", "ar")
+            bounds = await switch.bounding_box()
+            assert bounds and bounds["height"] >= 44 and bounds["y"] >= 0 and bounds["x"] + bounds["width"] <= width
+            assert bounds["y"] + bounds["height"] <= 80
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            if width in (390, 1440):
+                Path("qa-artifacts").mkdir(exist_ok=True)
+                await page.screenshot(path=f"qa-artifacts/language-switch-first-screen-{width}.png", animations="disabled")
+            await switch.press("Enter")
+            await expect(page.locator("html")).to_have_attribute("dir", "rtl")
+            await page.get_by_role("link", name="English").press("Enter")
+            await expect(page).to_have_url(URL)
+            print(f"{width}px: first-screen Arabic switch and return work without JavaScript")
+            await page.close()
         await browser.close()
 
 

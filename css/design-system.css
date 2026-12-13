@@ -1770,17 +1770,29 @@ body.lightbox-open { touch-action: auto; }
   color: var(--accent-light);
 }
 
-.hero-language-link {
+/* The language switch should be visible before the visitor reads English. */
+#site-nav a.nav-language-link:not(.logo) {
   display: inline-flex;
+  flex: none;
   align-items: center;
   min-height: 44px;
+  margin-inline-start: .7rem;
+  padding-inline: .55rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2);
   color: var(--accent-dark);
+  font: 700 .85rem Tahoma, Arial, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
   text-decoration: underline;
-  text-underline-offset: .22em;
+  text-underline-offset: .17em;
+}
+#site-nav a.nav-language-link:hover { border-color: var(--accent-dark); }
+@media (min-width: 801px) {
+  #site-nav #primary-nav-links { margin-inline-start: auto; }
 }
 
-
-/* Keep the first mobile screen useful: both actions, language and a face. */
+/* Keep the first mobile screen useful: both actions and a face. */
 #hero .hero-note {
   display: flex;
   flex-wrap: wrap;
