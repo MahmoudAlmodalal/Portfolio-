@@ -118,6 +118,21 @@ window.addEventListener(
 );
 window.addEventListener('resize', updatePrimaryLocation, { passive: true });
 window.addEventListener('hashchange', updatePrimaryLocation);
+// A link to the repair FAQ should open the relevant answer, not the rest of the guide.
+function revealExistingSiteAnswer() {
+  if (window.location.hash !== '#existing-site-repair') return;
+  const summary = document.getElementById('existing-site-repair');
+  if (!summary?.parentElement) return;
+  summary.parentElement.open = true;
+  requestAnimationFrame(() => {
+    if (window.location.hash !== '#existing-site-repair') return;
+    summary.focus({ preventScroll: true });
+    summary.scrollIntoView({ behavior: 'instant', block: 'start' });
+  });
+}
+window.addEventListener('hashchange', revealExistingSiteAnswer);
+revealExistingSiteAnswer();
+
 onWindowScroll();
 
 function returnToTop() {

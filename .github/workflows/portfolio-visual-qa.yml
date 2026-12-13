@@ -50,6 +50,9 @@ jobs:
           else
             python -m playwright install --with-deps chromium firefox webkit
           fi
+      - name: Check the existing-site service route
+        if: matrix.check == 'focused'
+        run: python tests/existing_site_route.py
       - name: Verify exact Arabic destinations from the preview
         if: matrix.check == 'focused'
         run: python tests/gallery_arabic_route.py

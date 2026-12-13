@@ -1158,6 +1158,23 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   text-decoration: underline;
   text-underline-offset: .22em;
 }
+.existing-site-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .55rem 1.1rem;
+  margin-top: 1rem;
+  padding: .75rem 1rem;
+  background: var(--paper-strong);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--accent-dark);
+}
+.existing-site-strip h3 { margin: 0; color: var(--text); font-size: 1rem; }
+.existing-site-strip p { margin: .15rem 0 0; color: var(--muted); font-size: .9rem; }
+.existing-site-strip a { display: inline-flex; align-items: center; min-height: 44px; }
+#existing-site-repair { scroll-margin-top: 5.75rem; }
+
 .service-proof-options {
   display: grid;
   gap: .25rem;
