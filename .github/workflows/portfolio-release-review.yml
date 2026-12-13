@@ -29,7 +29,7 @@ jobs:
       - name: Check out the read-only baseline
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.baseline_ref || github.event.before || 'refs/heads/main' }}
+          ref: ${{ inputs.baseline_ref || 'refs/heads/main' }}
           path: baseline
           persist-credentials: false
       - name: Set up Python

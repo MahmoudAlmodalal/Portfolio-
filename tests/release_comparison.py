@@ -46,6 +46,17 @@ async def main():
                 await projects.evaluate("(el) => window.scrollTo({top:el.getBoundingClientRect().top + window.scrollY - 95,behavior:'instant'})")
                 await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
                 await page.screenshot(path=OUTPUT / f"{label}-{width}-work.png", animations="disabled")
+                contact = page.locator("#contact")
+                await contact.evaluate("(el) => window.scrollTo({top:el.getBoundingClientRect().top + window.scrollY - 72,behavior:'instant'})")
+                mail = contact.locator('a[href^="mailto:"]').first
+                await mail.wait_for()
+                await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                await page.wait_for_timeout(220)
+                entry["viewports"][str(width)]["contact_heading_to_mail_px"] = await contact.evaluate("""el => Math.round(
+                    el.querySelector('a[href^="mailto:"]').getBoundingClientRect().top -
+                    el.querySelector('h2').getBoundingClientRect().top
+                )""")
+                await page.screenshot(path=OUTPUT / f"{label}-{width}-contact.png", animations="disabled")
                 await page.close()
         await browser.close()
     assert report["baseline"]["commit"] != report["candidate"]["commit"], "Expected separate revisions"
