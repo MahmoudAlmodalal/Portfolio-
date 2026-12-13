@@ -574,6 +574,8 @@ jobs:
           PY
       - name: Verify both contact language routes
         run: python tests/contact_languages.py
+      - name: Verify Arabic existing-site enquiries
+        run: python tests/arabic_existing_site.py
       - name: Run portfolio interaction checks
         run: |
           python tests/audit_suite.py
