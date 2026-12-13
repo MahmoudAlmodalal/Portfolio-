@@ -567,12 +567,17 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   #projects .projects-heading { margin-bottom: .85rem; }
   .case-index {
     display: grid;
+    container: desktop-shortcuts / inline-size;
     grid-template-columns: minmax(8rem, 14%) minmax(0, 1fr);
     align-items: center;
     gap: .65rem;
     margin-block-end: .55rem;
   }
   .case-index-title { margin: 0; }
+  @container desktop-shortcuts (max-width: 42rem) {
+    .case-index ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .case-index a > span:first-child { min-width: 0; overflow-wrap: anywhere; }
   .project-discovery { margin-bottom: 1rem; }
   .project-share-status:empty { display: none; }
 }
