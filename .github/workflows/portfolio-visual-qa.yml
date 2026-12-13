@@ -53,6 +53,9 @@ jobs:
       - name: Verify preview controls in system high contrast
         if: matrix.check == 'focused'
         run: python tests/preview_system_contrast.py
+      - name: Verify the real estate design and contact route
+        if: matrix.check == 'focused'
+        run: python tests/real_estate_concept.py
       - name: Check the Arabic project estimate example
         if: matrix.check == 'focused'
         run: python tests/arabic_estimate.py
