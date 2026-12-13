@@ -1718,6 +1718,28 @@ async def main():
                 await page.keyboard.press("Escape")
             print(f"{width}px: 3 demo and guide cards accurately label the same original destination")
             await page.close()
+        plain_examples = (
+            ("electricalpower-voltgrid", "power dashboard", "مراقبة الكهرباء", "electricity demand"),
+            ("quick-tasks", "to-do list", "ترتيب المهام", "mark what matters first"),
+            ("qur-an-recitation-evaluation", "recitation feedback", "تقييم التلاوة", "pronunciation, Tajweed, and fluency"),
+        )
+        for width in (390, 1440):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            await page.route("https://**/*", lambda route: route.abort())
+            await page.goto(URL)
+            search = page.get_by_role("searchbox", name="Find a project")
+            for slug, english, arabic, description in plain_examples:
+                for term in (english, arabic):
+                    await search.fill(term)
+                    result = page.locator(".project-card:visible, .featured-project:visible")
+                    await expect(result).to_have_count(1)
+                    await expect(result).to_have_attribute("id", "case-" + slug)
+                    await expect(result.locator(".project-desc")).to_contain_text(description)
+                if width == 390:
+                    await result.locator("img").evaluate("img => img.decode()")
+                    await result.screenshot(path=f"qa-artifacts/plain-example-{slug}-390.png", animations="disabled")
+            print(f"{width}px: six everyday English and Arabic searches locate the intended cases")
+            await page.close()
         await browser.close()
 
 
