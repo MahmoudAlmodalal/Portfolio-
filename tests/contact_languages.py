@@ -23,6 +23,46 @@ async def check_focus_spacing(link):
     return above, below
 
 
+async def check_arabic_examples(page, output, engine):
+    form = page.locator("#brief-form")
+    await expect(form).to_be_visible()
+    inputs = form.locator("input[placeholder]")
+    await expect(inputs).to_have_count(3)
+    contrast = """input => {
+        const canvas = Object.assign(document.createElement('canvas'), {width: 1, height: 1});
+        const ctx = canvas.getContext('2d', {willReadFrequently: true});
+        const sample = (color, opacity, background) => {
+            ctx.clearRect(0, 0, 1, 1);
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = background;
+            ctx.fillRect(0, 0, 1, 1);
+            ctx.globalAlpha = opacity;
+            ctx.fillStyle = color;
+            ctx.fillRect(0, 0, 1, 1);
+            return Array.from(ctx.getImageData(0, 0, 1, 1).data).slice(0, 3);
+        };
+        const luminance = rgb => rgb.map(c => c / 255).map(v => v <= .04045
+            ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
+            .reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+        const bg = getComputedStyle(input).backgroundColor;
+        const placeholder = getComputedStyle(input, '::placeholder');
+        const background = luminance(sample(bg, 1, bg));
+        const text = luminance(sample(placeholder.color, parseFloat(placeholder.opacity), bg));
+        return (Math.max(background, text) + .05) / (Math.min(background, text) + .05);
+    }"""
+    ratios = [await field.evaluate(contrast) for field in await inputs.all()]
+    assert min(ratios) >= 4.5, (engine, ratios)
+    if engine == "webkit":
+        await form.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
+        old = await page.add_style_tag(content=".brief-form input::placeholder {color: revert; opacity: revert;}")
+        before = [await field.evaluate(contrast) for field in await inputs.all()]
+        await page.screenshot(path=output / "webkit-arabic-examples-default-390.png", animations="disabled")
+        await old.evaluate("el => el.remove()")
+        await page.screenshot(path=output / "webkit-arabic-examples-readable-390.png", animations="disabled")
+        print(f"WebKit native default: minimum {min(before):.2f}:1; explicit style: {min(ratios):.2f}:1")
+    print(f"{engine}: all 3 Arabic placeholders at 390px: minimum {min(ratios):.2f}:1")
+
+
 async def check_contact(browser, engine):
     output = ROOT / "qa-artifacts"
     output.mkdir(exist_ok=True)
@@ -66,6 +106,8 @@ async def check_contact(browser, engine):
                 await expect(page.locator("html")).to_have_attribute("lang", language)
                 await expect(contact.get_by_role("heading", name=heading, exact=True)).to_be_in_viewport()
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                if target == AR and width == 390 and scripts:
+                    await check_arabic_examples(page, output, engine)
 
             await page.go_back()
             await expect(page).to_have_url(AR)
