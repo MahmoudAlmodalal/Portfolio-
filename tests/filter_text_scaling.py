@@ -25,6 +25,10 @@ async def main():
             })"""
             small = await options.evaluate_all(layout)
             assert max(b["y"] for b in small) - min(b["y"] for b in small) <= 1, (name, small)
+            if name == "chromium":
+                await group.scroll_into_view_if_needed()
+                await expect(group).to_be_in_viewport(ratio=1)
+                await group.screenshot(path=output / "chromium-filter-default-text-390.png", animations="disabled")
             await page.add_style_tag(content="html { font-size: 200% !important; }")
             boxes = await options.evaluate_all(layout)
             assert boxes[2]["y"] >= boxes[0]["y"] + boxes[0]["height"], (name, boxes)
@@ -36,9 +40,10 @@ async def main():
             await ai.press("Enter")
             await expect(ai).to_have_attribute("aria-pressed", "true")
             await expect(page.locator("#case-clientmore")).to_be_visible()
-            if name == "webkit":
-                await group.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
-                await page.screenshot(path=output / "webkit-filter-large-text-390.png", animations="disabled")
+            if name == "chromium":
+                await group.scroll_into_view_if_needed()
+                await expect(group).to_be_in_viewport(ratio=1)
+                await group.screenshot(path=output / "chromium-filter-large-text-390.png", animations="disabled")
             print(f"{name}: 1 row at default text, 2 rows at 200%, with all 4 targets and keyboard support")
             await browser.close()
 
