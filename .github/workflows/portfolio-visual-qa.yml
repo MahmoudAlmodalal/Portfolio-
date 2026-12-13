@@ -50,6 +50,9 @@ jobs:
           else
             python -m playwright install --with-deps chromium firefox webkit
           fi
+      - name: Verify exact Arabic destinations from the preview
+        if: matrix.check == 'focused'
+        run: python tests/gallery_arabic_route.py
       - name: Check TaskFlow demo wording
         if: matrix.check == 'focused'
         run: python tests/taskflow_demo_label.py

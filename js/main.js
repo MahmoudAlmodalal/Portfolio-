@@ -147,6 +147,7 @@ const lightboxKeys = document.getElementById('lightbox-keys');
 const lightboxLink = document.getElementById('lightbox-link');
 const lightboxLinkText = document.getElementById('lightbox-link-text');
 const lightboxEnquiry = document.getElementById('lightbox-enquiry');
+const lightboxArabic = document.getElementById('lightbox-arabic');
 const lightboxOriginal = document.getElementById('lightbox-original');
 const lightboxRetry = document.getElementById('lightbox-retry');
 const lightboxCopyExample = document.getElementById('lightbox-copy-example');
@@ -313,6 +314,11 @@ function openLightbox(gallery, initialIndex = 0, meta = {}) {
     lightboxEnquiry.dataset.caseId = meta.caseId || '';
     lightboxEnquiry.hidden = !meta.enquiry;
   }
+  if (lightboxArabic) {
+    lightboxArabic.hidden = !meta.arabic;
+    if (meta.arabic) lightboxArabic.href = meta.arabic;
+    else lightboxArabic.removeAttribute('href');
+  }
   if (lightboxNav) lightboxNav.hidden = currentGallery.length <= 1;
   if (lightboxKeys) lightboxKeys.hidden = currentGallery.length <= 1;
 
@@ -345,6 +351,9 @@ function closeLightbox() {
 }
 
 if (lightbox) {
+  lightboxArabic?.addEventListener('click', event => {
+    if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) closeLightbox();
+  });
   lightboxRetry?.addEventListener('click', () => {
     if (lightboxRetry.getAttribute('aria-disabled') !== 'true') updateLightboxImage(true);
   });
@@ -494,6 +503,7 @@ if (lightbox) {
         link: cardImgAnchor.dataset.link || (primaryLink ? primaryLink.href : ''),
         linkLabel: cardImgAnchor.dataset.linkLabel,
         enquiry: card.id ? titleEl?.textContent.trim() : '',
+        arabic: card.querySelector('a[hreflang="ar"][href^="ar.html#example-"]')?.getAttribute('href'),
         caseId: card.id,
       });
     });
