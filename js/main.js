@@ -110,16 +110,19 @@ const lightboxViewLabel = document.getElementById('lightbox-view-label');
 
 let currentGallery = [];
 let currentGalleryIndex = 0;
+let lightboxImageRequest = 0;
 let lastActiveElement = null;
 
 function updateLightboxImage() {
   if (!currentGallery.length || !lightboxImg) return;
   const currentItem = currentGallery[currentGalleryIndex];
+  const request = ++lightboxImageRequest;
   lightboxImg.style.opacity = '0';
   lightboxImg.style.transform = 'scale(0.98)';
 
   const tempImg = new Image();
   tempImg.onload = () => {
+    if (request !== lightboxImageRequest) return;
     lightboxImg.src = currentItem.src;
     lightboxImg.alt = currentItem.alt || (lightboxTitle ? lightboxTitle.textContent : 'Project visual');
     lightboxImg.style.opacity = '1';
@@ -171,6 +174,7 @@ function openLightbox(gallery, initialIndex = 0, meta = {}) {
 
 function closeLightbox() {
   if (!lightbox || !lightbox.classList.contains('active')) return;
+  lightboxImageRequest++;
   lightbox.classList.remove('active');
   document.body.classList.remove('lightbox-open');
   if (lastActiveElement && typeof lastActiveElement.focus === 'function') {

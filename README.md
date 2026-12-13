@@ -34,6 +34,7 @@ The site is static HTML, CSS and JavaScript, and can be hosted with GitHub Pages
 ## Verify changes
 
 - Run `python tests/audit_suite.py` for content and accessibility checks.
+- Run `node --test tests/lightbox-race.test.cjs` to check gallery navigation when screenshots finish loading out of order. For the same scenario in Chromium, run `python tests/lightbox_race_browser.py` after installing Playwright and Chromium.
 - Install Python Playwright and its Chromium browser, then run `python tests/client_experience.py` for desktop, tablet and mobile interaction checks. Set `PORTFOLIO_URL` to check an HTTP preview instead of the local file.
 
 ## Image performance
