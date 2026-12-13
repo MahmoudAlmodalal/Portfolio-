@@ -700,7 +700,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 
 /* A missing thumbnail is a labelled fallback, not a broken image icon. */
 /* Explain what a thumbnail does before the visitor clicks or taps it. */
-.additional-projects-grid .additional-preview-badge {
+.additional-projects-grid :is(.additional-preview-badge, .native-preview-badge) {
   opacity: 1;
   transform: none;
   background: #2b1d14;
@@ -713,7 +713,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .additional-projects-grid .project-card-img[aria-haspopup="dialog"] .native-preview-badge {
   display: none;
 }
-.additional-projects-grid .project-card-img:focus-visible .additional-preview-badge {
+.additional-projects-grid .project-card-img:focus-visible :is(.additional-preview-badge, .native-preview-badge) {
   outline: 2px solid #fff8ed;
   outline-offset: 2px;
 }
