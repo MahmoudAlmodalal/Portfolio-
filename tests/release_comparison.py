@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 from playwright.async_api import async_playwright
 
@@ -24,9 +25,17 @@ async def main():
             entry = report[label] = {"commit": commit(source), "viewports": {}}
             for width, height in ((390, 844), (1440, 900)):
                 page = await browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
+                requested_portraits = []
+                page.on("request", lambda request: requested_portraits.append(request.url)
+                        if "mahmoud-headshot" in request.url else None)
                 await page.goto((source / "index.html").resolve().as_uri(), wait_until="load", timeout=30000)
                 await page.evaluate("() => document.fonts.ready")
                 await page.locator("h1").wait_for()
+                portrait_url = await page.locator(".hero-art-portrait img").evaluate(
+                    "async img => { await img.decode(); return img.currentSrc; }"
+                )
+                portrait_path = Path(unquote(urlsplit(portrait_url).path))
+                assert len(requested_portraits) == 1 and requested_portraits[0] == portrait_url, requested_portraits
                 await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
                 await page.screenshot(path=OUTPUT / f"{label}-{width}-home.png", animations="disabled")
                 overflow = await page.evaluate("document.documentElement.scrollWidth > innerWidth")
@@ -34,17 +43,19 @@ async def main():
                     "height": height,
                     "hero_heading": await page.locator("h1").inner_text(),
                     "horizontal_overflow": overflow,
+                    "requested_portrait_file": portrait_path.name,
+                    "requested_portrait_file_bytes": portrait_path.stat().st_size,
+                    "first_case_image_loading": await page.locator(".featured-project img").first.get_attribute("loading"),
                 }
-                distance = await page.evaluate("""() => Math.round(
-                  document.querySelector('.featured-project').getBoundingClientRect().top -
-                  document.querySelector('#projects h2').getBoundingClientRect().top
-                )""")
-                entry["viewports"][str(width)]["heading_to_first_case_px"] = distance
                 if label == "candidate":
                     assert not overflow, f"Candidate has horizontal overflow at {width}px"
                 projects = page.locator("#projects")
                 await projects.evaluate("(el) => window.scrollTo({top:el.getBoundingClientRect().top + window.scrollY - 95,behavior:'instant'})")
                 await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                entry["viewports"][str(width)]["heading_to_first_case_px"] = await page.evaluate("""() => Math.round(
+                  document.querySelector('.featured-project').getBoundingClientRect().top -
+                  document.querySelector('#projects h2').getBoundingClientRect().top
+                )""")
                 await page.screenshot(path=OUTPUT / f"{label}-{width}-work.png", animations="disabled")
                 contact = page.locator("#contact")
                 await contact.evaluate("(el) => window.scrollTo({top:el.getBoundingClientRect().top + window.scrollY - 72,behavior:'instant'})")
@@ -60,6 +71,12 @@ async def main():
                 await page.close()
         await browser.close()
     assert report["baseline"]["commit"] != report["candidate"]["commit"], "Expected separate revisions"
+    for width in ("390", "1440"):
+        before = report["baseline"]["viewports"][width]
+        after = report["candidate"]["viewports"][width]
+        after["portrait_file_bytes_saved_vs_baseline"] = (
+            before["requested_portrait_file_bytes"] - after["requested_portrait_file_bytes"]
+        )
     data = json.dumps(report, ensure_ascii=False, indent=2)
     (OUTPUT / "comparison.json").write_text(data, encoding="utf-8")
     print(data)
