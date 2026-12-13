@@ -987,6 +987,39 @@ async def main():
         await expect(preview.locator(".additional-preview-badge")).to_have_count(0)
         await plain.close()
         print("Additional project preview: 390px touch, 1440px keyboard, separate site link, 1200px original image popup and no-JS fallback passed")
+        for width in (320, 390, 768, 1440):
+            page = await browser.new_page(
+                viewport={"width": width, "height": 844}, java_script_enabled=False, reduced_motion="reduce"
+            )
+            address = (ROOT / "ar.html").as_uri()
+            await page.goto(address)
+            entry = page.get_by_role("link", name="كيف بنشتغل؟")
+            assert (await entry.bounding_box())["height"] >= 44
+            await entry.focus()
+            await page.keyboard.press("Enter")
+            await expect(page).to_have_url(address + "#process-ar")
+            plan = page.get_by_role("region", name="كيف بنشتغل على مشروعك؟")
+            headings = plan.get_by_role("heading", level=3)
+            await expect(headings).to_have_text([
+                "نتّفق على أول نسخة", "بتجرّبها قبل الإطلاق", "بنسلّمك طريقة التشغيل"
+            ])
+            boxes = [await el.bounding_box() for el in await plan.get_by_role("listitem").all()]
+            if width <= 760:
+                assert boxes[0]["y"] < boxes[1]["y"] < boxes[2]["y"]
+            else:
+                assert boxes[0]["x"] > boxes[1]["x"] > boxes[2]["x"]
+                assert boxes[0]["y"] == boxes[1]["y"] == boxes[2]["y"]
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            if width in (390, 1440):
+                Path("qa-artifacts").mkdir(exist_ok=True)
+                await plan.screenshot(path=f"qa-artifacts/arabic-client-process-{width}.png", animations="disabled")
+            next_step = plan.get_by_role("link", name="احكِ لي عن أول مهمة بدك تسهّلها")
+            assert (await next_step.bounding_box())["height"] >= 44
+            await next_step.press("Enter")
+            await expect(page).to_have_url(address + "#contact")
+            await expect(page.get_by_role("link", name="ghg17273@gmail.com")).to_be_visible()
+            print(f"{width}px: Arabic process order and contact work without JavaScript")
+            await page.close()
         await browser.close()
 
 
