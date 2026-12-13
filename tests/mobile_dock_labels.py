@@ -41,7 +41,23 @@ async def main():
                 await process.focus()
                 await page.keyboard.press("Enter")
                 await expect(page).to_have_url(URL + "#process")
-                await expect(page.locator("#process-title")).to_be_in_viewport()
+                try:
+                    await page.wait_for_function("""() => {
+                        const title = document.querySelector('#process-title');
+                        const box = title.getBoundingClientRect();
+                        const x = (box.left + box.right) * .5;
+                        const y = box.top + Math.min(14, box.height * .5);
+                        return box.width > 0 && box.height > 0 &&
+                            x >= 0 && x < innerWidth && y >= 0 && y < innerHeight &&
+                            title.contains(document.elementFromPoint(x, y));
+                    }""", timeout=4000)
+                except Exception:
+                    print({"heading": await page.locator("#process-title").bounding_box(),
+                           "section": await page.locator("#process").bounding_box(),
+                           "scrollY": await page.evaluate("scrollY"),
+                           "width": width, "scale": scale, "browser": engine.name})
+                    await page.screenshot(path=output / f"dock-destination-{engine.name}-{scale}.png")
+                    raise
                 if scripts:
                     await expect(process).to_have_attribute("aria-current", "location")
                     await expect(process.locator(".dock-label")).to_have_css("text-decoration-line", "underline")

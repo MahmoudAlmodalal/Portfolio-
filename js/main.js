@@ -971,31 +971,6 @@ if (mobileDock) {
     if (pendingDockFrame === null) pendingDockFrame = requestAnimationFrame(updateMobileDock);
   }
 
-  // Browser layout can shift after an anchor jump when off-screen cards expand.
-  // Keep native history and only correct a dock jump if its heading is lost.
-  let pendingDockJump = 0;
-  const cancelDockJump = () => clearTimeout(pendingDockJump);
-  window.addEventListener('wheel', cancelDockJump, { passive: true });
-  window.addEventListener('touchstart', cancelDockJump, { passive: true });
-  window.addEventListener('keydown', cancelDockJump);
-  for (const { link, target } of pairs) {
-    link.addEventListener('click', event => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
-          event.ctrlKey || event.altKey || event.shiftKey) return;
-      cancelDockJump();
-      pendingDockJump = setTimeout(() => {
-        if (location.hash !== link.hash || !mobileDock.getClientRects().length) return;
-        const heading = target.querySelector('h2') || target;
-        const top = document.getElementById('site-nav')?.getBoundingClientRect().bottom || 0;
-        const bottom = mobileDock.getBoundingClientRect().top;
-        const bounds = heading.getBoundingClientRect();
-        if (bounds.top < top || bounds.top >= bottom) {
-          window.scrollBy({ top: bounds.top - top - 16, behavior: 'instant' });
-        }
-      }, reducedMotion.matches ? 120 : 450);
-    });
-  }
-
   // Native links keep the fragment URL, keyboard behavior and browser history.
   window.addEventListener('scroll', queueMobileDockUpdate, { passive: true });
   window.addEventListener('resize', queueMobileDockUpdate, { passive: true });
