@@ -37,6 +37,10 @@ async def check_gallery(browser, width):
     checked = []
     for card in await cards.all():
         title = (await card.locator(".project-title").text_content()).strip()
+        assert await card.evaluate("el => el.tagName") == "ARTICLE", title
+        await expect(card).to_have_accessible_name(title)
+        matches = page.locator("#projects").get_by_role("article", name=title, exact=True)
+        await expect(matches).to_have_count(1)
         image = card.locator("img").first
         await image.scroll_into_view_if_needed()
         dimensions = await image.evaluate("""async img => {
@@ -103,7 +107,7 @@ async def check_gallery(browser, width):
     if width in (390, 1440):
         example = cards.filter(has=page.get_by_role("heading", name="Itqan Quranic CMS", exact=True))
         await example.screenshot(path=ROOT / "qa-artifacts" / f"complete-gallery-{width}.png", animations="disabled")
-    print(f"{width}px: all {len(checked)} project thumbnails decoded and fit their view; descriptions and media labels present")
+    print(f"{width}px: all {len(checked)} named project articles and thumbnails checked; descriptions and media labels present")
     await page.close()
 
 
