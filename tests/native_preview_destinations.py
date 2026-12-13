@@ -39,9 +39,15 @@ async def main():
                         await expect(native).to_be_visible()
                         await expect(native).to_contain_text(action)
                         await expect(frame).to_have_accessible_name(label)
-                        await expect(frame).to_have_attribute("target", "_blank")
                         dest = urlsplit(await frame.evaluate("a => a.href"))
-                        assert dest.hostname == host if host else dest.scheme == "file"
+                        if host:
+                            await expect(frame).to_have_attribute("target", "_blank")
+                            await expect(native).to_contain_text("↗")
+                            assert dest.hostname == host
+                        else:
+                            assert await frame.get_attribute("target") is None
+                            await expect(native).not_to_contain_text("↗")
+                            assert dest.scheme == "file"
                         assert dest.path.endswith(path)
                     if engine.name == "chromium" and slug in ("case-doc-sorter", "case-mysellproject-shell"):
                         await frame.screenshot(path=output / f"native-preview-{slug}-{'yes' if scripts else 'no'}-js.png",
