@@ -257,6 +257,7 @@ function openLightbox(gallery, initialIndex = 0, meta = {}) {
 
   if (lightboxEnquiry) {
     lightboxEnquiry.dataset.caseName = meta.enquiry || '';
+    lightboxEnquiry.dataset.caseId = meta.caseId || '';
     lightboxEnquiry.hidden = !meta.enquiry;
   }
   if (lightboxNav) lightboxNav.hidden = currentGallery.length <= 1;
@@ -409,6 +410,7 @@ if (lightbox) {
         link: cardImgAnchor.dataset.link || (primaryLink ? primaryLink.href : ''),
         linkLabel: cardImgAnchor.dataset.linkLabel,
         enquiry: card.querySelector('[data-contact-example]') ? titleEl?.textContent.trim() : '',
+        caseId: card.id,
       });
     });
   });
@@ -855,6 +857,7 @@ if (contactCopyBtn && contactEmailAddress && contactCopyStatus && contactCopyMan
 const exampleNote = document.getElementById('contact-example');
 const exampleName = document.getElementById('contact-example-name');
 const exampleClear = document.getElementById('contact-example-clear');
+const exampleReview = document.getElementById('contact-example-review');
 const projectEmail = document.querySelector('.contact-primary-email');
 const draftCopyButton = document.getElementById('contact-draft-btn');
 const draftCopyStatus = document.getElementById('contact-draft-status');
@@ -894,10 +897,15 @@ if (projectEmail && draftCopyButton && draftCopyStatus && draftCopyFallback && d
 
 if (exampleNote && exampleName && exampleClear && projectEmail) {
   const originalEmail = projectEmail.getAttribute('href');
-  function selectContactExample(name = '') {
+  function selectContactExample(name = '', caseId = '') {
     hidePreviousDraft();
     exampleName.textContent = name;
     exampleNote.hidden = !name;
+    if (exampleReview) {
+      exampleReview.hidden = !name || !caseId;
+      if (name && caseId) exampleReview.href = '#' + caseId;
+      else exampleReview.removeAttribute('href');
+    }
     const mail = new URL(originalEmail);
     const body = mail.searchParams.get('body') || '';
     const separator = body.indexOf('Who will use it?');
@@ -913,15 +921,16 @@ if (exampleNote && exampleName && exampleClear && projectEmail) {
 
   document.querySelectorAll('[data-contact-example]').forEach(link => {
     link.addEventListener('click', () => {
-      const title = link.closest('.project-card')?.querySelector('.project-title')?.textContent.trim();
-      if (title) selectContactExample(title);
+      const card = link.closest('.project-card');
+      const title = card?.querySelector('.project-title')?.textContent.trim();
+      if (title) selectContactExample(title, card.id);
     });
   });
   lightboxEnquiry?.addEventListener('click', (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !lightboxEnquiry.dataset.caseName) return;
     const title = lightboxEnquiry.dataset.caseName;
     closeLightbox();
-    selectContactExample(title);
+    selectContactExample(title, lightboxEnquiry.dataset.caseId);
     requestAnimationFrame(() => projectEmail.focus({ preventScroll: true }));
   });
   exampleClear.addEventListener('click', () => {

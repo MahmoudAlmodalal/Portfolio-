@@ -1301,6 +1301,36 @@ async def main():
             await page.screenshot(path=f"qa-artifacts/short-case-after-{width}.png", animations="disabled")
             print(f"{width}x{height}: project title starts at {before['y']:.0f}px before, {after['y']:.0f}px after")
             await page.close()
+        for width, from_gallery in ((390, True), (1440, False)):
+            page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            await page.goto(URL)
+            card = page.locator("#case-edutracker")
+            source = card
+            if from_gallery:
+                await card.get_by_role("link", name="View EduTracker screenshot").click()
+                source = page.get_by_role("dialog", name="EduTracker")
+            await source.get_by_role("link", name="Discuss a similar project").click()
+            await expect(page).to_have_url(URL + "#contact")
+            note = page.locator("#contact-example")
+            review = note.get_by_role("link", name="Review this example")
+            await expect(review).to_have_attribute("href", "#case-edutracker")
+            assert (await review.bounding_box())["height"] >= 44
+            await review.focus()
+            Path("qa-artifacts").mkdir(exist_ok=True)
+            await note.screenshot(path=f"qa-artifacts/review-enquiry-example-{width}.png", animations="disabled")
+            await page.keyboard.press("Enter")
+            await expect(page).to_have_url(URL + "#case-edutracker")
+            await expect(card).to_be_in_viewport()
+            await page.go_back()
+            await expect(page).to_have_url(URL + "#contact")
+            await expect(review).to_be_visible()
+            email = page.get_by_role("link", name="Start a project email")
+            assert "I saw EduTracker" in parse_qs(urlsplit(await email.get_attribute("href")).query)["body"][0]
+            await note.get_by_role("button", name="Remove reference").click()
+            await expect(review).to_have_count(0)
+            assert "I saw EduTracker" not in parse_qs(urlsplit(await email.get_attribute("href")).query)["body"][0]
+            print(f"{width}px: enquiry → review exact case → browser Back preserves reference; remove clears it")
+            await page.close()
         await browser.close()
 
 

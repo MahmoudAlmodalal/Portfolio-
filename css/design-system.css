@@ -1215,7 +1215,18 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   font: inherit;
   font-size: .78rem;
 }
-.contact-example button:focus-visible { outline-color: var(--accent-on-dark); }
+.contact-example-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .65rem; }
+.contact-example-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+  color: var(--accent-on-dark);
+  font-weight: 600;
+  font-size: .85rem;
+}
+.contact-example-actions a[hidden] { display: none; }
+.contact-example :is(a, button):focus-visible { outline-color: var(--accent-on-dark); }
 .contact-brief {
   list-style: none;
   margin: .8rem 0 1.25rem;
