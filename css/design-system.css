@@ -1309,6 +1309,17 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   line-height: 1.45;
 }
 .contact-first-message-note { margin: -.4rem 0 1.15rem; }
+.contact-language {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-height: 44px;
+  color: var(--accent-on-dark);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.contact-language:visited { color: var(--accent-on-dark); }
+.contact-language:focus-visible { outline-color: var(--accent-on-dark); }
 .contact-copy-manual input,
 .contact-copy-manual textarea {
   display: block;
