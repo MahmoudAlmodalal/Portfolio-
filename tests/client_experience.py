@@ -2007,6 +2007,28 @@ async def main():
                 await expect(page).to_have_url((ROOT / "ar.html").as_uri())
             print(f"{width}px: three Arabic first-page needs link directly to matching examples without scripts")
             await page.close()
+        for width, scripts in ((390, True), (1440, False)):
+            page = await browser.new_page(viewport={"width": width, "height": 844},
+                                          java_script_enabled=scripts, reduced_motion="reduce")
+            await page.route("https://**/*", lambda route: route.abort())
+            await page.goto(URL + "#case-bookhaven")
+            case = page.locator("#case-bookhaven")
+            await expect(case.locator(".case-access-note")).to_have_text(
+                "Design preview only: This example has no public storefront or checkout link."
+            )
+            action = case.get_by_role("link", name="Discuss a bookstore project")
+            assert (await action.bounding_box())["height"] >= 44
+            if scripts:
+                await case.locator("img").scroll_into_view_if_needed()
+                await case.locator("img").evaluate("img => img.decode()")
+                await case.screenshot(path="qa-artifacts/bookhaven-design-and-contact-390.png", animations="disabled")
+            await action.press("Enter")
+            await expect(page).to_have_url(URL + "#contact")
+            await expect(page.get_by_role("link", name="Start a project email")).to_be_visible()
+            if scripts:
+                await expect(page.locator("#contact-example-name")).to_have_text("BookHaven")
+            print(f"{width}px scripts={scripts}: BookHaven identifies design-only work and opens contact")
+            await page.close()
         await browser.close()
 
 
