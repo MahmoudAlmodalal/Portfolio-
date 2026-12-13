@@ -941,10 +941,11 @@ if (filterBar && filterButtons.length) document.documentElement.classList.add('p
 // ---------------------------------------------------------------------------
 const mobileDock = document.getElementById('mobile-dock');
 if (mobileDock) {
-  const pairs = Array.from(mobileDock.querySelectorAll('.mobile-dock-item'), (link) => ({
+  const destinations = Array.from(mobileDock.querySelectorAll('.mobile-dock-item'), (link) => ({
     link,
-    target: document.getElementById(link.dataset.section),
+    target: document.getElementById(link.hash.slice(1)),
   })).filter(pair => pair.target);
+  const pairs = destinations.filter(pair => pair.link.hasAttribute('data-section'));
   let pendingDockFrame = null;
   let clickedDock = null;
 
@@ -979,7 +980,7 @@ if (mobileDock) {
   // Native links keep the fragment URL, keyboard behavior and browser history.
   // Keep the clicked route selected while the browser performs the native jump.
   // Release it on user scroll intent, so later reading follows the viewport again.
-  for (const pair of pairs) {
+  for (const pair of destinations) {
     pair.link.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
           event.ctrlKey || event.altKey || event.shiftKey) return;
@@ -995,8 +996,13 @@ if (mobileDock) {
           const rect = heading.getBoundingClientRect();
           const header = document.getElementById('site-nav')?.getBoundingClientRect().bottom || 0;
           const dockTop = mobileDock.getBoundingClientRect().top;
-          if (rect.top >= dockTop - 24 || rect.bottom <= header + 16) {
-            window.scrollTo({ top: window.scrollY + rect.top - header - 20, behavior: 'instant' });
+          const y = Math.max(rect.top + 8, header + 4);
+          const x = (rect.left + rect.right) / 2;
+          const visible = y < Math.min(dockTop, rect.bottom) &&
+            heading.contains(document.elementFromPoint(x, y));
+          if (!visible) {
+            const top = pair.link.hash === '#hero-title' ? 0 : window.scrollY + rect.top - header - 20;
+            window.scrollTo({ top, behavior: 'instant' });
           }
         }, delay);
       }
