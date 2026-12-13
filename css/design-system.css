@@ -916,6 +916,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 
 .comparison-example p { margin: 0; }
+.studio-story > p { margin: 0; }
 .studio-journey {
   margin: .35rem 0 .55rem;
   padding: .65rem .75rem;

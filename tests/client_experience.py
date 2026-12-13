@@ -333,6 +333,10 @@ async def main():
                 "Check the fit. Browse Selected work.",
                 "Take the next step. Find Start a project in the header.",
             ])
+            assert await summit.evaluate("""card => (
+                card.querySelector('.studio-journey').getBoundingClientRect().bottom <=
+                card.querySelector('.website-example-actions').getBoundingClientRect().top + 1
+            )""")
             await summit.locator("img").scroll_into_view_if_needed()
             await summit.locator("img").evaluate("img => img.decode()")
             if width in (390, 1440):
