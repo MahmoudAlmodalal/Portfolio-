@@ -48,6 +48,41 @@ async def arabic_client_route(browser, source, width, height, label):
     return {"available": True, "checked": label == "candidate"}
 
 
+async def keyboard_contact_route(browser, source, width, height, label):
+    """Try real forward Tab presses from an untouched page without scripts."""
+    page = await browser.new_page(
+        viewport={"width": width, "height": height}, java_script_enabled=False, reduced_motion="reduce"
+    )
+    await page.route("https://**/*", lambda route: route.abort())
+    url = (source / "index.html").resolve().as_uri()
+    await page.goto(url)
+    outcome = {"tabs": None, "focused_label": None, "reached_contact": False, "limit": 120}
+    for count in range(1, outcome["limit"] + 1):
+        await page.keyboard.press("Tab")
+        focus = await page.evaluate("""() => ({
+            href: document.activeElement.getAttribute('href'),
+            name: (document.activeElement.getAttribute('aria-label') || document.activeElement.textContent).trim()
+        })""")
+        if focus["href"] != "#contact":
+            continue
+        outcome["tabs"] = count
+        outcome["focused_label"] = focus["name"]
+        await page.screenshot(path=OUTPUT / f"{label}-{width}-tab-contact.png", animations="disabled")
+        await page.keyboard.press("Enter")
+        await expect(page).to_have_url(url + "#contact")
+        outcome["reached_contact"] = True
+        break
+    if label == "candidate":
+        assert (outcome["tabs"], outcome["focused_label"]) == (2, "Skip to contact"), outcome
+        contact = page.locator("#contact")
+        await expect(contact).to_be_focused()
+        await expect(contact.get_by_role("heading", level=2)).to_be_in_viewport()
+        await expect(contact.get_by_role("link", name="Start a project email")).to_be_in_viewport()
+        await page.screenshot(path=OUTPUT / f"{label}-{width}-keyboard-contact.png", animations="disabled")
+    await page.close()
+    return outcome
+
+
 async def main():
     OUTPUT.mkdir(exist_ok=True)
     report = {}
@@ -101,6 +136,9 @@ async def main():
                 )""")
                 await page.screenshot(path=OUTPUT / f"{label}-{width}-contact.png", animations="disabled")
                 await page.close()
+                entry["viewports"][str(width)]["keyboard_contact_route"] = await keyboard_contact_route(
+                    browser, source, width, height, label
+                )
                 entry["viewports"][str(width)]["arabic_client_route"] = await arabic_client_route(
                     browser, source, width, height, label
                 )
@@ -143,6 +181,21 @@ async def main():
         candidate_status = "Example and contact reached" if b["checked"] else "No Arabic page in this revision"
         summary.append(f"| {width} px | {baseline_status} | {candidate_status} |")
     assert all(report["candidate"]["viewports"][width]["arabic_client_route"]["checked"] for width in ("390", "1440"))
+    summary += [
+        "", "## Contact by keyboard, without JavaScript", "",
+        "Measured from a fresh homepage: number of forward Tab presses to the first link to Contact. "
+        "Enter was checked separately. No mail was opened or sent.", "",
+        "| Viewport | Baseline | Candidate |",
+        "| :--- | :--- | :--- |",
+    ]
+    def describe_keyboard(outcome):
+        if outcome["tabs"] is None:
+            return f"Not found within {outcome['limit']} Tab presses"
+        return f"{outcome['tabs']} (\"{outcome['focused_label']}\")"
+    for width in ("390", "1440"):
+        before = report["baseline"]["viewports"][width]["keyboard_contact_route"]
+        after = report["candidate"]["viewports"][width]["keyboard_contact_route"]
+        summary.append(f"| {width} px | {describe_keyboard(before)} | {describe_keyboard(after)} |")
     summary += [
         "", "Negative differences mean less distance or a smaller file, not a measured speedup.",
         "Download the artifact for the exact JSON and same-width home, projects, and contact screenshots.",
