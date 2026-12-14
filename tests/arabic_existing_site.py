@@ -18,12 +18,24 @@ async def main():
                 page = await browser.new_page(viewport={"width": width, "height": 844},
                                               java_script_enabled=False, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
-                await page.goto((ROOT / "ar.html").as_uri() + "#process-ar")
+                url = (ROOT / "ar.html").as_uri()
+                await page.goto(url)
+                start = page.get_by_role("link", name="عندك موقع وبدك تحسّنه؟", exact=True)
+                await expect(start).to_have_attribute("href", "#repair-question-ar")
+                await start.focus()
+                await expect(start).to_be_focused()
+                assert (await start.bounding_box())["height"] >= 44
+                if name == "chromium" and width == 390:
+                    await start.evaluate("el => el.scrollIntoView({block:'center',behavior:'instant'})")
+                    await page.screenshot(path=output / "arabic-hero-repair-link-390.png", animations="disabled")
+                await start.press("Enter")
+                await expect(page).to_have_url(url + "#repair-question-ar")
                 card = page.locator("#improve-existing-ar")
                 title = card.locator("summary")
                 email = card.get_by_role("link", name="جهّز رسالة عن المشكلة")
                 await expect(email).to_be_hidden()
-                await title.focus()
+                await expect(title).to_be_focused()
+                await expect(title).to_be_in_viewport()
                 await title.press("Enter")
                 await expect(card).to_have_attribute("open", "")
                 await expect(card.get_by_text("رسالة تأكيد", exact=False)).to_be_visible()
@@ -51,8 +63,10 @@ async def main():
                     await card.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
                     await expect(card).to_be_in_viewport(ratio=1)
                     await card.screenshot(path=output / f"arabic-existing-site-{width}.png", animations="disabled")
+                await page.go_back()
+                await expect(page).to_have_url(url)
                 await page.close()
-            print(f"{name}: 320/390/1440px, no scripts; keyboard opens repair example and reveals a correctly filled mailto")
+            print(f"{name}: 320/390/1440px, no scripts; intro shortcut, repair example and mail draft href verified")
             await browser.close()
 
 

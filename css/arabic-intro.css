@@ -32,6 +32,20 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .lead { max-width: 47ch; font-size: clamp(1.02rem, 2vw, 1.25rem); color: var(--quiet); }
 .actions { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin-top: 1.4rem; }
 .intro-share:not(:has(button[hidden])) { margin-top: .45rem; }
+.hero-repair-ar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .3em;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  color: var(--brick);
+  font-size: .9rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+#repair-question-ar { scroll-margin-block-start: 1.25rem; }
+#repair-question-ar:target { outline: 2px solid var(--brick); outline-offset: -2px; }
 .intro-share button {
   min-height: 44px;
   padding: .35rem .6rem;
