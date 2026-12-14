@@ -30,7 +30,7 @@ async def arabic_client_route(browser, source, width, height, label):
     await expect(page.locator("html")).to_have_attribute("dir", "rtl")
     if label == "candidate":
         choices = page.get_by_role("complementary", name="نبدأ بمشكلة واضحة")
-        shortcut = choices.get_by_role("link", name="شغل يتكرر كل يوم", exact=True)
+        shortcut = choices.get_by_role("link", name="نفس أسئلة الزبائن كل يوم", exact=True)
         await shortcut.focus()
         await page.screenshot(path=OUTPUT / f"{label}-{width}-arabic-start.png", animations="disabled")
         await page.keyboard.press("Enter")

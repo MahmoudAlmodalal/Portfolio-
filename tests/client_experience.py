@@ -2069,9 +2069,9 @@ async def main():
             await page.goto((ROOT / "ar.html").as_uri())
             choices = page.get_by_role("complementary", name="نبدأ بمشكلة واضحة")
             for idx, (text, slug, title) in enumerate((
-                ("مواعيد متفرقة", "booking", "2Wash"),
-                ("ملفات متابعة كثيرة", "edutracker", "EduTracker"),
-                ("شغل يتكرر كل يوم", "clientmore", "clientMORE"),
+                ("الحجز كله بالمكالمات", "booking", "2Wash"),
+                ("الحضور موزّع على دفاتر", "edutracker", "EduTracker"),
+                ("نفس أسئلة الزبائن كل يوم", "clientmore", "clientMORE"),
             )):
                 link = choices.get_by_role("link", name=text, exact=True)
                 box = await link.bounding_box()
