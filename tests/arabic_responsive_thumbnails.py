@@ -7,7 +7,8 @@ from playwright.async_api import async_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = (ROOT / "ar.html").as_uri()
-CASES = (("booking", "2wash"), ("edutracker", "edutracker"), ("clientmore", "clientmore"))
+CASES = (("booking", "2wash"), ("edutracker", "edutracker"), ("clientmore", "clientmore"),
+         ("andalusia", "andalusia-cms"))
 
 
 async def main():
@@ -35,6 +36,17 @@ async def main():
                 await expect(figure.locator("figcaption")).to_be_visible()
                 total += (ROOT / "images/live" / source).stat().st_size
                 original += (ROOT / "images/live" / f"{file}.webp").stat().st_size
+                if anchor == "andalusia":
+                    full = page.locator("#example-andalusia-ar [data-sample-original]")
+                    await expect(full).to_have_attribute("href", "images/live/andalusia-cms.webp")
+                    selected_bytes = (ROOT / "images/live" / source).stat().st_size
+                    original_bytes = (ROOT / "images/live/andalusia-cms.webp").stat().st_size
+                    if small:
+                        assert selected_bytes * 2 < original_bytes
+                    print(f"{width}px @{scale}x Andalusia: {selected_bytes}/{original_bytes} selected file bytes")
+                    if width == 390:
+                        await figure.screenshot(path=output / f"arabic-andalusia-image-390-{scale}x.png",
+                                                animations="disabled", scale="css")
                 if anchor == "booking" and width == 390:
                     await figure.screenshot(path=output / f"arabic-booking-image-390-{scale}x.png",
                                             animations="disabled", scale="css")
@@ -42,7 +54,7 @@ async def main():
                 assert total < original * .6
             else:
                 assert total == original
-            print(f"{width}px @{scale}x: {total} selected file bytes / {original} original file bytes for three images")
+            print(f"{width}px @{scale}x: {total} selected file bytes / {original} original file bytes for four images")
             await page.close()
         await browser.close()
 
