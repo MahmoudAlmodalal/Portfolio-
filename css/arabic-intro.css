@@ -436,6 +436,21 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   font-size: .88rem;
 }
 .brief-update-note:empty { margin: 0; }
+.brief-replace-confirmation {
+  margin-block: .55rem .75rem;
+  padding: .55rem .65rem;
+  border: 1px solid #b88d73;
+  border-inline-start: 3px solid #ffc0a4;
+  border-radius: 4px;
+  background: #392820;
+  color: #fff4ec;
+}
+.brief-replace-confirmation p { margin: 0 0 .4rem; }
+.brief-replace-confirmation .brief-actions > button {
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: start;
+}
 .brief-actions { display: flex; flex-wrap: wrap; gap: .45rem .65rem; }
 .brief-copy {
   padding: .45rem .75rem;

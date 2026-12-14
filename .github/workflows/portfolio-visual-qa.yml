@@ -53,6 +53,9 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP"
+      - name: Verify the Arabic draft retains edits until explicitly replaced
+        if: matrix.check == 'focused-journeys'
+        run: python tests/arabic_draft_replace.py
       - name: Verify the catalogue and marketplace gallery shortcuts
         if: matrix.check == 'focused-journeys'
         run: python tests/commerce_case_index.py

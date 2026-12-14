@@ -6,6 +6,9 @@ const extra = document.getElementById('brief-extra');
 const draft = document.getElementById('brief-draft');
 const preview = document.getElementById('brief-preview');
 const draftUpdateNote = document.getElementById('brief-update-note');
+const replaceConfirmation = document.getElementById('brief-replace-confirmation');
+const keepDraft = document.getElementById('brief-keep-draft');
+const replaceDraft = document.getElementById('brief-replace-draft');
 const mail = document.getElementById('brief-email');
 const directMail = document.getElementById('arabic-contact-email');
 const briefCopy = document.getElementById('brief-copy');
@@ -38,6 +41,7 @@ if (brief && audience && need && draft && preview && mail && directMail) {
   const subject = 'استفسار عن مشروع';
   const base = directMail.getAttribute('href');
   let generatedFrom = null;
+  let generatedText = null;
   const fields = [audience, need, extra].filter(Boolean);
   const snapshot = () => JSON.stringify([...fields.map(field => field.value.trim()), selectedExample]);
 
@@ -61,14 +65,17 @@ if (brief && audience && need && draft && preview && mail && directMail) {
     mail.href = base + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 
-  brief.addEventListener('submit', (event) => {
-    event.preventDefault();
+  function fieldsAreReady() {
     for (const field of [audience, need]) {
       if (field.value.trim()) continue;
       field.value = '';
       field.reportValidity();
-      return;
+      return false;
     }
+    return true;
+  }
+
+  function generateDraft() {
     draft.value = [
       'مرحباً محمود،', '',
       ...(selectedExample ? ['شفت مثال ' + selectedExample + ' وبدي أحكي عن مشروع مشابه.', ''] : []),
@@ -77,13 +84,33 @@ if (brief && audience && need && draft && preview && mail && directMail) {
       'الموعد أو مثال (اختياري):' + (extra?.value.trim() ? ' ' + extra.value.trim() : ''), '',
       'شكراً!'
     ].join('\n');
+    generatedText = draft.value;
     generatedFrom = snapshot();
+    if (replaceConfirmation) replaceConfirmation.hidden = true;
     refreshEmailLink();
     preview.hidden = false;
     updateDraftNote();
     draft.focus();
     draft.setSelectionRange(0, 0);
     draft.scrollTop = 0;
+  }
+
+  brief.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!fieldsAreReady()) return;
+    if (generatedText !== null && draft.value !== generatedText && replaceConfirmation && keepDraft && replaceDraft) {
+      replaceConfirmation.hidden = false;
+      keepDraft.focus();
+      return;
+    }
+    generateDraft();
+  });
+  keepDraft?.addEventListener('click', () => {
+    replaceConfirmation.hidden = true;
+    draft.focus();
+  });
+  replaceDraft?.addEventListener('click', () => {
+    if (fieldsAreReady()) generateDraft();
   });
   draft.addEventListener('input', refreshEmailLink);
   if (briefCopy && briefCopyStatus) {

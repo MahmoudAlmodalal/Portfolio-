@@ -896,6 +896,8 @@ async def main():
             await expect(page.locator("#brief-example-title")).to_have_text("أندلسيا")
             await expect(draft).to_have_value("نص معدّل & موعد الخميس")
             await page.get_by_role("button", name="جهّز مسودة الرسالة").click()
+            await expect(draft).to_have_value("نص معدّل & موعد الخميس")
+            await page.get_by_role("button", name="استبدل النص", exact=True).click()
             assert "شفت مثال أندلسيا" in await draft.input_value()
             await page.get_by_role("button", name="شيل المثال").click()
             await expect(page.get_by_label("مين رح يستخدمه؟")).to_be_focused()
@@ -1346,6 +1348,8 @@ async def main():
                 path=f"qa-artifacts/arabic-brief-edits-{width}.png", animations="disabled"
             )
             await submit.click()
+            await expect(draft).to_have_value(original)
+            await page.get_by_role("button", name="استبدل النص", exact=True).click()
             await expect(note).to_be_empty()
             assert "فريق حجوزات" in await draft.input_value()
             assert "شفت مثال" not in await draft.input_value()

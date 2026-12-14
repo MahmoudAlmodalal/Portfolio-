@@ -409,6 +409,14 @@
           <div class="brief-preview" id="brief-preview" hidden>
             <label for="brief-draft">المسودة جاهزة. بتقدر تعدّلها أو تنسخها.</label>
             <p class="brief-update-note" id="brief-update-note" role="status"></p>
+            <div class="brief-replace-confirmation" id="brief-replace-confirmation" role="group" aria-labelledby="brief-replace-question" aria-describedby="brief-replace-help" hidden>
+              <p id="brief-replace-question"><strong>بدّك تستبدل النص المعدّل؟</strong></p>
+              <p id="brief-replace-help">إذا استبدلته، رح تختفي تعديلاتك اليدوية وينكتب نص جديد من الحقول فوق.</p>
+              <div class="brief-actions">
+                <button class="primary" type="button" id="brief-keep-draft">خلّي النص الحالي</button>
+                <button class="brief-copy" type="button" id="brief-replace-draft">استبدل النص</button>
+              </div>
+            </div>
             <textarea id="brief-draft" rows="7" maxlength="750" dir="auto" aria-describedby="brief-update-note"></textarea>
             <div class="brief-actions">
               <a class="primary" id="brief-email" href="mailto:ghg17273@gmail.com">افتح المسودة في بريدك</a>
