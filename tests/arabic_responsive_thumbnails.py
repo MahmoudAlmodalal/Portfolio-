@@ -1,0 +1,51 @@
+"""The Arabic gallery reuses smaller images without changing its content."""
+import asyncio
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = (ROOT / "ar.html").as_uri()
+CASES = (("booking", "2wash"), ("edutracker", "edutracker"), ("clientmore", "clientmore"))
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        browser = await p.chromium.launch()
+        for width, scale, small in ((390, 1, True), (390, 2, False), (1440, 1, False)):
+            page = await browser.new_page(viewport={"width": width, "height": 900},
+                                          device_scale_factor=scale, java_script_enabled=False,
+                                          reduced_motion="reduce")
+            await page.route("https://**/*", lambda route: route.abort())
+            total = 0
+            original = 0
+            for anchor, file in CASES:
+                await page.goto(URL + f"#example-{anchor}-ar")
+                figure = page.locator(f"#example-{anchor}-ar figure")
+                img = figure.locator("img")
+                await img.scroll_into_view_if_needed()
+                await expect(img).to_be_visible()
+                await img.evaluate("img => img.decode()")
+                source = Path(urlsplit(await img.evaluate("img => img.currentSrc")).path).name
+                assert source == f"{file}{'-480' if small else ''}.webp", (anchor, width, scale, source)
+                assert await img.evaluate("img => img.naturalWidth > 0")
+                await expect(figure.locator("figcaption")).to_be_visible()
+                total += (ROOT / "images/live" / source).stat().st_size
+                original += (ROOT / "images/live" / f"{file}.webp").stat().st_size
+                if anchor == "booking" and width == 390:
+                    await figure.screenshot(path=output / f"arabic-booking-image-390-{scale}x.png",
+                                            animations="disabled", scale="css")
+            if small:
+                assert total < original * .6
+            else:
+                assert total == original
+            print(f"{width}px @{scale}x: {total} selected file bytes / {original} original file bytes for three images")
+            await page.close()
+        await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

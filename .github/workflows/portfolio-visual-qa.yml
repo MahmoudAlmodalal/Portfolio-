@@ -127,6 +127,9 @@ jobs:
       - name: Verify the independent booking illustration link
         if: matrix.check == 'focused'
         run: python tests/booking_workflow_link.py
+      - name: Verify smaller Arabic gallery thumbnails on mobile
+        if: matrix.check == 'focused-journeys'
+        run: python tests/arabic_responsive_thumbnails.py
       - name: Verify choosing another Arabic example by keyboard
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_sample_chooser.py

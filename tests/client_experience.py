@@ -1347,7 +1347,7 @@ async def main():
                 img = card.locator("img")
                 await img.scroll_into_view_if_needed()
                 await img.evaluate("img => img.decode()")
-                await img.evaluate("(img, name) => { img.src = 'images/qa-not-present-' + name + '.webp'; }", name)
+                await img.evaluate("(img, name) => { img.removeAttribute('srcset'); img.src = 'images/qa-not-present-' + name + '.webp'; }", name)
                 await expect(card.locator("figcaption")).to_contain_text("الصورة مش متاحة الآن")
                 await expect(img).to_be_hidden()
                 await expect(card.get_by_role("link", name="التفاصيل بالإنجليزي")).to_be_visible()
