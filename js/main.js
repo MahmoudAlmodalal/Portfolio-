@@ -844,18 +844,36 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
     if (link.hasAttribute('data-team-example') && target?.getClientRects().length) {
       event.preventDefault();
       if (location.hash !== link.hash) history.pushState(history.state, '', link.hash);
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        if (location.hash !== link.hash || !canFinishCaseFocus(target, previousFocus)) return;
-        target.focus({ preventScroll: true });
-        target.scrollIntoView({ behavior: 'instant', block: 'start' });
-        const title = target.querySelector('.project-title');
-        const bounds = title?.getBoundingClientRect();
+      const adjustment = new AbortController();
+      const stop = () => adjustment.abort();
+      for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange', 'popstate']) {
+        window.addEventListener(event, stop, { signal: adjustment.signal, passive: true });
+      }
+      function keepTitleClear() {
+        if (adjustment.signal.aborted || location.hash !== link.hash ||
+            document.activeElement !== target) return;
+        const bounds = target.querySelector('.project-title')?.getBoundingClientRect();
+        if (!bounds?.height) return;
         const header = nav?.getBoundingClientRect().bottom ?? 0;
         const dock = document.getElementById('mobile-dock')?.getBoundingClientRect();
         const bottom = dock?.height ? dock.top : innerHeight;
-        if (bounds && (bounds.top < header + 8 || bounds.bottom > bottom - 8)) {
-          title.scrollIntoView({ behavior: 'instant', block: 'center' });
+        if (bounds.top < header + 12 || bounds.bottom > bottom - 12) {
+          window.scrollTo({
+            top: window.scrollY + bounds.top - (header + 24),
+            behavior: 'instant'
+          });
         }
+      }
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (adjustment.signal.aborted || location.hash !== link.hash ||
+            !canFinishCaseFocus(target, previousFocus)) return stop();
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ behavior: 'instant', block: 'start' });
+        keepTitleClear();
+        // Lazy card layout above the target can move it after the first paint.
+        // Never change focus or chase it after the visitor begins interacting.
+        for (const delay of [80, 220, 420]) setTimeout(keepTitleClear, delay);
+        setTimeout(stop, 500);
       }));
       return;
     }

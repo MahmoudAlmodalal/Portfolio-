@@ -62,7 +62,9 @@ async def main():
                         await page.screenshot(path=output / f"team-jump-failure-{browser_type.name}-{width}.png")
                         print({"browser": browser_type.name, "width": width, "title": title,
                                "heading": await heading.bounding_box(), "card": await target.bounding_box(),
-                               "scroll": await page.evaluate("window.scrollY")})
+                               "scroll": await page.evaluate("window.scrollY"),
+                               "focus": await page.evaluate("document.activeElement?.id"),
+                               "header": await page.locator("#site-nav").bounding_box()})
                         raise
                     if scripts:
                         await expect(target).to_be_focused()
