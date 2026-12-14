@@ -21,9 +21,9 @@ async def main():
         for width in (390, 1440):
             page = await browser.new_page(viewport={"width": width, "height": 844}, java_script_enabled=False, reduced_motion="reduce")
             await page.route("https://**/*", lambda route: route.abort())
-            for lang, address, question, example in (
-                ("en", URL + "#process", "Do I need to share access or real data?", "made-up customer and appointment"),
-                ("ar", (ROOT / "ar.html").as_uri() + "#process-ar", "لازم أشارك بيانات أو صلاحيات؟", "اسم وموعد افتراضيين"),
+            for lang, address, question, example, redaction, cleanup in (
+                ("en", URL + "#process", "Do I need to share access or real data?", "made-up customer and appointment", "phone numbers", "remove it when the work is done"),
+                ("ar", (ROOT / "ar.html").as_uri() + "#process-ar", "لازم أشارك بيانات أو صلاحيات؟", "اسم وموعد افتراضيين", "أرقام التلفونات", "شيل صلاحياته بعد انتهاء الشغل"),
             ):
                 await page.goto(address)
                 summary = page.locator("summary").filter(has_text=question)
@@ -33,12 +33,16 @@ async def main():
                 assert (await summary.bounding_box())["height"] >= 44
                 await summary.press("Enter")
                 await expect(body).to_be_visible()
+                steps = detail.get_by_role("listitem")
+                await expect(steps).to_have_count(2)
+                await expect(steps.nth(0)).to_contain_text(redaction)
+                await expect(steps.nth(1)).to_contain_text(cleanup)
                 await expect(summary).to_be_focused()
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 if width == 390:
                     await detail.evaluate("el => el.scrollIntoView({block: 'center', behavior: 'instant'})")
                     await expect(body).to_be_in_viewport()
-                    await page.screenshot(path=f"qa-artifacts/before-sharing-access-{lang}-390.png", animations="disabled")
+                    await detail.screenshot(path=f"qa-artifacts/before-sharing-access-{lang}-390.png", animations="disabled")
                 await summary.press("Enter")
                 await expect(body).to_be_hidden()
             print(f"{width}px: bilingual access guidance opens and closes by keyboard without JavaScript")
