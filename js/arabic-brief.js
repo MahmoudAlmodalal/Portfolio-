@@ -216,3 +216,9 @@ document.querySelectorAll('[data-sample-image]').forEach(img => {
   img.addEventListener('error', recoverImage);
   if (img.complete && img.naturalWidth === 0) recoverImage();
 });
+
+const printArabicWork = document.getElementById('print-arabic-work');
+if (printArabicWork && typeof window.print === 'function') {
+  printArabicWork.hidden = false;
+  printArabicWork.addEventListener('click', () => window.print());
+}

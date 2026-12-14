@@ -1,0 +1,56 @@
+"""Arabic clients can print the same five highlights on one page."""
+import asyncio
+import re
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = (ROOT / "ar.html").as_uri()
+CASES = ["2Wash", "EduTracker", "clientMORE", "أندلسيا", "سوقي"]
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for width, scripts in ((390, False), (1440, True)):
+                page = await browser.new_page(viewport={"width": width, "height": 900},
+                                              java_script_enabled=scripts, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                if scripts:
+                    await page.add_init_script("window.printCalls = 0; window.print = () => window.printCalls++;")
+                await page.goto(URL + "#example-souqi-ar")
+                header = page.locator(".arabic-print-header")
+                await expect(header).to_be_hidden()
+                button = page.get_by_role("button", name="اطبع مختارات الأعمال")
+                if scripts:
+                    await expect(button).to_have_accessible_description("ملخّص بصفحة واحدة لخمسة أمثلة مع معلومات التواصل.")
+                    assert await page.evaluate("printCalls") == 0
+                    await button.press("Enter")
+                    await expect(button).to_be_focused()
+                    assert await page.evaluate("printCalls") == 1
+                else:
+                    await expect(button).to_have_count(0)
+                await page.emulate_media(media="print")
+                await expect(header).to_be_visible()
+                await expect(page.locator("html")).to_have_attribute("dir", "rtl")
+                await expect(page.locator(".sample-grid article:visible h3")).to_have_text(CASES)
+                await expect(page.locator(".sample-grid img:visible")).to_have_count(0)
+                await expect(page.locator(".site-footer-ar")).to_be_hidden()
+                mail = page.locator(".arabic-print-contact a").first
+                await expect(mail).to_be_visible()
+                assert await mail.inner_text() == await page.locator("#arabic-contact-email").text_content()
+                if engine.name == "chromium" and scripts:
+                    pdf = await page.pdf(path=output / "selected-portfolio-ar.pdf", prefer_css_page_size=True,
+                                         display_header_footer=False)
+                    assert len(re.findall(rb"/Type\s*/Page\b", pdf)) == 1
+                await page.close()
+                print(f"{engine.name} scripts={scripts}: 5 Arabic print cases and public contact")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

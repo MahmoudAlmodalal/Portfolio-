@@ -581,3 +581,62 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
     .hero .outline-desc { font-size: .78rem; line-height: 1.35; }
   }
 }
+
+
+.arabic-print-only { display: none; }
+.print-arabic-work:not([hidden]) {
+  display: block;
+  min-height: 46px;
+  margin-block-start: .35rem;
+  padding: .25rem .55rem;
+  border: 1px solid var(--brick);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--brick);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body.portfolio-ar { background: white; color: #241914; margin: 0; }
+  .portfolio-ar > :not(main),
+  .portfolio-ar main > :not(#samples, .arabic-print-only),
+  .portfolio-ar #samples > :not(.sample-grid),
+  .portfolio-ar .sample-grid article > :not(.sample-copy),
+  .portfolio-ar .sample-copy > :not(h3, .sample-outcome) { display: none !important; }
+
+  .portfolio-ar .arabic-print-only { display: block; font: 11pt/1.6 system-ui, sans-serif; color: #241914; }
+  .portfolio-ar .arabic-print-header {
+    border-top: 3pt solid #9f3600;
+    border-bottom: 1pt solid #d7c8b8;
+    padding-block: 9pt;
+  }
+  .portfolio-ar .arabic-print-only :is(h2, p) { margin: 0; }
+  .portfolio-ar .arabic-print-header h2 { font-size: 25pt; line-height: 1.4; }
+  .portfolio-ar #samples { margin: 0; width: 100%; padding: 8pt 0; }
+  .portfolio-ar .sample-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8pt;
+    margin: 0;
+  }
+  .portfolio-ar .sample-grid article {
+    display: block;
+    min-height: 0;
+    padding: 7pt 9pt 9pt;
+    background: white;
+    color: #241914;
+    border: 1pt solid #d7c8b8;
+    outline: none;
+    border-radius: 0;
+    break-inside: avoid;
+  }
+  .portfolio-ar .sample-marketplace { grid-column: 1 / -1; }
+  .portfolio-ar .sample-copy { display: block; padding: 0; }
+  .portfolio-ar .sample-copy h3 { margin: 0 0 3pt; font: 700 14pt/1.35 system-ui, sans-serif; }
+  .portfolio-ar .sample-copy .sample-outcome { margin: 0; font: 11pt/1.6 system-ui, sans-serif; color: #241914; }
+  .portfolio-ar .arabic-print-contact { border-top: 1pt solid #d7c8b8; padding-top: 8pt; }
+  .portfolio-ar .arabic-print-contact h2 { font-size: 15pt; }
+  .portfolio-ar .arabic-print-contact a { color: #241914; text-decoration: underline; }
+}

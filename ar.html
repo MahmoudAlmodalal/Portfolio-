@@ -27,7 +27,7 @@
   <meta name="twitter:image:alt" content="محمود المدلل | تطوير مواقع الحجز وأدوات الفرق وأتمتة المهام">
   <link rel="stylesheet" href="css/arabic-intro.css">
 </head>
-<body>
+<body class="portfolio-ar">
   <a class="skip" href="#intro">انتقل إلى المحتوى</a>
   <a class="skip" href="#contact">انتقل إلى التواصل</a>
   <header class="top wrap">
@@ -40,6 +40,11 @@
     </nav>
   </header>
   <main id="intro">
+    <header class="arabic-print-only arabic-print-header">
+      <p>محمود المدلل · تطوير مواقع ومنتجات رقمية</p>
+      <h2>مختارات من أعمالي</h2>
+      <p>مواقع للحجز، وأدوات لتسهيل شغل الفرق ودعم العملاء.</p>
+    </header>
     <section class="hero wrap" aria-labelledby="hero-title">
       <div>
         <p class="kicker">تطوير مواقع ومنتجات رقمية</p>
@@ -414,10 +419,18 @@
         </div>
       </div>
     </section>
+    <section class="arabic-print-only arabic-print-contact">
+      <h2>تواصل معي عن مشروعك</h2>
+      <p><a href="mailto:ghg17273@gmail.com"><bdi>ghg17273@gmail.com</bdi></a> · <a href="https://mahmoud-almoudalal.me/ar.html"><bdi>mahmoud-almoudalal.me/ar.html</bdi></a></p>
+    </section>
   </main>
   <footer class="site-footer-ar">
     <div class="wrap footer-inner">
-      <p><strong>محمود المدلل</strong><span>تطوير منتجات رقمية</span></p>
+      <div>
+        <p><strong>محمود المدلل</strong><span>تطوير منتجات رقمية</span></p>
+        <button type="button" id="print-arabic-work" class="print-arabic-work" aria-describedby="print-arabic-note" hidden>اطبع مختارات الأعمال</button>
+        <span id="print-arabic-note" hidden>ملخّص بصفحة واحدة لخمسة أمثلة مع معلومات التواصل.</span>
+      </div>
       <nav aria-label="روابط آخر الصفحة">
         <a href="#hero-title">ارجع لبداية الصفحة <span aria-hidden="true">↑</span></a>
         <a href="#samples">أمثلة الأعمال بالعربي</a>
