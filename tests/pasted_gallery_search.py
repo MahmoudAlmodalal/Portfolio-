@@ -44,6 +44,8 @@ async def main():
                 await page.goto(URL + "?" + urlencode({"find": pasted}) + "#projects")
                 await expect(search).to_have_value(pasted)
                 assert await cards.evaluate_all("items => items.map(item => item.id)") == baseline
+            await search.fill("«حجز، 7x9z؟»")
+            await expect(page.locator("#project-no-results")).to_be_visible()
             await search.fill("« ، ؟ »")
             await expect(page.locator("#project-no-results")).to_be_hidden()
             await expect(cards).to_have_count(10)

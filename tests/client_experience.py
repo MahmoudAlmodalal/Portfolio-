@@ -1556,7 +1556,7 @@ async def main():
             Path("qa-artifacts").mkdir(exist_ok=True)
             if width == 390:
                 await page.screenshot(path="qa-artifacts/search-enter-result-390.png", animations="disabled")
-            await search.fill("not-an-example")
+            await search.fill("no-portfolio-match-7x9z")
             await search.press("Enter")
             empty = page.get_by_role("heading", name="No projects match this search.")
             await expect(empty).to_be_focused()
