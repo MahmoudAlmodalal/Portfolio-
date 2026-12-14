@@ -53,13 +53,21 @@ async def main():
                 await expect(english_case.get_by_role("heading", name="Souqi — Marketplace")).to_be_in_viewport()
                 arabic_link = english_case.get_by_role("link", name="المثال بالعربي")
                 await expect(arabic_link).to_have_attribute("href", "ar.html#example-souqi-ar")
-                # WebKit may never report stability after anchoring to a
-                # different local page. Center the native link then check it
-                # is actually visible before exercising keyboard navigation.
-                await arabic_link.evaluate("el => el.scrollIntoView({block: 'center', behavior: 'instant'})")
-                await expect(arabic_link).to_be_in_viewport(ratio=0.9)
-                await arabic_link.focus()
+                # Use the same tab sequence as a reader. A scripted scroll
+                # before focus can fight WebKit's native fragment placement.
+                tabbed = []
+                for _ in range(7):
+                    await page.keyboard.press("Tab")
+                    active = page.locator(":focus")
+                    assert await active.evaluate("el => el.closest('#case-souqi-marketplace') !== null"), tabbed
+                    tabbed.append(await active.inner_text())
+                    if await arabic_link.evaluate("el => el === document.activeElement"):
+                        break
                 await expect(arabic_link).to_be_focused()
+                await expect(arabic_link).to_be_in_viewport(ratio=0.9)
+                if engine.name == "webkit" and width == 390 and scripts:
+                    await page.screenshot(path=output / "souqi-arabic-keyboard-return-webkit-390.png",
+                                          animations="disabled")
                 await page.keyboard.press("Enter")
                 await expect(page).to_have_url(AR + "#example-souqi-ar")
                 await card.get_by_role("link", name="بدي مشروع مشابه").press("Enter")
