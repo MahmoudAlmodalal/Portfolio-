@@ -22,7 +22,7 @@ async def main():
                 await page.wait_for_function("pixels => parseFloat(getComputedStyle(document.documentElement).fontSize) === pixels",
                                              arg=zoom * .16)
                 search = page.get_by_role("searchbox", name="Find a project")
-                clear = page.get_by_role("button", name="Clear", exact=True)
+                clear = page.locator("#project-search-clear")
                 row = page.locator(".project-search-row")
                 await search.fill("حجز مواعيد")
                 await expect(clear).to_be_enabled()
@@ -47,6 +47,8 @@ async def main():
                 await expect(search).to_be_focused()
                 await expect(search).to_have_value("")
                 await expect(clear).to_be_disabled()
+                if width <= 400:
+                    await expect(clear).to_be_hidden()
                 await expect(page.get_by_role("status").filter(has_text="Showing 10 of 24 projects")).to_be_visible()
                 await page.close()
                 print(f"{engine.name} {width}px {zoom}%: clear works by keyboard and layout is readable")

@@ -608,6 +608,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 @media (max-width: 400px) {
   .project-search-row { grid-template-columns: minmax(0, 1fr); }
   #project-search-clear { justify-self: start; }
+  #project-search-clear:disabled { display: none; }
 }
 #project-search,
 #project-search-clear {
