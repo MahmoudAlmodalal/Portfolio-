@@ -38,9 +38,11 @@ async def main():
                 await expect(outline).to_have_attribute("target", "_blank")
                 await expect(outline).to_have_attribute("rel", "noopener noreferrer")
                 await expect(outline).to_have_attribute("hreflang", "ar")
+                await outline.scroll_into_view_if_needed()
                 await outline.focus()
                 await expect(outline).to_be_focused()
-                assert (await outline.bounding_box())["height"] >= 44
+                height = (await outline.bounding_box())["height"]
+                assert height >= 44, (engine.name, width, scripts, scale, height)
                 assert await teaching.evaluate("el => el.scrollWidth <= el.clientWidth")
                 if engine.name == "chromium" and scale == 100:
                     await card.screenshot(path=output / f"arabic-meet-mahmoud-{width}.png", animations="disabled")

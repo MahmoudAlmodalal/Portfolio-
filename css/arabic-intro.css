@@ -270,7 +270,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 }
 .about-ar-copy { color: var(--quiet); max-width: 56ch; margin: .6rem 0 0; }
 .about-ar-links { display: flex; flex-wrap: wrap; gap: .15rem 1.15rem; margin-top: .4rem; }
-.about-ar-links a { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; font-weight: 700; }
+.about-ar-links a { display: inline-flex; align-items: center; gap: .3em; min-height: 46px; font-weight: 700; }
 .about-ar-teaching {
   max-width: 56ch;
   margin-block-start: .65rem;
@@ -286,7 +286,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   display: inline-flex;
   align-items: center;
   gap: .3em;
-  min-height: 44px;
+  min-height: 46px;
   max-width: 100%;
   font-weight: 700;
 }
