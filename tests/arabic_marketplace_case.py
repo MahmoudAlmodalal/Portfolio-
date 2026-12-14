@@ -18,6 +18,7 @@ async def main():
             for width, scripts in ((390, False), (390, True), (1440, False)):
                 page = await browser.new_page(viewport={"width": width, "height": 900},
                                               java_script_enabled=scripts, reduced_motion="reduce")
+                page.set_default_timeout(10_000)
                 await page.route("https://**/*", lambda route: route.abort())
                 await page.goto(AR + "#sample-chooser")
                 await page.get_by_role("link", name="سوق لعدّة بائعين").press("Enter")
@@ -27,10 +28,18 @@ async def main():
                 await expect(card.locator(".event-journey")).to_contain_text("مش طلب مكتمل ولا عملية دفع")
                 image = card.locator("img")
                 await image.scroll_into_view_if_needed()
-                await image.evaluate("el => el.decode()")
+                await page.wait_for_function("img => img.complete && img.naturalWidth > 0",
+                                             arg=await image.element_handle(), timeout=10_000)
                 await expect(image).to_have_css("object-fit", "contain")
                 await expect(card.get_by_role("link", name="كبّر لقطة سوقي")).to_have_attribute(
                     "href", "images/live/souqi-market.webp")
+                if width == 1440:
+                    columns = await card.evaluate("""el => {
+                        const a = el.querySelector('figure').getBoundingClientRect();
+                        const b = el.querySelector('.sample-copy').getBoundingClientRect();
+                        return [a.top, b.top, a.left, b.right];
+                    }""")
+                    assert abs(columns[0] - columns[1]) < 1 and columns[2] >= columns[3] - 1, columns
                 if engine.name == "chromium" and not scripts:
                     target = card.locator("figure") if width == 390 else card
                     await target.screenshot(path=output / f"arabic-souqi-case-{width}.png", animations="disabled")

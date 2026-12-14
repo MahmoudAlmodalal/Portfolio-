@@ -140,7 +140,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .sample-grid figure { margin: 0; }
 .sample-grid .sample-marketplace img { aspect-ratio: 4 / 3; object-fit: contain; }
 @media (min-width: 701px) {
-  .sample-marketplace {
+  .sample-grid .sample-marketplace {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

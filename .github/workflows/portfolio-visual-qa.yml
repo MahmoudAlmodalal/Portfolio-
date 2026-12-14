@@ -634,8 +634,10 @@ jobs:
                           await picture.evaluate("(img) => img.decode()")
                       if label == "mobile":
                           await samples.get_by_role("article", name="أندلسيا").screenshot(path="qa-artifacts/mobile-arabic-sample.png", animations="disabled")
+                          await samples.locator("#example-souqi-ar .sample-copy").screenshot(path="qa-artifacts/mobile-arabic-souqi.png", animations="disabled")
                       else:
                           await samples.screenshot(path="qa-artifacts/desktop-arabic-samples.png", animations="disabled")
+                          await samples.locator("#example-souqi-ar").screenshot(path="qa-artifacts/desktop-arabic-souqi.png", animations="disabled")
                       await arabic.get_by_role("link", name="احكِ لي عن مشروعك").click()
                       await arabic.get_by_label("مين رح يستخدمه؟").fill("موظفو مركز التدريب")
                       await arabic.get_by_label("شو المهمة اللي بدك تسهّلها؟").fill("تنظيم حجوزات الدورات")
