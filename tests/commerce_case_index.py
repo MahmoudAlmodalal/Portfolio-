@@ -36,11 +36,18 @@ async def main():
                     await expect(links).to_have_count(6)
                     await expect(shortcuts.get_by_role("link", name=name)).to_have_attribute("href", f"#{slug}")
                     for link in await links.all():
-                        assert await link.evaluate("""el => {
+                        metrics = await link.evaluate("""el => {
                             const b = el.getBoundingClientRect();
-                            return b.height >= 44 && b.left >= 0 && b.right <= innerWidth + 1
-                                && el.scrollWidth <= el.clientWidth + 1;
+                            return {text: el.innerText, height: b.height, left: b.left, right: b.right,
+                                    overflow: el.scrollWidth - el.clientWidth, viewport: innerWidth};
                         }""")
+                        assert (metrics["height"] >= 44 and metrics["left"] >= 0
+                                and metrics["right"] <= metrics["viewport"] + 1
+                                and metrics["overflow"] <= 1), (engine.name, width, scale, metrics)
+                    if scale == 200:
+                        columns = await shortcuts.locator("ul").evaluate(
+                            "el => getComputedStyle(el).gridTemplateColumns.split(' ').length")
+                        assert columns == 1
                     if engine.name == "chromium" and name == CASES[0][0]:
                         await shortcuts.screenshot(path=output / f"commerce-case-index-{width}.png",
                                                    animations="disabled")
