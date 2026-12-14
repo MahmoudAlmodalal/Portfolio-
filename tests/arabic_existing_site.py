@@ -29,7 +29,8 @@ async def main():
                 await expect(card.get_by_text("رسالة تأكيد", exact=False)).to_be_visible()
                 await title.press("Tab")
                 await expect(email).to_be_focused()
-                assert (await email.bounding_box())["height"] >= 44
+                height = (await email.bounding_box())["height"]
+                assert height >= 44, (name, width, height)
                 await expect(email).to_have_accessible_description(
                     "بتفتح مسودة بالبريد تقدر تعدّلها. ما بتنرسل تلقائيًا."
                 )

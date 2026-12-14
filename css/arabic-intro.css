@@ -420,7 +420,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   display: inline-flex;
   align-items: center;
   gap: .4rem;
-  min-height: 44px;
+  min-height: 46px;
   color: var(--brick);
   font-weight: 700;
   text-underline-offset: .18em;
