@@ -603,7 +603,8 @@ function normalizeProjectSearch(text) {
     .replace(/ى/g, 'ي')
     // Pasted phrases can carry direction marks and punctuation that are not search terms.
     .replace(/[\u061C\u200C-\u200F\u202A-\u202E\u2066-\u2069]/g, '')
-    .replace(/\p{P}+/gu, ' ')
+    // Keep ASCII hyphens in existing terms like to-do and Doc-sorter.
+    .replace(/\p{P}/gu, mark => mark === '-' ? mark : ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
