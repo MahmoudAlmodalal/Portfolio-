@@ -843,7 +843,12 @@ async def main():
             )
             image = andalusia.get_by_role("img", name="الصفحة الرئيسية العربية لموقع أندلسيا الثقافي")
             await image.scroll_into_view_if_needed()
-            assert await image.evaluate("async (img) => { await img.decode(); return img.naturalWidth === 1200; }")
+            # Responsive preview may be smaller; the separate original link
+            # above still opens the 1200px capture.
+            assert await image.evaluate("""async img => {
+                await img.decode();
+                return img.naturalWidth > 0 && Math.abs(img.naturalWidth / img.naturalHeight - 1.6) < .02;
+            }""")
             if width == 390:
                 await andalusia.get_by_role("link", name="التفاصيل بالإنجليزي").click()
                 await expect(page).to_have_url(URL + "#case-andalusia")
