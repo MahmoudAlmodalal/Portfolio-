@@ -2101,6 +2101,9 @@ body.lightbox-open { touch-action: auto; }
   .lightbox-header { grid-area: 1 / 1 / 2 / -1; }
   .lightbox-media-container {
     grid-area: 2 / 1 / 4 / 2;
+    /* Long captions must not center the image below the visible panel. */
+    align-self: start;
+    align-items: flex-start;
     max-height: none;
     padding: .5rem;
   }

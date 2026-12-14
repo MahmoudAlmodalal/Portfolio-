@@ -54,8 +54,8 @@ async def main():
                 second = page.get_by_role("dialog", name="EduTracker")
                 await open_preview(other, second)
                 await expect(second.locator("#lightbox-view-label")).to_have_text("Public home page")
-                if engine.name == "chromium" and width == 390:
-                    await page.screenshot(path=output / "preview-reopen-at-image-390.png", animations="disabled")
+                if engine.name == "chromium":
+                    await page.screenshot(path=output / f"preview-reopen-at-image-{width}.png", animations="disabled")
                 await page.keyboard.press("Escape")
                 await expect(other).to_be_focused()
                 await page.close()
