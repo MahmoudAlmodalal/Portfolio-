@@ -40,8 +40,13 @@ async def main():
                 if width >= 900:
                     assert img["right"] <= min(title["left"], note["left"], actions["left"]) + 1, (
                         engine.name, width, img, title, note, actions)
-                    assert title["top"] - img["top"] < 125 and note["top"] < img["bottom"] + 40, (
-                        engine.name, width, title, note, img)
+                    assert title["top"] - img["top"] < 125, (engine.name, width, title, img)
+                    # With enlarged type the text column may legitimately
+                    # extend below its image; don't force the image to grow.
+                    if scale == 100:
+                        assert note["top"] < img["bottom"] + 40, (engine.name, width, note, img)
+                    assert title["bottom"] < note["top"] and note["right"] <= width, (
+                        engine.name, width, title, note)
                 else:
                     assert img["bottom"] <= title["top"] + 1 and abs(img["width"] - (width - img["left"] * 2)) <= 4, (
                         engine.name, width, img, title)
