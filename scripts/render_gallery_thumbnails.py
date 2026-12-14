@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1] / "images" / "live"
 
 
 def main():
-    for name in ("2wash", "edutracker", "clientmore", "andalusia-cms"):
+    for name in ("2wash", "edutracker", "clientmore", "andalusia-cms", "souqi-market"):
         with Image.open(ROOT / f"{name}.webp") as source:
             height = round(source.height * 480 / source.width)
             thumbnail = source.convert("RGB").resize((480, height), Image.Resampling.LANCZOS)

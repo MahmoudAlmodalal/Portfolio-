@@ -6,7 +6,7 @@ from playwright.async_api import async_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = (ROOT / "ar.html").as_uri()
-CARDS = ("example-booking-ar", "example-edutracker-ar", "example-clientmore-ar", "example-andalusia-ar")
+CARDS = ("example-booking-ar", "example-edutracker-ar", "example-clientmore-ar", "example-andalusia-ar", "example-souqi-ar")
 
 
 async def main():
@@ -44,7 +44,7 @@ async def main():
                     await expect(page).to_have_url(start)
                     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.close()
-                print(f"{engine.name} {width}px: 4 return links, chooser focus, next key, and browser Back")
+                print(f"{engine.name} {width}px: 5 return links, chooser focus, next key, and browser Back")
             await browser.close()
 
 

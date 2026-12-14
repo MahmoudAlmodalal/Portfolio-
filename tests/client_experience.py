@@ -832,7 +832,7 @@ async def main():
             await expect(share_field).to_have_value((ROOT / "ar.html").as_uri())
             await page.get_by_role("link", name="شوف أمثلة").click()
             samples = page.locator("#samples")
-            await expect(samples.locator("figure figcaption")).to_have_count(4)
+            await expect(samples.locator("figure figcaption")).to_have_count(5)
             edutracker = samples.get_by_role("link", name="افتح موقع EduTracker")
             await expect(edutracker).to_have_attribute("href", "https://edutracker.site/")
             await edutracker.scroll_into_view_if_needed()
@@ -1788,7 +1788,7 @@ async def main():
             address = (ROOT / "ar.html").as_uri()
             await page.goto(address + "#samples")
             index = page.get_by_role("navigation", name="أمثلة حسب احتياجك")
-            for label, slug in (("إدارة مدرسة", "edutracker"), ("موقع بلغتين", "andalusia"), ("حجز خدمات", "booking"), ("دعم العملاء", "clientmore")):
+            for label, slug in (("إدارة مدرسة", "edutracker"), ("موقع بلغتين", "andalusia"), ("حجز خدمات", "booking"), ("دعم العملاء", "clientmore"), ("سوق لعدّة بائعين", "souqi")):
                 link = index.get_by_role("link", name=label)
                 await link.focus()
                 assert (await link.bounding_box())["height"] >= 44
@@ -1804,7 +1804,7 @@ async def main():
                 if width == 390 and slug == "edutracker":
                     await case.locator("img").evaluate("img => img.decode()")
                     await case.screenshot(path="qa-artifacts/arabic-project-jump-target-390.png", animations="disabled")
-            print(f"{width}px: all four Arabic example shortcuts reach the exact card without JavaScript")
+            print(f"{width}px: all five Arabic example shortcuts reach the exact card without JavaScript")
             await page.close()
         for width in (390, 1440):
             page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")

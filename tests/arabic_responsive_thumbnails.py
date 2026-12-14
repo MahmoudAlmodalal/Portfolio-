@@ -8,7 +8,7 @@ from playwright.async_api import async_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
 URL = (ROOT / "ar.html").as_uri()
 CASES = (("booking", "2wash"), ("edutracker", "edutracker"), ("clientmore", "clientmore"),
-         ("andalusia", "andalusia-cms"))
+         ("andalusia", "andalusia-cms"), ("souqi", "souqi-market"))
 
 
 async def main():
@@ -54,7 +54,7 @@ async def main():
                 assert total < original * .6
             else:
                 assert total == original
-            print(f"{width}px @{scale}x: {total} selected file bytes / {original} original file bytes for four images")
+            print(f"{width}px @{scale}x: {total} selected file bytes / {original} original file bytes for five images")
             await page.close()
         await browser.close()
 

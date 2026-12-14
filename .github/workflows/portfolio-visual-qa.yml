@@ -53,6 +53,9 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP"
+      - name: Verify the Arabic multi-seller case and its enquiry route
+        if: matrix.check == 'focused'
+        run: python tests/arabic_marketplace_case.py
       - name: Check responsive hero and Arabic profile portraits
         if: matrix.check == 'focused'
         run: python tests/responsive_portrait.py

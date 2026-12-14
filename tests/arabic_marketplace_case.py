@@ -1,0 +1,55 @@
+"""Souqi's saved browsing example is available in Arabic without live commerce."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+AR = (ROOT / "ar.html").as_uri()
+EN = (ROOT / "index.html").as_uri()
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for width, scripts in ((390, False), (390, True), (1440, False)):
+                page = await browser.new_page(viewport={"width": width, "height": 900},
+                                              java_script_enabled=scripts, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                await page.goto(AR + "#sample-chooser")
+                await page.get_by_role("link", name="سوق لعدّة بائعين").press("Enter")
+                await expect(page).to_have_url(AR + "#example-souqi-ar")
+                card = page.get_by_role("article", name="سوقي", exact=True)
+                await expect(card).to_be_focused()
+                await expect(card.locator(".event-journey")).to_contain_text("مش طلب مكتمل ولا عملية دفع")
+                image = card.locator("img")
+                await image.scroll_into_view_if_needed()
+                await image.evaluate("el => el.decode()")
+                await expect(image).to_have_css("object-fit", "contain")
+                await expect(card.get_by_role("link", name="كبّر لقطة سوقي")).to_have_attribute(
+                    "href", "images/live/souqi-market.webp")
+                if engine.name == "chromium" and not scripts:
+                    target = card.locator("figure") if width == 390 else card
+                    await target.screenshot(path=output / f"arabic-souqi-case-{width}.png", animations="disabled")
+                    if width == 390:
+                        await card.locator(".sample-copy").screenshot(path=output / "arabic-souqi-story-390.png",
+                                                                    animations="disabled")
+                await card.get_by_role("link", name="التفاصيل بالإنجليزي").press("Enter")
+                await expect(page).to_have_url(EN + "#case-souqi-marketplace")
+                await page.locator("#case-souqi-marketplace").get_by_role("link", name="المثال بالعربي").press("Enter")
+                await expect(page).to_have_url(AR + "#example-souqi-ar")
+                await card.get_by_role("link", name="بدي مشروع مشابه").press("Enter")
+                await expect(page).to_have_url(AR + "#contact")
+                if scripts:
+                    await expect(page.locator("#brief-example-title")).to_have_text("سوقي")
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                await page.close()
+                print(f"{engine.name} {width}px scripts={scripts}: Arabic marketplace, no checkout claim, language and enquiry")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
