@@ -43,8 +43,25 @@ async def main():
                 else:
                     await expect(page).to_have_url(URL + "#contact")
                     await expect(page.get_by_role("link", name="Start a project email")).to_be_visible()
+                await page.goto(URL + "#process")
+                question = page.get_by_text("I have an idea, not a full brief.", exact=True)
+                concept = page.get_by_role("link", name="See a property page concept")
+                await expect(concept).to_be_hidden()
+                await question.press("Enter")
+                await expect(question.locator("..")).to_contain_text("before building search or connecting listings")
+                await expect(concept).to_have_attribute("href", CASE)
+                await concept.focus()
+                await expect(concept).to_be_focused()
+                if engine.name == "chromium" and width == 390 and not scripts:
+                    await question.locator("..").screenshot(
+                        path=output / "project-design-first-390.png", animations="disabled")
+                await page.keyboard.press("Enter")
+                await expect(page).to_have_url(URL + CASE)
+                await expect(card.get_by_text("Concept illustration", exact=True)).to_be_in_viewport()
+                await page.go_back()
+                await expect(page).to_have_url(URL + "#process")
                 await page.close()
-                print(f"{engine.name} {width}px scripts={scripts}: honest labels and contact route")
+                print(f"{engine.name} {width}px scripts={scripts}: honest labels, contact, and design-first route")
             await browser.close()
 
 
