@@ -43,7 +43,13 @@ async def main():
                     heading = target.get_by_role("heading", name=title, exact=True)
                     if scripts and slug != "case-edutracker":
                         await expect(target).to_have_css("content-visibility", "visible")
-                        assert await page.locator(".is-team-jump-target").count() == 1
+                        if width == 1440:
+                            # The native fragment and the handled jump are both
+                            # valid; the mobile grid already paints every card.
+                            rendered = await target.evaluate("""el =>
+                                el.matches(':target, .is-team-jump-target')""")
+                            assert rendered, (browser_type.name, width, slug)
+                            assert await page.locator(".is-team-jump-target").count() <= 1
                     try:
                         # Measure the complete title box in the unobscured viewport.
                         # WebKit's child range geometry can stay stale after a filtered

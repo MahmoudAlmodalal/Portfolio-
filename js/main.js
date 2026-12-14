@@ -857,6 +857,7 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
     // filter. Avoid competing with the browser's stale native fragment jump.
     if (link.hasAttribute('data-team-example') && target?.getClientRects().length) {
       event.preventDefault();
+      holdTeamTargetPaint(target);
       if (location.hash !== link.hash) {
         // The old scroll coordinate won't point to the same link after filters
         // expand the cards above it. Store the link in this history entry.
@@ -865,7 +866,6 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
         delete state.portfolioTeamReturn;
         history.pushState(state, '', link.hash);
       }
-      holdTeamTargetPaint(target);
       const adjustment = new AbortController();
       const stop = () => adjustment.abort();
       for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange', 'popstate']) {
