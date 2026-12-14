@@ -2008,9 +2008,12 @@ async def main():
             await page.goto(URL + "#case-noor-al-huda")
             case = page.locator("#case-noor-al-huda")
             await case.get_by_text("About Noor Al-Huda", exact=True).press("Enter")
-            contribution = case.get_by_role("complementary", name="Make offline changes ready to sync")
-            await expect(contribution).to_contain_text("it won’t be shown as saved")
-            await expect(contribution).to_contain_text("A local save still isn’t confirmation from the server.")
+            contribution = case.get_by_role("complementary", name="Show what’s saved when the connection drops")
+            await expect(contribution.get_by_role("listitem").locator("strong")).to_have_text([
+                "Saved on this device:", "Not saved:",
+            ])
+            await expect(contribution).to_contain_text("It hasn’t reached the school’s records yet.")
+            await expect(contribution).to_contain_text("the app doesn’t show it as saved.")
             proof = contribution.get_by_role("link", name="See the merged fix")
             await expect(proof).to_have_attribute("href", "https://github.com/MahmoudAlmodalal/noor_alhoda/pull/19")
             await expect(case.get_by_text("They don’t show student records or a public demo.", exact=False)).to_be_visible()

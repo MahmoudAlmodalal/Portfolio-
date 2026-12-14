@@ -2295,3 +2295,11 @@ body.lightbox-open { touch-action: auto; }
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+
+.offline-save-states {
+  margin: .4rem 0 .7rem;
+  padding: 0;
+  list-style: none;
+}
+.offline-save-states li { padding-block: .45rem; border-block-start: 1px solid var(--border); }
+.offline-save-states strong { display: block; color: var(--accent-dark); }

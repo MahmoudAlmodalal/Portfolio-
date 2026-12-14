@@ -287,8 +287,12 @@
             <p class="project-desc">A Quran learning center can replace paper memorization logs with a digital record, even when the connection drops.</p>
             <aside class="case-role" aria-labelledby="noor-contribution">
               <p>My contribution</p>
-              <h4 id="noor-contribution">Make offline changes ready to sync</h4>
-              <p>I made the device save a change and its reminder to sync together. If the device can’t queue the change, it won’t be shown as saved. A local save still isn’t confirmation from the server.</p>
+              <h4 id="noor-contribution">Show what’s saved when the connection drops</h4>
+              <p>Example: a teacher marks attendance while offline.</p>
+              <ul class="offline-save-states" role="list">
+                <li><strong>Saved on this device:</strong> The edit is stored together with a request to sync later. It hasn’t reached the school’s records yet.</li>
+                <li><strong>Not saved:</strong> If the device can’t queue the edit, the app doesn’t show it as saved.</li>
+              </ul>
               <a class="project-link project-link-muted" href="https://github.com/MahmoudAlmodalal/noor_alhoda/pull/19" target="_blank" rel="noopener noreferrer">See the merged fix <span aria-hidden="true">↗</span></a>
             </aside>
             <dl class="project-facts">
