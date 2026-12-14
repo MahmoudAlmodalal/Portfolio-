@@ -607,6 +607,9 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   .case-index strong { font-size: .76rem; }
   .case-index small { font-size: .68rem; }
 }
+@media (max-width: 340px) {
+  .case-index ul { grid-template-columns: minmax(0, 1fr); }
+}
 /* Find a specific case study by name without scrolling the full gallery. */
 .project-search-ui {
   margin-bottom: .85rem;

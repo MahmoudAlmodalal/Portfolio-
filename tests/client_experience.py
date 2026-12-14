@@ -326,7 +326,7 @@ async def main():
             await index.scroll_into_view_if_needed()
             links = [await link.bounding_box() for link in await index.get_by_role("link").all()]
             assert all(box and box["height"] >= 44 and box["x"] >= 0 and box["x"] + box["width"] <= width for box in links)
-            columns = 2 if width <= 390 else (3 if width < 1200 else 6)
+            columns = 1 if width <= 340 else (2 if width <= 390 else (3 if width < 1200 else 6))
             for row_start in range(0, len(links), columns):
                 row = links[row_start:row_start + columns]
                 assert all(abs(row[0]["y"] - box["y"]) <= 1 for box in row)
