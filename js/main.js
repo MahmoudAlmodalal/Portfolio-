@@ -839,6 +839,26 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
       target.scrollIntoView({ behavior: 'instant', block: 'start' });
       return;
     }
+    // The team shortcuts can open an example just revealed by clearing a
+    // filter. Avoid competing with the browser's stale native fragment jump.
+    if (link.hasAttribute('data-team-example') && target?.getClientRects().length) {
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(history.state, '', link.hash);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (location.hash !== link.hash || !canFinishCaseFocus(target, previousFocus)) return;
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ behavior: 'instant', block: 'start' });
+        const title = target.querySelector('.project-title');
+        const bounds = title?.getBoundingClientRect();
+        const header = nav?.getBoundingClientRect().bottom ?? 0;
+        const dock = document.getElementById('mobile-dock')?.getBoundingClientRect();
+        const bottom = dock?.height ? dock.top : innerHeight;
+        if (bounds && (bounds.top < header + 8 || bounds.bottom > bottom - 8)) {
+          title.scrollIntoView({ behavior: 'instant', block: 'center' });
+        }
+      }));
+      return;
+    }
     // A native hash jump can use stale grid positions just after a filter clears.
     // Keep native history but align the visible card again after layout settles.
     requestAnimationFrame(() => requestAnimationFrame(() => {

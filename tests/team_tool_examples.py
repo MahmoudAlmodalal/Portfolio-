@@ -72,6 +72,11 @@ async def main():
                         await target.locator("img").evaluate("img => img.decode()")
                         await expect(target.get_by_text("Demo page screenshot")).to_be_visible()
                         await target.screenshot(path=output / "team-tools-archive-destination-390.png", animations="disabled")
+                    if browser_type.name == "firefox" and width == 1440 and slug == "case-edutracker":
+                        await page.screenshot(path=output / "team-edutracker-firefox-1440.png", animations="disabled")
+                        await page.go_back()
+                        await expect(page).to_have_url(ENTRY)
+                        await expect(link).to_be_in_viewport()
                     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                     await page.close()
                 print(f"{browser_type.name} {width}px scripts={scripts}: all 3 service examples opened from keyboard")
