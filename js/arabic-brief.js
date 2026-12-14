@@ -188,12 +188,13 @@ document.querySelectorAll('.sample-grid article[id]').forEach(card => {
 // A failed screenshot shouldn't leave a broken-looking card or link.
 document.querySelectorAll('[data-sample-image]').forEach(img => {
   const caption = img.closest('figure')?.querySelector('figcaption');
-  const original = img.closest('article')?.querySelector('[data-sample-original]');
-  if (!caption) return;
+  const label = caption?.querySelector('[data-sample-caption]');
+  const original = caption?.querySelector('[data-sample-original]');
+  if (!label) return;
 
   function showImageFallback() {
     img.hidden = true;
-    caption.textContent = 'الصورة مش متاحة الآن. بتقدر تقرأ تفاصيل المشروع تحت.';
+    label.textContent = 'الصورة مش متاحة الآن. بتقدر تقرأ تفاصيل المشروع تحت.';
     caption.classList.add('sample-image-unavailable');
     if (original) original.hidden = true;
   }

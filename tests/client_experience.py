@@ -1611,7 +1611,7 @@ async def main():
             await first.get_by_role("link", name="المثال بالعربي").press("Enter")
             await expect(page).to_have_url(address + "#example-booking-ar")
             booking = page.get_by_role("article", name="2Wash")
-            await expect(booking.locator("figcaption")).to_have_text("لقطة محفوظة من الصفحة الرئيسية للموقع")
+            await expect(booking.locator("[data-sample-caption]")).to_have_text("لقطة محفوظة من الصفحة الرئيسية للموقع")
             await expect(booking.get_by_role("link", name="افتح موقع 2Wash")).to_have_attribute("href", "https://2wash.app/")
             await booking.locator("img").evaluate("img => img.decode()")
             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")

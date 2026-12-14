@@ -53,6 +53,9 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP"
+      - name: Verify direct links to the saved Arabic case images
+        if: matrix.check == 'focused-journeys'
+        run: python tests/arabic_image_zoom_links.py
       - name: Verify the Arabic booking workflow illustration
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_booking_workflow.py
