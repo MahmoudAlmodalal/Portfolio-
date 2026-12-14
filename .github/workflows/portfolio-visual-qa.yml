@@ -53,6 +53,9 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP"
+      - name: Verify the lecture attendance spreadsheet example
+        if: matrix.check == 'focused-journeys'
+        run: python tests/lecture_attendance_example.py
       - name: Verify when a document answer should not guess
         if: matrix.check == 'focused-journeys'
         run: python tests/document_answer_boundaries.py
