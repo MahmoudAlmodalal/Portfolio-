@@ -843,7 +843,14 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
     // filter. Avoid competing with the browser's stale native fragment jump.
     if (link.hasAttribute('data-team-example') && target?.getClientRects().length) {
       event.preventDefault();
-      if (location.hash !== link.hash) history.pushState(history.state, '', link.hash);
+      if (location.hash !== link.hash) {
+        // The old scroll coordinate won't point to the same link after filters
+        // expand the cards above it. Store the link in this history entry.
+        const state = { ...history.state };
+        history.replaceState({ ...state, portfolioTeamReturn: link.hash }, '', location.href);
+        delete state.portfolioTeamReturn;
+        history.pushState(state, '', link.hash);
+      }
       const adjustment = new AbortController();
       const stop = () => adjustment.abort();
       for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange', 'popstate']) {
@@ -891,6 +898,22 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
       }
     }));
   });
+});
+
+// Return to the source control instead of a stale pixel offset after a team jump.
+window.addEventListener('popstate', event => {
+  const hash = event.state?.portfolioTeamReturn;
+  const origin = [...document.querySelectorAll('.service-proof-link[data-team-example]')]
+    .find(link => hash && link.hash === hash);
+  if (!origin) return;
+  const entry = location.href;
+  const focusAtReturn = document.activeElement;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (location.href !== entry || !origin.getClientRects().length ||
+        (document.activeElement !== focusAtReturn && document.activeElement !== document.body)) return;
+    origin.focus({ preventScroll: true });
+    origin.scrollIntoView({ behavior: 'instant', block: 'center' });
+  }));
 });
 
 if (filterBar && filterButtons.length) {
