@@ -19,7 +19,8 @@ async def main():
                 page = await browser.new_page(viewport={"width": width, "height": 780},
                                               java_script_enabled=False, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
-                await page.goto(HOME + "#contact")
+                entry = HOME + "#references"
+                await page.goto(entry)
                 footer = page.get_by_role("contentinfo")
                 nav = footer.get_by_role("navigation", name="Footer navigation")
                 destinations = (
@@ -45,6 +46,7 @@ async def main():
                     await expect(page).to_have_url(url)
                     await expect(page.locator(title)).to_be_in_viewport()
                     await page.go_back()
+                    await expect(page).to_have_url(entry)
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.close()
                 print(f"{engine.name} {width}px no scripts: four native footer routes and keyboard focus")
