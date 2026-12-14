@@ -922,13 +922,25 @@ window.addEventListener('popstate', event => {
     .find(link => hash && link.hash === hash);
   if (!origin) return;
   const entry = location.href;
-  const focusAtReturn = document.activeElement;
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    if (location.href !== entry || !origin.getClientRects().length ||
-        (document.activeElement !== focusAtReturn && document.activeElement !== document.body)) return;
+  const departure = document.getElementById(origin.hash.slice(1));
+  const nativeAnchor = origin.closest('section');
+  const adjustment = new AbortController();
+  const stop = () => adjustment.abort();
+  for (const name of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'popstate']) {
+    window.addEventListener(name, stop, { signal: adjustment.signal, passive: true });
+  }
+  function restoreOrigin() {
+    if (adjustment.signal.aborted || location.href !== entry || !origin.getClientRects().length) return;
+    const current = document.activeElement;
+    // Some browsers apply fragment focus after popstate. Accept only the
+    // old destination, the returned section itself, or no particular control.
+    if (![origin, departure, nativeAnchor, document.body, document.documentElement].includes(current)) return stop();
     origin.focus({ preventScroll: true });
     origin.scrollIntoView({ behavior: 'instant', block: 'center' });
-  }));
+  }
+  requestAnimationFrame(() => requestAnimationFrame(restoreOrigin));
+  for (const delay of [80, 220]) setTimeout(restoreOrigin, delay);
+  setTimeout(stop, 300);
 });
 
 if (filterBar && filterButtons.length) {

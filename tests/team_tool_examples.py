@@ -60,6 +60,8 @@ async def main():
                         # retain placeholder coordinates in headless layout
                         # until paint. A viewport screenshot doesn't scroll to
                         # the target, so the frame still proves the real jump.
+                        await page.screenshot(animations="disabled")
+                        await target.locator("img").evaluate("img => img.decode()")
                         await page.screenshot(path=output / "team-bookflow-webkit-1440.png",
                                               animations="disabled")
                     # Query fresh browser layout each time. WebKit's in-page
@@ -93,8 +95,19 @@ async def main():
                     if capture_bookflow:
                         await page.go_back()
                         await expect(page).to_have_url(ENTRY)
-                        await expect(link).to_be_focused()
+                        try:
+                            await expect(link).to_be_focused()
+                            await expect(link).to_be_in_viewport(ratio=0.9)
+                        except AssertionError:
+                            print(await page.evaluate("""() => ({
+                                active: document.activeElement?.outerHTML.slice(0, 250),
+                                returnState: history.state?.portfolioTeamReturn ?? null,
+                                fragment: location.hash
+                            })"""))
+                            await page.screenshot(path=output / "team-return-failure-webkit-1440.png")
+                            raise
                         await expect(target).to_have_css("content-visibility", "auto")
+                        await page.screenshot(path=output / "team-return-webkit-1440.png", animations="disabled")
                     if browser_type.name == "chromium" and width == 390 and scripts and slug == "case-doc-sorter":
                         await target.locator("img").evaluate("img => img.decode()")
                         await expect(target.get_by_text("Demo page screenshot")).to_be_visible()
