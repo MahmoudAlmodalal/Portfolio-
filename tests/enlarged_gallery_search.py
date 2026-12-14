@@ -28,7 +28,7 @@ async def main():
                 assert control["height"] >= 44, (engine.name, width, zoom, control)
                 if zoom == 200:
                     assert control["y"] >= field["y"] + field["height"], (engine.name, width, group)
-                    assert abs(field["width"] - group["width"]) < 1
+                    assert abs(field["width"] - group["width"]) < 1, (engine.name, width, zoom, field, group)
                 else:
                     assert abs(control["y"] - field["y"]) < 1, (engine.name, width, group)
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
