@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="css/design-system.css">
 
 </head>
-<body>
+<body class="portfolio-home">
 
 <!-- Thin Scroll Progress Bar -->
 <div id="scroll-progress-container" class="scroll-progress-container" aria-hidden="true">
@@ -61,6 +61,11 @@
 </nav>
 
 <main id="main-content" tabindex="-1">
+<header class="portfolio-print-only portfolio-print-header">
+  <p>Mahmoud Almodalal · Product Engineer</p>
+  <h2>Selected work for busy teams</h2>
+  <p>Booking websites, business tools, and document-based support.</p>
+</header>
 <section id="hero" aria-labelledby="hero-title">
   <div class="hero-shell">
     <div class="hero-copy">
@@ -1225,6 +1230,10 @@
     </div>
   </div>
 </section>
+<section class="portfolio-print-only portfolio-print-contact">
+  <h2>Discuss your project</h2>
+  <p><a href="mailto:ghg17273@gmail.com">ghg17273@gmail.com</a> · <a href="https://mahmoud-almoudalal.me/">mahmoud-almoudalal.me</a></p>
+</section>
 </main>
 
 <footer class="site-footer">
@@ -1232,6 +1241,8 @@
     <div class="footer-identity">
       <p>Mahmoud Almodalal</p>
       <small>&copy; 2026 Mahmoud Hisham Almodalal</small>
+      <button type="button" id="print-selected-work" class="print-selected-work" aria-describedby="print-selected-note" hidden>Print selected work</button>
+      <span id="print-selected-note" hidden>Print or save a one-page summary of the four featured examples.</span>
     </div>
     <nav aria-label="Footer navigation">
       <a href="#projects">Explore projects</a>

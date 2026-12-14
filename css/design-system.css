@@ -2446,3 +2446,76 @@ body.lightbox-open { touch-action: auto; }
 }
 .offline-save-states li { padding-block: .45rem; border-block-start: 1px solid var(--border); }
 .offline-save-states strong { display: block; color: var(--accent-dark); }
+
+
+.portfolio-print-only { display: none; }
+.print-selected-work:not([hidden]) {
+  display: block;
+  min-height: 46px;
+  margin-block-start: .25rem;
+  padding: .25rem .55rem;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  color: var(--cream);
+  font: inherit;
+  cursor: pointer;
+}
+
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body.portfolio-home { background: white !important; color: #241914 !important; }
+  .portfolio-home > :not(main),
+  .portfolio-home main > :not(#projects, .portfolio-print-only),
+  .portfolio-home #projects .container > :not(.featured-projects),
+  .portfolio-home .featured-project > :not(.featured-card-heading),
+  .portfolio-home .featured-project .project-media-type { display: none !important; }
+
+  .portfolio-home .portfolio-print-only {
+    display: block;
+    font: 11pt/1.45 system-ui, sans-serif;
+  }
+  .portfolio-home .portfolio-print-header {
+    border-top: 3pt solid #9f3600;
+    border-bottom: 1pt solid #d7c8b8;
+    padding-block: 10pt;
+  }
+  .portfolio-home .portfolio-print-header :is(h2, p),
+  .portfolio-home .portfolio-print-contact :is(h2, p) { margin: 0; }
+  .portfolio-home .portfolio-print-header h2 { font-size: 28pt; }
+  .portfolio-home #projects { display: block !important; background: white; padding: 8pt 0; }
+  .portfolio-home #projects .container { width: auto; max-width: none; padding: 0; margin: 0; }
+  .portfolio-home .featured-projects,
+  .portfolio-home .featured-projects[hidden] {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8pt;
+  }
+  .portfolio-home #projects .featured-project,
+  .portfolio-home #projects .featured-project:nth-child(even) {
+    display: block !important;
+    content-visibility: visible;
+    contain-intrinsic-size: none;
+    opacity: 1 !important;
+    transform: none !important;
+    min-height: 0;
+    margin: 0;
+    padding: 10pt;
+    background: white;
+    color: #241914;
+    border: 1pt solid #d7c8b8;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  .portfolio-home .featured-project :is(.project-title, .project-outcome) {
+    color: #241914;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    font: 10.5pt/1.45 system-ui, sans-serif;
+  }
+  .portfolio-home .featured-project .project-title { font-size: 14pt; font-weight: 700; margin-bottom: 3pt; }
+  .portfolio-home .portfolio-print-contact { border-top: 1pt solid #d7c8b8; padding-top: 9pt; }
+  .portfolio-home .portfolio-print-contact h2 { font-size: 15pt; }
+  .portfolio-home .portfolio-print-contact a { color: #241914; text-decoration: underline; }
+}

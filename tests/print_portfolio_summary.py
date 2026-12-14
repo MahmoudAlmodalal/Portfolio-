@@ -1,0 +1,59 @@
+"""Printing offers a plain-language summary, independent of gallery filters."""
+import asyncio
+import re
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = (ROOT / "index.html").as_uri()
+FEATURED = ["2Wash", "EduTracker", "Noor Al-Huda", "clientMORE"]
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for scripts in (False, True):
+                page = await browser.new_page(viewport={"width": 844, "height": 900},
+                                              java_script_enabled=scripts, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                if scripts:
+                    await page.add_init_script("window.printCalls = 0; window.print = () => window.printCalls++;")
+                await page.goto(URL + ("?find=Doc-sorter" if scripts else "") + "#projects")
+                button = page.get_by_role("button", name="Print selected work")
+                header = page.locator(".portfolio-print-header")
+                await expect(header).to_be_hidden()
+                if scripts:
+                    await expect(page.locator(".featured-projects")).to_be_hidden()
+                    assert await page.evaluate("printCalls") == 0
+                    await expect(button).to_have_accessible_description("Print or save a one-page summary of the four featured examples.")
+                    assert (await button.bounding_box())["height"] >= 44
+                    await button.press("Enter")
+                    await expect(button).to_be_focused()
+                    assert await page.evaluate("printCalls") == 1
+                else:
+                    await expect(button).to_have_count(0)
+                await page.emulate_media(media="print")
+                await expect(header).to_be_visible()
+                titles = page.locator(".featured-project:visible h3")
+                await expect(titles).to_have_text(FEATURED)
+                await expect(page.locator(".featured-project:visible img:visible")).to_have_count(0)
+                await expect(page.locator(".additional-projects-grid")).to_be_hidden()
+                await expect(page.locator(".site-footer")).to_be_hidden()
+                mail = page.locator(".portfolio-print-contact a").first
+                await expect(mail).to_be_visible()
+                assert await mail.inner_text() == await page.locator("#contact-email-address").text_content()
+                if engine.name == "chromium" and scripts:
+                    pdf = await page.pdf(path=output / "selected-portfolio-print.pdf", prefer_css_page_size=True,
+                                         display_header_footer=False)
+                    assert len(re.findall(rb"/Type\s*/Page\b", pdf)) == 1
+                await page.close()
+                print(f"{engine.name} scripts={scripts}: four featured titles, public contact, no gallery chrome")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

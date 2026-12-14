@@ -53,6 +53,9 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP"
+      - name: Verify the printable selected work summary
+        if: matrix.check == 'focused-journeys'
+        run: python tests/print_portfolio_summary.py
       - name: Verify the Arabic multi-seller case and its enquiry route
         if: matrix.check == 'focused'
         run: python tests/arabic_marketplace_case.py
@@ -803,7 +806,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-visual-qa-${{ matrix.check }}
-          path: qa-artifacts/*.png
+          path: |
+            qa-artifacts/*.png
+            qa-artifacts/*.pdf
           retention-days: 2
 
   collect:

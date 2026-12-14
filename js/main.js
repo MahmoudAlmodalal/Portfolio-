@@ -1248,3 +1248,9 @@ document.querySelectorAll('.featured-project[id] .case-share-btn').forEach(butto
     }
   });
 });
+
+const printSelectedWork = document.getElementById('print-selected-work');
+if (printSelectedWork && typeof window.print === 'function') {
+  printSelectedWork.hidden = false;
+  printSelectedWork.addEventListener('click', () => window.print());
+}
