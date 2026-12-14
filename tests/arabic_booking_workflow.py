@@ -1,0 +1,51 @@
+"""Show both sides of the sample visit and link only to a local illustration."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = (ROOT / "ar.html").as_uri() + "#example-booking-ar"
+ILLUSTRATION = (ROOT / "images/illustrations/car-care-queue.svg").as_uri()
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for width, scripts, scale in ((390, False, 100), (320, True, 200), (1440, True, 100)):
+                context = await browser.new_context(viewport={"width": width, "height": 900},
+                                                    java_script_enabled=scripts, reduced_motion="reduce")
+                await context.route("https://**/*", lambda route: route.abort())
+                page = await context.new_page()
+                await page.goto(URL)
+                if scale == 200:
+                    await page.add_style_tag(content="html { font-size: 200% !important; }")
+                story = page.locator(".booking-journey-ar")
+                items = story.get_by_role("list", name="نفس الموعد من جهتين").get_by_role("listitem")
+                await expect(items.locator("strong")).to_have_text(["العميل", "المركز"])
+                await expect(items.nth(0)).to_contain_text("بيحجز الوقت المناسب")
+                await expect(items.nth(1)).to_contain_text("قيد الخدمة، وبعدين مكتمل")
+                link = story.get_by_role("link", name="شوف رسم الرحلة بالإنجليزي")
+                await expect(link).to_have_accessible_description("بيفتح بتبويب جديد. رسم توضيحي، مش لقطة من لوحة حجوزات حيّة.")
+                await link.focus()
+                await expect(link).to_be_focused()
+                assert (await link.bounding_box())["height"] >= 44
+                assert await story.evaluate("el => el.scrollWidth <= el.clientWidth")
+                if engine.name == "chromium" and width == 390:
+                    await story.screenshot(path=output / "arabic-booking-two-views-390.png", animations="disabled")
+                async with context.expect_page() as next_tab:
+                    await link.press("Enter")
+                opened = await next_tab.value
+                await expect(opened).to_have_url(ILLUSTRATION)
+                await expect(opened.locator("svg title")).to_have_text("Car-care partner workflow")
+                await expect(page).to_have_url(URL)
+                await context.close()
+                print(f"{engine.name} {width}px text={scale}%: Arabic roles and local illustration, no live booking")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

@@ -53,6 +53,9 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP"
+      - name: Verify the Arabic booking workflow illustration
+        if: matrix.check == 'focused-journeys'
+        run: python tests/arabic_booking_workflow.py
       - name: Verify the printable Arabic selected work summary
         if: matrix.check == 'focused'
         run: python tests/print_arabic_portfolio.py
