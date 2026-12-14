@@ -261,6 +261,27 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .contact .primary { background: var(--surface); color: var(--ink); }
 .brief-fallback { margin-block: .85rem 1.1rem; }
 .brief-fallback .primary { gap: .35em; }
+.contact-example-ar {
+  max-width: 52rem;
+  margin-block: 1rem .8rem;
+  padding: .15rem .8rem .65rem;
+  border: 1px solid #b88d73;
+  border-radius: 5px;
+}
+.contact-example-ar summary {
+  min-height: 46px;
+  padding-block: .6rem;
+  cursor: pointer;
+  color: #ffc0a4;
+  font-weight: 700;
+}
+.contact-example-ar p { margin: .25rem 0 0; color: #ead5c8; font-size: .9rem; }
+.contact-example-ar blockquote {
+  margin: .45rem 0 .55rem;
+  padding: .5rem .75rem;
+  border-inline-start: 3px solid #ffc0a4;
+  background: #392820;
+}
 .brief-fallback p { color: #ead5c8; margin: .45rem 0 0; font-size: .9rem; }
 .brief-form {
   max-width: 52rem;

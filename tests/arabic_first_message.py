@@ -1,0 +1,56 @@
+"""Reading the example is optional and leaves any draft text untouched."""
+import asyncio
+import re
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+AR = (ROOT / "ar.html").as_uri() + "#contact"
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for width, scripts in ((320, False), (390, True), (1440, False)):
+                page = await browser.new_page(viewport={"width": width, "height": 900},
+                                              java_script_enabled=scripts, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                await page.goto(AR)
+                example = page.locator(".contact-example-ar")
+                note = example.get_by_text("ما تبعث كلمات مرور أو بيانات عملاء.", exact=False)
+                await expect(note).to_be_visible()
+                message = example.locator("blockquote")
+                await expect(message).to_be_hidden()
+                if scripts:
+                    await page.locator("#brief-need").fill("تنظيم الحجوزات")
+                else:
+                    await expect(page.locator("#brief-fallback a")).to_have_attribute("href", re.compile("^mailto:"))
+                summary = example.locator("summary")
+                await summary.focus()
+                await expect(summary).to_be_focused()
+                await page.keyboard.press("Enter")
+                await expect(message).to_contain_text("عندي محل صيانة")
+                await expect(message).to_contain_text("الموظف يحدّث الحالة")
+                await expect(note).to_be_visible()
+                assert (await summary.bounding_box())["height"] >= 44
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                if engine.name == "chromium" and width == 390:
+                    await example.screenshot(path=output / "arabic-first-message-390.png", animations="disabled")
+                await page.keyboard.press("Space")
+                await expect(message).to_be_hidden()
+                await expect(note).to_be_visible()
+                if scripts:
+                    await expect(page.locator("#brief-need")).to_have_value("تنظيم الحجوزات")
+                    await expect(page.locator("#brief-preview")).to_be_hidden()
+                await expect(page).to_have_url(AR)
+                await page.close()
+                print(f"{engine.name} {width}px scripts={scripts}: sample is keyboard-operated; privacy note remains visible")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
