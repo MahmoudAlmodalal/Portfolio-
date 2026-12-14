@@ -43,7 +43,10 @@ async def main():
                 await back.focus()
                 await page.keyboard.press("Enter")
                 await expect(page).to_have_url(EN)
-                await expect(english.get_by_role("heading", level=2)).to_be_in_viewport()
+                heading = english.get_by_role("heading", level=2)
+                await expect(heading).to_be_in_viewport()
+                if engine.name == "firefox" and width == 390 and scripts:
+                    await page.screenshot(path=output / "services-language-return-firefox-390.png", animations="disabled")
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts}: both service links reach the corresponding section")
