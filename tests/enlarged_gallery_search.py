@@ -30,7 +30,9 @@ async def main():
                     assert control["y"] >= field["y"] + field["height"], (engine.name, width, group)
                     assert abs(field["width"] - group["width"]) < 1, (engine.name, width, zoom, field, group)
                 else:
-                    assert abs(control["y"] - field["y"]) < 1, (engine.name, width, group)
+                    assert field["x"] + field["width"] <= control["x"] + 1, (engine.name, width, field, control)
+                    assert abs(control["y"] + control["height"] / 2 - field["y"] - field["height"] / 2) <= 3, (
+                        engine.name, width, field, control)
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 if engine.name == "chromium" and width == 320:
                     await page.locator("#project-search-ui").screenshot(
