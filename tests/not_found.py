@@ -100,7 +100,11 @@ async def main():
                         await page.screenshot(path=output / "not-found-arabic-arrival-320.png", animations="disabled")
                     await page.keyboard.press("Enter")
                     await expect(page).to_have_url(origin + "/ar.html#samples")
-                    assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                    # The next URL can be visible before its HTML and CSS are ready.
+                    await page.wait_for_load_state("domcontentloaded")
+                    await expect(page.locator("#samples h2")).to_be_visible()
+                    widths = await page.locator("html").evaluate("el => [el.scrollWidth, innerWidth]")
+                    assert widths[0] == widths[1], (engine.name, widths)
                     print(f"{engine.name}: 320x480 Arabic recovery is visible, keyboard reachable and works without scripts")
                     await browser.close()
                 for engine in (playwright.chromium, playwright.firefox, playwright.webkit):
