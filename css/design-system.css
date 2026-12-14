@@ -903,6 +903,26 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   font-weight: 650;
 }
 .project-contribution li > span { margin-top: -.15rem; }
+.itqan-writeup {
+  margin-block: .65rem 0;
+  padding: .6rem min(.75rem, 4vw);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--accent-dark);
+  background: var(--surface-quiet);
+  overflow-wrap: anywhere;
+}
+.itqan-writeup a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25em;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  color: var(--accent-dark);
+  font-weight: 700;
+  text-underline-offset: .22em;
+}
+
 
 .project-badge-pill {
   background: rgba(197, 71, 22, 0.08);
