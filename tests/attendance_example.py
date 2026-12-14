@@ -1,0 +1,53 @@
+"""EduTracker's example explains offline attendance without exposing any records."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+EN = (ROOT / "index.html").as_uri() + "#case-edutracker"
+AR = (ROOT / "ar.html").as_uri() + "#example-edutracker-ar"
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for width in (320, 390, 1440):
+                page = await browser.new_page(viewport={"width": width, "height": 900},
+                                              java_script_enabled=False, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                await page.goto(EN)
+                card = page.locator("#case-edutracker")
+                block = card.locator(".attendance-journey")
+                await expect(block).to_be_hidden()
+                await card.locator("summary").press("Enter")
+                await expect(block.get_by_role("listitem").locator("strong")).to_have_text(
+                    ["Start attendance", "Keep taking attendance offline"])
+                await expect(block).to_contain_text("not offline payments or messaging")
+                assert await block.evaluate("(node) => node.scrollWidth === node.clientWidth")
+                if engine.name == "chromium" and width == 390:
+                    await block.screenshot(path=output / "attendance-en-390.png", animations="disabled")
+                await card.get_by_role("link", name="المثال بالعربي").press("Enter")
+                await expect(page).to_have_url(AR)
+                ar_card = page.locator("#example-edutracker-ar")
+                rtl = ar_card.locator(".attendance-journey")
+                await expect(rtl.get_by_role("listitem").locator("strong")).to_have_text(
+                    ["يبدأ تسجيل الحضور", "يكمّل بدون إنترنت"])
+                await expect(rtl).to_contain_text("مش عن الدفع أو الرسائل بدون إنترنت")
+                await expect(ar_card.locator("figcaption")).to_contain_text("مش من سجلّ الطلاب")
+                assert await rtl.evaluate("(node) => node.scrollWidth === node.clientWidth")
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                if engine.name == "chromium" and width == 390:
+                    await rtl.screenshot(path=output / "attendance-ar-390.png", animations="disabled")
+                await ar_card.get_by_role("link", name="التفاصيل بالإنجليزي").press("Enter")
+                await expect(page).to_have_url(EN)
+                await page.close()
+                print(f"{engine.name} {width}px: both attendance examples, language links and narrow layout")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
