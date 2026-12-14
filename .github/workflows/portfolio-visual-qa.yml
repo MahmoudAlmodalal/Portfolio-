@@ -51,6 +51,9 @@ jobs:
           else
             python -m playwright install --with-deps chromium firefox webkit
           fi
+      - name: Check the registration case and contact shortcut
+        if: matrix.check == 'focused'
+        run: python tests/registration_client_case.py
       - name: Verify the Arabic and English sharing images
         if: matrix.check == 'focused'
         run: python tests/social_share_images.py

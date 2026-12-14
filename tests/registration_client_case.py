@@ -1,0 +1,51 @@
+"""A client can find a student sign-up example without confusing the mockup for a portal."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = (ROOT / "index.html").as_uri()
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for width, scripts in ((390, False), (1440, True)):
+                page = await browser.new_page(viewport={"width": width, "height": 844},
+                                              java_script_enabled=scripts, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                await page.goto(URL + "#skills")
+                shortcut = page.get_by_role("link", name="Student sign-ups Registration System")
+                await shortcut.press("Enter")
+                await expect(page).to_have_url(URL + "#case-registration-system")
+                card = page.get_by_role("article", name="Registration System", exact=True)
+                await expect(card.locator(".project-media-type")).to_have_text("Presentation mockup")
+                list_ = card.get_by_role("list", name="Example: a new class starts next week")
+                await expect(list_.locator("strong")).to_have_text(["Sign up:", "Take attendance:", "Review:"])
+                await expect(card.locator(".case-access-note")).to_contain_text("not a live student portal")
+                await expect(card.get_by_role("link", name="View on GitHub", exact=True)).to_have_attribute(
+                    "href", "https://github.com/MahmoudAlmodalal/RegistrationSystem"
+                )
+                if engine.name == "chromium" and width == 390:
+                    img = card.locator("img")
+                    await img.scroll_into_view_if_needed()
+                    await page.wait_for_function("img => img.complete && img.naturalWidth > 0", arg=await img.element_handle())
+                    await card.screenshot(path=output / "registration-client-example-390.png", animations="disabled")
+                action = card.get_by_role("link", name="Plan a similar registration tool")
+                assert (await action.bounding_box())["height"] >= 44
+                await action.press("Enter")
+                await expect(page).to_have_url(URL + "#contact")
+                if scripts:
+                    await expect(page.locator("#contact-example-name")).to_have_text("Registration System")
+                await expect(page.get_by_role("link", name="Start a project email")).to_be_visible()
+                await page.close()
+                print(f"{engine.name} {width}px scripts={scripts}: course sign-up route and clearly labeled mockup")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
