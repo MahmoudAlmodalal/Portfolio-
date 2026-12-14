@@ -198,6 +198,16 @@ document.querySelectorAll('[data-sample-image]').forEach(img => {
     if (original) original.hidden = true;
   }
 
-  img.addEventListener('error', showImageFallback);
-  if (img.complete && img.naturalWidth === 0) showImageFallback();
+  function recoverImage() {
+    // If the responsive thumbnail is missing, try the original once.
+    if (img.hasAttribute('srcset') && img.currentSrc !== img.src) {
+      img.removeAttribute('srcset');
+      img.removeAttribute('sizes');
+      return;
+    }
+    showImageFallback();
+  }
+
+  img.addEventListener('error', recoverImage);
+  if (img.complete && img.naturalWidth === 0) recoverImage();
 });
