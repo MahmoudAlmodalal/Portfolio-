@@ -1092,6 +1092,16 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   grid-area: note;
   margin: 0 var(--space-5);
 }
+/* On a very narrow phone, don't scale three nested horizontal gutters
+   along with the reader's text size. Keep the column, not smaller text. */
+@media (max-width: 360px) {
+  #projects > .container { padding-inline: min(1.5rem, 5vw); }
+  #case-doc-sorter > :is(.project-meta, .project-title, .project-desc, .project-actions, .archive-example) {
+    margin-inline: min(var(--space-5), 4vw);
+  }
+  #case-doc-sorter > .archive-example { padding-inline: min(.7rem, 3vw); }
+  .archive-example dl > div { padding-inline: min(.4rem, 2vw); }
+}
 @media (max-width: 600px) {
   .additional-projects-grid .project-actions { row-gap: .3rem; column-gap: .65rem; }
   .additional-projects-grid .project-card:has(> .case-access-note) > .project-actions {

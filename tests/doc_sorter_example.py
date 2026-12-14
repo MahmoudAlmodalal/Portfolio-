@@ -45,11 +45,26 @@ async def main():
                 }""")
                 used, available, left, right, viewport = dimensions
                 assert used <= available and left >= 0 and right <= viewport, (engine.name, width, dimensions)
+                if scale == 200:
+                    # A block can fit the card yet still break a short filename
+                    # letter by letter. Measure text fragments, not block width.
+                    reading_width, fragments = await example.evaluate("""el => {
+                        const rows = Array.from(el.querySelectorAll('code'), node => {
+                            const range = document.createRange();
+                            range.selectNodeContents(node);
+                            return range.getClientRects().length;
+                        });
+                        return [el.querySelector('dl').getBoundingClientRect().width, rows];
+                    }""")
+                    assert reading_width >= 230 and fragments == [1, 1], (
+                        engine.name, width, reading_width, fragments)
+                    print(f"{engine.name}: {reading_width:.1f}px for the sample at 200%; both filenames stay whole")
                 if engine.name == "chromium":
                     img = case.locator("img")
                     await img.scroll_into_view_if_needed()
                     await img.evaluate("el => el.decode()")
-                    await case.screenshot(path=output / f"doc-sorter-example-{width}.png", animations="disabled")
+                    target = example if scale == 200 else case
+                    await target.screenshot(path=output / f"doc-sorter-reading-{width}.png", animations="disabled")
                 await page.close()
                 print(f"{engine.name} {width}px text={scale}%: file mapping, preview/copy distinction, and link order")
             await browser.close()
