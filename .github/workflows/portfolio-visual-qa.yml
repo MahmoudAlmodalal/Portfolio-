@@ -145,6 +145,9 @@ jobs:
       - name: Verify Arabic contact profile shortcut
         if: matrix.check == 'focused'
         run: python tests/arabic_contact_profile.py
+      - name: Check the Momentum planning example and overview
+        if: matrix.check == 'focused-journeys'
+        run: python tests/momentum_example.py
       - name: Verify client-facing inventory pilot evidence
         if: matrix.check == 'focused-journeys'
         run: python tests/inventory_pilot_proof.py

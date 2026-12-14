@@ -1,0 +1,48 @@
+"""Describe a real planning scenario without implying public workspace access."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = (ROOT / "index.html").as_uri() + "#case-momentum-productivity-suite"
+OVERVIEW = "https://mahmoudalmodalal.github.io/momentum-productivity-suite/"
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for width, scripts in ((390, False), (390, True), (1440, False)):
+                page = await browser.new_page(viewport={"width": width, "height": 900},
+                                              java_script_enabled=scripts, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                await page.goto(URL)
+                case = page.get_by_role("article", name="Momentum Productivity Suite")
+                example = case.locator(".comparison-example")
+                await expect(example).to_contain_text("proposal deadline on the calendar")
+                await expect(example).to_contain_text("not a signed-in workspace")
+                await expect(case.get_by_role("link", name="Open the Momentum public overview")).to_have_attribute("href", OVERVIEW)
+                open_link = case.get_by_role("link", name="Open public overview", exact=True)
+                await expect(open_link).to_have_attribute("href", OVERVIEW)
+                await expect(open_link).to_have_attribute("target", "_blank")
+                await open_link.focus()
+                await expect(open_link).to_be_focused()
+                if engine.name == "chromium" and not scripts and width == 390:
+                    img = case.locator("img")
+                    await img.scroll_into_view_if_needed()
+                    await img.evaluate("node => node.decode()")
+                    await case.screenshot(path=output / "momentum-overview-example-390.png", animations="disabled")
+                if scripts:
+                    await page.get_by_role("searchbox", name="Find a project").fill("تخطيط أسبوعي")
+                    await expect(page.locator(".project-card:visible .project-title")).to_have_text(["Momentum Productivity Suite"])
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                await page.close()
+                print(f"{engine.name} {width}px scripts={scripts}: planning example and honest overview label")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
