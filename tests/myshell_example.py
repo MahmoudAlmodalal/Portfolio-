@@ -18,9 +18,22 @@ async def main():
                 page = await browser.new_page(viewport={"width": width, "height": 900},
                                               java_script_enabled=scripts, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
+                if width == 320:
+                    await page.add_init_script("""(() => {
+                        const apply = () => {
+                            if (!document.documentElement) return false;
+                            document.documentElement.style.setProperty('font-size', '200%', 'important');
+                            return true;
+                        };
+                        if (!apply()) {
+                            const observer = new MutationObserver(() => {
+                                if (apply()) observer.disconnect();
+                            });
+                            observer.observe(document, {childList: true});
+                        }
+                    })()""")
                 await page.goto(BASE + "#case-mysellproject-shell")
                 if width == 320:
-                    await page.add_style_tag(content="html { font-size: 200% !important; }")
                     await expect(page.locator("html")).to_have_css("font-size", "32px")
                 card = page.get_by_role("article", name="MySellProject (Shell)")
                 await expect(card.locator(".project-media-type")).to_have_text("Project guide screenshot")

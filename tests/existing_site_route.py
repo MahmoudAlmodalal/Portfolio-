@@ -24,9 +24,23 @@ async def main():
                                               java_script_enabled=scripts, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
                 start = URL + "#" + source
+                if scale == 200:
+                    await page.add_init_script("""(() => {
+                        const apply = () => {
+                            if (!document.documentElement) return false;
+                            document.documentElement.style.setProperty('font-size', '200%', 'important');
+                            return true;
+                        };
+                        if (!apply()) {
+                            const observer = new MutationObserver(() => {
+                                if (apply()) observer.disconnect();
+                            });
+                            observer.observe(document, {childList: true});
+                        }
+                    })()""")
                 await page.goto(start)
                 if scale == 200:
-                    await page.add_style_tag(content="html { font-size: 200% !important; }")
+                    await expect(page.locator("html")).to_have_css("font-size", "32px")
                 if source == "hero":
                     card = page.locator("#hero .hero-copy")
                     jump = card.get_by_role("link", name="Improve an existing site")
