@@ -37,7 +37,7 @@ async def check(origin):
             case = page.locator("#example-edutracker-ar")
             caption = case.locator("figcaption")
             img = case.locator("img")
-            await img.scroll_into_view_if_needed()
+            await case.locator("figure").scroll_into_view_if_needed()
             if block_original:
                 await expect(caption).to_contain_text("الصورة مش متاحة الآن")
                 await expect(img).to_be_hidden()

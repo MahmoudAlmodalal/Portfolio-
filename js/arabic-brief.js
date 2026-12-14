@@ -201,10 +201,13 @@ document.querySelectorAll('[data-sample-image]').forEach(img => {
   function recoverImage() {
     // If the responsive thumbnail is missing, try the original once.
     if (img.hasAttribute('srcset') && img.currentSrc !== img.src) {
+      // Ignore any remaining error event from the small candidate; the
+      // original's decode determines whether we still need the text fallback.
+      img.removeEventListener('error', recoverImage);
       img.removeAttribute('srcset');
       img.removeAttribute('sizes');
-      // Updating src explicitly starts a fresh load after a failed candidate.
       img.src = img.src;
+      img.decode().catch(showImageFallback);
       return;
     }
     showImageFallback();
