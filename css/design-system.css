@@ -1055,6 +1055,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   line-height: 1.55;
 }
 .case-access-note strong { color: var(--text); }
+.archive-example { min-inline-size: 0; overflow-wrap: anywhere; }
 .archive-example p { margin: 0; }
 .archive-example p + p { margin-block-start: .35rem; }
 .archive-example dl { margin: .55rem 0; }
@@ -1067,7 +1068,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   padding: .2rem .4rem;
   border-block-start: 1px solid var(--border);
 }
-.archive-example dt { color: var(--text); overflow-wrap: anywhere; }
+.archive-example dt, .archive-example dd { min-inline-size: 0; max-inline-size: 100%; }
+.archive-example dt { color: var(--text); }
 .archive-example dd { margin: 0; font-weight: 650; }
 .booking-workflow-note p { margin: 0; }
 .booking-workflow-note a {

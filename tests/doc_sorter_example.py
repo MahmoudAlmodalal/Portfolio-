@@ -21,6 +21,7 @@ async def main():
                 await page.goto(URL)
                 if scale == 200:
                     await page.add_style_tag(content="html { font-size: 200% !important; }")
+                    await page.wait_for_function("parseFloat(getComputedStyle(document.documentElement).fontSize) === 32")
                 case = page.get_by_role("article", name="Doc-sorter")
                 example = case.locator(".archive-example")
                 await expect(example).to_be_visible()
@@ -36,13 +37,19 @@ async def main():
                 await demo.focus()
                 await page.keyboard.press("Tab")
                 await expect(setup).to_be_focused()
-                assert await example.evaluate(
-                    "el => el.scrollWidth <= el.clientWidth && document.documentElement.scrollWidth === innerWidth")
-                if engine.name == "chromium" and not scripts:
+                # Scope this to the updated card: unrelated cards may also
+                # be visible on a direct link into the expanded gallery.
+                dimensions = await example.evaluate("""el => {
+                    const box = el.getBoundingClientRect();
+                    return [el.scrollWidth, el.clientWidth, box.left, box.right, innerWidth];
+                }""")
+                used, available, left, right, viewport = dimensions
+                assert used <= available and left >= 0 and right <= viewport, (engine.name, width, dimensions)
+                if engine.name == "chromium":
                     img = case.locator("img")
                     await img.scroll_into_view_if_needed()
                     await img.evaluate("el => el.decode()")
-                    await case.screenshot(path=output / "doc-sorter-example-390.png", animations="disabled")
+                    await case.screenshot(path=output / f"doc-sorter-example-{width}.png", animations="disabled")
                 await page.close()
                 print(f"{engine.name} {width}px text={scale}%: file mapping, preview/copy distinction, and link order")
             await browser.close()

@@ -1665,7 +1665,7 @@ async def main():
             page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
             await page.goto(URL + "?find=doc-sorter")
             case = page.locator("#case-doc-sorter")
-            await expect(case.locator(".case-access-note")).to_contain_text("without uploading or changing them")
+            await expect(case.locator(".case-access-note")).to_contain_text("without uploading or changing files")
             await expect(case.get_by_role("link", name="Read setup instructions")).to_have_attribute(
                 "href", "https://github.com/MahmoudAlmodalal/docu-sort#quick-start"
             )
