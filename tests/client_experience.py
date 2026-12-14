@@ -183,7 +183,7 @@ async def main():
             for step in await page.locator(".process-steps li").all():
                 await expect(step.locator(".process-deliverable")).to_be_visible()
             questions = page.locator(".process-questions-list")
-            await expect(questions.locator("details")).to_have_count(5)
+            await expect(questions.locator("details")).to_have_count(6)
             question = questions.get_by_text("I already have a site or tool.", exact=True)
             await question.scroll_into_view_if_needed()
             assert (await question.bounding_box())["height"] >= 44
