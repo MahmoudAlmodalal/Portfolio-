@@ -88,6 +88,9 @@ jobs:
       - name: Verify preview controls in system high contrast
         if: matrix.check == 'focused'
         run: python tests/preview_system_contrast.py
+      - name: Verify recurring site costs in both languages
+        if: matrix.check == 'focused'
+        run: python tests/running_costs.py
       - name: Check the recommendation link labels and targets
         if: matrix.check == 'focused'
         run: python tests/recommendation_links.py
