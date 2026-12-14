@@ -58,9 +58,24 @@ async def main():
                             and geometry["height"] >= 44
                             and geometry["scrollWidth"] <= geometry["clientWidth"] + 1
                             ), (engine.name, width, scale, label, geometry)
-                    if engine.name == "chromium" and width == 320 and name == "Summit Creative Studio":
-                        await page.screenshot(path=output / "enquiry-booking-options-320-text200.png",
-                                              animations="disabled")
+                    if width == 320 and name == "Summit Creative Studio":
+                        # Compare with the old 1.5rem section gutter while keeping the same 32px text.
+                        widths = await panel.locator(".service-proof-options").evaluate("""rows => {
+                            const container = rows.closest('#skills > .container');
+                            const now = rows.clientWidth;
+                            const oldStyle = container.getAttribute('style');
+                            container.style.paddingInline = '1.5rem';
+                            const before = rows.clientWidth;
+                            if (oldStyle === null) container.removeAttribute('style');
+                            else container.setAttribute('style', oldStyle);
+                            return [before, now];
+                        }""")
+                        assert widths[1] >= 248 and widths[1] - widths[0] >= 56, (engine.name, widths)
+                        print(f"{engine.name} 320px at 200%: usable text width {widths[0]} → {widths[1]}px", flush=True)
+                        if engine.name == "chromium":
+                            await link.evaluate("el => el.scrollIntoView({block:'center',behavior:'instant'})")
+                            await page.screenshot(path=output / "service-text-width-320-200.png",
+                                                  animations="disabled")
                     if engine.name == "chromium" and width == 390 and name == "Summit Creative Studio":
                         await panel.screenshot(path=output / "enquiry-booking-options-390.png", animations="disabled")
                     await link.press("Enter")

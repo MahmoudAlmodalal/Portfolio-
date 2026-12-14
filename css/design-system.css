@@ -1404,7 +1404,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   overflow-wrap: anywhere;
 }
 @media (max-width: 360px) {
-  /* Keep service links inside the phone width at large text settings. */
+  /* Keep the reading area wide even when rem-based text gets larger. */
+  #skills > .container { padding-inline: min(1.5rem, 5vw); }
   .services-section .service-grid { grid-template-columns: minmax(0, 1fr); }
   .services-section .service-card { min-inline-size: 0; padding-inline: min(1.1rem, 5vw); }
   .service-proof-options { grid-template-columns: minmax(0, 1fr); }
