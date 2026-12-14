@@ -1189,6 +1189,20 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .existing-site-strip a { display: inline-flex; align-items: center; min-height: 44px; }
 #existing-site-repair { scroll-margin-top: 5.75rem; }
 
+.services-section .services-language {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: .35em;
+  min-height: 44px;
+  width: fit-content;
+  padding: .25em .6em;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--accent-dark);
+  font: 700 .9rem/1.4 Tahoma, Arial, sans-serif;
+  text-underline-offset: .19em;
+}
 .service-proof-options {
   display: grid;
   gap: .25rem;

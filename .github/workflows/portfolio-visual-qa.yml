@@ -52,6 +52,9 @@ jobs:
           else
             python -m playwright install --with-deps chromium firefox webkit
           fi
+      - name: Verify reciprocal language links for services
+        if: matrix.check == 'focused'
+        run: python tests/service_language_routes.py
       - name: Check English footer navigation without JavaScript
         if: matrix.check == 'focused'
         run: python tests/english_footer.py
