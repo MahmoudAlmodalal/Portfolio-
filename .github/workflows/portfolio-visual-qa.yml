@@ -251,7 +251,7 @@ jobs:
       - name: Render desktop and mobile
         if: matrix.check == 'renders'
         run: |
-          python - <<'PY'
+          python -u - <<'PY'
           import asyncio, pathlib
           from playwright.async_api import async_playwright
           async def main():
@@ -524,8 +524,11 @@ jobs:
                       await page.locator('#lightbox-img[src$="/2wash.webp"]').evaluate("(img) => img.decode()")
                       await page.wait_for_timeout(240)
                       await page.screenshot(path=f"qa-artifacts/{label}-booking-gallery-caption.png", animations="disabled")
+                      print(f"{label}: validating the next image in the saved booking gallery")
                       await page.get_by_role("button", name="Next screenshot").click()
-                      await page.locator("#lightbox-img").evaluate("async (img) => { if (!img.src.includes('car-care-queue')) await new Promise(r => img.addEventListener('load', r, {once:true})); await img.decode(); }")
+                      next_image = page.locator('#lightbox-img[src$="/car-care-queue.svg"]:visible')
+                      await next_image.wait_for(timeout=10000)
+                      await asyncio.wait_for(next_image.evaluate("(img) => img.decode()"), timeout=10)
                       await page.wait_for_timeout(350)
                       await page.screenshot(path=f"qa-artifacts/{label}-lightbox.png", animations="disabled")
                       if label == "mobile":
@@ -790,7 +793,8 @@ jobs:
                       print(f"CV at {width}px: view fits, back link works")
                       await resume.close()
                   await browser.close()
-          asyncio.run(main())
+          # Fail with the suspended test line rather than waiting for the entire job timeout.
+          asyncio.run(asyncio.wait_for(main(), timeout=300))
           PY
       - name: Verify both contact language routes
         if: matrix.check == 'focused-journeys'
