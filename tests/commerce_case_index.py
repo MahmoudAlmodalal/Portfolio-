@@ -39,7 +39,9 @@ async def main():
                         metrics = await link.evaluate("""el => {
                             const b = el.getBoundingClientRect();
                             return {text: el.innerText, height: b.height, left: b.left, right: b.right,
-                                    overflow: el.scrollWidth - el.clientWidth, viewport: innerWidth};
+                                    overflow: el.scrollWidth - el.clientWidth, viewport: innerWidth,
+                                    menu: el.closest('details').getBoundingClientRect().width,
+                                    rootText: getComputedStyle(document.documentElement).fontSize};
                         }""")
                         assert (metrics["height"] >= 44 and metrics["left"] >= 0
                                 and metrics["right"] <= metrics["viewport"] + 1

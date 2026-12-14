@@ -608,6 +608,10 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   .case-index small { font-size: .68rem; }
 }
 @media (max-width: 340px) {
+  .case-index-panel {
+    min-inline-size: 0;
+    max-inline-size: min(100%, calc(100vw - 3rem));
+  }
   .case-index ul { grid-template-columns: minmax(0, 1fr); }
 }
 /* Find a specific case study by name without scrolling the full gallery. */

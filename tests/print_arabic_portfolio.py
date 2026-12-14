@@ -40,13 +40,19 @@ async def main():
                 await expect(page.locator(".sample-grid article:visible h3")).to_have_text(CASES)
                 await expect(page.locator(".sample-grid img:visible")).to_have_count(0)
                 await expect(page.locator(".site-footer-ar")).to_be_hidden()
-                mail = page.locator(".arabic-print-contact a").first
+                contact = page.locator(".arabic-print-contact")
+                mail = contact.locator('a[href^="mailto:"]')
                 await expect(mail).to_be_visible()
+                public_site = contact.get_by_role("link", name="الموقع المنشور بالإنجليزي")
+                await expect(public_site).to_have_attribute("href", "https://mahmoud-almoudalal.me/")
+                await expect(contact.get_by_role("link")).to_have_count(2)
                 assert await mail.inner_text() == await page.locator("#arabic-contact-email").text_content()
                 if engine.name == "chromium" and scripts:
                     pdf = await page.pdf(path=output / "selected-portfolio-ar.pdf", prefer_css_page_size=True,
                                          display_header_footer=False)
                     assert len(re.findall(rb"/Type\s*/Page\b", pdf)) == 1
+                    assert b"https://mahmoud-almoudalal.me/" in pdf
+                    assert b"https://mahmoud-almoudalal.me/ar.html" not in pdf
                 await page.close()
                 print(f"{engine.name} scripts={scripts}: 5 Arabic print cases and public contact")
             await browser.close()
