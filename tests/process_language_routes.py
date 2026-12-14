@@ -22,7 +22,7 @@ async def main():
                 if scale == 200:
                     # Apply the reading preference before layout on both pages,
                     # rather than resizing everything above an already-set anchor.
-                    await page.add_init_script("""() => {
+                    await page.add_init_script("""(() => {
                         const apply = () => {
                             if (!document.documentElement) return false;
                             document.documentElement.style.setProperty('font-size', '200%', 'important');
@@ -34,7 +34,7 @@ async def main():
                             });
                             observer.observe(document, {childList: true});
                         }
-                    }""")
+                    })()""")
                 await page.goto(EN)
                 if scale == 200:
                     await expect(page.locator("html")).to_have_css("font-size", "32px")

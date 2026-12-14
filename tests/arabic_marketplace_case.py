@@ -48,7 +48,10 @@ async def main():
                                                                     animations="disabled")
                 await card.get_by_role("link", name="التفاصيل بالإنجليزي").press("Enter")
                 await expect(page).to_have_url(EN + "#case-souqi-marketplace")
-                arabic_link = page.locator("#case-souqi-marketplace").get_by_role("link", name="المثال بالعربي")
+                english_case = page.locator("#case-souqi-marketplace")
+                await expect(english_case).to_have_css("content-visibility", "visible")
+                await expect(english_case.get_by_role("heading", name="Souqi — Marketplace")).to_be_in_viewport()
+                arabic_link = english_case.get_by_role("link", name="المثال بالعربي")
                 await expect(arabic_link).to_have_attribute("href", "ar.html#example-souqi-ar")
                 # WebKit may never report stability after anchoring to a
                 # different local page. Center the native link then check it
