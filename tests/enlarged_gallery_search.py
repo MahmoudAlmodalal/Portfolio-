@@ -24,7 +24,11 @@ async def main():
                 row = page.locator(".project-search-row")
                 await search.fill("حجز مواعيد")
                 await expect(clear).to_be_enabled()
-                field, control, group = await search.bounding_box(), await clear.bounding_box(), await row.bounding_box()
+                # Read the three boxes in one frame: filling the field can
+                # scroll while fonts and images earlier in the page settle.
+                field, control, group = await row.evaluate("""row => [
+                    row.querySelector('input'), row.querySelector('button'), row
+                ].map(node => node.getBoundingClientRect().toJSON())""")
                 assert control["height"] >= 44, (engine.name, width, zoom, control)
                 if zoom == 200:
                     assert control["y"] >= field["y"] + field["height"], (engine.name, width, group)
