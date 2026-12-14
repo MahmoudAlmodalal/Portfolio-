@@ -26,6 +26,13 @@ async def main():
                 language = bar.get_by_role("link", name="نبذة بالعربي")
                 await expect(name).to_be_in_viewport(ratio=1)
                 await expect(language).to_be_in_viewport(ratio=1)
+                if width == 320:
+                    assert (await language.inner_text()).strip() == "بالعربي"
+                    if scale == 100:
+                        logo_box = await name.bounding_box()
+                        lang_box = await language.bounding_box()
+                        assert abs(logo_box["y"] - lang_box["y"]) <= 2, (engine.name, logo_box, lang_box)
+                        assert (await bar.bounding_box())["height"] <= 58
                 assert await name.evaluate("""el => {
                     const name = el.querySelector('span').getBoundingClientRect();
                     const logo = el.getBoundingClientRect();
@@ -60,6 +67,9 @@ async def main():
                 await samples.press("Enter")
                 await expect(page).to_have_url(URL + "#projects")
                 await expect(page.locator("#projects h2")).to_be_in_viewport()
+                await language.press("Enter")
+                await expect(page).to_have_url((ROOT / "ar.html").as_uri())
+                await expect(page.locator("html")).to_have_attribute("lang", "ar")
                 await page.close()
                 print(f"{engine.name} {width}px text={scale}%: full name and language link, whole words and work route")
             await browser.close()

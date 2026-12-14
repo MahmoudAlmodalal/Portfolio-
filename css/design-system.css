@@ -2169,7 +2169,7 @@ body.lightbox-open { touch-action: auto; }
     padding-inline: min(1.25rem, 5vw);
   }
   #site-nav .logo { flex-wrap: wrap; max-inline-size: 100%; }
-  #site-nav a.nav-language-link:not(.logo) { margin-inline-start: auto; }
+  #site-nav a.nav-language-link:not(.logo) { margin-inline: 0; margin-left: auto; }
   #hero .hero-line-mask { white-space: normal; }
   #hero .hero-word-mask { max-inline-size: 100%; }
   #hero .hero-word { max-inline-size: 100%; white-space: nowrap; overflow-wrap: normal; }
@@ -2178,6 +2178,13 @@ body.lightbox-open { touch-action: auto; }
   .case-index strong, .case-index small { overflow-wrap: anywhere; }
   .contact-copy { min-width: 0; }
   .contact-link { overflow-wrap: anywhere; min-width: 0; }
+}
+
+@media (max-width: 340px) {
+  #site-nav .logo { gap: .2rem; }
+  #site-nav .brand-mark { margin-inline-end: .05rem; }
+  #site-nav .nav-language-prefix { display: none; }
+  #site-nav a.nav-language-link:not(.logo) { padding-inline: .42rem; }
 }
 
 /* In landscape or a short window, don't stack two large anchor offsets. */
