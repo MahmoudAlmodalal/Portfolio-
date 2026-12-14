@@ -53,6 +53,9 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP"
+      - name: Verify when a document answer should not guess
+        if: matrix.check == 'focused-journeys'
+        run: python tests/document_answer_boundaries.py
       - name: Verify the Arabic sample preview guide
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_preview_guide.py
