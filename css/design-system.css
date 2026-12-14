@@ -1380,6 +1380,14 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   color: var(--muted);
   overflow-wrap: anywhere;
 }
+@media (max-width: 360px) {
+  /* Keep service links inside the phone width at large text settings. */
+  .services-section .service-grid { grid-template-columns: minmax(0, 1fr); }
+  .services-section .service-card { min-inline-size: 0; padding-inline: min(1.1rem, 5vw); }
+  .service-proof-options { grid-template-columns: minmax(0, 1fr); }
+  .service-card :is(.service-card-top, .service-proof-link, h3) { overflow-wrap: anywhere; }
+  .service-proof-options .service-proof-link { min-inline-size: 0; }
+}
 .featured-project[id] {
   scroll-margin-top: 84px;
 }

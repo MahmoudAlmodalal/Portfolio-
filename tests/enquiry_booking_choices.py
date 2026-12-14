@@ -49,11 +49,18 @@ async def main():
                     await expect(link).to_have_accessible_description(note)
                     await link.focus()
                     await expect(link).to_be_focused()
-                    assert await link.evaluate("""el => {
+                    geometry = await link.evaluate("""el => {
                         const b = el.getBoundingClientRect();
-                        return b.left >= -1 && b.right <= innerWidth + 1 && b.height >= 44 &&
-                            el.scrollWidth <= el.clientWidth + 1;
-                    }"""), (engine.name, width, scale)
+                        return {left: b.left, right: b.right, viewport: innerWidth, height: b.height,
+                            scrollWidth: el.scrollWidth, clientWidth: el.clientWidth};
+                    }""")
+                    assert (geometry["left"] >= -1 and geometry["right"] <= geometry["viewport"] + 1
+                            and geometry["height"] >= 44
+                            and geometry["scrollWidth"] <= geometry["clientWidth"] + 1
+                            ), (engine.name, width, scale, label, geometry)
+                    if engine.name == "chromium" and width == 320 and name == "Summit Creative Studio":
+                        await page.screenshot(path=output / "enquiry-booking-options-320-text200.png",
+                                              animations="disabled")
                     if engine.name == "chromium" and width == 390 and name == "Summit Creative Studio":
                         await panel.screenshot(path=output / "enquiry-booking-options-390.png", animations="disabled")
                     await link.press("Enter")
