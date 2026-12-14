@@ -62,6 +62,9 @@ async def main():
                     assert geometry["left"] >= -1 and geometry["right"] <= width + 1 and all(
                         scroll <= client + 1 for scroll, client in geometry["widths"]
                     ), (engine.name, lang, width, scale, geometry)
+                    if engine.name == "firefox" and width == 320 and lang == "en":
+                        await page.screenshot(path=output / "document-answer-boundaries-en-320-text200-firefox.png",
+                                              animations="disabled")
                     if engine.name == "chromium" and width == 390:
                         await example.screenshot(path=output / f"document-answer-boundaries-{lang}-390.png",
                                                  animations="disabled")

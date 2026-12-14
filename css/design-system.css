@@ -1148,6 +1148,13 @@ html.projects-enhanced [data-project-fallback] { display: none; }
    along with the reader's text size. Keep the column, not smaller text. */
 @media (max-width: 360px) {
   #projects > .container { padding-inline: min(1.5rem, 5vw); }
+  /* An auto minimum on the mobile grid track can place both text edges
+     outside the viewport when a featured case opens at 200% text. */
+  #projects .featured-project { grid-template-columns: minmax(0, 1fr); }
+  .featured-project > * { min-inline-size: 0; }
+  .featured-project :is(.project-kicker, .project-badge-pill, .project-facts, .case-main-actions) {
+    overflow-wrap: anywhere;
+  }
   #case-doc-sorter > :is(.project-meta, .project-title, .project-desc, .project-actions, .archive-example) {
     margin-inline: min(var(--space-5), 4vw);
   }
