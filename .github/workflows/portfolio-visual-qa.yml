@@ -53,6 +53,9 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP"
+      - name: Verify the Quick Tasks illustration and separate source link
+        if: matrix.check == 'focused'
+        run: python tests/quick_tasks_illustration.py
       - name: Verify the Arabic draft retains edits until explicitly replaced
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_draft_replace.py
