@@ -1,6 +1,7 @@
 """Service shortcuts open the right saved example, including without scripts."""
 import asyncio
 import re
+from time import monotonic
 from pathlib import Path
 
 from playwright.async_api import async_playwright, expect
@@ -50,29 +51,34 @@ async def main():
                                 el.matches(':target, .is-team-jump-target')""")
                             assert rendered, (browser_type.name, width, slug)
                             assert await page.locator(".is-team-jump-target").count() <= 1
-                    try:
-                        # Measure the complete title box in the unobscured viewport.
-                        # WebKit's child range geometry can stay stale after a filtered
-                        # card opens even when its painted header and focus are correct.
-                        await page.wait_for_function("""el => {
-                            const b = el.getBoundingClientRect();
-                            const header = document.getElementById('site-nav')?.getBoundingClientRect();
-                            const dock = document.getElementById('mobile-dock')?.getBoundingClientRect();
-                            const top = header?.height ? header.bottom : 0;
-                            const bottom = dock?.height ? dock.top : innerHeight;
-                            const style = getComputedStyle(el);
-                            return b.width > 0 && b.height > 0 && style.visibility === 'visible' &&
-                                parseFloat(style.opacity) > 0 && b.left >= -1 && b.right <= innerWidth + 1 &&
-                                b.top >= top - 1 && b.bottom <= bottom + 1;
-                        }""", arg=await heading.element_handle(), timeout=5000)
-                    except Exception:
-                        await page.screenshot(path=output / f"team-jump-failure-{browser_type.name}-{width}.png")
-                        print({"browser": browser_type.name, "width": width, "title": title,
-                               "heading": await heading.bounding_box(), "card": await target.bounding_box(),
-                               "scroll": await page.evaluate("window.scrollY"),
-                               "focus": await page.evaluate("document.activeElement?.id"),
-                               "header": await page.locator("#site-nav").bounding_box()})
-                        raise
+                    # Query fresh browser layout each time. WebKit's in-page
+                    # rAF polling can return stale boxes after a filtered card
+                    # is painted, even though a browser geometry query is current.
+                    viewport = page.viewport_size
+                    deadline = monotonic() + 5
+                    while True:
+                        box = await heading.bounding_box(timeout=5000)
+                        header = await page.locator("#site-nav").bounding_box()
+                        dock = await page.locator("#mobile-dock").bounding_box()
+                        top = (header["y"] + header["height"]) if header else 0
+                        bottom = dock["y"] if dock else viewport["height"]
+                        if (box and box["width"] > 0 and box["height"] > 0
+                                and box["x"] >= -1
+                                and box["x"] + box["width"] <= viewport["width"] + 1
+                                and box["y"] >= top - 1
+                                and box["y"] + box["height"] <= bottom + 1):
+                            break
+                        if monotonic() >= deadline:
+                            await page.screenshot(path=output / f"team-jump-failure-{browser_type.name}-{width}.png")
+                            raise AssertionError({
+                                "browser": browser_type.name, "width": width, "title": title,
+                                "heading": box, "header": header, "dock": dock,
+                                "scroll": await page.evaluate("window.scrollY"),
+                                "focus": await page.evaluate("document.activeElement?.id"),
+                            })
+                        await asyncio.sleep(0.08)
+                    await expect(heading).to_have_css("visibility", "visible")
+                    assert float(await heading.evaluate("el => getComputedStyle(el).opacity")) > 0
                     if scripts:
                         await expect(target).to_be_focused()
                     if browser_type.name == "webkit" and width == 1440 and slug == "case-bookflow-lms":
