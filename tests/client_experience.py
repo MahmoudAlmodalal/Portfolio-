@@ -674,7 +674,9 @@ async def main():
             await page.wait_for_function("img => img.complete && img.naturalWidth > 0", arg=await diagram.element_handle())
             assert await diagram.evaluate("async img => { await img.decode(); return img.naturalWidth === 1200 && img.naturalHeight === 750; }")
             await expect(itqan.get_by_text("My contributions, merged by Itqan")).to_be_visible()
-            for link_text, pr in (("App usage tracking", 453), ("Resource version specification", 455)):
+            await expect(itqan.get_by_text("even when both are managed by the same account", exact=False)).to_be_visible()
+            await expect(itqan.get_by_text("This change was documentation, not an installer.", exact=False)).to_be_visible()
+            for link_text, pr in (("Code: identify connected apps", 453), ("Design: reuse the same resource release", 455)):
                 link = itqan.get_by_role("link", name=link_text)
                 await expect(link).to_have_attribute("href", f"https://github.com/Itqan-community/cms-backend/pull/{pr}")
                 await link.scroll_into_view_if_needed()
