@@ -7,6 +7,7 @@
 * { box-sizing: border-box; }
 body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   min-height: 100vh;
   min-height: 100svh;
@@ -15,7 +16,9 @@ body {
 }
 .recovery {
   width: min(100%, 48rem);
-  padding: clamp(1.2rem, 7vw, 4rem);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  padding: clamp(1rem, 7vw, 4rem);
   background: #fffdf8;
   border: 1px solid #d7c8b8;
   border-block-start: 4px solid #9f3600;
@@ -59,6 +62,9 @@ a {
   align-items: center;
   justify-content: center;
   min-height: 44px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  text-align: center;
   color: #9f3600;
   padding: .45rem .7rem;
   text-underline-offset: .23em;
@@ -71,10 +77,14 @@ nav a { border: 1px solid #d7c8b8; border-radius: 3px; }
   border-inline-start: 3px solid #9f3600;
   font: 100%/1.6 Tahoma, Arial, sans-serif;
 }
-.recovery-ar h2 { margin: 0; font-size: 1.08rem; }
+.recovery-ar h2 { margin: 0; font-size: 1.08rem; scroll-margin-block-start: .4rem; }
 .recovery-ar p { margin: .25rem 0 .55rem; color: #53473f; font-size: .9rem; }
 .recovery-ar a { background: #fffdf8; font-size: .85rem; }
 nav .main-action { gap: .4rem; background: #2b1d14; color: #fff8ed; border-color: #2b1d14; text-decoration: none; }
 nav a:hover { border-color: #9f3600; }
 .home { margin-top: .45rem; padding-inline: 0; }
 a:focus-visible { outline: 2px solid #9f3600; outline-offset: 3px; }
+
+@media (max-width: 22rem) {
+  .recovery-ar { padding-inline: min(.75rem, 4vw); }
+}

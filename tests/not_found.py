@@ -15,6 +15,8 @@ class RecoveryHandler(SimpleHTTPRequestHandler):
         if code != 404:
             return super().send_error(code, message, explain)
         body = (ROOT / "404.html").read_bytes()
+        if self.path.startswith("/test/enlarged/"):
+            body = body.replace(b"</head>", b"<style>:root { font-size: 200%; }</style></head>")
         self.send_response(404)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
@@ -98,6 +100,38 @@ async def main():
                     await expect(page).to_have_url(origin + "/ar.html#samples")
                     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                     print(f"{engine.name}: 320x480 Arabic recovery is visible, keyboard reachable and works without scripts")
+                    await browser.close()
+                for engine in (playwright.chromium, playwright.firefox, playwright.webkit):
+                    browser = await engine.launch()
+                    page = await browser.new_page(viewport={"width": 320, "height": 560},
+                                                  java_script_enabled=False, reduced_motion="reduce")
+                    await page.route("https://**/*", lambda request: request.abort())
+                    response = await page.goto(origin + "/test/enlarged/missing-link")
+                    assert response.status == 404
+                    assert await page.evaluate("getComputedStyle(document.documentElement).fontSize") == "32px"
+                    assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                    link = page.get_by_role("link", name="المساعدة بالعربي")
+                    await link.press("Enter")
+                    title = page.get_by_role("heading", name="الرابط مش موجود.")
+                    await expect(title).to_be_focused()
+                    recovery = page.get_by_role("region", name="الرابط مش موجود.")
+                    first = recovery.get_by_role("link", name="شوف الأعمال بالعربي")
+                    second = recovery.get_by_role("link", name="انتقل للتواصل بالعربي")
+                    for action in (first, second):
+                        assert await action.evaluate("""a => {
+                            const r = a.getBoundingClientRect();
+                            return r.left >= 0 && r.right <= innerWidth && r.height >= 44;
+                        }""")
+                    # Check that each destination remains reachable by keyboard.
+                    await page.keyboard.press("Tab")
+                    await expect(first).to_be_focused()
+                    if engine.name == "chromium":
+                        await recovery.screenshot(path=output / "not-found-arabic-enlarged-320.png", animations="disabled")
+                    await page.keyboard.press("Tab")
+                    await expect(second).to_be_focused()
+                    await page.keyboard.press("Enter")
+                    await expect(page).to_have_url(origin + "/ar.html#contact")
+                    print(f"{engine.name}: 320px, 200% root text, no scripts: no horizontal scrolling; both Arabic links reachable")
                     await browser.close()
         finally:
             server.shutdown()
