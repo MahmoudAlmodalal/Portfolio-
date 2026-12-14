@@ -500,6 +500,16 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
     border-color: ButtonText;
   }
   .outline, .sample-grid article, .brief-form { border-color: CanvasText; }
+  .sample-shortcuts a { border-color: LinkText; }
+  .sample-shortcuts:target, .sample-grid article:target {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
+  /* Keep keyboard focus distinct from the outline around a whole card. */
+  .sample-shortcuts a:focus-visible, .sample-copy a:focus-visible {
+    outline: 3px double Highlight;
+    outline-offset: 2px;
+  }
 }
 
 /* Keep the first actions in view in landscape, while allowing enlarged text to stack. */

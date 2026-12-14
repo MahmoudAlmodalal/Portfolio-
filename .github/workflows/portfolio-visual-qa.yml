@@ -133,6 +133,9 @@ jobs:
       - name: Verify smaller Arabic gallery thumbnails on mobile
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_responsive_thumbnails.py
+      - name: Verify Arabic example navigation in high contrast
+        if: matrix.check == 'focused-journeys'
+        run: python tests/arabic_gallery_contrast.py
       - name: Verify choosing another Arabic example by keyboard
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_sample_chooser.py
