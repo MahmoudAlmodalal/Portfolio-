@@ -1,0 +1,44 @@
+"""Show a verified inventory pilot without implying a deployment or customer data."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = (ROOT / "index.html").as_uri() + "#skills"
+RUN = "https://github.com/MahmoudAlmodalal/SmartStock-ERP-/actions/runs/49114270343"
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for width in (320, 390, 1440):
+                page = await browser.new_page(viewport={"width": width, "height": 900},
+                                              java_script_enabled=False, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                await page.goto(URL)
+                proof = page.get_by_role("article", name="SmartStock: check a stock tool before real use")
+                await expect(proof).to_contain_text("a separate test site")
+                await expect(proof).to_contain_text("sample data, not customer records")
+                await expect(proof).to_contain_text("not a live rollout")
+                link = proof.get_by_role("link", name="See the pilot test results")
+                await expect(link).to_have_attribute("href", RUN)
+                await expect(link).to_have_attribute("rel", "noopener noreferrer")
+                await expect(link).to_have_attribute("target", "_blank")
+                await link.focus()
+                await expect(link).to_be_focused()
+                assert (await link.bounding_box())["height"] >= 44
+                assert await proof.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                if engine.name == "chromium" and width == 390:
+                    await proof.screenshot(path=output / "inventory-pilot-proof-390.png", animations="disabled")
+                await page.close()
+                print(f"{engine.name} {width}px: pilot scope and evidence link readable without JavaScript")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

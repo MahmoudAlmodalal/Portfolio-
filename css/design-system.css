@@ -1202,6 +1202,10 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .existing-site-strip h3 { margin: 0; color: var(--text); font-size: 1rem; }
 .existing-site-strip p { margin: .15rem 0 0; color: var(--muted); font-size: .9rem; }
 .existing-site-strip a { display: inline-flex; align-items: center; min-height: 44px; }
+.pilot-proof > div { flex: 1 1 23rem; min-inline-size: 0; }
+.pilot-proof .section-label { margin: 0 0 .3rem; color: var(--accent-dark); }
+.pilot-proof h3 + p { max-width: 60ch; }
+
 #existing-site-repair { scroll-margin-top: 5.75rem; }
 
 .services-section .services-language {
