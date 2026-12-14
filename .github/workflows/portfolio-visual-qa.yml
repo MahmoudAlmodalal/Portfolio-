@@ -142,6 +142,9 @@ jobs:
       - name: Verify Arabic contact profile shortcut
         if: matrix.check == 'focused'
         run: python tests/arabic_contact_profile.py
+      - name: Verify the gallery search with enlarged text
+        if: matrix.check == 'focused-journeys'
+        run: python tests/enlarged_gallery_search.py
       - name: Verify direct links between the full and Arabic galleries
         if: matrix.check == 'focused-journeys'
         run: python tests/gallery_language_links.py

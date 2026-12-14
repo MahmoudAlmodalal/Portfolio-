@@ -1,0 +1,49 @@
+"""Give the field its full width when the phone uses enlarged text."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = (ROOT / "index.html").as_uri() + "#projects"
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for width, zoom in ((320, 100), (320, 200), (390, 200), (1440, 100)):
+                page = await browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                await page.goto(URL)
+                await page.add_style_tag(content=f":root {{ font-size: {zoom}% !important; }}")
+                search = page.get_by_role("searchbox", name="Find a project")
+                clear = page.get_by_role("button", name="Clear", exact=True)
+                row = page.locator(".project-search-row")
+                await search.fill("حجز مواعيد")
+                await expect(clear).to_be_enabled()
+                field, control, group = await search.bounding_box(), await clear.bounding_box(), await row.bounding_box()
+                assert control["height"] >= 44, (engine.name, width, zoom, control)
+                if zoom == 200:
+                    assert control["y"] >= field["y"] + field["height"], (engine.name, width, group)
+                    assert abs(field["width"] - group["width"]) < 1
+                else:
+                    assert abs(control["y"] - field["y"]) < 1, (engine.name, width, group)
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                if engine.name == "chromium" and width == 320:
+                    await page.locator("#project-search-ui").screenshot(
+                        path=output / f"gallery-search-320-{zoom}pct.png", animations="disabled")
+                await clear.press("Enter")
+                await expect(search).to_be_focused()
+                await expect(search).to_have_value("")
+                await expect(clear).to_be_disabled()
+                await expect(page.get_by_role("status").filter(has_text="Showing 10 of 24 projects")).to_be_visible()
+                await page.close()
+                print(f"{engine.name} {width}px {zoom}%: clear works by keyboard and layout is readable")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
