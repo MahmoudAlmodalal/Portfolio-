@@ -110,6 +110,14 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   text-underline-offset: .2em;
 }
 .sample-shortcuts a:hover { border-color: var(--brick); }
+.sample-shortcuts { scroll-margin-block-start: 1rem; }
+.sample-copy .sample-choose-again {
+  align-self: flex-start;
+  gap: .35em;
+  padding-inline: .2em;
+  color: var(--quiet);
+  font-size: .85rem;
+}
 .samples .gallery-language-route {
   display: inline-flex;
   align-items: center;
