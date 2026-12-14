@@ -50,7 +50,11 @@ async def main():
                 await expect(page).to_have_url(EN + "#case-souqi-marketplace")
                 arabic_link = page.locator("#case-souqi-marketplace").get_by_role("link", name="المثال بالعربي")
                 await expect(arabic_link).to_have_attribute("href", "ar.html#example-souqi-ar")
-                await arabic_link.scroll_into_view_if_needed()
+                # WebKit may never report stability after anchoring to a
+                # different local page. Center the native link then check it
+                # is actually visible before exercising keyboard navigation.
+                await arabic_link.evaluate("el => el.scrollIntoView({block: 'center', behavior: 'instant'})")
+                await expect(arabic_link).to_be_in_viewport(ratio=0.9)
                 await arabic_link.focus()
                 await expect(arabic_link).to_be_focused()
                 await page.keyboard.press("Enter")
