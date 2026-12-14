@@ -1423,6 +1423,21 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   color: var(--muted);
   overflow-wrap: anywhere;
 }
+/* Give the longer website menu its own column; keep the shorter cards together. */
+@media (min-width: 1100px) {
+  #skills .service-grid {
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+    grid-template-areas: "business team" "business answers";
+    align-items: start;
+  }
+  #skills .service-card:nth-child(1) {
+    grid-area: business;
+    border-inline-start: 3px solid var(--accent-dark);
+  }
+  #skills .service-card:nth-child(2) { grid-area: team; }
+  #skills .service-card:nth-child(3) { grid-area: answers; }
+  #skills .service-card > :is(.service-proof-link, .service-proof-options) { margin-block-start: .15rem; }
+}
 @media (max-width: 360px) {
   /* Keep the reading area wide even when rem-based text gets larger. */
   #skills > .container { padding-inline: min(1.5rem, 5vw); }

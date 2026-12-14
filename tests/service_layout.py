@@ -1,0 +1,59 @@
+"""Put shorter service cards together without separating service text from its links."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = (ROOT / "index.html").as_uri() + "#skills"
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for width, scripts in ((390, False), (1099, True), (1440, True)):
+                page = await browser.new_page(viewport={"width": width, "height": 1000},
+                                              reduced_motion="reduce", java_script_enabled=scripts)
+                await page.route("https://**/*", lambda route: route.abort())
+                await page.goto(URL)
+                grid = page.locator("#skills .service-grid")
+                cards = grid.locator(".service-card")
+                await expect(cards.locator("h3")).to_have_text([
+                    "Help customers take the next step", "Less admin for busy teams",
+                    "Find answers in your documents",
+                ])
+                data = await cards.evaluate_all("""cards => cards.map(el => {
+                    const b = el.getBoundingClientRect();
+                    const text = el.querySelector(':scope > p').getBoundingClientRect();
+                    const first = el.querySelector('.service-proof-link').getBoundingClientRect();
+                    return {x:b.left,right:b.right,y:b.top,bottom:b.bottom,gap:first.top-text.bottom};
+                })""")
+                a, b, c = data
+                assert all(x["x"] >= -1 and x["right"] <= width + 1 for x in data), data
+                if width >= 1100:
+                    assert abs(a["y"] - b["y"]) < 2 and b["x"] > a["right"], data
+                    assert abs(b["x"] - c["x"]) < 2 and b["bottom"] < c["y"], data
+                    assert all(0 <= x["gap"] <= 28 for x in data), data
+                if width == 390:
+                    assert abs(a["x"] - b["x"]) < 2 and abs(b["x"] - c["x"]) < 2 and a["bottom"] < b["y"] < c["y"], data
+                if width == 1099:
+                    assert abs(a["y"] - b["y"]) < 2 and b["x"] > a["right"], data
+                last_business = cards.nth(0).get_by_role("link", name="Multi-seller marketplace Souqi")
+                first_team = cards.nth(1).get_by_role("link", name="School attendance EduTracker")
+                await last_business.focus()
+                await page.keyboard.press("Tab")
+                await expect(first_team).to_be_focused()
+                if engine.name == "chromium" and width == 1440:
+                    await grid.screenshot(path=output / "services-desktop-layout-1440.png", animations="disabled")
+                if engine.name == "chromium" and width == 390:
+                    await cards.first.screenshot(path=output / "services-mobile-unchanged-390.png", animations="disabled")
+                await page.close()
+                print(f"{engine.name} {width}px: service geometry and keyboard order verified", flush=True)
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
