@@ -593,7 +593,6 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .project-search-ui {
   margin-bottom: .85rem;
   max-width: 33rem;
-  container: portfolio-search / inline-size;
 }
 .project-search-ui label {
   display: block;
@@ -602,8 +601,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   margin-bottom: .35rem;
 }
 .project-search-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap;
   gap: .4rem;
 }
 #project-search,
@@ -621,17 +620,14 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   appearance: none;
   box-sizing: border-box;
   margin: 0;
+  /* Keep enough room for a phrase before sharing the line with Clear. */
+  flex: 1 1 11rem;
   min-width: 0;
-  width: 100%;
   max-width: 100%;
 }
 /* Keep the labelled Clear button as the single visible clear action. */
 #project-search::-webkit-search-cancel-button { display: none; }
-@container portfolio-search (max-width: 13rem) {
-  .project-search-row { grid-template-columns: minmax(0, 1fr); }
-  #project-search-clear { justify-self: start; }
-}
-#project-search-clear { cursor: pointer; }
+#project-search-clear { flex: 0 0 auto; cursor: pointer; }
 #project-search-clear:disabled { opacity: .55; cursor: default; }
 .project-no-results {
   padding: clamp(1rem, 3vw, 1.7rem);
