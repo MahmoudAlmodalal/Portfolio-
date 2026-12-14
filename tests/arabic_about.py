@@ -30,6 +30,18 @@ async def main():
                 await image.scroll_into_view_if_needed()
                 await page.wait_for_function("img => img.complete && img.naturalWidth > 0", arg=await image.element_handle())
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                teaching = card.locator(".about-ar-teaching")
+                await expect(teaching).to_contain_text("مهمة واحدة من مشروعه")
+                outline = teaching.get_by_role("link", name="شوف خطة الورشة بالعربي")
+                await expect(outline).to_have_attribute(
+                    "href", "https://github.com/MahmoudAlmodalal/Ai_agents/blob/main/README.md")
+                await expect(outline).to_have_attribute("target", "_blank")
+                await expect(outline).to_have_attribute("rel", "noopener noreferrer")
+                await expect(outline).to_have_attribute("hreflang", "ar")
+                await outline.focus()
+                await expect(outline).to_be_focused()
+                assert (await outline.bounding_box())["height"] >= 44
+                assert await teaching.evaluate("el => el.scrollWidth <= el.clientWidth")
                 if engine.name == "chromium" and scale == 100:
                     await card.screenshot(path=output / f"arabic-meet-mahmoud-{width}.png", animations="disabled")
                 contact = card.get_by_role("link", name="احكِ لي عن شغلك")
@@ -46,7 +58,7 @@ async def main():
                 await expect(page).to_have_url(URL + "#contact")
                 await expect(page.locator("#contact-heading")).to_be_in_viewport()
                 await page.close()
-                print(f"{engine.name} {width}px scripts={scripts} text={scale}%: Arabic about, English CV, contact")
+                print(f"{engine.name} {width}px scripts={scripts} text={scale}%: Arabic about, workshop outline, English CV, contact")
             await browser.close()
 
 
