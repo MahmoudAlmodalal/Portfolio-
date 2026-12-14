@@ -1302,6 +1302,13 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .service-card p {
   padding-bottom: .65rem;
 }
+.service-card .service-commerce-note {
+  margin: -.15rem 0 .12rem;
+  padding: 0;
+  font-size: .8rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
 .featured-project[id] {
   scroll-margin-top: 84px;
 }
