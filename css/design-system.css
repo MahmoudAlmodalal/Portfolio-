@@ -1055,6 +1055,20 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   line-height: 1.55;
 }
 .case-access-note strong { color: var(--text); }
+.archive-example p { margin: 0; }
+.archive-example p + p { margin-block-start: .35rem; }
+.archive-example dl { margin: .55rem 0; }
+.archive-example dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .1rem .65rem;
+  padding: .2rem .4rem;
+  border-block-start: 1px solid var(--border);
+}
+.archive-example dt { color: var(--text); overflow-wrap: anywhere; }
+.archive-example dd { margin: 0; font-weight: 650; }
 .booking-workflow-note p { margin: 0; }
 .booking-workflow-note a {
   display: inline-flex;
