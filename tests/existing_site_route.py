@@ -15,17 +15,32 @@ async def main():
     async with async_playwright() as p:
         for engine in (p.chromium, p.firefox, p.webkit):
             browser = await engine.launch()
-            for width, scripts in ((390, True), (390, False), (1440, True)):
+            for width, scripts, source, scale in (
+                (390, True, "skills", 100), (390, False, "skills", 100), (1440, True, "skills", 100),
+                (390, True, "hero", 100), (390, False, "hero", 100), (320, True, "hero", 200),
+                (1440, True, "hero", 100),
+            ):
                 page = await browser.new_page(viewport={"width": width, "height": 844},
                                               java_script_enabled=scripts, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
-                await page.goto(URL + "#skills")
-                card = page.get_by_role("complementary", name="Already have a site or a tool?")
-                jump = card.get_by_role("link", name="See how to describe the issue")
+                start = URL + "#" + source
+                await page.goto(start)
+                if scale == 200:
+                    await page.add_style_tag(content="html { font-size: 200% !important; }")
+                if source == "hero":
+                    card = page.locator("#hero .hero-copy")
+                    jump = card.get_by_role("link", name="Improve an existing site")
+                else:
+                    card = page.get_by_role("complementary", name="Already have a site or a tool?")
+                    jump = card.get_by_role("link", name="See how to describe the issue")
                 await jump.focus()
-                assert await jump.evaluate("a => a.offsetHeight") >= 44
+                await expect(jump).to_be_focused()
+                assert await jump.evaluate("""a => {
+                    const b = a.getBoundingClientRect();
+                    return b.height >= 44 && b.left >= 0 && b.right <= innerWidth + 1;
+                }""")
                 if engine.name == "chromium" and width == 390 and scripts:
-                    await card.screenshot(path=output / "existing-site-shortcut-390.png", animations="disabled")
+                    await card.screenshot(path=output / f"existing-site-shortcut-{source}-390.png", animations="disabled")
                 await jump.press("Enter")
                 await expect(page).to_have_url(URL + "#existing-site-repair")
                 question = page.locator("#existing-site-repair")
@@ -44,14 +59,14 @@ async def main():
                 target = urlsplit(await email.get_attribute("href"))
                 assert target.scheme == "mailto"
                 assert parse_qs(target.query)["subject"] == ["Improve an existing site or tool"]
-                if engine.name == "chromium" and width == 390 and scripts:
+                if engine.name == "chromium" and width == 390 and scripts and source == "hero":
                     await page.locator("details:has(#existing-site-repair)").screenshot(
                         path=output / "existing-site-checklist-390.png", animations="disabled"
                     )
                 await page.go_back()
-                await expect(page).to_have_url(URL + "#skills")
+                await expect(page).to_have_url(start)
                 await page.close()
-                print(f"{engine.name} {width}px scripts={scripts}: correct FAQ, draft target, and browser Back")
+                print(f"{engine.name} {width}px text={scale}% scripts={scripts} {source}: correct FAQ, draft target, and browser Back")
             await browser.close()
 
 

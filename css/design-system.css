@@ -2291,6 +2291,17 @@ body.lightbox-open { touch-action: auto; }
 }
 #hero .hero-availability { display: inline-flex; align-items: center; gap: .35rem; padding-inline: 0; }
 #hero .hero-availability .status-dot { padding: 0; width: .42rem; height: .42rem; border-radius: 50%; }
+#hero .hero-repair-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  color: var(--accent-dark);
+  font-weight: 700;
+  text-underline-offset: .2em;
+}
+#hero .hero-repair-link:hover { text-decoration-thickness: 2px; }
 @media (max-width: 520px) {
   #hero { padding-top: 1.35rem; }
   #hero .hero-shell { gap: .8rem; }
