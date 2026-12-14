@@ -2266,3 +2266,17 @@ body.lightbox-open { touch-action: auto; }
   .featured-project .project-details { grid-area: details; }
   .featured-project .project-card-img { margin-block: .2rem 0; }
 }
+
+.project-heading-options { min-width: 0; }
+.project-heading-options .gallery-language-route {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35em;
+  min-height: 44px;
+  padding-inline: .25em;
+  color: var(--accent-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}

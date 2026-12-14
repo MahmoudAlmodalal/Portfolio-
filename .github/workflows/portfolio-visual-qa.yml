@@ -130,6 +130,9 @@ jobs:
       - name: Verify Arabic contact profile shortcut
         if: matrix.check == 'focused'
         run: python tests/arabic_contact_profile.py
+      - name: Verify direct links between the full and Arabic galleries
+        if: matrix.check == 'focused-journeys'
+        run: python tests/gallery_language_links.py
       - name: Verify the bilingual school attendance example
         if: matrix.check == 'focused-journeys'
         run: python tests/attendance_example.py
