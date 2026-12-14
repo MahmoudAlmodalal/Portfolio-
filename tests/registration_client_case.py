@@ -18,21 +18,27 @@ async def check_fast_contact(browser, engine, output):
     await expect(card).to_be_visible()
     shortcut = page.get_by_role("link", name="Student sign-ups Registration System")
     scheduled = await shortcut.evaluate("""link => {
-        const action = document.querySelector('#case-registration-system [data-contact-example]');
         link.focus();
         const later = [];
         const nativeFrame = window.requestAnimationFrame;
         window.requestAnimationFrame = callback => later.push(callback);
         try { link.click(); } finally { window.requestAnimationFrame = nativeFrame; }
-        action.focus();
-        for (const callback of later) callback(performance.now());
-        return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(
-            () => resolve(later.length)
-        )));
+        window.releaseCaseAlignment = () => later.forEach(callback => callback(performance.now()));
+        return later.length;
     }""")
     assert scheduled > 0, (engine.name, scheduled)
     await expect(page).to_have_url(URL + search + "#case-registration-system")
+    # Let the browser complete its native fragment jump before moving focus;
+    # the app's delayed alignment is the only callback still held.
+    await page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
     action = card.get_by_role("link", name="Plan a similar registration tool")
+    await action.focus()
+    await expect(action).to_be_focused()
+    await page.evaluate("""() => {
+        window.releaseCaseAlignment();
+        delete window.releaseCaseAlignment;
+        return new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+    }""")
     await expect(action).to_be_focused()
     await page.keyboard.press("Enter")
     await expect(page).to_have_url(URL + search + "#contact")
