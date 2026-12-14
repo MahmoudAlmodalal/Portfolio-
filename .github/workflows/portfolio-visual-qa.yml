@@ -53,6 +53,9 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP"
+      - name: Verify the enquiry and booking service choices
+        if: matrix.check == 'focused-journeys'
+        run: python tests/enquiry_booking_choices.py
       - name: Verify the three Arabic service choices
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_service_choices.py
