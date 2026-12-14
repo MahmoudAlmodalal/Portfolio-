@@ -45,9 +45,9 @@ async def main():
                                 and metrics["right"] <= metrics["viewport"] + 1
                                 and metrics["overflow"] <= 1), (engine.name, width, scale, metrics)
                     if scale == 200:
-                        columns = await shortcuts.locator("ul").evaluate(
-                            "el => getComputedStyle(el).gridTemplateColumns.split(' ').length")
-                        assert columns == 1
+                        positions = await shortcuts.locator("ul").evaluate(
+                            "el => [...el.children].map(li => li.getBoundingClientRect().top)")
+                        assert all(b > a for a, b in zip(positions, positions[1:])), (engine.name, positions)
                     if engine.name == "chromium" and name == CASES[0][0]:
                         await shortcuts.screenshot(path=output / f"commerce-case-index-{width}.png",
                                                    animations="disabled")

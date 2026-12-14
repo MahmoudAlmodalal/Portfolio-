@@ -599,10 +599,9 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 
 @media (max-width: 600px) {
-  .case-index { container: compact-shortcuts / inline-size; }
-  .case-index ul { gap: .3rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @container compact-shortcuts (max-width: 15rem) {
-    .case-index ul { grid-template-columns: minmax(0, 1fr); }
+  .case-index ul {
+    gap: .3rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7.5rem, 47%)), 1fr));
   }
   .case-index a { min-height: 52px; padding: .35rem .4rem; gap: .2rem; }
   .case-index strong { font-size: .76rem; }
