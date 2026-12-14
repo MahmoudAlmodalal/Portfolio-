@@ -221,6 +221,7 @@ h2 em,
 .hero-art figcaption {
   background: var(--surface-quiet);
 }
+.hero-art-mobile-stamp { display: none; }
 
 .hero-art-stage {
   background: var(--surface);
@@ -2107,7 +2108,17 @@ body.lightbox-open { touch-action: auto; }
   #hero .hero-note { margin-top: .4rem; font-size: .77rem; }
   #hero .hero-art-stage { aspect-ratio: 1.8; }
   #hero .hero-art-portrait { width: min(42%, 155px); aspect-ratio: 1 / 1.05; }
-  #hero .hero-art-stamp { font-size: 1.1rem; }
+  #hero .hero-art-top { flex-wrap: wrap; gap: .25rem .65rem; padding: .55rem .65rem; }
+  #hero .hero-art-stamp, #hero .hero-art-folio { display: none; }
+  #hero .hero-art-mobile-stamp {
+    display: inline-block;
+    padding: .18em .42em;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--accent-dark);
+    font: italic 600 .86rem/1.2 var(--serif);
+    letter-spacing: normal;
+  }
 }
 
 /* In system high contrast, selected states must not depend on color fills. */

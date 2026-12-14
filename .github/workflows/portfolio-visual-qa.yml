@@ -51,6 +51,9 @@ jobs:
           else
             python -m playwright install --with-deps chromium firefox webkit
           fi
+      - name: Verify the mobile portrait remains unobstructed
+        if: matrix.check == 'focused'
+        run: python tests/mobile_portrait_layout.py
       - name: Check the registration case and contact shortcut
         if: matrix.check == 'focused'
         run: python tests/registration_client_case.py
