@@ -322,16 +322,17 @@ async def main():
                 await shortcut_toggle.focus()
                 await page.keyboard.press("Enter")
             index = page.get_by_role("navigation", name="Start by project need")
-            await expect(index.get_by_role("link")).to_have_count(4)
+            await expect(index.get_by_role("link")).to_have_count(6)
             await index.scroll_into_view_if_needed()
             links = [await link.bounding_box() for link in await index.get_by_role("link").all()]
             assert all(box and box["height"] >= 44 and box["x"] >= 0 and box["x"] + box["width"] <= width for box in links)
-            if width <= 390:
-                assert abs(links[0]["y"] - links[1]["y"]) <= 1
-                assert abs(links[2]["y"] - links[3]["y"]) <= 1
-                assert links[2]["y"] >= links[0]["y"] + links[0]["height"] - 1
-            else:
-                assert abs(links[0]["y"] - links[3]["y"]) <= 1
+            columns = 2 if width <= 390 else (3 if width < 1200 else 6)
+            for row_start in range(0, len(links), columns):
+                row = links[row_start:row_start + columns]
+                assert all(abs(row[0]["y"] - box["y"]) <= 1 for box in row)
+                if row_start:
+                    previous = links[row_start - columns]
+                    assert row[0]["y"] >= previous["y"] + previous["height"] - 1
             await page.get_by_role("button", name="AI & automation").click()
             await page.get_by_role("searchbox", name="Find a project").fill("clientMORE")
             business = index.get_by_role("link", name="Business website Summit Creative Studio")

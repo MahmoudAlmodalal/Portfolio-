@@ -1,0 +1,62 @@
+"""The gallery shortcuts offer two distinct paths for people selling products."""
+import asyncio
+import re
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+HOME = (ROOT / "index.html").as_uri()
+CASES = (
+    ("Product catalogue Phone Sales", "case-phone-sales", r"^Phone Sales"),
+    ("Multi-seller marketplace Souqi", "case-souqi-marketplace", r"^Souqi"),
+)
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for width, scripts, scale in ((390, False, 100), (320, True, 200), (1440, True, 100)):
+                page = await browser.new_page(viewport={"width": width, "height": 900},
+                                              java_script_enabled=scripts, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                start = HOME + ("?work=ai&find=clientMORE" if scripts else "") + "#projects"
+                for name, slug, heading in CASES:
+                    await page.goto(start)
+                    if scale == 200:
+                        await page.add_style_tag(content="html { font-size: 200% !important; }")
+                    panel = page.get_by_text("Jump to an example", exact=True)
+                    shortcuts = page.get_by_role("navigation", name="Start by project need")
+                    if not await shortcuts.is_visible():
+                        await panel.press("Enter")
+                    links = shortcuts.get_by_role("link")
+                    await expect(links).to_have_count(6)
+                    await expect(shortcuts.get_by_role("link", name=name)).to_have_attribute("href", f"#{slug}")
+                    for link in await links.all():
+                        assert await link.evaluate("""el => {
+                            const b = el.getBoundingClientRect();
+                            return b.height >= 44 && b.left >= 0 && b.right <= innerWidth + 1
+                                && el.scrollWidth <= el.clientWidth + 1;
+                        }""")
+                    if engine.name == "chromium" and name == CASES[0][0]:
+                        await shortcuts.screenshot(path=output / f"commerce-case-index-{width}.png",
+                                                   animations="disabled")
+                    await shortcuts.get_by_role("link", name=name).press("Enter")
+                    await expect(page).to_have_url(re.compile(f"#{slug}$"))
+                    await expect(page.locator(f"#{slug}").get_by_role("heading", name=re.compile(heading))).to_be_in_viewport()
+                    if scripts:
+                        await expect(page.get_by_role("searchbox", name="Find a project")).to_have_value("")
+                        await expect(page.get_by_role("button", name="All", exact=True)).to_have_attribute("aria-pressed", "true")
+                    assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                    await page.go_back()
+                    await expect(page).to_have_url(start)
+                await page.close()
+                print(f"{engine.name} {width}px scripts={scripts} text={scale}%: catalogue and marketplace routes")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
