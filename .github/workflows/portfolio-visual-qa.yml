@@ -53,6 +53,9 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP"
+      - name: Verify the Arabic sample preview guide
+        if: matrix.check == 'focused-journeys'
+        run: python tests/arabic_preview_guide.py
       - name: Verify project steps in both languages
         if: matrix.check == 'focused-journeys'
         run: python tests/process_language_routes.py

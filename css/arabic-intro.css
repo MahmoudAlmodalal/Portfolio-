@@ -130,6 +130,47 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   font-weight: 700;
   text-underline-offset: .2em;
 }
+/* Preview labels explain the contents without making the gallery longer by default. */
+.sample-preview-guide {
+  max-inline-size: 42rem;
+  margin-block: .35rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+}
+.sample-preview-guide summary {
+  min-block-size: 44px;
+  padding: .5rem .7rem;
+  color: var(--brick);
+  font-weight: 700;
+  cursor: pointer;
+}
+.sample-preview-guide dl { margin: 0 .7rem; }
+.sample-preview-guide dl > div {
+  padding-block: .55rem .3rem;
+  border-block-start: 1px solid var(--line);
+}
+.sample-preview-guide dt { color: var(--ink); font-weight: 700; }
+.sample-preview-guide dd { margin: 0; color: var(--quiet); }
+.sample-preview-guide dd a {
+  display: flex;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+  align-items: center;
+  column-gap: .25em;
+  min-block-size: 44px;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  color: var(--brick);
+  font-weight: 700;
+  text-underline-offset: .18em;
+}
+.sample-preview-guide > p {
+  margin: 0;
+  padding: .5rem .7rem;
+  color: var(--quiet);
+  border-block-start: 1px solid var(--line);
+}
 .sample-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
 .sample-grid article { min-width: 0; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; background: var(--surface); }
 .sample-grid article[id] { scroll-margin-top: 1rem; }
