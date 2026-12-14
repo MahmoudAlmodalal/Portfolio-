@@ -203,6 +203,8 @@ document.querySelectorAll('[data-sample-image]').forEach(img => {
     if (img.hasAttribute('srcset') && img.currentSrc !== img.src) {
       img.removeAttribute('srcset');
       img.removeAttribute('sizes');
+      // Updating src explicitly starts a fresh load after a failed candidate.
+      img.src = img.src;
       return;
     }
     showImageFallback();

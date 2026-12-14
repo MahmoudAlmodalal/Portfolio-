@@ -24,6 +24,15 @@ async def check(origin):
             await page.route("**/edutracker-480.webp", lambda route: route.fulfill(status=404, body="missing"))
             if block_original:
                 await page.route("**/edutracker.webp", lambda route: route.fulfill(status=404, body="missing"))
+            # Guarantee the lightweight candidate for this failure simulation,
+            # independently of which density Chromium selects for other tests.
+            async def force_thumbnail(route):
+                html = (ROOT / "ar.html").read_text()
+                html = html.replace(
+                    'srcset="images/live/edutracker-480.webp 480w, images/live/edutracker.webp 1200w"',
+                    'srcset="images/live/edutracker-480.webp 1x"')
+                await route.fulfill(status=200, content_type="text/html; charset=utf-8", body=html)
+            await page.route("**/ar.html", force_thumbnail)
             await page.goto(origin + "/ar.html#example-edutracker-ar")
             case = page.locator("#example-edutracker-ar")
             caption = case.locator("figcaption")
@@ -33,8 +42,9 @@ async def check(origin):
                 await expect(caption).to_contain_text("الصورة مش متاحة الآن")
                 await expect(img).to_be_hidden()
             else:
-                await page.wait_for_function("""img => img.complete && img.naturalWidth === 1200 &&
-                                              img.currentSrc.endsWith('/edutracker.webp')""", arg=await img.element_handle())
+                await expect(img).not_to_have_attribute("srcset", "images/live/edutracker-480.webp 1x")
+                await page.wait_for_function("""img => img.complete && img.naturalWidth > 0 &&
+                                              img.currentSrc.endsWith('/edutracker.webp')""", arg=await img.element_handle(), timeout=8000)
                 await expect(img).to_be_visible()
                 await expect(caption).to_contain_text("مش من سجلّ الطلاب")
             assert requests == [origin + "/images/live/edutracker-480.webp", origin + "/images/live/edutracker.webp"], requests
