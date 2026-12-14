@@ -25,20 +25,20 @@ async def main():
                     "Help customers take the next step", "Less admin for busy teams",
                     "Find answers in your documents",
                 ])
-                data = await cards.evaluate_all("""cards => cards.map(el => {
+                data = await grid.evaluate("""grid => Array.from(grid.children).map(el => {
                     const b = el.getBoundingClientRect();
-                    const text = el.querySelector(':scope > p').getBoundingClientRect();
-                    const first = el.querySelector('.service-proof-link').getBoundingClientRect();
-                    return {x:b.left,right:b.right,y:b.top,bottom:b.bottom,gap:first.top-text.bottom};
+                    const text = el.querySelector(':scope > p')?.getBoundingClientRect();
+                    const first = el.querySelector('.service-proof-link')?.getBoundingClientRect();
+                    return {x:b.left,right:b.right,y:b.top,bottom:b.bottom,gap:first && text ? first.top-text.bottom : null};
                 })""")
-                a, b, c = data
+                a, b, c, repair = data
                 assert all(x["x"] >= -1 and x["right"] <= width + 1 for x in data), data
                 if width >= 1100:
                     assert abs(a["y"] - b["y"]) < 2 and b["x"] > a["right"], data
-                    repair = await grid.get_by_role("complementary", name="Already have a site or a tool?").bounding_box()
                     assert abs(a["x"] - c["x"]) < 2 and a["bottom"] < c["y"], data
-                    assert repair and abs(repair["x"] - b["x"]) < 2 and abs(repair["y"] - c["y"]) < 2, repair
-                    assert all(0 <= x["gap"] <= 28 for x in data), data
+                    assert abs(repair["x"] - b["x"]) < 2 and abs(repair["y"] - c["y"]) < 2, data
+                    assert abs(a["bottom"] - b["bottom"]) < 2 and abs(c["bottom"] - repair["bottom"]) < 2, data
+                    assert all(0 <= x["gap"] <= 28 for x in (a, b, c)), data
                 if width == 390:
                     assert abs(a["x"] - b["x"]) < 2 and abs(b["x"] - c["x"]) < 2 and a["bottom"] < b["y"] < c["y"], data
                 if width == 1099:

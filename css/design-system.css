@@ -1429,7 +1429,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   #skills .service-grid {
     grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
     grid-template-areas: "business team" "answers repair";
-    align-items: start;
+    align-items: stretch;
   }
   #skills .service-card:nth-child(1) {
     grid-area: business;
@@ -1443,6 +1443,14 @@ html.projects-enhanced [data-project-fallback] { display: none; }
     align-self: stretch;
     align-content: start;
     padding: clamp(1.1rem, 2.6vw, 2rem);
+  }
+  #skills .service-grid > .existing-site-strip h3 {
+    font: 600 clamp(1.7rem, 3vw, 2.4rem)/1.04 var(--sans);
+    letter-spacing: -.035em;
+  }
+  #skills .service-grid > .existing-site-strip .text-link {
+    font: 700 .9rem/1.35 var(--sans);
+    text-underline-offset: .22em;
   }
   #skills .service-card > :is(.service-proof-link, .service-proof-options) { margin-block-start: .15rem; }
 }
