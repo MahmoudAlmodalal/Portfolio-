@@ -13,6 +13,7 @@ on:
       - "css/**"
       - "js/**"
       - "tests/**"
+      - "images/portfolio-share*.jpg"
       - ".github/workflows/portfolio-visual-qa.yml"
 
 permissions:
@@ -50,6 +51,9 @@ jobs:
           else
             python -m playwright install --with-deps chromium firefox webkit
           fi
+      - name: Verify the Arabic and English sharing images
+        if: matrix.check == 'focused'
+        run: python tests/social_share_images.py
       - name: Verify contact destination and CV labels
         if: matrix.check == 'focused'
         run: python tests/contact_destinations.py
