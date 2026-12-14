@@ -51,6 +51,17 @@ async def main():
                                 el.matches(':target, .is-team-jump-target')""")
                             assert rendered, (browser_type.name, width, slug)
                             assert await page.locator(".is-team-jump-target").count() <= 1
+                    if scripts:
+                        await expect(target).to_be_focused()
+                    capture_bookflow = (browser_type.name == "webkit" and width == 1440
+                                        and slug == "case-bookflow-lms")
+                    if capture_bookflow:
+                        # Capture the actual visible frame first. WebKit can
+                        # retain placeholder coordinates in headless layout
+                        # until paint. A viewport screenshot doesn't scroll to
+                        # the target, so the frame still proves the real jump.
+                        await page.screenshot(path=output / "team-bookflow-webkit-1440.png",
+                                              animations="disabled")
                     # Query fresh browser layout each time. WebKit's in-page
                     # rAF polling can return stale boxes after a filtered card
                     # is painted, even though a browser geometry query is current.
@@ -79,10 +90,7 @@ async def main():
                         await asyncio.sleep(0.08)
                     await expect(heading).to_have_css("visibility", "visible")
                     assert float(await heading.evaluate("el => getComputedStyle(el).opacity")) > 0
-                    if scripts:
-                        await expect(target).to_be_focused()
-                    if browser_type.name == "webkit" and width == 1440 and slug == "case-bookflow-lms":
-                        await page.screenshot(path=output / "team-bookflow-webkit-1440.png", animations="disabled")
+                    if capture_bookflow:
                         await page.go_back()
                         await expect(page).to_have_url(ENTRY)
                         await expect(link).to_be_focused()

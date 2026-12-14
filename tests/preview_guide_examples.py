@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HOME = (ROOT / "index.html").as_uri()
 EXAMPLES = (
     ("See EduTracker’s home page example", "case-edutracker", "Public home page"),
+    ("Find the Doc-sorter demo link", "case-doc-sorter", "Demo page screenshot"),
     ("See the property page concept", "case-real-estate-landing-page", "Concept illustration"),
 )
 
@@ -18,11 +19,13 @@ async def main():
     async with async_playwright() as p:
         for engine in (p.chromium, p.firefox, p.webkit):
             browser = await engine.launch()
-            for width, scripts in ((390, False), (390, True), (1440, True)):
+            for width, scripts in ((390, False), (320, True), (1440, True)):
                 page = await browser.new_page(viewport={"width": width, "height": 900},
                                               java_script_enabled=scripts, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
                 await page.goto(HOME + "#projects")
+                if width == 320:
+                    await page.add_style_tag(content="html { font-size: 200% !important; }")
                 guide = page.locator(".preview-guide")
                 summary = guide.locator("summary")
                 await summary.press("Enter")
@@ -32,19 +35,26 @@ async def main():
                 for label, case_id, media_type in EXAMPLES:
                     link = guide.get_by_role("link", name=label)
                     await link.scroll_into_view_if_needed()
-                    assert (await link.bounding_box())["height"] >= 44
+                    box = await link.bounding_box()
+                    assert box and box["height"] >= 44 and box["x"] >= 0
+                    assert box["x"] + box["width"] <= width + 1
                     await expect(link).to_have_attribute("href", f"#{case_id}")
                     await link.press("Enter")
                     await expect(page).to_have_url(f"{HOME}#{case_id}")
                     case = page.locator(f"#{case_id}")
                     await expect(case.locator(".project-media-type")).to_have_text(media_type)
                     await expect(case).to_be_in_viewport()
+                    if case_id == "case-doc-sorter":
+                        await expect(case.get_by_role("link", name="Open demo page", exact=True)).to_have_attribute(
+                            "href", "https://mahmoudalmodalal.github.io/docu-sort/")
+                        await expect(case.get_by_text("Previews the folders without uploading or changing files.",
+                                                      exact=False)).to_be_visible()
                     await page.go_back()
                     await expect(page).to_have_url(HOME + "#projects")
                     await expect(guide).to_have_attribute("open", "")
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.close()
-                print(f"{engine.name} {width}px scripts={scripts}: labelled screenshot vs concept, same-page keyboard and Back")
+                print(f"{engine.name} {width}px scripts={scripts}: labelled screenshot, demo, and concept, same-page keyboard and Back")
             await browser.close()
 
 

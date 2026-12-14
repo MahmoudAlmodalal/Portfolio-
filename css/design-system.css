@@ -508,6 +508,9 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   padding-inline-start: 1.1rem;
 }
 .preview-label-variants strong { color: var(--text); }
+.preview-label-variants li { min-width: 0; overflow-wrap: anywhere; }
+.preview-label-variants li > p { margin-block: .35rem 0; }
+.preview-guide-example:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
 .preview-guide-example {
   display: flex;
   align-items: center;
