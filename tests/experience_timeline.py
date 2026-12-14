@@ -1,0 +1,58 @@
+"""Professional roles are navigable headings; dates and places still read well."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = (ROOT / "index.html").as_uri() + "#experience"
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for width, scripts, scale in ((390, False, 100), (320, True, 200), (1440, True, 100)):
+                page = await browser.new_page(viewport={"width": width, "height": 900},
+                                              java_script_enabled=scripts, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                await page.goto(URL)
+                if scale == 200:
+                    await page.add_style_tag(content="html { font-size: 200% !important; }")
+                    await page.wait_for_function("parseFloat(getComputedStyle(document.documentElement).fontSize) === 32")
+                timeline = page.locator("#experience-timeline")
+                entries = timeline.get_by_role("list").get_by_role("listitem")
+                await expect(entries).to_have_count(8)
+                await expect(entries.first.get_by_role("heading", name="Technical Manager", level=4)).to_be_visible()
+                await expect(timeline.get_by_role("heading", level=4)).to_have_count(8)
+                first = entries.first
+                date = first.locator(".tl-date")
+                await expect(date.locator(".tl-period")).to_have_text("Jul 2026 – Present")
+                await expect(date.locator(".tl-location")).to_have_text("Remote · Saudi Arabia")
+                period, location, bounds = await date.evaluate("""el => [
+                    el.querySelector('.tl-period'), el.querySelector('.tl-location'), el
+                ].map(node => node.getBoundingClientRect().toJSON())""")
+                assert bounds["left"] <= period["left"] < period["right"] <= bounds["right"] + 1
+                assert bounds["left"] <= location["left"] < location["right"] <= bounds["right"] + 1
+                if width == 390:
+                    assert abs(period["top"] - location["top"]) < 1, (period, location)
+                    assert period["right"] <= location["left"]
+                elif width == 1440:
+                    assert period["bottom"] <= location["top"] + 1
+                evidence = entries.nth(1).get_by_role("link", name="MET training recognition")
+                await evidence.focus()
+                await expect(evidence).to_be_focused()
+                await expect(evidence).to_have_attribute("target", "_blank")
+                assert (await evidence.bounding_box())["height"] >= 44
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                if engine.name == "chromium" and scale == 100:
+                    await entries.nth(1).screenshot(path=output / f"career-entry-{width}.png", animations="disabled")
+                await page.close()
+                print(f"{engine.name} {width}px text={scale}%: eight role headings, date/place geometry and evidence link")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
