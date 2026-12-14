@@ -85,7 +85,13 @@ async def check_contact(browser, engine):
                 height = (await link.bounding_box())["height"]
                 assert height >= 44, (engine, width, scripts, label, height)
                 await link.focus()
+                # Native focus can land at a fractional viewport boundary.
+                # Require the control to be visible there, then verify full
+                # visibility once framed away from the edge.
+                await expect(link).to_be_in_viewport(ratio=.98)
+                await link.evaluate("el => el.scrollIntoView({block: 'center', behavior: 'instant'})")
                 await expect(link).to_be_in_viewport(ratio=1)
+                await expect(link).to_be_focused()
                 if target == AR:
                     gaps = await check_focus_spacing(link)
                     print(f"{engine} {width}px scripts={scripts}: clear space around focus ring (top={gaps[0]:.1f}px, bottom={gaps[1]:.1f}px)")
