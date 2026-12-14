@@ -115,6 +115,7 @@ async def main():
                     title = page.get_by_role("heading", name="الرابط مش موجود.")
                     await expect(title).to_be_focused()
                     recovery = page.get_by_role("region", name="الرابط مش موجود.")
+                    assert (await recovery.bounding_box())["width"] >= 250
                     first = recovery.get_by_role("link", name="شوف الأعمال بالعربي")
                     second = recovery.get_by_role("link", name="انتقل للتواصل بالعربي")
                     for action in (first, second):
