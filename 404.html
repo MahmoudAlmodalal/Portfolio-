@@ -21,12 +21,22 @@
       <a class="main-action" href="/#projects">Browse projects <span aria-hidden="true">↗</span></a>
       <a href="/#contact">Get in touch</a>
     </nav>
+    <form class="recovery-search" role="search" aria-labelledby="recovery-search-title" action="/#projects" method="get">
+      <label for="recovery-query" id="recovery-search-title" tabindex="-1">Find a project by name</label>
+      <p id="recovery-search-hint">Search the full gallery in English or Arabic.</p>
+      <div class="recovery-search-controls">
+        <input id="recovery-query" name="find" type="search" dir="auto" maxlength="120" autocomplete="off"
+          placeholder="Try EduTracker" aria-describedby="recovery-search-hint" required>
+        <button type="submit">Find project</button>
+      </div>
+    </form>
     <section class="recovery-ar" lang="ar" dir="rtl" aria-labelledby="recovery-ar-title">
       <h2 id="recovery-ar-title" tabindex="-1">الرابط مش موجود.</h2>
       <p>ممكن يكون تغيّر. بتقدر تشوف الأمثلة أو تروح مباشرة للتواصل.</p>
       <nav aria-label="متابعة التصفّح بالعربي">
         <a href="/ar.html#samples" hreflang="ar">شوف الأعمال بالعربي</a>
         <a href="/ar.html#contact" hreflang="ar">انتقل للتواصل بالعربي</a>
+        <a href="#recovery-search-title">ابحث بالاسم في المعرض الكامل</a>
       </nav>
     </section>
     <a class="home" href="/">Portfolio home</a>

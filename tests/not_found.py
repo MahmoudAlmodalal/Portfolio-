@@ -1,9 +1,11 @@
 """Serve the recovery page for a nested missing path and test its real links."""
 import asyncio
+import re
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
+from urllib.parse import parse_qs, urlsplit
 
 from playwright.async_api import async_playwright, expect
 
@@ -133,6 +135,49 @@ async def main():
                     await page.keyboard.press("Enter")
                     await expect(page).to_have_url(origin + "/ar.html#contact")
                     print(f"{engine.name}: 320px, 200% root text, no scripts: no horizontal scrolling; both Arabic links reachable")
+                    await browser.close()
+                for engine in (playwright.chromium, playwright.firefox, playwright.webkit):
+                    browser = await engine.launch()
+                    for width, scripts, query, project in (
+                        (390, True, "EduTracker", "EduTracker"),
+                        (390, True, "مشغل وسائط", "VividPlay"),
+                        (320, False, "EduTracker", None),
+                    ):
+                        page = await browser.new_page(viewport={"width": width, "height": 844},
+                                                      java_script_enabled=scripts, reduced_motion="reduce")
+                        await page.route("https://**/*", lambda request: request.abort())
+                        path = "/old/work/gone" if scripts else "/test/enlarged/gone"
+                        assert (await page.goto(origin + path)).status == 404
+                        search = page.get_by_role("search", name="Find a project by name")
+                        field = search.get_by_role("searchbox", name="Find a project by name")
+                        if scripts and query.startswith("م"):
+                            await page.get_by_role("link", name="ابحث بالاسم في المعرض الكامل").press("Enter")
+                            await expect(search.locator("label")).to_be_focused()
+                            await page.keyboard.press("Tab")
+                            await expect(field).to_be_focused()
+                        await field.fill(query)
+                        await expect(search.get_by_role("button", name="Find project")).to_be_visible()
+                        assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                        if engine.name == "chromium" and scripts and query == "EduTracker":
+                            await search.screenshot(path=output / "not-found-project-search-390.png", animations="disabled")
+                        await field.press("Enter")
+                        await expect(page).to_have_url(re.compile(r"/\?find=.*#projects$"))
+                        address = urlsplit(page.url)
+                        assert address.path == "/" and address.fragment == "projects", page.url
+                        assert parse_qs(address.query) == {"find": [query]}, page.url
+                        if scripts:
+                            await expect(page.get_by_role("searchbox", name="Find a project")).to_have_value(query)
+                            await expect(page.locator(".project-card:visible .project-title")).to_have_text([project])
+                            if engine.name == "chromium" and query == "EduTracker":
+                                await page.locator("#case-edutracker").scroll_into_view_if_needed()
+                                await page.screenshot(path=output / "not-found-edu-result-390.png", animations="disabled")
+                        else:
+                            await expect(page.locator("#projects h2")).to_be_visible()
+                            await expect(page.locator(".project-card:visible")).to_have_count(24)
+                        await page.go_back()
+                        assert urlsplit(page.url).path == path
+                        print(f"{engine.name} {width}px: same-origin recovery search preserved the name; scripts={scripts}")
+                        await page.close()
                     await browser.close()
         finally:
             server.shutdown()
