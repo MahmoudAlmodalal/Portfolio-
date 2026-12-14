@@ -1259,6 +1259,49 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .existing-site-strip h3 { margin: 0; color: var(--text); font-size: 1rem; }
 .existing-site-strip p { margin: .15rem 0 0; color: var(--muted); font-size: .9rem; }
 .existing-site-strip a { display: inline-flex; align-items: center; min-height: 44px; }
+/* This demonstration is optional reading, not another service card. */
+.team-followup-preview {
+  margin-block: .75rem;
+  padding: 0 .9rem .35rem;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--accent-dark);
+  background: var(--paper-strong);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.team-followup-preview summary {
+  min-height: 46px;
+  padding-block: .6rem;
+  color: var(--accent-dark);
+  font-weight: 700;
+  cursor: pointer;
+}
+.team-followup-preview p { margin: 0 0 .55rem; max-width: 72ch; }
+.team-followup-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .5rem;
+  padding: 0;
+  margin: .55rem 0;
+  list-style: none;
+}
+.team-followup-steps li {
+  display: grid;
+  gap: .1rem;
+  padding: .5rem .6rem;
+  border: 1px solid var(--border);
+  background: var(--surface-quiet);
+}
+.team-followup-steps strong { color: var(--accent-dark); }
+.team-followup-preview .team-followup-note { color: var(--muted); font-size: .88rem; }
+.team-followup-preview a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  min-height: 46px;
+  color: var(--accent-dark);
+  font-weight: 650;
+}
 .pilot-proof > div { flex: 1 1 23rem; min-inline-size: 0; }
 .pilot-proof .section-label { margin: 0 0 .3rem; color: var(--accent-dark); }
 .pilot-proof h3 + p { max-width: 60ch; }
