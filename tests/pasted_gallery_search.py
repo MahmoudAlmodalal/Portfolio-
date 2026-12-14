@@ -1,0 +1,55 @@
+"""Pasted punctuation and directional marks do not discard genuine matches."""
+import asyncio
+from pathlib import Path
+from urllib.parse import urlencode
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = (ROOT / "index.html").as_uri()
+CASES = (
+    ("حجز مواعيد", "«حَجْز، مواعيد؟»", "case-2wash"),
+    ("EduTracker", "\u2066“EduTracker?”\u2069", "case-edutracker"),
+    ("Phone Sales", "“Phone—Sales”", "case-phone-sales"),
+)
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            page = await browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+            await page.route("https://**/*", lambda route: route.abort())
+            await page.goto(URL + "#projects")
+            search = page.get_by_role("searchbox", name="Find a project")
+            cards = page.locator(".project-card:visible")
+            for normal, pasted, expected in CASES:
+                await search.fill(normal)
+                baseline = await cards.evaluate_all("items => items.map(item => item.id)")
+                assert expected in baseline, (normal, baseline)
+                await search.fill(pasted)
+                await expect(search).to_have_value(pasted)
+                assert await cards.evaluate_all("items => items.map(item => item.id)") == baseline
+                await expect(page.locator("#project-no-results")).to_be_hidden()
+                if engine.name == "chromium" and expected == "case-2wash":
+                    await page.locator(".project-discovery").screenshot(
+                        path=output / "arabic-pasted-search-390.png", animations="disabled")
+                    await search.press("Enter")
+                    heading = page.locator("#case-2wash .project-title")
+                    await expect(heading).to_be_focused()
+                    await expect(heading).to_be_in_viewport()
+                    await page.screenshot(path=output / "arabic-pasted-search-result-390.png", animations="disabled")
+                await page.goto(URL + "?" + urlencode({"find": pasted}) + "#projects")
+                await expect(search).to_have_value(pasted)
+                assert await cards.evaluate_all("items => items.map(item => item.id)") == baseline
+            await search.fill("« ، ؟ »")
+            await expect(page.locator("#project-no-results")).to_be_hidden()
+            await expect(cards).to_have_count(10)
+            print(f"{engine.name}: 3 pasted phrases and shared queries keep their matches and typed text")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

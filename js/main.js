@@ -601,6 +601,9 @@ function normalizeProjectSearch(text) {
     .replace(/[\u0640\u064B-\u065F\u0670]/g, '')
     .replace(/[أإآٱ]/g, 'ا')
     .replace(/ى/g, 'ي')
+    // Pasted phrases can carry direction marks and punctuation that are not search terms.
+    .replace(/[\u061C\u200C-\u200F\u202A-\u202E\u2066-\u2069]/g, '')
+    .replace(/\p{P}+/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }

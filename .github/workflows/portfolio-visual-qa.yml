@@ -82,6 +82,9 @@ jobs:
       - name: Verify the mobile hero and wordmark with enlarged text
         if: matrix.check == 'focused'
         run: python tests/enlarged_mobile_hero.py
+      - name: Verify pasted Arabic and English gallery searches
+        if: matrix.check == 'focused'
+        run: python tests/pasted_gallery_search.py
       - name: Verify resetting gallery search and category
         if: matrix.check == 'focused'
         run: python tests/reset_project_search.py
