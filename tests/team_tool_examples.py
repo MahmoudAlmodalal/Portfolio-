@@ -41,6 +41,9 @@ async def main():
                     await link.press("Enter")
                     await expect(page).to_have_url(re.compile(r"#" + re.escape(slug) + r"$"))
                     heading = target.get_by_role("heading", name=title, exact=True)
+                    if scripts and slug != "case-edutracker":
+                        await expect(target).to_have_css("content-visibility", "visible")
+                        assert await page.locator(".is-team-jump-target").count() == 1
                     try:
                         # Measure the complete title box in the unobscured viewport.
                         # WebKit's child range geometry can stay stale after a filtered
@@ -68,6 +71,10 @@ async def main():
                         await expect(target).to_be_focused()
                     if browser_type.name == "webkit" and width == 1440 and slug == "case-bookflow-lms":
                         await page.screenshot(path=output / "team-bookflow-webkit-1440.png", animations="disabled")
+                        await page.go_back()
+                        await expect(page).to_have_url(ENTRY)
+                        await expect(link).to_be_focused()
+                        await expect(target).to_have_css("content-visibility", "auto")
                     if browser_type.name == "chromium" and width == 390 and scripts and slug == "case-doc-sorter":
                         await target.locator("img").evaluate("img => img.decode()")
                         await expect(target.get_by_text("Demo page screenshot")).to_be_visible()

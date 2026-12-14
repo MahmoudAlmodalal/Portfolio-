@@ -704,7 +704,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 
 /* Finish layout for a directly linked gallery card so a native URL
    fragment can land on it without switching other cards out of lazy layout. */
-.additional-projects-grid > .project-card:target {
+.additional-projects-grid > .project-card:is(:target, .is-team-jump-target) {
   content-visibility: visible;
 }
 /* A shared case is independent of the portfolio's current filters. */

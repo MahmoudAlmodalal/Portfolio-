@@ -815,6 +815,19 @@ function canFinishCaseFocus(target, previousFocus) {
     (current === previousFocus && !target.contains(current));
 }
 
+// A scripted history change does not reliably apply the native :target style.
+let paintedTeamTarget = null;
+function holdTeamTargetPaint(target) {
+  paintedTeamTarget?.classList.remove('is-team-jump-target');
+  paintedTeamTarget = target?.closest('.additional-projects-grid') ? target : null;
+  paintedTeamTarget?.classList.add('is-team-jump-target');
+}
+function clearOldTeamTargetPaint() {
+  if (paintedTeamTarget && location.hash !== '#' + paintedTeamTarget.id) holdTeamTargetPaint(null);
+}
+window.addEventListener('hashchange', clearOldTeamTargetPaint);
+window.addEventListener('popstate', clearOldTeamTargetPaint);
+
 // A direct example link must still work after a visitor selects a filter.
 document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link) => {
   link.addEventListener('click', (event) => {
@@ -835,6 +848,7 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
     if (link.hasAttribute('data-paired-example') && target?.getClientRects().length) {
       event.preventDefault();
       if (location.hash !== link.hash) history.pushState(history.state, '', link.hash);
+      clearOldTeamTargetPaint();
       target.focus({ preventScroll: true });
       target.scrollIntoView({ behavior: 'instant', block: 'start' });
       return;
@@ -851,6 +865,7 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
         delete state.portfolioTeamReturn;
         history.pushState(state, '', link.hash);
       }
+      holdTeamTargetPaint(target);
       const adjustment = new AbortController();
       const stop = () => adjustment.abort();
       for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange', 'popstate']) {

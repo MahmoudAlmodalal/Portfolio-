@@ -53,6 +53,9 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP"
+      - name: Verify Arabic existing-site enquiries
+        if: matrix.check == 'focused-journeys'
+        run: python tests/arabic_existing_site.py
       - name: Verify the desktop services arrangement and reading order
         if: matrix.check == 'focused-journeys'
         run: python tests/service_layout.py
@@ -845,9 +848,6 @@ jobs:
       - name: Verify both contact language routes
         if: matrix.check == 'focused-journeys'
         run: python tests/contact_languages.py
-      - name: Verify Arabic existing-site enquiries
-        if: matrix.check == 'focused-journeys'
-        run: python tests/arabic_existing_site.py
       - name: Run portfolio interaction checks
         if: matrix.check == 'interactions'
         run: |
