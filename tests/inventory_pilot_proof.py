@@ -30,7 +30,8 @@ async def main():
                 await expect(link).to_have_attribute("target", "_blank")
                 await link.focus()
                 await expect(link).to_be_focused()
-                assert (await link.bounding_box())["height"] >= 44
+                box = await link.bounding_box()
+                assert box and box["height"] >= 44, (engine.name, width, box)
                 assert await proof.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 if engine.name == "chromium" and width == 390:
