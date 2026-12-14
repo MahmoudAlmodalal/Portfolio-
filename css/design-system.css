@@ -1490,6 +1490,9 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   color: var(--cream);
 }
 .contact-copy-status:empty { margin: 0; }
+.contact-copy-manual label { display: block; color: var(--accent-on-dark); font-weight: 700; }
+.contact-copy-manual p { margin: .2rem 0 .35rem; line-height: 1.45; }
+
 .contact-email-note, .contact-first-message-note {
   margin: .6rem 0 0;
   color: var(--cream);

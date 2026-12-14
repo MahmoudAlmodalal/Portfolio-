@@ -1097,7 +1097,7 @@ if (contactCopyBtn && contactEmailAddress && contactCopyStatus && contactCopyMan
       contactCopyManual.hidden = true;
     } catch {
       if (version !== contactCopyVersion) return;
-      contactCopyStatus.textContent = 'Copy the selected address manually.';
+      contactCopyStatus.textContent = 'Automatic copy wasn’t available.';
       contactCopyField.value = address;
       contactCopyManual.hidden = false;
       contactCopyField.focus();
@@ -1139,7 +1139,7 @@ if (projectEmail && draftCopyButton && draftCopyStatus && draftCopyFallback && d
       draftCopyFallback.hidden = true;
     } catch {
       if (version !== draftCopyVersion) return;
-      draftCopyStatus.textContent = 'Copy the selected draft and paste it into your email.';
+      draftCopyStatus.textContent = 'Automatic copy wasn’t available.';
       draftCopyField.value = message;
       draftCopyFallback.hidden = false;
       draftCopyField.focus();

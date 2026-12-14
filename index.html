@@ -1133,13 +1133,15 @@
         <a class="contact-language" href="ar.html#contact" lang="ar" hreflang="ar" dir="rtl">تواصل بالعربي <span aria-hidden="true">↗</span></a>
         <p class="contact-copy-status" id="contact-copy-status" role="status"></p>
         <div class="contact-copy-manual" id="contact-copy-manual" hidden>
-          <label for="contact-copy-field">Copy this address into your email inbox</label>
-          <input id="contact-copy-field" type="text" inputmode="email" readonly />
+          <label for="contact-copy-field">Email address</label>
+          <p id="contact-copy-help">Copy the address below and paste it into the To field of a new email.</p>
+          <input id="contact-copy-field" type="text" inputmode="email" dir="ltr" aria-describedby="contact-copy-help" readonly />
         </div>
         <p class="contact-copy-status" id="contact-draft-status" role="status"></p>
         <div class="contact-copy-manual" id="contact-draft-manual" hidden>
-          <label for="contact-draft-field">Copy this message into your email</label>
-          <textarea id="contact-draft-field" rows="5" readonly></textarea>
+          <label for="contact-draft-field">Message draft</label>
+          <p id="contact-draft-help">Copy the draft below, paste it into the message body, and edit it before sending.</p>
+          <textarea id="contact-draft-field" rows="5" dir="auto" aria-describedby="contact-draft-help" readonly></textarea>
         </div>
         <p class="contact-lead-label" id="contact-brief-title">THREE THINGS TO INCLUDE</p>
         <ul class="contact-brief" aria-labelledby="contact-brief-title">

@@ -283,10 +283,16 @@ async def main():
                 value: {writeText: async () => { throw new Error('clipboard denied'); }}
             })""")
             await copy_email.click()
-            manual = page.get_by_label("Copy this address into your email inbox")
+            manual = page.get_by_label("Email address")
             await expect(manual).to_be_focused()
             await expect(manual).to_have_value(href.path)
             assert await manual.evaluate("(el) => el.selectionStart === 0 && el.selectionEnd === el.value.length")
+            await expect(manual).to_have_accessible_description(
+                "Copy the address below and paste it into the To field of a new email.")
+            if width == 390:
+                await page.locator("#contact-copy-manual").screenshot(
+                    path="qa-artifacts/contact-manual-address-390.png", animations="disabled")
+
             category_group = page.get_by_role("group", name="Project categories")
             await expect(category_group.get_by_role("button")).to_have_count(4)
             for button in await category_group.get_by_role("button").all():
@@ -528,10 +534,16 @@ async def main():
                 configurable: true, value: {writeText: async () => { throw new Error('clipboard denied'); }}
             })""")
             await draft_copy.click()
-            manual_draft = page.get_by_role("textbox", name="Copy this message into your email")
+            manual_draft = page.get_by_role("textbox", name="Message draft")
             await expect(manual_draft).to_be_focused()
-            await expect(page.get_by_label("Copy this address into your email inbox")).to_be_hidden()
+            await expect(page.get_by_label("Email address")).to_be_hidden()
             await expect(manual_draft).to_have_value(contextual["body"][0].replace("\r\n", "\n"))
+            await expect(manual_draft).to_have_accessible_description(
+                "Copy the draft below, paste it into the message body, and edit it before sending.")
+            if width == 390:
+                await page.locator("#contact-draft-manual").screenshot(
+                    path="qa-artifacts/contact-manual-draft-390.png", animations="disabled")
+
             assert "Who will use it?" in contextual["body"][0]
             await page.get_by_role("button", name="Remove reference").click()
             await expect(manual_draft).to_be_hidden()
