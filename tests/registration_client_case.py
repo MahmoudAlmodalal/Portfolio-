@@ -27,6 +27,10 @@ async def main():
                 list_ = card.get_by_role("list", name="Example: a new class starts next week")
                 await expect(list_.locator("strong")).to_have_text(["Sign up:", "Take attendance:", "Review:"])
                 await expect(card.locator(".case-access-note")).to_contain_text("not a live student portal")
+                assert await card.evaluate("""card =>
+                    card.querySelector('.studio-journey').getBoundingClientRect().bottom <=
+                    card.querySelector('.project-actions').getBoundingClientRect().top
+                """)
                 await expect(card.get_by_role("link", name="View on GitHub", exact=True)).to_have_attribute(
                     "href", "https://github.com/MahmoudAlmodalal/RegistrationSystem"
                 )
