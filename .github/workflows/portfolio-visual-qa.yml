@@ -13,6 +13,7 @@ on:
       - "css/**"
       - "js/**"
       - "tests/**"
+      - "scripts/install_qa_browsers.sh"
       - "images/portfolio-share*.jpg"
       - "images/live/*-480.webp"
       - ".github/workflows/portfolio-visual-qa.yml"
@@ -42,16 +43,15 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Verify browser installer retry and failure handling
+        if: matrix.check == 'renders'
+        run: python tests/test_qa_browser_install.py -v
       - name: Install browsers for this group
         env:
           GROUP: ${{ matrix.check }}
         run: |
           python -m pip install "playwright==1.56.0"
-          if [[ "$GROUP" == renders ]]; then
-            python -m playwright install --with-deps chromium
-          else
-            python -m playwright install --with-deps chromium firefox webkit
-          fi
+          bash scripts/install_qa_browsers.sh "$GROUP"
       - name: Verify preview guide example links
         if: matrix.check == 'focused-journeys'
         run: python tests/preview_guide_examples.py
