@@ -52,6 +52,9 @@ jobs:
           else
             python -m playwright install --with-deps chromium firefox webkit
           fi
+      - name: Verify preview guide example links
+        if: matrix.check == 'focused-journeys'
+        run: python tests/preview_guide_examples.py
       - name: Verify reciprocal language links for services
         if: matrix.check == 'focused'
         run: python tests/service_language_routes.py

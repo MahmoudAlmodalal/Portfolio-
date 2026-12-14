@@ -508,6 +508,18 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   padding-inline-start: 1.1rem;
 }
 .preview-label-variants strong { color: var(--text); }
+.preview-guide-example {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  width: fit-content;
+  max-inline-size: 100%;
+  min-height: 44px;
+  color: var(--accent-dark);
+  font-weight: 650;
+  text-underline-offset: .16em;
+  overflow-wrap: anywhere;
+}
 
 .case-index-panel > summary { display: none; }
 @media (max-width: 600px) {
