@@ -216,6 +216,16 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 }
 .plan-steps h3 { font-size: 1.08rem; }
 .plan-steps p { margin: .4rem 0 0; color: var(--quiet); }
+.plan-step-copy { min-width: 0; height: 100%; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.plan-steps .plan-deliverable {
+  margin-block-start: auto;
+  padding: .5rem .55rem;
+  border-inline-start: 2px solid var(--brick);
+  background: var(--paper);
+  color: var(--ink);
+}
+.plan-step-copy > p:not(.plan-deliverable) { margin-block-end: .65rem; }
+.plan-deliverable strong { color: var(--brick); }
 .plan-contact {
   display: inline-flex;
   align-items: center;

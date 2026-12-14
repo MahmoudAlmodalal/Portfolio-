@@ -1,0 +1,57 @@
+"""A client can scan what they get at each stage of the Arabic project example."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = (ROOT / "ar.html").as_uri() + "#process-ar"
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for width, scripts, scale in ((390, False, 100), (320, True, 200), (1440, False, 100)):
+                page = await browser.new_page(viewport={"width": width, "height": 900}, java_script_enabled=scripts,
+                                              reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                await page.goto(URL)
+                if scale == 200:
+                    await page.add_style_tag(content="html { font-size: 200% !important; }")
+                    await page.wait_for_function("parseFloat(getComputedStyle(document.documentElement).fontSize) === 32")
+                steps = page.locator(".plan-steps")
+                receipts = steps.locator(".plan-deliverable")
+                await expect(receipts).to_have_text([
+                    "بتستلم: قائمة قصيرة بالمتطلبات المتفق عليها.",
+                    "بتستلم: رابط تجريبي قبل ما يشوفه الزوّار.",
+                    "بتستلم: دليل قصير لإدارة الدورات والمواعيد.",
+                ])
+                boxes = await steps.evaluate("""list => Array.from(list.children, step => {
+                    const a = step.getBoundingClientRect();
+                    const receipt = step.querySelector('.plan-deliverable');
+                    const b = receipt.getBoundingClientRect();
+                    return {left: a.left, right: a.right, top: a.top, bottom: a.bottom,
+                            receiptLeft: b.left, receiptRight: b.right, receiptBottom: b.bottom,
+                            width: innerWidth, fits: receipt.scrollWidth <= receipt.clientWidth};
+                })""")
+                for box in boxes:
+                    assert 0 <= box["left"] <= box["receiptLeft"] < box["receiptRight"] <= box["right"] <= box["width"]
+                    assert box["fits"] and box["receiptBottom"] <= box["bottom"]
+                if width >= 1000:
+                    assert max(b["receiptBottom"] for b in boxes) - min(b["receiptBottom"] for b in boxes) <= 1, boxes
+                    assert boxes[0]["left"] > boxes[1]["left"] > boxes[2]["left"], boxes
+                else:
+                    assert boxes[0]["top"] < boxes[1]["top"] < boxes[2]["top"], boxes
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                if engine.name == "chromium" and scale == 100:
+                    await steps.screenshot(path=output / f"arabic-client-deliverables-{width}.png", animations="disabled")
+                await page.close()
+                print(f"{engine.name} {width}px text={scale}%: all three deliverables stay in reading order")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
