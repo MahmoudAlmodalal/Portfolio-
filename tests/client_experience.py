@@ -1320,7 +1320,7 @@ async def main():
             await page.goto(URL + "#case-edutracker")
             card = page.locator("#case-edutracker")
             await card.get_by_text("About EduTracker", exact=True).click()
-            await expect(card.locator(".case-access-note")).to_contain_text("not tuition or messaging")
+            await expect(card.locator(".attendance-journey")).to_contain_text("not offline payments or messaging")
             await expect(card.locator(".project-media-type")).to_have_text("Public home page")
             Path("qa-artifacts").mkdir(exist_ok=True)
             if width == 390:
@@ -1335,7 +1335,7 @@ async def main():
             await card.get_by_role("link", name="المثال بالعربي").click()
             arabic = page.locator("#example-edutracker-ar")
             await expect(arabic.locator("figcaption")).to_contain_text("مش من سجلّ الطلاب")
-            await expect(arabic.get_by_text("المثال هون عن الحضور.", exact=False)).to_be_visible()
+            await expect(arabic.locator(".attendance-journey")).to_contain_text("المثال عن الحضور فقط")
             print(f"{width}px: attendance example distinguishes offline task and public preview in English and Arabic")
             await page.close()
         for width in (390, 1440):
