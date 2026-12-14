@@ -1,0 +1,63 @@
+"""The mockup, browser demo, and desktop steps are distinct client destinations."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+HOME = (ROOT / "index.html").as_uri()
+ID = "#case-vividplay"
+DEMO = ("https://htmlpreview.github.io/?https://raw.githubusercontent.com/"
+        "MahmoudAlmodalal/vividplay-javafx/main/docs/index.html")
+SETUP = "https://github.com/MahmoudAlmodalal/vividplay-javafx#run-the-desktop-app"
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for width, scripts in ((390, False), (1440, True)):
+                page = await browser.new_page(viewport={"width": width, "height": 900},
+                                              java_script_enabled=scripts, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                await page.goto(HOME + ID)
+                card = page.get_by_role("article", name="VividPlay", exact=True)
+                await expect(card.locator(".project-media-type")).to_have_text("Presentation mockup")
+                await expect(card.locator(".comparison-example")).to_contain_text("without uploading it")
+                await expect(card.locator(".comparison-example")).to_contain_text("not a mobile app download")
+                demo = card.get_by_role("link", name="Try browser demo", exact=True)
+                setup = card.get_by_role("link", name="Read desktop setup", exact=True)
+                for control, href in ((demo, DEMO), (setup, SETUP)):
+                    await expect(control).to_have_attribute("href", href)
+                    await expect(control).to_have_attribute("target", "_blank")
+                if scripts:
+                    preview = card.get_by_role("link", name="Enlarge preview of VividPlay")
+                    await preview.press("Enter")
+                    dialog = page.get_by_role("dialog", name="VividPlay")
+                    await expect(dialog.locator("#lightbox-view-description")).to_contain_text("not a mobile app")
+                    await expect(dialog.get_by_role("link", name="Try browser demo")).to_have_attribute("href", DEMO)
+                    await page.keyboard.press("Escape")
+                    await expect(preview).to_be_focused()
+                    await page.get_by_role("searchbox", name="Find a project").fill("مشغل وسائط")
+                    await expect(page.locator(".project-card:visible .project-title")).to_have_text(["VividPlay"])
+                else:
+                    preview = card.get_by_role("link", name="Open VividPlay mockup")
+                    await expect(preview).to_have_attribute("href", "images/mockup-vividplay.webp")
+                await demo.focus()
+                await page.keyboard.press("Tab")
+                await expect(setup).to_be_focused()
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                if engine.name == "chromium" and not scripts:
+                    img = preview.locator("img")
+                    await img.scroll_into_view_if_needed()
+                    await img.evaluate("el => el.decode()")
+                    await card.screenshot(path=output / "vividplay-demo-vs-desktop-390.png", animations="disabled")
+                await page.close()
+                print(f"{engine.name} {width}px scripts={scripts}: mockup, browser and desktop destinations stay distinct")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
