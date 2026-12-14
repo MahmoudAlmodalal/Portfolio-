@@ -35,7 +35,9 @@ async def main():
                 assert all(x["x"] >= -1 and x["right"] <= width + 1 for x in data), data
                 if width >= 1100:
                     assert abs(a["y"] - b["y"]) < 2 and b["x"] > a["right"], data
-                    assert abs(b["x"] - c["x"]) < 2 and b["bottom"] < c["y"], data
+                    repair = await grid.get_by_role("complementary", name="Already have a site or a tool?").bounding_box()
+                    assert abs(a["x"] - c["x"]) < 2 and a["bottom"] < c["y"], data
+                    assert repair and abs(repair["x"] - b["x"]) < 2 and abs(repair["y"] - c["y"]) < 2, repair
                     assert all(0 <= x["gap"] <= 28 for x in data), data
                 if width == 390:
                     assert abs(a["x"] - b["x"]) < 2 and abs(b["x"] - c["x"]) < 2 and a["bottom"] < b["y"] < c["y"], data

@@ -1423,11 +1423,12 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   color: var(--muted);
   overflow-wrap: anywhere;
 }
-/* Give the longer website menu its own column; keep the shorter cards together. */
+#skills .service-grid > .existing-site-strip { margin-block: 0; }
+/* Keep related service and repair choices close, with links in reading order. */
 @media (min-width: 1100px) {
   #skills .service-grid {
     grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
-    grid-template-areas: "business team" "business answers";
+    grid-template-areas: "business team" "answers repair";
     align-items: start;
   }
   #skills .service-card:nth-child(1) {
@@ -1436,6 +1437,13 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   }
   #skills .service-card:nth-child(2) { grid-area: team; }
   #skills .service-card:nth-child(3) { grid-area: answers; }
+  #skills .service-grid > .existing-site-strip {
+    grid-area: repair;
+    margin: 0;
+    align-self: stretch;
+    align-content: start;
+    padding: clamp(1.1rem, 2.6vw, 2rem);
+  }
   #skills .service-card > :is(.service-proof-link, .service-proof-options) { margin-block-start: .15rem; }
 }
 @media (max-width: 360px) {

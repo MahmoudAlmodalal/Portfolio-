@@ -42,21 +42,19 @@ async def main():
                     await expect(page).to_have_url(re.compile(r"#" + re.escape(slug) + r"$"))
                     heading = target.get_by_role("heading", name=title, exact=True)
                     try:
-                        # Measure the rendered text, not a pointer hit at the
-                        # blank center of a wide, non-interactive heading.
-                        # WebKit can paint the card correctly but return a stale
-                        # hit-test result after opening a filtered grid.
+                        # Measure the complete title box in the unobscured viewport.
+                        # WebKit's child range geometry can stay stale after a filtered
+                        # card opens even when its painted header and focus are correct.
                         await page.wait_for_function("""el => {
-                            const range = document.createRange();
-                            range.selectNodeContents(el);
+                            const b = el.getBoundingClientRect();
                             const header = document.getElementById('site-nav')?.getBoundingClientRect();
                             const dock = document.getElementById('mobile-dock')?.getBoundingClientRect();
                             const top = header?.height ? header.bottom : 0;
                             const bottom = dock?.height ? dock.top : innerHeight;
-                            const lines = Array.from(range.getClientRects()).filter(r => r.width > 0 && r.height > 0);
-                            return lines.length > 0 && lines.every(r =>
-                                r.left >= -1 && r.right <= innerWidth + 1 &&
-                                r.top >= top - 1 && r.bottom <= bottom + 1);
+                            const style = getComputedStyle(el);
+                            return b.width > 0 && b.height > 0 && style.visibility === 'visible' &&
+                                parseFloat(style.opacity) > 0 && b.left >= -1 && b.right <= innerWidth + 1 &&
+                                b.top >= top - 1 && b.bottom <= bottom + 1;
                         }""", arg=await heading.element_handle(), timeout=5000)
                     except Exception:
                         await page.screenshot(path=output / f"team-jump-failure-{browser_type.name}-{width}.png")
