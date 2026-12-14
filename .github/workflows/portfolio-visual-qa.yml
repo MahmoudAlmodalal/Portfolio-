@@ -442,7 +442,7 @@ jobs:
                           value: {writeText: async () => { throw new Error('clipboard denied'); }}
                       })""")
                       await page.get_by_role("button", name="Copy email").click()
-                      manual = page.get_by_label("Copy this address into your email inbox")
+                      manual = page.get_by_label("Email address")
                       await manual.wait_for()
                       await contact.locator(".contact-card").evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 100, behavior:'instant'})")
                       await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
@@ -458,7 +458,7 @@ jobs:
                           configurable: true, value: {writeText: async () => { throw new Error('clipboard denied for QA'); }}
                       })""")
                       await page.get_by_role("button", name="Copy message draft").click()
-                      draft_box = page.get_by_role("textbox", name="Copy this message into your email")
+                      draft_box = page.get_by_role("textbox", name="Message draft")
                       await draft_box.wait_for()
                       await draft_box.evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 490, behavior:'instant'})")
                       await page.wait_for_timeout(240)
