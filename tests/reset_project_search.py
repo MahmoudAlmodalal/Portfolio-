@@ -60,6 +60,29 @@ async def main():
                 await expect(page.locator("#project-no-results")).to_be_hidden()
                 await expect(matches).to_have_count(10)
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                # Clearing a query (not resetting everything) keeps the shared category.
+                entry = URL + "?work=web-design&find=Phone+Sales&from=sample#projects"
+                for method in ("button", "Escape"):
+                    await page.goto(entry)
+                    await expect(search).to_have_value("Phone Sales")
+                    if method == "button":
+                        await page.get_by_role("button", name="Clear", exact=True).press("Enter")
+                    else:
+                        await search.focus()
+                        await search.dispatch_event("keydown", {"key": "Escape", "isComposing": True})
+                        await expect(search).to_have_value("Phone Sales")
+                        await search.press("Escape")
+                    await expect(category).to_have_attribute("aria-pressed", "true")
+                    await expect(search).to_have_value("")
+                    await expect(search).to_be_focused()
+                    assert parse_qs(urlsplit(page.url).query) == {"from": ["sample"], "work": ["web-design"]}
+                    assert urlsplit(page.url).fragment == "projects"
+                    await page.reload()
+                    await expect(search).to_have_value("")
+                    await expect(category).to_have_attribute("aria-pressed", "true")
+                    if engine.name == "chromium" and width == 390 and method == "Escape":
+                        await page.locator(".project-discovery").screenshot(
+                            path=output / "gallery-clear-keeps-category-390.png", animations="disabled")
                 await page.close()
                 print(f"{engine.name} {width}px: reset matching and empty views, focus, and reload")
             await browser.close()

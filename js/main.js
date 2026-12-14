@@ -873,20 +873,36 @@ if (searchField && searchUI && searchClear) {
     isProjectsExpanded = false;
     renderProjectsState();
   });
-  // The mobile search action or Enter takes the visitor to what just matched.
+  function clearProjectQuery() {
+    searchField.value = '';
+    searchField.dispatchEvent(new Event('input'));
+    // A shared search should stay cleared on reload, while retaining its category.
+    const url = new URL(location.href);
+    if (url.searchParams.has('find')) {
+      url.searchParams.delete('find');
+      const category = projectCategorySlugs.get(activeCategory);
+      if (category) url.searchParams.set('work', category);
+      else url.searchParams.delete('work');
+      history.replaceState(history.state, '', url.href);
+    }
+    searchField.focus();
+  }
+  // Escape clears only this field. Enter moves to the first match.
   searchField.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter' || event.isComposing || !projectSearchTerms.length) return;
+    if (event.isComposing) return;
+    if (event.key === 'Escape' && searchField.value) {
+      event.preventDefault();
+      clearProjectQuery();
+      return;
+    }
+    if (event.key !== 'Enter' || !projectSearchTerms.length) return;
     event.preventDefault();
     const first = [...featuredCards, ...additionalCards]
       .find(card => card.style.display !== 'none');
     if (first) revealProjectHeading(first.querySelector('.project-title'), first);
     else if (projectNoResults) revealProjectHeading(projectNoResults.querySelector('h3'), projectNoResults);
   });
-  searchClear.addEventListener('click', () => {
-    searchField.value = '';
-    searchField.dispatchEvent(new Event('input'));
-    searchField.focus();
-  });
+  searchClear.addEventListener('click', clearProjectQuery);
 }
 
 projectRecoveryAllCategories?.addEventListener('click', () => {
