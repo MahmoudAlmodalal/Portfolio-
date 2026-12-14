@@ -1100,6 +1100,25 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .additional-projects-grid .project-card:has(> .case-access-note) {
   grid-template-areas: "image" "meta" "title" "desc" "note" "actions";
 }
+/* Cards with a note need an explicit note row in the desktop split layout.
+   At tablet widths, stack them in one column rather than leaving a dead track. */
+@media (701px <= width < 900px) {
+  .additional-projects-grid.is-single-result .project-card:has(> .case-access-note) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+}
+@media (min-width: 900px) {
+  .additional-projects-grid.is-single-result .project-card:has(> .case-access-note) {
+    grid-template-areas:
+      "image meta"
+      "image title"
+      "image desc"
+      "image note"
+      "image actions";
+    grid-template-rows: auto auto auto auto 1fr;
+  }
+}
 .additional-projects-grid .project-card > .case-access-note {
   grid-area: note;
   margin: 0 var(--space-5);

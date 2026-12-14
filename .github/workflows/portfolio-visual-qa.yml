@@ -52,6 +52,9 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP"
+      - name: Check the layout of one search result with a note
+        if: matrix.check == 'focused-journeys'
+        run: python tests/single_result_note_layout.py
       - name: Verify the purpose and limits of the VoltGrid example
         if: matrix.check == 'focused'
         run: python tests/voltgrid_design_label.py
