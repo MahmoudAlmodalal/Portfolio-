@@ -1211,7 +1211,14 @@ async def main():
             assert await photo.evaluate("img => img.currentSrc.split('/').pop()") == expected
             assert portrait_requests == [expected], portrait_requests
             if width == 390:
-                assert await photo.evaluate("img => img.naturalWidth >= img.getBoundingClientRect().width * devicePixelRatio")
+                # With width descriptors, naturalWidth is density-corrected.
+                # Read the selected file as a single image for its actual pixel width.
+                assert await photo.evaluate("""async img => {
+                    const full = new Image();
+                    full.src = img.currentSrc;
+                    await full.decode();
+                    return full.naturalWidth >= img.getBoundingClientRect().width * devicePixelRatio;
+                }""")
                 await expect(photo).to_have_css("object-fit", "cover")
                 assert (ROOT / "images" / expected).stat().st_size < (ROOT / "images" / "mahmoud-headshot.jpg").stat().st_size * .6
             Path("qa-artifacts").mkdir(exist_ok=True)

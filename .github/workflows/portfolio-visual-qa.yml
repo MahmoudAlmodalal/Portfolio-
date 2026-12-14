@@ -16,6 +16,7 @@ on:
       - "scripts/install_qa_browsers.sh"
       - "images/portfolio-share*.jpg"
       - "images/live/*-480.webp"
+      - "images/mahmoud-headshot*.webp"
       - ".github/workflows/portfolio-visual-qa.yml"
 
 permissions:
@@ -52,6 +53,9 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP"
+      - name: Check responsive hero and Arabic profile portraits
+        if: matrix.check == 'focused'
+        run: python tests/responsive_portrait.py
       - name: Verify reopened previews start at the image
         if: matrix.check == 'focused'
         run: python tests/reopen_preview.py
