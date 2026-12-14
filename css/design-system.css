@@ -1855,6 +1855,31 @@ button:focus-visible {
   border-radius: var(--radius-2);
   padding: 0;
 }
+#process .process-example {
+  margin: .75rem 0 0;
+  padding-inline-start: .7rem;
+  border-inline-start: 2px solid #f0c6a8;
+  color: #fff8ed;
+  line-height: 1.55;
+}
+#process .process-example strong { color: #f0c6a8; }
+#process .process-heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1rem;
+  margin-block-start: .25rem;
+}
+#process .process-language-route {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-block-size: 46px;
+  max-inline-size: 100%;
+  color: #fff8ed;
+  font-weight: 700;
+  text-underline-offset: .2em;
+}
 .process-steps .process-deliverable {
   color: var(--cream);
   background: rgba(255, 248, 237, .065);

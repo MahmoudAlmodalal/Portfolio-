@@ -53,6 +53,9 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP"
+      - name: Verify project steps in both languages
+        if: matrix.check == 'focused-journeys'
+        run: python tests/process_language_routes.py
       - name: Check the existing-site hero and service routes
         if: matrix.check == 'focused'
         run: python tests/existing_site_route.py

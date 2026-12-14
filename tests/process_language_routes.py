@@ -1,0 +1,69 @@
+"""Project steps stay in view when changing the page's language."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+EN = (ROOT / "index.html").as_uri() + "#process"
+AR = (ROOT / "ar.html").as_uri() + "#process-ar"
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for width, scripts, scale in ((390, False, 100), (320, True, 200), (1440, True, 100)):
+                page = await browser.new_page(viewport={"width": width, "height": 900},
+                                              java_script_enabled=scripts, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                await page.goto(EN)
+
+                async def zoom():
+                    if scale == 200:
+                        await page.add_style_tag(content="html { font-size: 200% !important; }")
+
+                await zoom()
+                english = page.locator("#process")
+                await expect(english.locator(".process-example")).to_contain_text("add online payments only if they’re needed")
+                await expect(english.locator(".process-steps li")).to_have_count(3)
+                switch = english.get_by_role("link", name="خطوات الشغل بالعربي", exact=True)
+                await expect(switch).to_have_attribute("hreflang", "ar")
+                await switch.focus()
+                await expect(switch).to_be_focused()
+                assert await switch.evaluate("""el => {
+                    const b = el.getBoundingClientRect();
+                    return b.height >= 44 && b.left >= 0 && b.right <= innerWidth + 1;
+                }""")
+                if engine.name == "chromium" and width == 390:
+                    await english.locator(".section-heading").screenshot(
+                        path=output / "process-language-en-390.png", animations="disabled")
+                await page.keyboard.press("Enter")
+                await expect(page).to_have_url(AR)
+                await zoom()
+                arabic = page.locator("#process-ar")
+                await expect(arabic.get_by_role("heading", level=2)).to_be_in_viewport()
+                await expect(arabic.locator(".plan-steps li")).to_have_count(3)
+                back = arabic.get_by_role("link", name="Project steps in English", exact=True)
+                await expect(back).to_have_attribute("hreflang", "en")
+                await back.focus()
+                await expect(back).to_be_focused()
+                assert await back.evaluate("""el => {
+                    const b = el.getBoundingClientRect();
+                    return b.height >= 44 && b.left >= 0 && b.right <= innerWidth + 1;
+                }""")
+                if engine.name == "chromium" and width == 390:
+                    await page.screenshot(path=output / "process-language-ar-390.png", animations="disabled")
+                await page.keyboard.press("Enter")
+                await expect(page).to_have_url(EN)
+                await expect(english.get_by_role("heading", level=2)).to_be_in_viewport()
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                await page.close()
+                print(f"{engine.name} {width}px scripts={scripts} text={scale}%: both process routes")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
