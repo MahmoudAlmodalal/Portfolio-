@@ -18,7 +18,9 @@ async def main():
                 page = await browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
                 await page.goto(URL)
-                await page.add_style_tag(content=f":root {{ font-size: {zoom}% !important; }}")
+                await page.evaluate("zoom => document.documentElement.style.setProperty('font-size', zoom + '%', 'important')", zoom)
+                await page.wait_for_function("pixels => parseFloat(getComputedStyle(document.documentElement).fontSize) === pixels",
+                                             arg=zoom * .16)
                 search = page.get_by_role("searchbox", name="Find a project")
                 clear = page.get_by_role("button", name="Clear", exact=True)
                 row = page.locator(".project-search-row")
@@ -30,7 +32,7 @@ async def main():
                     row.querySelector('input'), row.querySelector('button'), row
                 ].map(node => node.getBoundingClientRect().toJSON())""")
                 assert control["height"] >= 44, (engine.name, width, zoom, control)
-                if zoom == 200:
+                if width <= 400:
                     assert control["y"] >= field["y"] + field["height"], (engine.name, width, group)
                     assert abs(field["width"] - group["width"]) < 1, (engine.name, width, zoom, field, group)
                 else:
