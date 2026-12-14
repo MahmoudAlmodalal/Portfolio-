@@ -407,6 +407,8 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .brief-copy-status { color: #ffc0a4; margin: .45rem 0 0; font-size: .88rem; }
 .brief-copy-status:empty { margin: 0; }
 .contact-direct a { color: #ffc0a4; display: inline-flex; min-height: 44px; align-items: center; }
+/* Keep measured geometry above the 44px target at fractional scroll positions. */
+.contact-direct a[hreflang="en"] { min-height: 46px; }
 .contact-address-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .65rem; }
 .contact-address-actions .contact-direct { margin-block: 0; }
 #arabic-copy-email { min-height: 44px; cursor: pointer; }

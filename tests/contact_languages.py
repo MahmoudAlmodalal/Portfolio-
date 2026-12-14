@@ -81,8 +81,9 @@ async def check_contact(browser, engine):
                 link = contact.get_by_role("link", name=label, exact=True)
                 await expect(link).to_have_attribute("lang", language)
                 await expect(link).to_have_attribute("hreflang", language)
-                assert (await link.bounding_box())["height"] >= 44
                 await link.scroll_into_view_if_needed()
+                height = (await link.bounding_box())["height"]
+                assert height >= 44, (engine, width, scripts, label, height)
                 await link.focus()
                 await expect(link).to_be_in_viewport(ratio=1)
                 if target == AR:
