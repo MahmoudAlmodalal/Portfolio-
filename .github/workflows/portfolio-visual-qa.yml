@@ -646,7 +646,14 @@ jobs:
                       await arabic.get_by_role("link", name="شوف أمثلة").click()
                       samples = arabic.locator("#samples")
                       for picture in await samples.locator("img").all():
-                          await picture.evaluate("(img) => img.decode()")
+                          # The lower gallery images are lazy. Bring each into view
+                          # before decoding instead of waiting for an offscreen file.
+                          await picture.scroll_into_view_if_needed(timeout=10000)
+                          source = await picture.get_attribute("src")
+                          try:
+                              await asyncio.wait_for(picture.evaluate("(img) => img.decode()"), timeout=10)
+                          except asyncio.TimeoutError as error:
+                              raise AssertionError(f"{label}: timed out decoding {source}") from error
                       if label == "mobile":
                           await samples.get_by_role("article", name="أندلسيا").screenshot(path="qa-artifacts/mobile-arabic-sample.png", animations="disabled")
                           await samples.locator("#example-souqi-ar .sample-copy").screenshot(path="qa-artifacts/mobile-arabic-souqi.png", animations="disabled")
