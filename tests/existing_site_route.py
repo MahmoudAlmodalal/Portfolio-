@@ -49,10 +49,15 @@ async def main():
                     jump = card.get_by_role("link", name="See how to describe the issue")
                 await jump.focus()
                 await expect(jump).to_be_focused()
-                assert await jump.evaluate("""a => {
+                geometry = await jump.evaluate("""a => {
                     const b = a.getBoundingClientRect();
-                    return b.height >= 44 && b.left >= 0 && b.right <= innerWidth + 1;
+                    return [b.height, b.left, b.right, innerWidth, a.scrollWidth, a.clientWidth];
                 }""")
+                assert (geometry[0] >= 44 and geometry[1] >= 0 and geometry[2] <= geometry[3] + 1
+                        and geometry[4] <= geometry[5] + 1), (engine.name, width, scale, source, geometry)
+                if engine.name == "webkit" and width == 320:
+                    await page.screenshot(path=output / "existing-site-shortcut-320-text200-webkit.png",
+                                          animations="disabled")
                 if engine.name == "chromium" and width == 390 and scripts:
                     await card.screenshot(path=output / f"existing-site-shortcut-{source}-390.png", animations="disabled")
                 await jump.press("Enter")

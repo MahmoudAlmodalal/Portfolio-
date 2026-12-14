@@ -2485,6 +2485,12 @@ body.lightbox-open { touch-action: auto; }
 }
 
 @media (max-width: 340px) {
+  /* The mobile hero must not use the links’ min-content width as its track. */
+  #hero .hero-shell { grid-template-columns: minmax(0, 1fr); }
+  #hero .hero-copy, #hero .hero-note > * { min-inline-size: 0; }
+  #hero .hero-note > * { max-inline-size: 100%; }
+  #hero .hero-repair-link { white-space: normal; overflow-wrap: anywhere; }
+  #hero .hero-repair-link > span { flex: none; }
   #site-nav .logo { gap: .2rem; }
   #site-nav .brand-mark { margin-inline-end: .05rem; }
   #site-nav .nav-language-prefix { display: none; }
