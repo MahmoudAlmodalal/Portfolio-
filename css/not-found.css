@@ -91,6 +91,11 @@ nav a { border: 1px solid #d7c8b8; border-radius: 3px; }
 }
 .recovery-search-controls input { flex: 1 1 12rem; background: #fffdf8; color: #2b1d14; }
 .recovery-search-controls button { flex: 0 1 auto; background: #2b1d14; color: #fff8ed; cursor: pointer; }
+/* Common routes stay usable even when gallery search is unavailable. */
+.recovery-examples { margin-block: .9rem 0; }
+.recovery-examples h2 { margin: 0 0 .35rem; font-size: .9rem; color: #53473f; }
+.recovery-examples nav { gap: .35rem; }
+.recovery-examples a { padding: .3em .55em; border-radius: 3px; background: #fffdf8; font-size: .85rem; }
 .recovery-ar {
   margin-block-start: 1rem;
   padding: .65rem .75rem .8rem;

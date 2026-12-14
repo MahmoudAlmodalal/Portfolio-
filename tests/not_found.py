@@ -138,6 +138,34 @@ async def main():
                     await browser.close()
                 for engine in (playwright.chromium, playwright.firefox, playwright.webkit):
                     browser = await engine.launch()
+                    for width, path in ((390, "/old/projects/moved"), (320, "/test/enlarged/moved")):
+                        page = await browser.new_page(viewport={"width": width, "height": 844},
+                                                      java_script_enabled=False, reduced_motion="reduce")
+                        await page.route("https://**/*", lambda request: request.abort())
+                        for label, slug in (("Online booking", "2wash"), ("School attendance", "edutracker"),
+                                            ("Answers from documents", "clientmore")):
+                            assert (await page.goto(origin + path)).status == 404
+                            if width == 320:
+                                await expect(page.locator("html")).to_have_css("font-size", "32px")
+                            nav = page.get_by_role("navigation", name="Jump to an example")
+                            link = nav.get_by_role("link", name=label, exact=True)
+                            await expect(link).to_have_attribute("href", "/#case-" + slug)
+                            await link.focus()
+                            await expect(link).to_be_focused()
+                            assert await link.evaluate("""el => {
+                                const b = el.getBoundingClientRect();
+                                return b.left >= 0 && b.right <= innerWidth + 1 && b.height >= 44;
+                            }""")
+                            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                            if engine.name == "chromium" and width == 390 and slug == "2wash":
+                                await page.screenshot(path=output / "not-found-direct-examples-390.png",
+                                                      animations="disabled")
+                            await link.press("Enter")
+                            await expect(page).to_have_url(origin + "/#case-" + slug)
+                            target = page.locator("#case-" + slug)
+                            await expect(target.get_by_role("heading", level=3)).to_be_in_viewport()
+                        await page.close()
+                        print(f"{engine.name} {width}px: all three no-script example routes from a nested 404")
                     for width, scripts, query, project in (
                         (390, True, "EduTracker", "EduTracker"),
                         (390, True, "مشغل وسائط", "VividPlay"),
