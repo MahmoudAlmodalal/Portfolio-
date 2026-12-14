@@ -68,7 +68,9 @@ async def main():
                 if engine.name == "webkit" and width == 390 and scripts:
                     await page.screenshot(path=output / "souqi-arabic-keyboard-return-webkit-390.png",
                                           animations="disabled")
-                await page.keyboard.press("Enter")
+                # Target the link for the keypress so capturing evidence
+                # does not make page-level focus timing part of activation.
+                await arabic_link.press("Enter")
                 await expect(page).to_have_url(AR + "#example-souqi-ar")
                 await card.get_by_role("link", name="بدي مشروع مشابه").press("Enter")
                 await expect(page).to_have_url(AR + "#contact")

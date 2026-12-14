@@ -65,6 +65,11 @@ async def main():
                 await expect(page).to_have_url(EN + "#contact")
                 if scripts:
                     await expect(page.locator("#contact-example-name")).to_have_text("Java Student Attendance")
+                if width == 1440:
+                    await page.goto(EN + "#projects")
+                    await page.get_by_role("searchbox", name="Find a project").fill("lecture attendance spreadsheet")
+                    await expect(page.locator(".project-card:visible .project-title")).to_have_text(
+                        ["Java Student Attendance"])
                 await page.close()
                 print(f"{engine.name} {width}px text={scale}% scripts={scripts}: lecture, spreadsheet and contact route",
                       flush=True)
