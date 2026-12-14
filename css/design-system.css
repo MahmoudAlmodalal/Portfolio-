@@ -1078,6 +1078,29 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .support-example span { margin-top: .25rem; color: var(--text); font-size: .83rem; line-height: 1.45; }
 .support-example > p { margin: .5rem 0 0; color: var(--muted); font-size: .8rem; line-height: 1.45; }
 
+/* A plain two-step terminal example without an input or runnable command. */
+.shell-example {
+  min-inline-size: 0;
+  margin: .65rem 0 0;
+  padding: .6rem min(.8rem, 4vw);
+  border: 1px solid var(--line-strong);
+  border-inline-start: 3px solid var(--accent-dark);
+  color: var(--cream);
+  background: var(--bg-deep);
+  overflow-wrap: anywhere;
+}
+.shell-example figcaption { font-weight: 700; line-height: 1.35; }
+.shell-example dl { margin: .55rem 0; }
+.shell-example dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 3em) minmax(0, 1fr);
+  gap: .2em .5em;
+  padding-block: .25rem;
+  border-block-start: 1px solid currentColor;
+}
+.shell-example dt { color: var(--accent-on-dark); font-weight: 700; }
+.shell-example dd, .shell-example p { margin: 0; }
+.shell-example p { font-size: .82em; }
 .case-access-note {
   margin: .75rem 0 0;
   padding: .6rem .7rem;
