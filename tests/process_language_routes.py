@@ -19,13 +19,25 @@ async def main():
                 page = await browser.new_page(viewport={"width": width, "height": 900},
                                               java_script_enabled=scripts, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
+                if scale == 200:
+                    # Apply the reading preference before layout on both pages,
+                    # rather than resizing everything above an already-set anchor.
+                    await page.add_init_script("""() => {
+                        const apply = () => {
+                            if (!document.documentElement) return false;
+                            document.documentElement.style.setProperty('font-size', '200%', 'important');
+                            return true;
+                        };
+                        if (!apply()) {
+                            const observer = new MutationObserver(() => {
+                                if (apply()) observer.disconnect();
+                            });
+                            observer.observe(document, {childList: true});
+                        }
+                    }""")
                 await page.goto(EN)
-
-                async def zoom():
-                    if scale == 200:
-                        await page.add_style_tag(content="html { font-size: 200% !important; }")
-
-                await zoom()
+                if scale == 200:
+                    await expect(page.locator("html")).to_have_css("font-size", "32px")
                 english = page.locator("#process")
                 await expect(english.locator(".process-example")).to_contain_text("add online payments only if they’re needed")
                 await expect(english.locator(".process-steps li")).to_have_count(3)
@@ -42,7 +54,8 @@ async def main():
                         path=output / "process-language-en-390.png", animations="disabled")
                 await page.keyboard.press("Enter")
                 await expect(page).to_have_url(AR)
-                await zoom()
+                if scale == 200:
+                    await expect(page.locator("html")).to_have_css("font-size", "32px")
                 arabic = page.locator("#process-ar")
                 await expect(arabic.get_by_role("heading", level=2)).to_be_in_viewport()
                 await expect(arabic.locator(".plan-steps li")).to_have_count(3)
