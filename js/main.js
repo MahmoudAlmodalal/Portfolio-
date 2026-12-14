@@ -805,11 +805,19 @@ if (exampleShortcuts) {
   compactShortcuts.addEventListener('change', adaptShortcuts);
 }
 
+// A scheduled case jump must not take focus back from a visitor who moved on.
+function canFinishCaseFocus(target, previousFocus) {
+  const current = document.activeElement;
+  return current === target || current === document.body ||
+    (current === previousFocus && !target.contains(current));
+}
+
 // A direct example link must still work after a visitor selects a filter.
 document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link) => {
   link.addEventListener('click', (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button > 0) return;
     const target = document.getElementById(link.hash.slice(1));
+    const previousFocus = document.activeElement;
     if (target?.style.display === 'none') {
       if (searchField && searchField.value) {
         searchField.value = '';
@@ -831,7 +839,8 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
     // A native hash jump can use stale grid positions just after a filter clears.
     // Keep native history but align the visible card again after layout settles.
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (!target?.getClientRects().length || window.location.hash !== link.hash) return;
+      if (!target?.getClientRects().length || window.location.hash !== link.hash ||
+          !canFinishCaseFocus(target, previousFocus)) return;
       target.focus({ preventScroll: true });
       target.scrollIntoView({ behavior: 'instant', block: 'start' });
       const title = target.querySelector('.project-title');
@@ -954,6 +963,7 @@ function resolveDirectProject() {
   const directProject = [...featuredCards, ...additionalCards]
     .find(card => card.id && '#' + card.id === window.location.hash);
   if (directProject?.style.display === 'none') {
+    const previousFocus = document.activeElement;
     // A shared case is the destination; keep any filters that still let it show.
     if (searchField && !projectMatchesQuery(directProject)) {
       searchField.value = '';
@@ -969,7 +979,8 @@ function resolveDirectProject() {
       renderProjectsState();
     }
     requestAnimationFrame(() => {
-      if (window.location.hash !== '#' + directProject.id) return;
+      if (window.location.hash !== '#' + directProject.id ||
+          !canFinishCaseFocus(directProject, previousFocus)) return;
       // The browser could not focus the card while filters kept it hidden.
       directProject.focus({ preventScroll: true });
       directProject.scrollIntoView({ behavior: 'instant', block: 'start' });

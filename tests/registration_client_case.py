@@ -8,6 +8,42 @@ ROOT = Path(__file__).resolve().parents[1]
 URL = (ROOT / "index.html").as_uri()
 
 
+async def check_fast_contact(browser, engine, output):
+    """Hold the case's initial alignment until focus has moved to the contact link."""
+    page = await browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+    await page.route("https://**/*", lambda route: route.abort())
+    search = "?find=Registration%20System"
+    await page.goto(URL + search + "#skills")
+    card = page.get_by_role("article", name="Registration System", exact=True)
+    await expect(card).to_be_visible()
+    shortcut = page.get_by_role("link", name="Student sign-ups Registration System")
+    scheduled = await shortcut.evaluate("""link => {
+        const action = document.querySelector('#case-registration-system [data-contact-example]');
+        link.focus();
+        const later = [];
+        const nativeFrame = window.requestAnimationFrame;
+        window.requestAnimationFrame = callback => later.push(callback);
+        try { link.click(); } finally { window.requestAnimationFrame = nativeFrame; }
+        action.focus();
+        for (const callback of later) callback(performance.now());
+        return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(
+            () => resolve(later.length)
+        )));
+    }""")
+    assert scheduled > 0, (engine.name, scheduled)
+    await expect(page).to_have_url(URL + search + "#case-registration-system")
+    action = card.get_by_role("link", name="Plan a similar registration tool")
+    await expect(action).to_be_focused()
+    await page.keyboard.press("Enter")
+    await expect(page).to_have_url(URL + search + "#contact")
+    await expect(page.locator("#contact-example-name")).to_have_text("Registration System")
+    await expect(page.get_by_role("link", name="Start a project email")).to_be_visible()
+    if engine.name == "webkit":
+        await page.screenshot(path=output / "webkit-registration-contact-keyboard.png", animations="disabled")
+    print(f"{engine.name}: delayed case alignment does not take focus from the contact action")
+    await page.close()
+
+
 async def main():
     output = ROOT / "qa-artifacts"
     output.mkdir(exist_ok=True)
@@ -48,6 +84,7 @@ async def main():
                 await expect(page.get_by_role("link", name="Start a project email")).to_be_visible()
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts}: course sign-up route and clearly labeled mockup")
+            await check_fast_contact(browser, engine, output)
             await browser.close()
 
 
