@@ -37,6 +37,9 @@ async def main():
                 await expect(page.locator("details:has(#existing-site-repair)")).to_have_attribute("open", "")
                 answer = page.locator(".process-repair-example")
                 await expect(answer).to_contain_text("don’t see a confirmation")
+                check = answer.locator(".repair-verification")
+                await expect(check).to_contain_text("If there’s a test copy")
+                await expect(check).to_contain_text("approve the change before it goes live")
                 email = answer.get_by_role("link", name="Draft an email about the issue")
                 target = urlsplit(await email.get_attribute("href"))
                 assert target.scheme == "mailto"

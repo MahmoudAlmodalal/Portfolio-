@@ -27,6 +27,9 @@ async def main():
                 await title.press("Enter")
                 await expect(card).to_have_attribute("open", "")
                 await expect(card.get_by_text("رسالة تأكيد", exact=False)).to_be_visible()
+                check = card.locator(".repair-verification")
+                await expect(check).to_contain_text("إذا فيه نسخة تجريبية")
+                await expect(check).to_contain_text("مين يوافق قبل ما ننشر التعديل")
                 await title.press("Tab")
                 await expect(email).to_be_focused()
                 height = (await email.bounding_box())["height"]
