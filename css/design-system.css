@@ -1639,14 +1639,40 @@ footer {
   outline: 2px solid var(--accent-dark);
   outline-offset: 5px;
 }
-.footer-top-link {
+.site-footer {
+  padding-block: clamp(1.2rem, 4vw, 2.5rem);
+  color: var(--cream);
+  font: .9rem/1.45 var(--sans);
+  text-align: start;
+}
+.site-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+}
+.footer-identity p { margin: 0 0 .15rem; font-weight: 700; }
+.footer-identity small { color: #e2cabc; font-size: .83em; overflow-wrap: anywhere; }
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .15rem 1rem;
+  min-width: 0;
+}
+.site-footer nav a {
   display: inline-flex;
   align-items: center;
+  gap: .3em;
   min-height: 44px;
-  margin-inline: .75rem;
+  max-width: 100%;
   color: var(--accent-on-dark);
   text-underline-offset: .2em;
+  overflow-wrap: anywhere;
 }
+.site-footer nav a[lang="ar"] { font-family: Tahoma, Arial, sans-serif; }
+.site-footer nav a:focus-visible { outline-color: var(--accent-on-dark); }
 
 /* Scroll progress and focus: Terracotta only. */
 .scroll-progress-bar {

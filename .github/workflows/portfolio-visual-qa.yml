@@ -52,6 +52,9 @@ jobs:
           else
             python -m playwright install --with-deps chromium firefox webkit
           fi
+      - name: Check English footer navigation without JavaScript
+        if: matrix.check == 'focused'
+        run: python tests/english_footer.py
       - name: Verify responsive gallery thumbnails and full previews
         if: matrix.check == 'focused'
         run: python tests/gallery_responsive_thumbnails.py
