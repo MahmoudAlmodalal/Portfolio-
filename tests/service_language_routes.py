@@ -6,6 +6,7 @@ from playwright.async_api import async_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 EN = (ROOT / "index.html").as_uri() + "#skills"
+EN_HEADING = (ROOT / "index.html").as_uri() + "#services-title"
 AR = (ROOT / "ar.html").as_uri() + "#services-ar"
 
 
@@ -40,13 +41,26 @@ async def main():
                 assert (await back.bounding_box())["height"] >= 44
                 if engine.name == "chromium" and width == 390 and not scripts:
                     await outline.screenshot(path=output / "services-language-ar-390.png", animations="disabled")
+                await expect(back).to_have_attribute("href", "index.html#services-title")
                 await back.focus()
-                await page.keyboard.press("Enter")
-                await expect(page).to_have_url(EN)
+                await expect(back).to_be_focused()
+                await back.press("Enter")
+                await expect(page).to_have_url(EN_HEADING)
                 heading = english.get_by_role("heading", level=2)
-                await expect(heading).to_be_in_viewport()
+                try:
+                    await expect(heading).to_be_in_viewport()
+                    await expect(heading).to_be_focused()
+                except AssertionError:
+                    print(await heading.evaluate("""el => {
+                        const r = el.getBoundingClientRect();
+                        return {top:r.top,bottom:r.bottom,height:innerHeight,y:scrollY,
+                            active:document.activeElement?.id,ready:document.readyState};
+                    }"""), engine.name, width, scripts, flush=True)
+                    raise
                 if engine.name == "firefox" and width == 390 and scripts:
                     await page.screenshot(path=output / "services-language-return-firefox-390.png", animations="disabled")
+                await page.go_back()
+                await expect(page).to_have_url(AR)
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts}: both service links reach the corresponding section")

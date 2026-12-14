@@ -119,38 +119,6 @@ window.addEventListener(
 window.addEventListener('resize', updatePrimaryLocation, { passive: true });
 window.addEventListener('hashchange', updatePrimaryLocation);
 
-// A cross-page services link can be positioned before the gallery above it
-// finishes laying out. Finish the initial anchor without changing Back or focus.
-function settleInitialServicesAnchor() {
-  if (location.hash !== '#skills' || !matchMedia('(max-width: 800px)').matches) return;
-  const section = document.getElementById('skills');
-  const title = document.getElementById('services-title');
-  if (!section || !title) return;
-  const tracking = new AbortController();
-  const options = { signal: tracking.signal, passive: true };
-  const stop = () => tracking.abort();
-  for (const event of ['pointerdown', 'wheel', 'touchstart', 'keydown', 'hashchange']) {
-    window.addEventListener(event, stop, options);
-  }
-  function place() {
-    if (tracking.signal.aborted || location.hash !== '#skills') return;
-    const focused = document.activeElement;
-    if (focused !== document.body && focused !== section) return stop();
-    const box = title.getBoundingClientRect();
-    const header = nav?.getBoundingClientRect().bottom ?? 0;
-    const dock = document.getElementById('mobile-dock')?.getBoundingClientRect();
-    const bottom = dock?.height ? dock.top : innerHeight;
-    if (box.bottom <= header + 4 || box.top >= bottom - 4) {
-      title.scrollIntoView({ block: 'center', behavior: 'instant' });
-    }
-  }
-  requestAnimationFrame(() => requestAnimationFrame(place));
-  window.addEventListener('load', place, { ...options, once: true });
-  for (const delay of [160, 430, 850]) setTimeout(place, delay);
-  setTimeout(stop, 1000);
-}
-settleInitialServicesAnchor();
-
 // A link to the repair FAQ should open the relevant answer, not the rest of the guide.
 function revealExistingSiteAnswer() {
   if (window.location.hash !== '#existing-site-repair') return;
