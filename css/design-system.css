@@ -1056,6 +1056,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 
 .case-role h4 { margin: 0; font-size: .99rem; color: var(--text); }
 .support-example {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin: .65rem 0;
   padding: .7rem;
   background: var(--surface-quiet);
@@ -1070,7 +1072,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   padding: 0;
   list-style: none;
 }
-.support-example li { padding: .5rem .6rem; border: 1px solid var(--border); background: var(--paper-strong); }
+.support-example li { min-inline-size: 0; padding: .5rem .6rem; border: 1px solid var(--border); background: var(--paper-strong); }
 .support-example strong, .support-example span { display: block; }
 .support-example strong { color: var(--accent-dark); font-size: .8rem; }
 .support-example span { margin-top: .25rem; color: var(--text); font-size: .83rem; line-height: 1.45; }

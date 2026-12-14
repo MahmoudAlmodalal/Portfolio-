@@ -19,6 +19,20 @@ async def main():
                     java_script_enabled=js, reduced_motion="reduce",
                 )
                 await page.route("https://**/*", lambda route: route.abort())
+                if scale == 200:
+                    await page.add_init_script("""(() => {
+                        const apply = () => {
+                            if (!document.documentElement) return false;
+                            document.documentElement.style.setProperty('font-size', '200%', 'important');
+                            return true;
+                        };
+                        if (!apply()) {
+                            const observer = new MutationObserver(() => {
+                                if (apply()) observer.disconnect();
+                            });
+                            observer.observe(document, {childList: true});
+                        }
+                    })()""")
                 for lang, filename, anchor, selector, labels, phrases in (
                     ("ar", "ar.html", "example-clientmore-ar", ".support-example-ar",
                      ["الجواب مكتوب", "الجواب مش موجود", "قرار لموظف"],
@@ -30,7 +44,6 @@ async def main():
                 ):
                     await page.goto((ROOT / filename).as_uri() + "#" + anchor)
                     if scale == 200:
-                        await page.evaluate("document.documentElement.style.setProperty('font-size', '200%', 'important')")
                         await expect(page.locator("html")).to_have_css("font-size", "32px")
                     card = page.locator("#" + anchor)
                     if lang == "en":
@@ -41,11 +54,14 @@ async def main():
                     for phrase in phrases:
                         await expect(example).to_contain_text(phrase)
                     await example.scroll_into_view_if_needed()
-                    assert await example.evaluate("""el => {
+                    geometry = await example.evaluate("""el => {
                         const b = el.getBoundingClientRect();
-                        return b.left >= -1 && b.right <= innerWidth + 1 &&
-                            [el, ...el.querySelectorAll('li')].every(n => n.scrollWidth <= n.clientWidth + 1);
+                        return {left: b.left, right: b.right, viewport: innerWidth,
+                            widths: [el, ...el.querySelectorAll('li')].map(n => [n.scrollWidth, n.clientWidth])};
                     }""")
+                    assert geometry["left"] >= -1 and geometry["right"] <= width + 1 and all(
+                        scroll <= client + 1 for scroll, client in geometry["widths"]
+                    ), (engine.name, lang, width, scale, geometry)
                     if engine.name == "chromium" and width == 390:
                         await example.screenshot(path=output / f"document-answer-boundaries-{lang}-390.png",
                                                  animations="disabled")
