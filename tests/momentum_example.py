@@ -24,7 +24,17 @@ async def main():
                 example = case.locator(".comparison-example")
                 await expect(example).to_contain_text("proposal deadline on the calendar")
                 await expect(example).to_contain_text("not a signed-in workspace")
-                await expect(case.get_by_role("link", name="Open the Momentum public overview")).to_have_attribute("href", OVERVIEW)
+                if scripts:
+                    frame = case.get_by_role("link", name="Enlarge preview of Momentum Productivity Suite")
+                    await expect(frame).to_have_attribute("aria-haspopup", "dialog")
+                    await frame.press("Enter")
+                    preview = page.get_by_role("dialog", name="Momentum Productivity Suite")
+                    await expect(preview.get_by_role("link", name="Open public overview")).to_have_attribute("href", OVERVIEW)
+                    await expect(preview.get_by_text("This is not a signed-in workspace.", exact=False)).to_be_visible()
+                    await page.keyboard.press("Escape")
+                else:
+                    frame = case.get_by_role("link", name="Open the Momentum public overview")
+                    await expect(frame).to_have_attribute("href", OVERVIEW)
                 open_link = case.get_by_role("link", name="Open public overview", exact=True)
                 await expect(open_link).to_have_attribute("href", OVERVIEW)
                 await expect(open_link).to_have_attribute("target", "_blank")
