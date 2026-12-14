@@ -337,6 +337,8 @@ function openLightbox(gallery, initialIndex = 0, meta = {}) {
 
   lightbox.hidden = false;
   lightbox.classList.add('active');
+  // A new opening starts with its image, not the previous preview's footer.
+  lightbox.querySelector('.lightbox-panel')?.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   lightbox.setAttribute('aria-hidden', 'false');
   document.body.classList.add('lightbox-open');
   if (!lightboxBackground.length) suspendLightboxBackground();

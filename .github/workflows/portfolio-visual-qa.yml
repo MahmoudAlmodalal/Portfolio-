@@ -52,6 +52,9 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP"
+      - name: Verify reopened previews start at the image
+        if: matrix.check == 'focused'
+        run: python tests/reopen_preview.py
       - name: Verify career timeline headings and mobile reading order
         if: matrix.check == 'focused-journeys'
         run: python tests/experience_timeline.py
