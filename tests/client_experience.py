@@ -228,8 +228,8 @@ async def main():
             checklist = handover.locator("..").locator(".process-handover")
             await expect(checklist).to_be_visible()
             await expect(checklist.locator("li")).to_have_text([
-                "Try it: Send a test enquiry and check where it arrives.",
-                "Update it: Change opening hours and confirm the new times show up.",
+                "Try it: Send a test booking request from a phone and check where it arrives.",
+                "Update it: Change a class time and check that visitors see the new time.",
                 "Keep access: Confirm who manages the domain and website accounts, and check that they can sign in on their own.",
             ])
             await expect(checklist.get_by_role("list")).to_have_class("handover-checklist")

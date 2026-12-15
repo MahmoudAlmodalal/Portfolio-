@@ -398,6 +398,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border-block-start: 1px dashed currentColor;
 }
 
+.work-plan .handover-language { margin-block: .35rem 0; }
 .handover-scope { margin-block-end: .8rem; }
 .plan-estimate .plan-contact { display: block; padding-block: .45rem; }
 :is(.estimate-scope, .handover-scope) p:first-child { margin-block-start: 0; }

@@ -18,9 +18,21 @@ async def main():
                 page = await browser.new_page(viewport={"width": width, "height": 844},
                                               java_script_enabled=scripts, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
+                if scale == 200:
+                    await page.add_init_script("""(() => {
+                        const zoom = () => {
+                            if (!document.documentElement) return false;
+                            document.documentElement.style.setProperty('font-size', '200%', 'important');
+                            return true;
+                        };
+                        if (!zoom()) {
+                            const observer = new MutationObserver(() => { if (zoom()) observer.disconnect(); });
+                            observer.observe(document, {childList: true});
+                        }
+                    })()""")
                 await page.goto(URL)
                 if scale == 200:
-                    await page.add_style_tag(content="html { font-size: 200% !important; }")
+                    await expect(page.locator("html")).to_have_css("font-size", "32px")
                 faq = page.locator("#handover-ar")
                 title = faq.locator("summary")
                 checklist = faq.get_by_role("list")
@@ -63,8 +75,29 @@ async def main():
                 await expect(title).to_be_focused()
                 await page.keyboard.press("Enter")
                 await expect(checklist).to_be_hidden()
+                await title.press("Enter")
+                switch = faq.get_by_role("link", name="Handover checklist in English")
+                await expect(switch).to_have_attribute("hreflang", "en")
+                assert (await switch.bounding_box())["height"] >= 44
+                await switch.press("Enter")
+                await expect(page).to_have_url((ROOT / "index.html").as_uri() + "#handover-question")
+                english_title = page.locator("#handover-question")
+                await expect(english_title).to_be_in_viewport()
+                await english_title.press("Enter")
+                english = english_title.locator("..")
+                await expect(english.locator(".handover-checklist")).to_contain_text("Send a test booking request from a phone")
+                await expect(english.locator(".handover-checklist")).to_contain_text("Change a class time")
+                back = english.get_by_role("link", name="قائمة فحص التسليم بالعربي")
+                await expect(back).to_have_attribute("hreflang", "ar")
+                assert (await back.bounding_box())["height"] >= 44
+                if scale == 200:
+                    await expect(page.locator("html")).to_have_css("font-size", "32px")
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                await back.press("Enter")
+                await expect(page).to_have_url((ROOT / "ar.html").as_uri() + "#handover-question-ar")
+                await expect(title).to_be_in_viewport()
                 await page.close()
-                print(f"{engine.name} {width}px scripts={scripts} text={scale}%: three handover checks, native disclosure")
+                print(f"{engine.name} {width}px scripts={scripts} text={scale}%: handover checks and both language routes")
             await browser.close()
 
 
