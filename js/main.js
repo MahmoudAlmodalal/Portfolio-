@@ -144,22 +144,39 @@ function keepFocusedJumpVisible(target, heading, hash) {
   setTimeout(stop, 500);
 }
 
-// A link to the repair FAQ should open the relevant answer, not the rest of the guide.
+// Open and align the repair answer as one action. Native fragment scrolling
+// can otherwise compete with the layout change when the answer opens.
+const repairSummary = document.getElementById('existing-site-repair');
+const repairHash = '#existing-site-repair';
+function focusExistingSiteAnswer() {
+  repairSummary.parentElement.open = true;
+  repairSummary.focus({ preventScroll: true });
+  repairSummary.scrollIntoView({ behavior: 'instant', block: 'start' });
+  keepFocusedJumpVisible(repairSummary, repairSummary, repairHash);
+}
+
 function revealExistingSiteAnswer() {
-  if (window.location.hash !== '#existing-site-repair') return;
-  const summary = document.getElementById('existing-site-repair');
-  if (!summary?.parentElement) return;
+  if (location.hash !== repairHash || !repairSummary?.parentElement) return;
   const previousFocus = document.activeElement;
-  summary.parentElement.open = true;
+  repairSummary.parentElement.open = true;
   requestAnimationFrame(() => {
-    if (window.location.hash !== '#existing-site-repair' || !canFinishCaseFocus(summary, previousFocus)) return;
-    summary.focus({ preventScroll: true });
-    summary.scrollIntoView({ behavior: 'instant', block: 'start' });
-    keepFocusedJumpVisible(summary, summary, '#existing-site-repair');
+    if (location.hash !== repairHash || !canFinishCaseFocus(repairSummary, previousFocus)) return;
+    focusExistingSiteAnswer();
   });
 }
 window.addEventListener('hashchange', revealExistingSiteAnswer);
 revealExistingSiteAnswer();
+
+document.querySelectorAll('a[href="#existing-site-repair"]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (!repairSummary?.parentElement || event.defaultPrevented || event.button > 0 ||
+        event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    if (location.hash !== repairHash) history.pushState(history.state, '', repairHash);
+    focusExistingSiteAnswer();
+    updatePrimaryLocation();
+  });
+});
 
 onWindowScroll();
 

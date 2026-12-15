@@ -84,6 +84,9 @@ async def main():
                     await expect(page.locator("body")).to_have_attribute("data-repair-scroll-test", "done")
                 await expect(question).to_be_in_viewport()
                 await expect(question).to_be_focused()
+                if replay_late_scroll:
+                    await page.screenshot(path=output / "existing-site-landing-webkit-390.png",
+                                          animations="disabled")
                 if not scripts:
                     await question.press("Enter")
                 await expect(page.locator("details:has(#existing-site-repair)")).to_have_attribute("open", "")
