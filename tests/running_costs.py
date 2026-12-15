@@ -39,6 +39,23 @@ async def main():
                         await panel.screenshot(path=output / f"launch-costs-{lang}-390.png", animations="disabled")
                     await page.keyboard.press("Space")
                     await expect(panel.locator("li").first).to_be_hidden()
+                    await summary.press("Enter")
+                    other = SCENARIOS[1] if lang == "en" else SCENARIOS[0]
+                    other_lang, other_file, other_panel, other_question, other_optional = other
+                    transfer = panel.get_by_role("link", name=(
+                        "تكاليف التشغيل بالعربي" if lang == "en" else "Running costs in English"))
+                    await expect(transfer).to_have_attribute("hreflang", other_lang)
+                    expected_hash = other_panel + "-question"
+                    await expect(transfer).to_have_attribute("href", other_file + expected_hash)
+                    touched = await transfer.bounding_box()
+                    assert touched and touched["height"] >= 44, (engine.name, width, lang, touched)
+                    await transfer.press("Enter")
+                    await expect(page).to_have_url((ROOT / other_file).as_uri() + expected_hash)
+                    other_summary = page.locator(expected_hash)
+                    await expect(other_summary).to_have_text(other_question)
+                    await expect(other_summary).to_be_focused()
+                    await other_summary.press("Enter")
+                    await expect(page.locator(other_panel).get_by_text(other_optional, exact=True)).to_be_visible()
                 await page.close()
                 print(f"{engine.name} {width}px: keyboard opens and closes operating costs in both languages")
             await browser.close()
