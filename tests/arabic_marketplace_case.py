@@ -80,7 +80,20 @@ async def main():
                                           animations="disabled", timeout=8000)
                 await arabic_link.press("Enter")
                 await expect(page).to_have_url(AR + "#example-souqi-ar")
-                await card.get_by_role("link", name="بدي مشروع مشابه").press("Enter")
+                enquiry = card.get_by_role("link", name="بدي مشروع مشابه")
+                await expect(enquiry).to_have_attribute("href", "#contact")
+                await expect(enquiry).to_have_accessible_description(
+                    "بينقلك على قسم التواصل. ما بتنرسل رسالة لحالها.")
+                await expect(enquiry).to_have_css("background-color", "rgb(38, 27, 22)")
+                await expect(enquiry).to_have_css("color", "rgb(251, 248, 241)")
+                await enquiry.focus()
+                await expect(enquiry).to_be_focused()
+                box = await enquiry.bounding_box()
+                assert box and box["height"] >= 44 and 0 <= box["x"] <= width - box["width"] + 1, box
+                if engine.name == "chromium" and width == 390:
+                    await card.locator(".sample-actions").screenshot(
+                        path=output / "arabic-souqi-enquiry-button-390.png", animations="disabled")
+                await enquiry.press("Enter")
                 await expect(page).to_have_url(AR + "#contact")
                 if scripts:
                     await expect(page.locator("#brief-example-title")).to_have_text("سوقي")
