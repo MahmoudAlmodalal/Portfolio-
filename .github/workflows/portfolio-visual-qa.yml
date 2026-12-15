@@ -54,6 +54,9 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP"
+      - name: Verify lightweight marketplace and event thumbnails
+        if: matrix.check == 'focused-journeys'
+        run: python tests/marketplace_thumbnail_bytes.py
       - name: Verify demo enquiries carry only the selected example
         if: matrix.check == 'focused-journeys'
         run: python tests/demo_enquiry_routes.py

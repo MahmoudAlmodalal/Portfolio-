@@ -444,6 +444,12 @@ if (lightbox) {
     const card = img.closest('.project-card');
     const title = card?.querySelector('.project-title')?.textContent.trim() || 'Project';
     function showThumbnailFallback() {
+      // Try the saved original once before declaring a small preview unavailable.
+      if (img.hasAttribute('data-responsive-preview') && img.hasAttribute('srcset') && img.currentSrc !== img.src) {
+        img.removeAttribute('srcset');
+        img.removeAttribute('sizes');
+        return;
+      }
       if (frame.classList.contains('preview-unavailable')) return;
       frame.classList.add('preview-unavailable');
       frame.removeAttribute('aria-haspopup');
