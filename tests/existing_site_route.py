@@ -19,6 +19,8 @@ async def main():
                 (390, True, "skills", 100), (390, False, "skills", 100), (1440, True, "skills", 100),
                 (390, True, "hero", 100), (390, False, "hero", 100), (320, True, "hero", 200),
                 (1440, True, "hero", 100),
+                (390, True, "contact", 100), (390, False, "contact", 100),
+                (320, True, "contact", 200),
             ):
                 page = await browser.new_page(viewport={"width": width, "height": 844},
                                               java_script_enabled=scripts, reduced_motion="reduce")
@@ -44,6 +46,12 @@ async def main():
                 if source == "hero":
                     card = page.locator("#hero .hero-copy")
                     jump = card.get_by_role("link", name="Improve an existing site")
+                elif source == "contact":
+                    card = page.locator("#contact .contact-repair-route")
+                    jump = card.get_by_role("link", name="See what to share about the issue")
+                    await expect(jump).to_have_accessible_description(
+                        "Already have a website? Start with the page or task that isn’t working as expected.")
+                    await expect(page.get_by_role("link", name="Start a project email")).to_be_visible()
                 else:
                     card = page.get_by_role("complementary", name="Already have a site or a tool?")
                     jump = card.get_by_role("link", name="See how to describe the issue")
@@ -55,7 +63,7 @@ async def main():
                 }""")
                 assert (geometry[0] >= 44 and geometry[1] >= 0 and geometry[2] <= geometry[3] + 1
                         and geometry[4] <= geometry[5] + 1), (engine.name, width, scale, source, geometry)
-                if engine.name == "webkit" and width == 320:
+                if engine.name == "webkit" and width == 320 and source == "hero":
                     await page.screenshot(path=output / "existing-site-shortcut-320-text200-webkit.png",
                                           animations="disabled")
                 if engine.name == "chromium" and width == 390 and scripts:

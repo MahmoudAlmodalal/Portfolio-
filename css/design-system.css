@@ -1709,6 +1709,33 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   color: var(--cream);
   opacity: .83;
 }
+#contact .contact-repair-route {
+  max-inline-size: 42rem;
+  margin-block: 0 1rem;
+  padding: .55rem .75rem .2rem;
+  border-inline-start: 2px solid var(--accent-on-dark);
+  background: rgba(255, 248, 237, .075);
+}
+#contact .contact-repair-route p {
+  margin: 0;
+  color: var(--cream);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+#contact .contact-repair-route a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  color: var(--accent-on-dark);
+  font-size: .88rem;
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 .contact-example {
   display: flex;
   align-items: center;
