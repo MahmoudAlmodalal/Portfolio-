@@ -41,7 +41,9 @@ async def main():
                 await page.emulate_media(media="print")
                 await expect(qr).to_be_visible()
                 await expect(qr).to_have_attribute("src", "images/portfolio-site-qr.svg")
-                assert await qr.evaluate("async img => { await img.decode(); return img.naturalWidth > 0; }")
+                await expect(qr).to_have_attribute("loading", "eager")
+                await page.wait_for_function("img => img.complete && img.naturalWidth > 0",
+                                             arg=await qr.element_handle(), timeout=5000)
                 size = await qr.bounding_box()
                 assert size and size["width"] >= 108 and size["height"] >= 108
                 await expect(header).to_be_visible()

@@ -11,6 +11,8 @@ CASES = (
     ("حجز مواعيد", "«حَجْز، مواعيد؟»", "case-2wash"),
     ("EduTracker", "\u2066“EduTracker?”\u2069", "case-edutracker"),
     ("Phone Sales", "“Phone—Sales”", "case-phone-sales"),
+    ("ترتيب الملفات", "«تَرْتِيبُ المَلَفَّات؟»", "case-doc-sorter"),
+    ("فرز الفواتير", "«فَرْز، الفَواتير؟»", "case-doc-sorter"),
 )
 
 
@@ -33,6 +35,11 @@ async def main():
                 await expect(search).to_have_value(pasted)
                 assert await cards.evaluate_all("items => items.map(item => item.id)") == baseline
                 await expect(page.locator("#project-no-results")).to_be_hidden()
+                if expected == "case-doc-sorter":
+                    assert baseline == ["case-doc-sorter"], (normal, baseline)
+                    if engine.name == "chromium" and normal == "فرز الفواتير":
+                        await page.locator(".project-discovery").screenshot(
+                            path=output / "arabic-invoice-search-390.png", animations="disabled")
                 if engine.name == "chromium" and expected == "case-2wash":
                     await page.locator(".project-discovery").screenshot(
                         path=output / "arabic-pasted-search-390.png", animations="disabled")
@@ -45,11 +52,22 @@ async def main():
                 await expect(search).to_have_value(pasted)
                 assert await cards.evaluate_all("items => items.map(item => item.id)") == baseline
             await search.fill("«حجز، 7x9z؟»")
-            await expect(page.locator("#project-no-results")).to_be_visible()
+            empty = page.locator("#project-no-results")
+            await expect(empty).to_be_visible()
+            recovery = empty.get_by_role("button", name="File sorting example", exact=True)
+            await recovery.focus()
+            assert (await recovery.bounding_box())["height"] >= 44
+            if engine.name == "chromium":
+                await empty.screenshot(path=output / "file-sorting-recovery-390.png", animations="disabled")
+            await recovery.press("Enter")
+            await expect(search).to_have_value("Doc-sorter")
+            await expect(cards.locator(".project-title")).to_have_text(["Doc-sorter"])
+            await expect(page.locator("#title-case-doc-sorter")).to_be_focused()
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
             await search.fill("« ، ؟ »")
             await expect(page.locator("#project-no-results")).to_be_hidden()
             await expect(cards).to_have_count(10)
-            print(f"{engine.name}: 3 pasted phrases and shared queries keep their matches and typed text")
+            print(f"{engine.name}: 5 pasted phrases and a keyboard file-sorting recovery")
             await browser.close()
 
 
