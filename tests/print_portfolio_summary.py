@@ -16,14 +16,15 @@ async def main():
     async with async_playwright() as p:
         for engine in (p.chromium, p.firefox, p.webkit):
             browser = await engine.launch()
-            for scripts in (False, True):
-                page = await browser.new_page(viewport={"width": 844, "height": 900},
+            for width, scripts in ((390, False), (390, True), (844, True)):
+                page = await browser.new_page(viewport={"width": width, "height": 900},
                                               java_script_enabled=scripts, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
                 if scripts:
                     await page.add_init_script("window.printCalls = 0; window.print = () => window.printCalls++;")
                 await page.goto(URL + ("?find=Doc-sorter" if scripts else "") + "#projects")
-                button = page.get_by_role("button", name="Print selected work")
+                action = page.locator("#gallery-print-summary")
+                button = page.locator("#projects").get_by_role("button", name="Print selected work")
                 header = page.locator(".portfolio-print-header")
                 await expect(header).to_be_hidden()
                 if scripts:
@@ -31,14 +32,20 @@ async def main():
                     assert await page.evaluate("printCalls") == 0
                     await expect(button).to_have_accessible_description("Print or save a one-page summary of the four featured examples.")
                     assert (await button.bounding_box())["height"] >= 44
+                    await expect(action).to_contain_text("The summary stays the same when you search.")
+                    assert await action.evaluate("el => el.scrollWidth <= el.clientWidth")
+                    if engine.name == "chromium" and width == 390:
+                        await action.screenshot(path=output / "english-gallery-print-action-390.png", animations="disabled")
                     await button.press("Enter")
                     await expect(button).to_be_focused()
                     assert await page.evaluate("printCalls") == 1
                 else:
+                    await expect(action).to_be_hidden()
                     await expect(button).to_have_count(0)
                 qr = page.locator(".portfolio-print-contact .print-site-qr img")
                 await expect(qr).to_be_hidden()
                 await page.emulate_media(media="print")
+                await expect(action).to_be_hidden()
                 await expect(qr).to_be_visible()
                 await expect(qr).to_have_attribute("src", "images/portfolio-site-qr.svg")
                 await expect(qr).to_have_attribute("loading", "eager")
@@ -55,7 +62,7 @@ async def main():
                 mail = page.locator(".portfolio-print-contact a").first
                 await expect(mail).to_be_visible()
                 assert await mail.inner_text() == await page.locator("#contact-email-address").text_content()
-                if engine.name == "chromium" and scripts:
+                if engine.name == "chromium" and scripts and width == 844:
                     pdf = await page.pdf(path=output / "selected-portfolio-print.pdf", prefer_css_page_size=True,
                                          display_header_footer=False)
                     assert len(re.findall(rb"/Type\s*/Page\b", pdf)) == 1
