@@ -211,7 +211,7 @@ async def main():
                             await expect(search.locator("label")).to_be_focused()
                             await page.keyboard.press("Tab")
                             await expect(field).to_be_focused()
-                        fallback = search.get_by_role("link", name="Browse all projects instead")
+                        fallback = search.get_by_role("link", name="All projects", exact=True)
                         if scripts:
                             await expect(fallback).to_have_count(0)
                         else:
@@ -219,8 +219,21 @@ async def main():
                             await expect(search.get_by_role("button", name="Find project")).to_have_count(0)
                             await expect(page.get_by_role("link", name="ابحث بالاسم في المعرض الكامل")).to_have_count(0)
                             await expect(search.locator(".recovery-search-fallback")).to_contain_text(
-                                "Search isn’t available without JavaScript.")
+                                "Search is off.")
                             assert (await fallback.bounding_box())["height"] >= 44
+                            intact = await fallback.evaluate("""el => {
+                              const text = el.firstChild;
+                              const box = el.getBoundingClientRect();
+                              return [...text.data.matchAll(/[^ ]+/g)].every(word => {
+                                const range = new Range();
+                                range.setStart(text, word.index);
+                                range.setEnd(text, word.index + word[0].length);
+                                const lines = Array.from(range.getClientRects());
+                                return lines.length === 1 && lines[0].left >= box.left - 1
+                                  && lines[0].right <= box.right + 1;
+                              });
+                            }""")
+                            assert intact, f"{engine.name}: recovery label must wrap only between words"
                             await fallback.focus()
                             await expect(fallback).to_be_focused()
                             if engine.name == "chromium":
