@@ -1545,7 +1545,10 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   font-weight: 700;
   cursor: pointer;
 }
+#team-followup-question { scroll-margin-block-start: 5.75rem; }
 .team-followup-preview p { margin: 0 0 .55rem; max-width: 72ch; }
+.tl-evidence-options { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .65rem; }
+.tl-evidence-options .tl-followup-link { min-block-size: 46px; max-inline-size: 100%; }
 .team-followup-steps {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
