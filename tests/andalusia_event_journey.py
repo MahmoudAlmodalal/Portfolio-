@@ -24,6 +24,11 @@ async def main():
                 block = card.locator(".event-journey")
                 await expect(block.get_by_role("listitem").locator("strong")).to_have_text(["Content team", "Visitor"])
                 await expect(block).to_contain_text("not the editing screen")
+                dates = block.locator(".event-date-change")
+                await expect(dates).to_have_attribute("aria-label", "Illustrative dates")
+                await expect(dates.locator("dt")).to_have_text(["Before the update", "After the update"])
+                await expect(dates.locator("dd")).to_have_text(["12 May", "19 May"])
+                assert await dates.evaluate("el => el.scrollWidth <= el.clientWidth")
                 if engine.name == "chromium" and width == 390:
                     await block.screenshot(path=output / "andalusia-event-example-en-390.png", animations="disabled")
                 await card.get_by_role("link", name="المثال بالعربي").press("Enter")
@@ -32,6 +37,11 @@ async def main():
                 rtl = ar_card.locator(".event-journey")
                 await expect(rtl.get_by_role("listitem").locator("strong")).to_have_text(["فريق المحتوى", "الزائر"])
                 await expect(rtl).to_contain_text("مش لشاشة التعديل")
+                dates = rtl.locator(".event-date-change")
+                await expect(dates).to_have_attribute("aria-label", "مواعيد افتراضية للتوضيح")
+                await expect(dates.locator("dt")).to_have_text(["قبل التعديل", "بعد التعديل"])
+                await expect(dates.locator("dd")).to_have_text(["١٢ أيار", "١٩ أيار"])
+                assert await dates.evaluate("el => el.scrollWidth <= el.clientWidth")
                 assert await rtl.evaluate("el => getComputedStyle(el).direction === 'rtl'")
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 if engine.name == "chromium" and width == 390:
