@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HOME = (ROOT / "index.html").as_uri()
 EXAMPLES = (
     ("See EduTracker’s home page example", "case-edutracker", "Public home page"),
+    ("See the Noor Al-Huda sign-in preview", "case-noor-al-huda", "Sign-in screen"),
     ("Find the Doc-sorter demo link", "case-doc-sorter", "Demo page screenshot"),
     ("See the property page concept", "case-real-estate-landing-page", "Concept illustration"),
 )
@@ -44,6 +45,12 @@ async def main():
                     case = page.locator(f"#{case_id}")
                     await expect(case.locator(".project-media-type")).to_have_text(media_type)
                     await expect(case).to_be_in_viewport()
+                    if case_id == "case-noor-al-huda":
+                        await expect(case.locator("img")).to_have_attribute("src", "images/live/noor-al-huda.webp")
+                        await expect(page.get_by_role("dialog")).to_have_count(0)
+                        if engine.name == "chromium" and not scripts:
+                            await case.locator(".featured-card-heading").screenshot(
+                                path=output / "noor-sign-in-label-390.png", animations="disabled")
                     if case_id == "case-doc-sorter":
                         await expect(case.get_by_role("link", name="Open demo page", exact=True)).to_have_attribute(
                             "href", "https://mahmoudalmodalal.github.io/docu-sort/")
