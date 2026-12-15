@@ -3141,3 +3141,12 @@ body.lightbox-open { touch-action: auto; }
   padding-inline-start: .6em;
   border-inline-start: 2px solid var(--accent-on-dark);
 }
+
+/* Keep text legible without reducing type size on narrow phones. */
+@media (max-width: 420px) {
+  #booking-status .process-handover {
+    margin-inline: min(.85rem, 2vw);
+    padding-inline: min(.8rem, 2vw);
+  }
+  #booking-status .booking-status-grid li { padding-inline: min(.5rem, 2vw); }
+}

@@ -1239,3 +1239,10 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   padding-inline-start: .6em;
   border-inline-start: 2px solid var(--brick);
 }
+
+/* Keep text legible without reducing type size on narrow phones. */
+@media (max-width: 420px) {
+  #booking-status-ar { padding-inline: min(.8rem, 2vw); }
+  #booking-status-ar .handover-scope { padding-inline: min(.85rem, 2vw); }
+  #booking-status-ar .booking-status-grid li { padding-inline: min(.5rem, 2vw); }
+}

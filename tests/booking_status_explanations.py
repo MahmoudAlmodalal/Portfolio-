@@ -71,6 +71,14 @@ async def main():
                                for b in boxes), (engine.name, width, url, boxes)
                     if width == 320:
                         assert all(a["y"] + a["height"] <= b["y"] + 1 for a, b in zip(boxes, boxes[1:])), boxes
+                        usable = await cards.evaluate_all("""items => items.map(el => {
+                            const s = getComputedStyle(el);
+                            return el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+                        })""")
+                        assert all(content >= 145 for content in usable), (engine.name, url, usable)
+                        if engine.name == "webkit" and url == ar:
+                            await cards.first.screenshot(path=output / "arabic-booking-state-webkit-320-text200.png",
+                                                         animations="disabled")
                     assert (await summary.bounding_box())["height"] >= 44
                     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                     if engine.name == "chromium" and width == 390:
