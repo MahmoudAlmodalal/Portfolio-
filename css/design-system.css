@@ -2229,8 +2229,7 @@ button:focus-visible {
   align-items: center;
   gap: .35em;
   min-block-size: 46px;
-  margin-inline-start: .5rem;
-  color: var(--accent-dark);
+  color: var(--accent-on-dark);
   font-weight: 650;
   text-underline-offset: .2em;
 }
@@ -2239,7 +2238,7 @@ button:focus-visible {
 }
 
 @media (forced-colors: none) {
-  .process-repair-link:focus-visible { outline-color: var(--accent-on-dark); }
+  .process-repair-example :is(.process-repair-link, .repair-return):focus-visible { outline-color: var(--accent-on-dark); }
 }
 @media (max-width: 650px) {
   .process-questions { grid-template-columns: minmax(0, 1fr); }

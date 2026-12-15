@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CASES = (
     ("case-souqi-marketplace", "souqi-market"),
     ("case-andalusia", "andalusia-cms"),
+    ("case-bookflow-lms", "bookflow"),
+    ("case-doc-sorter", "docu-sort"),
 )
 
 
@@ -51,9 +53,9 @@ async def check(origin):
                     assert source == f"{name}{'-480' if small else ''}.webp", (context, source)
                     actual += (ROOT / "images/live" / source).stat().st_size
                     originals += (ROOT / "images/live" / original).stat().st_size
-                    if small and name == "souqi-market":
+                    if small and name in ("souqi-market", "bookflow", "docu-sort"):
                         if engine.name == "chromium":
-                            await card.screenshot(path=output / "souqi-lightweight-thumbnail-390.png",
+                            await card.screenshot(path=output / f"{name.replace('souqi-market', 'souqi')}-lightweight-thumbnail-390.png",
                                                   animations="disabled")
                         await frame.press("Enter")
                         full = page.get_by_role("dialog").locator("#lightbox-img")

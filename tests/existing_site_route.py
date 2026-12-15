@@ -94,6 +94,18 @@ async def main():
                     back_to_contact = answer.get_by_role("link", name="Back to contact")
                     await expect(back_to_contact).to_have_attribute("href", "#contact")
                     assert (await back_to_contact.bounding_box())["height"] >= 44
+                    contrast = await back_to_contact.evaluate(r"""link => {
+                        function light(color) {
+                            return color.match(/[\d.]+/g).slice(0, 3).map(Number).map(c => {
+                                c /= 255;
+                                return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+                            }).reduce((sum, channel, i) => sum + channel * [.2126, .7152, .0722][i], 0);
+                        }
+                        const text = light(getComputedStyle(link).color);
+                        const bg = light(getComputedStyle(link.closest('.process-repair-example')).backgroundColor);
+                        return (Math.max(text, bg) + .05) / (Math.min(text, bg) + .05);
+                    }""")
+                    assert contrast >= 4.5, (engine.name, width, scale, contrast)
                     await back_to_contact.press("Enter")
                     await expect(page).to_have_url(start)
                     await expect(page.get_by_role("link", name="Start a project email")).to_be_visible()

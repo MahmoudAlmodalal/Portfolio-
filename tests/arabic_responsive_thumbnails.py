@@ -8,7 +8,7 @@ from playwright.async_api import async_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
 URL = (ROOT / "ar.html").as_uri()
 CASES = (("booking", "2wash"), ("edutracker", "edutracker"), ("clientmore", "clientmore"),
-         ("andalusia", "andalusia-cms"), ("souqi", "souqi-market"))
+         ("andalusia", "andalusia-cms"), ("souqi", "souqi-market"), ("doc-sorter", "docu-sort"))
 
 
 async def main():
@@ -47,6 +47,10 @@ async def main():
                     if width == 390:
                         await figure.screenshot(path=output / f"arabic-andalusia-image-390-{scale}x.png",
                                                 animations="disabled", scale="css")
+                if anchor == "doc-sorter":
+                    await expect(figure.locator("[data-sample-original]")).to_have_attribute("href", "images/live/docu-sort.webp")
+                    if small:
+                        await figure.screenshot(path=output / "arabic-doc-sorter-lightweight-390.png", animations="disabled")
                 if anchor == "booking" and width == 390:
                     await figure.screenshot(path=output / f"arabic-booking-image-390-{scale}x.png",
                                             animations="disabled", scale="css")
@@ -54,7 +58,7 @@ async def main():
                 assert total < original * .6
             else:
                 assert total == original
-            print(f"{width}px @{scale}x: {total} selected file bytes / {original} original file bytes for five images")
+            print(f"{width}px @{scale}x: {total} selected file bytes / {original} original file bytes for six images")
             await page.close()
         await browser.close()
 
