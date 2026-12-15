@@ -1617,6 +1617,15 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .pilot-proof > div { flex: 1 1 23rem; min-inline-size: 0; }
 .pilot-proof .section-label { margin: 0 0 .3rem; color: var(--accent-dark); }
 .pilot-proof h3 + p { max-width: 60ch; }
+.pilot-restore-check {
+  margin-block-start: .6rem;
+  max-inline-size: 60ch;
+  padding: .5em .65em;
+  border-inline-start: 2px solid var(--accent-dark);
+  background: var(--surface-quiet);
+  overflow-wrap: anywhere;
+}
+.pilot-restore-check p { margin: 0; }
 
 #existing-site-repair { scroll-margin-top: 5.75rem; }
 
