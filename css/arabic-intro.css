@@ -530,7 +530,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .about-ar { padding-block: 0 clamp(1.6rem, 5vw, 3.2rem); }
 .about-ar-card {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: clamp(.75rem, 2vw, 1.35rem);
   padding: clamp(.85rem, 3vw, 1.6rem);
@@ -539,6 +539,15 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border-inline-start: 3px solid var(--brick);
   border-radius: 5px;
 }
+.about-ar-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(.6rem, 2vw, 1rem);
+}
+.about-ar-identity-copy { flex: 1 1 6.5em; min-inline-size: 0; }
+.about-ar-identity-copy .kicker { margin-block-end: .18em; }
+.about-ar-body { min-inline-size: 0; }
 .about-ar-card img {
   display: block;
   width: clamp(64px, 9vw, 96px);
@@ -547,7 +556,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   object-fit: cover;
   border-radius: 4px;
 }
-.about-ar-copy { color: var(--quiet); max-width: 56ch; margin: .6rem 0 0; }
+.about-ar-copy { color: var(--quiet); max-width: 56ch; margin: 0; }
 .about-ar-links { display: flex; flex-wrap: wrap; gap: .15rem 1.15rem; margin-top: .4rem; }
 .about-ar-links a { display: inline-flex; align-items: center; gap: .3em; min-height: 46px; font-weight: 700; }
 .about-ar-teaching {
@@ -589,8 +598,14 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .about-ar-followup-outcomes dt { font-weight: 700; }
 .about-ar-followup-outcomes dd { margin: 0; color: var(--brick); }
 .about-ar-followup-note { color: var(--quiet); font-size: .86em; }
-@media (max-width: 480px) {
-  .about-ar-card { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) {
+  .about-ar-card {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  }
+  .about-ar-body {
+    border-inline-start: 1px solid var(--line);
+    padding-inline-start: clamp(.8rem, 2vw, 1.4rem);
+  }
 }
 .contact { background: var(--ink); color: var(--surface); padding-block: 2.5rem; }
 .contact .kicker { color: #ffc0a4; }

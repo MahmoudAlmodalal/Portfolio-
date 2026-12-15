@@ -63,7 +63,10 @@ async def main():
                     ):
                         await expect(example).to_contain_text(phrase)
                     assert await example.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
-                    boxes = [await card.bounding_box() for card in await cards.all()]
+                    # WebKit may scroll while offscreen cards settle after a language jump.
+                    # Read a single layout snapshot so all positions share the same viewport.
+                    boxes = await cards.evaluate_all("""items =>
+                        items.map(card => card.getBoundingClientRect().toJSON())""")
                     assert all(b and b["width"] > 0 and b["x"] >= -1 and b["x"]+b["width"] <= width+1
                                for b in boxes), (engine.name, width, url, boxes)
                     if width == 320:

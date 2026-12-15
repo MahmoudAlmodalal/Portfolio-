@@ -30,6 +30,18 @@ async def main():
                 await image.scroll_into_view_if_needed()
                 await page.wait_for_function("img => img.complete && img.naturalWidth > 0", arg=await image.element_handle())
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                picture, identity, story = await card.locator(".about-ar-card").evaluate("""el => [
+                    el.querySelector('img'), el.querySelector('.about-ar-identity-copy'),
+                    el.querySelector('.about-ar-body')
+                ].map(node => node.getBoundingClientRect().toJSON())""")
+                if scale == 100:
+                    assert picture["left"] >= identity["right"] - 1 and picture["top"] < identity["bottom"], (picture, identity)
+                else:
+                    assert identity["top"] >= picture["bottom"] - 1, (picture, identity)
+                if width < 760:
+                    assert story["top"] >= max(identity["bottom"], picture["bottom"]) - 1, (identity, story)
+                else:
+                    assert story["right"] <= identity["left"] + 1, (identity, story)
                 teaching = card.locator(".about-ar-teaching")
                 await expect(teaching).to_contain_text("مهمة واحدة من مشروعه")
                 outline = teaching.get_by_role("link", name="شوف خطة الورشة بالعربي")
