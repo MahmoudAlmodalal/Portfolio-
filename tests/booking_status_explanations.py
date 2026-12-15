@@ -1,0 +1,55 @@
+"""In a booking preview, a request, a confirmed place and a full slot differ."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+AR = (ROOT / "ar.html").as_uri()
+EN = (ROOT / "index.html").as_uri()
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for width, scripts in ((390, False), (320, True), (1440, True)):
+                page = await browser.new_page(viewport={"width": width, "height": 900},
+                                              java_script_enabled=scripts, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                en = EN + "#booking-status-question"
+                ar = AR + "#booking-status-ar-question"
+                await page.goto(en)
+                if width == 320:
+                    await page.add_style_tag(content="html { font-size: 200% !important; }")
+                for url, panel_id, states, link_name, other in (
+                    (en, "booking-status", ["Request received:", "Booking confirmed:", "Time slot full:"],
+                     "مثال حالة الحجز بالعربي", ar),
+                    (ar, "booking-status-ar", ["طلبك وصل:", "حجزك تأكّد:", "الموعد ممتلئ:"],
+                     "Booking status example in English", en),
+                ):
+                    if width == 320 and url == ar:
+                        await page.add_style_tag(content="html { font-size: 200% !important; }")
+                    panel = page.locator("#" + panel_id)
+                    summary = panel.locator("summary")
+                    await expect(summary).to_be_in_viewport()
+                    await summary.focus()
+                    await expect(summary).to_be_focused()
+                    await summary.press("Enter")
+                    await expect(panel).to_have_attribute("open", "")
+                    await expect(panel.locator("li strong")).to_have_text(states)
+                    assert (await summary.bounding_box())["height"] >= 44
+                    assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                    if engine.name == "chromium" and width == 390:
+                        await panel.screenshot(path=output / f"{panel_id}-390.png", animations="disabled")
+                    await panel.get_by_role("link", name=link_name, exact=True).press("Enter")
+                    await expect(page).to_have_url(other)
+                await page.close()
+                print(f"{engine.name} {width}px scripts={scripts}: bilingual booking states, toggle and navigation")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
