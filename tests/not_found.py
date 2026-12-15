@@ -211,6 +211,30 @@ async def main():
                             await expect(search.locator("label")).to_be_focused()
                             await page.keyboard.press("Tab")
                             await expect(field).to_be_focused()
+                        fallback = search.get_by_role("link", name="Browse all projects instead")
+                        if scripts:
+                            await expect(fallback).to_have_count(0)
+                        else:
+                            await expect(field).to_be_hidden()
+                            await expect(search.get_by_role("button", name="Find project")).to_have_count(0)
+                            await expect(page.get_by_role("link", name="ابحث بالاسم في المعرض الكامل")).to_have_count(0)
+                            await expect(search.locator(".recovery-search-fallback")).to_contain_text(
+                                "Search isn’t available without JavaScript.")
+                            assert (await fallback.bounding_box())["height"] >= 44
+                            await fallback.focus()
+                            await expect(fallback).to_be_focused()
+                            if engine.name == "chromium":
+                                await search.locator(".recovery-search-fallback").screenshot(
+                                    path=output / "not-found-search-fallback-320.png", animations="disabled")
+                            await page.keyboard.press("Enter")
+                            await expect(page).to_have_url(origin + "/#projects")
+                            await expect(page.locator(".project-card:visible")).to_have_count(24)
+                            await page.go_back()
+                            assert urlsplit(page.url).path == path
+                            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                            await page.close()
+                            print(f"{engine.name} {width}px: gallery fallback works without scripts")
+                            continue
                         await field.fill(query)
                         await expect(search.get_by_role("button", name="Find project")).to_be_visible()
                         assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
@@ -221,15 +245,11 @@ async def main():
                         address = urlsplit(page.url)
                         assert address.path == "/" and address.fragment == "projects", page.url
                         assert parse_qs(address.query) == {"find": [query]}, page.url
-                        if scripts:
-                            await expect(page.get_by_role("searchbox", name="Find a project")).to_have_value(query)
-                            await expect(page.locator(".project-card:visible .project-title")).to_have_text([project])
-                            if engine.name == "chromium" and query == "EduTracker":
-                                await page.locator("#case-edutracker").scroll_into_view_if_needed()
-                                await page.screenshot(path=output / "not-found-edu-result-390.png", animations="disabled")
-                        else:
-                            await expect(page.locator("#projects h2")).to_be_visible()
-                            await expect(page.locator(".project-card:visible")).to_have_count(24)
+                        await expect(page.get_by_role("searchbox", name="Find a project")).to_have_value(query)
+                        await expect(page.locator(".project-card:visible .project-title")).to_have_text([project])
+                        if engine.name == "chromium" and query == "EduTracker":
+                            await page.locator("#case-edutracker").scroll_into_view_if_needed()
+                            await page.screenshot(path=output / "not-found-edu-result-390.png", animations="disabled")
                         await page.go_back()
                         assert urlsplit(page.url).path == path
                         print(f"{engine.name} {width}px: same-origin recovery search preserved the name; scripts={scripts}")

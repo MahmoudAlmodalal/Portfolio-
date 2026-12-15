@@ -7,6 +7,7 @@
   <title>Page not found | Mahmoud Almodalal</title>
   <link rel="icon" href="/images/site-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/not-found.css">
+  <noscript><style>.recovery-search-controls, #recovery-search-hint, .recovery-search-jump { display: none; }</style></noscript>
 </head>
 <body>
   <main class="recovery" aria-labelledby="recovery-title">
@@ -24,6 +25,11 @@
     <form class="recovery-search" role="search" aria-labelledby="recovery-search-title" action="/#projects" method="get">
       <label for="recovery-query" id="recovery-search-title" tabindex="-1">Find a project by name</label>
       <p id="recovery-search-hint">Search the full gallery in English or Arabic.</p>
+      <noscript>
+        <p class="recovery-search-fallback"><strong>Search isn’t available without JavaScript.</strong>
+          <a href="/#projects">Browse all projects instead <span aria-hidden="true">↗</span></a>
+        </p>
+      </noscript>
       <div class="recovery-search-controls">
         <input id="recovery-query" name="find" type="search" dir="auto" maxlength="120" autocomplete="off"
           placeholder="Try EduTracker" aria-describedby="recovery-search-hint" required>
@@ -44,8 +50,11 @@
       <nav aria-label="متابعة التصفّح بالعربي">
         <a href="/ar.html#samples" hreflang="ar">شوف الأعمال بالعربي</a>
         <a href="/ar.html#contact" hreflang="ar">انتقل للتواصل بالعربي</a>
-        <a href="#recovery-search-title">ابحث بالاسم في المعرض الكامل</a>
+        <a class="recovery-search-jump" href="#recovery-search-title">ابحث بالاسم في المعرض الكامل</a>
       </nav>
+      <noscript>
+        <p class="recovery-ar-search-fallback">إذا البحث مش شغّال، افتح «اختَر مثال مباشرة» من هون.</p>
+      </noscript>
       <details class="recovery-ar-examples">
         <summary id="recovery-ar-examples-title">اختَر مثال مباشرة</summary>
         <nav aria-labelledby="recovery-ar-examples-title">

@@ -78,6 +78,21 @@ nav a { border: 1px solid #d7c8b8; border-radius: 3px; }
 }
 .recovery-search label { display: block; font-weight: 750; scroll-margin-block-start: .5rem; }
 .recovery-search p { margin: .08rem 0 .35rem; color: #53473f; font-size: .88rem; }
+.recovery-search .recovery-search-fallback {
+  padding: .4rem .55rem;
+  border-inline-start: 3px solid #9f3600;
+  background: #fffdf8;
+}
+.recovery-search-fallback a {
+  display: flex;
+  align-items: center;
+  gap: .25em;
+  min-block-size: 46px;
+  inline-size: fit-content;
+  color: #78321a;
+  font-weight: 700;
+}
+.recovery-ar-search-fallback { color: #53473f; font-size: .88rem; }
 .recovery-search-controls { display: flex; flex-wrap: wrap; align-items: stretch; gap: .45rem; }
 .recovery-search-controls :is(input, button) {
   min-height: 46px;
