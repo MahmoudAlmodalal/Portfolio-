@@ -435,6 +435,13 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   margin: 0;
   list-style: none;
 }
+.plan-steps .plan-check-sample {
+  padding: .3em .55em;
+  border-inline-start: 2px solid var(--brick);
+  background: var(--paper);
+  color: var(--ink);
+}
+.plan-steps .plan-check-sample strong { color: var(--brick); }
 .plan-steps li {
   min-width: 0;
   display: grid;

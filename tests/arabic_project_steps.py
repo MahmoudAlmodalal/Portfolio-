@@ -24,6 +24,13 @@ async def main():
                     await page.wait_for_function("parseFloat(getComputedStyle(document.documentElement).fontSize) === 32")
                 steps = page.locator(".plan-steps")
                 receipts = steps.locator(".plan-deliverable")
+                preview = steps.get_by_role("listitem").nth(1)
+                await expect(preview).to_contain_text("قبل موافقة الفريق")
+                message = preview.locator(".plan-check-sample")
+                await expect(message).to_have_text("الرسالة المتوقّعة: «طلبك وصل. بنأكّد الموعد بعد المراجعة.»")
+                assert await message.evaluate("el => el.scrollWidth <= el.clientWidth")
+                if engine.name == "chromium" and width == 390:
+                    await preview.screenshot(path=output / "arabic-try-project-before-launch-390.png", animations="disabled")
                 await expect(receipts).to_have_text([
                     "بتستلم: قائمة قصيرة بالمتطلبات المتفق عليها.",
                     "بتستلم: رابط تجريبي قبل ما يشوفه الزوّار.",
