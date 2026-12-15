@@ -19,9 +19,23 @@ async def main():
                 page = await browser.new_page(viewport={"width": width, "height": 900},
                                               java_script_enabled=scripts, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
+                if width == 320:
+                    await page.add_init_script("""(() => {
+                        const apply = () => {
+                            if (!document.documentElement) return false;
+                            document.documentElement.style.setProperty('font-size', '200%', 'important');
+                            return true;
+                        };
+                        if (!apply()) {
+                            const observer = new MutationObserver(() => {
+                                if (apply()) observer.disconnect();
+                            });
+                            observer.observe(document, {childList: true});
+                        }
+                    })()""")
                 await page.goto(AR + "#sample-chooser")
                 if width == 320:
-                    await page.add_style_tag(content="html { font-size: 200% !important; }")
+                    await expect(page.locator("html")).to_have_css("font-size", "32px")
                 await page.get_by_role("link", name="ترتيب الملفات", exact=True).press("Enter")
                 await expect(page).to_have_url(AR + "#example-doc-sorter-ar")
                 card = page.get_by_role("article", name="Doc-sorter", exact=True)
@@ -48,8 +62,29 @@ async def main():
                     await card.get_by_role("link", name="بدي مشروع مشابه").press("Enter")
                     await expect(page).to_have_url(AR + "#contact")
                     await expect(page.locator("#brief-example-title")).to_have_text("Doc-sorter")
+                if scripts:
+                    await page.goto(AR + "?preview=notes#example-doc-sorter-ar")
+                    await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard',
+                        {configurable: true, value: {writeText: async (url) => { window.copiedDocCase = url; }}})""")
+                    share = card.get_by_role("button", name="انسخ رابط المثال")
+                    assert (await share.bounding_box())["height"] >= 44
+                    await share.press("Enter")
+                    assert await page.evaluate("window.copiedDocCase") == AR + "#example-doc-sorter-ar"
+                    await expect(card.get_by_role("status")).to_have_text("تم نسخ رابط المثال.")
+                    await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard',
+                        {configurable: true, value: {writeText: async () => { throw new Error('denied'); }}})""")
+                    await share.press("Enter")
+                    field = card.get_by_role("textbox", name="رابط المثال للنسخ")
+                    await expect(field).to_be_focused()
+                    await expect(field).to_have_value(AR + "#example-doc-sorter-ar")
+                    assert await field.evaluate("el => el.selectionStart === 0 && el.selectionEnd === el.value.length")
+                    if engine.name == "chromium" and width == 320:
+                        await card.locator(".sample-copy").screenshot(
+                            path=output / "arabic-doc-sorter-share-320.png", animations="disabled")
+                else:
+                    await expect(card.get_by_role("button", name="انسخ رابط المثال")).to_have_count(0)
                 await page.close()
-                print(f"{engine.name} {width}px scripts={scripts}: file examples and reciprocal language route")
+                print(f"{engine.name} {width}px scripts={scripts}: bilingual file example and share fallback")
             await browser.close()
 
 
