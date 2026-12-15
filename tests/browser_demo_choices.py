@@ -11,6 +11,8 @@ CASES = (
      "https://mahmoudalmodalal.github.io/bookflow-lms/"),
     ("See where files would go", "case-doc-sorter", "Doc-sorter", "Open demo page",
      "https://mahmoudalmodalal.github.io/docu-sort/"),
+    ("Plan a sample task", "case-taskflow-workspace", "TaskFlow Workspace", "Open demo page",
+     "https://mahmoudalmodalal.github.io/taskflow-workspace/"),
 )
 
 
@@ -63,9 +65,13 @@ async def main():
                 heading = navigation.get_by_role("heading")
                 await expect(heading).to_be_focused()
                 await expect(heading).to_be_in_viewport()
-                await expect(navigation.get_by_role("link")).to_have_count(2)
+                await expect(navigation.get_by_role("link")).to_have_count(3)
                 for name, slug, title, action, href in CASES:
                     link = navigation.get_by_role("link", name=name, exact=True)
+                    if slug == "case-taskflow-workspace":
+                        await expect(link).to_have_accessible_description(
+                            "TaskFlow keeps sample tasks in this browser. They don’t sync to other devices.")
+                    tabs_before = len(page.context.pages)
                     await link.focus()
                     await expect(link).to_be_focused()
                     box = await link.bounding_box()
@@ -74,6 +80,7 @@ async def main():
                         await navigation.screenshot(path=output / "browser-demo-choices-390.png", animations="disabled")
                     await link.press("Enter")
                     await expect(page).to_have_url(URL + "#" + slug)
+                    assert len(page.context.pages) == tabs_before
                     case = page.get_by_role("article", name=title, exact=True)
                     await expect(case).to_be_in_viewport()
                     demo = case.get_by_role("link", name=action, exact=True)
@@ -93,11 +100,13 @@ async def main():
                     if engine.name == "chromium" and width == 390 and slug == "case-doc-sorter":
                         await case.locator(".project-actions").screenshot(
                             path=output / "demo-new-tab-label-390.png", animations="disabled")
+                    if engine.name == "chromium" and width == 390 and slug == "case-taskflow-workspace":
+                        await demo.screenshot(path=output / "taskflow-demo-new-tab-390.png", animations="disabled")
                     await page.go_back()
                     await expect(page).to_have_url(URL + "#browser-demo-title")
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.close()
-                print(f"{engine.name} {width}px scripts={scripts}: two demo cards and no external launch")
+                print(f"{engine.name} {width}px scripts={scripts}: three demo cards and no external launch")
             await browser.close()
 
 
