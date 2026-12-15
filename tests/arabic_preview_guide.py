@@ -9,6 +9,7 @@ BASE = (ROOT / "ar.html").as_uri()
 CASES = (
     ("شوف مثال EduTracker", "example-edutracker-ar", "EduTracker", "مش من سجلّ الطلاب"),
     ("شوف مثال الحجز", "example-booking-ar", "2Wash", "لقطة محفوظة"),
+    ("شوف مثال تجربة ترتيب الملفات", "example-doc-sorter-ar", "Doc-sorter", "لقطة"),
 )
 
 
@@ -33,7 +34,9 @@ async def main():
                     await expect(summary).to_be_focused()
                     await page.keyboard.press("Enter")
                     await expect(guide).to_have_attribute("open", "")
-                    await expect(guide.locator("dt")).to_have_text(["لقطة محفوظة", "رسم توضيحي", "صورة شاشة دخول"])
+                    await expect(guide.locator("dt")).to_have_text([
+                        "لقطة محفوظة", "رسم توضيحي", "صورة شاشة دخول", "لقطة من تجربة بالمتصفح"
+                    ])
                     await expect(guide).to_contain_text("مش شاشة شغّالة أو سجلّ عملاء")
                     zoom_note = guide.locator(".preview-zoom-note")
                     await expect(zoom_note).to_contain_text("معاينة داخل الصفحة")
@@ -66,6 +69,15 @@ async def main():
                     await expect(card).to_have_attribute("id", fragment)
                     await expect(card).to_be_in_viewport()
                     await expect(card.locator("figcaption")).to_contain_text(caption)
+                    if name == "Doc-sorter":
+                        demo = card.get_by_role("link", name="افتح صفحة التجربة", exact=True)
+                        await expect(demo).to_have_accessible_description("بتبويب جديد")
+                        await expect(demo).to_have_attribute("href", "https://mahmoudalmodalal.github.io/docu-sort/")
+                        await expect(demo).to_have_attribute("target", "_blank")
+                        await expect(card.locator(".event-journey")).to_contain_text("بدون ما ترفع ملفاتك أو تغيّرها")
+                        if engine.name == "chromium" and width == 390:
+                            await card.locator(".sample-actions").screenshot(
+                                path=output / "arabic-doc-sorter-demo-route-390.png", animations="disabled")
                     if name == "EduTracker":
                         zoom = card.get_by_role("link", name="كبّر لقطة EduTracker", exact=True)
                         original = (ROOT / "images/live/edutracker.webp").as_uri()
