@@ -38,6 +38,13 @@ async def main():
                 await card.get_by_role("link", name="المثال بالعربي").press("Enter")
                 await expect(page).to_have_url(AR)
                 ar_card = page.locator("#example-edutracker-ar")
+                contribution = ar_card.locator(".sample-contribution")
+                await expect(contribution).to_contain_text("شاركت بتأسيسه")
+                await expect(contribution).to_contain_text("وصول الموظفين حسب مهامهم")
+                assert await contribution.evaluate("el => el.scrollWidth <= el.clientWidth")
+                if engine.name == "chromium" and width == 390:
+                    await contribution.screenshot(path=output / "arabic-edutracker-contribution-390.png",
+                                                  animations="disabled")
                 rtl = ar_card.locator(".attendance-journey")
                 await expect(rtl.get_by_role("listitem").locator("strong")).to_have_text(
                     ["يبدأ تسجيل الحضور", "يكمّل بدون إنترنت"])
