@@ -29,6 +29,23 @@ async def main():
                 await submit.click()
                 draft = page.locator("#brief-draft")
                 await expect(draft).to_be_focused()
+                actions = page.locator(".brief-draft-actions")
+                email = actions.get_by_role("link", name="افتح المسودة في بريدك")
+                copy = actions.get_by_role("button", name="انسخ نص المسودة")
+                await page.keyboard.press("Tab")
+                await expect(email).to_be_focused()
+                await page.keyboard.press("Tab")
+                await expect(copy).to_be_focused()
+                if width <= 440:
+                    panel, first, second = await actions.evaluate("""el => [
+                        el, el.querySelector('a'), el.querySelector('button')
+                    ].map(node => node.getBoundingClientRect().toJSON())""")
+                    assert second["top"] >= first["bottom"], (engine.name, width, first, second)
+                    assert all(abs(item["left"] - panel["left"]) < 1 and
+                               abs(item["right"] - panel["right"]) < 1 and item["height"] >= 43.99
+                               for item in (first, second)), (engine.name, width, panel, first, second)
+                    if engine.name == "chromium" and width == 390:
+                        await actions.screenshot(path=output / "arabic-draft-actions-390.png", animations="disabled")
                 await draft.fill(MANUAL_DRAFT)
                 await audience.fill("فريق التدريب")
                 await submit.click()
@@ -37,7 +54,6 @@ async def main():
                 replace = confirm.get_by_role("button", name="استبدل النص", exact=True)
                 await expect(keep).to_be_focused()
                 await expect(draft).to_have_value(MANUAL_DRAFT)
-                email = page.locator("#brief-email")
                 assert parse_qs(urlsplit(await email.get_attribute("href")).query)["body"] == [MANUAL_DRAFT]
                 for button in (keep, replace):
                     b = await button.bounding_box()

@@ -756,6 +756,19 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   text-align: start;
 }
 .brief-actions { display: flex; flex-wrap: wrap; gap: .45rem .65rem; }
+@media (max-width: 440px) {
+  .brief-draft-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .brief-draft-actions > :is(a, button) {
+    justify-content: center;
+    min-inline-size: 0;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
 .brief-copy {
   padding: .45rem .75rem;
   background: transparent;
