@@ -1301,6 +1301,13 @@ html.projects-enhanced [data-project-fallback] { display: none; }
     margin-inline: min(var(--space-5), 4vw);
   }
   #case-doc-sorter > .archive-example { padding-inline: min(.7rem, 3vw); }
+  /* Keep room for a whole phrase at 200%, not oversized nested gutters. */
+  :is(#case-bookflow-lms, #case-registration-system) > .project-actions {
+    margin-inline: min(var(--space-5), 4vw);
+  }
+  .additional-projects-grid .project-actions > .case-enquiry-choice {
+    padding-inline: min(.7rem, 3vw);
+  }
   .archive-example dl > div { padding-inline: min(.4rem, 2vw); }
 }
 @media (max-width: 600px) {

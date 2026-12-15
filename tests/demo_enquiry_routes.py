@@ -56,6 +56,11 @@ async def main():
                         [...el.querySelectorAll(':scope > a')].map(a => a.getBoundingClientRect().bottom),
                     ]""")
                     assert bottoms and all(edge <= panel_top + 1 for edge in bottoms), (engine.name, width, title, panel_top, bottoms)
+                    if width == 320:
+                        action_width, panel_width = await actions.evaluate("""el => [
+                            el.clientWidth, el.querySelector('.case-enquiry-choice p').clientWidth
+                        ]""")
+                        assert action_width >= 246 and panel_width >= 225, (engine.name, title, action_width, panel_width)
                     if engine.name == "webkit" and width == 320 and slug == "case-bookflow-lms":
                         await actions.screenshot(path=output / "bookflow-actions-webkit-320-text200.png", animations="disabled")
                     if engine.name == "chromium" and width == 390 and scripts and slug == "case-doc-sorter":
