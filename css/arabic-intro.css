@@ -485,6 +485,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 }
 .handover-checklist li::marker { color: var(--brick); font-weight: 700; }
 .handover-checklist strong { display: block; color: var(--brick); }
+.handover-visitor-check { display: block; margin-block-start: .25em; }
 .handover-scope .handover-recheck {
   margin-block: .7rem 0;
   padding-block-start: .6rem;

@@ -230,7 +230,7 @@ async def main():
             await expect(checklist).to_be_visible()
             await expect(checklist.locator("li")).to_have_text([
                 "Try it: Send a test booking request from a phone and check where it arrives.",
-                "Update it: Change a class time and check that visitors see the new time.",
+                "Update it: Ask someone on your team to change a sample class time from 5 to 6 p.m. Open the class page in a private window without signing in. It should show 6 p.m.",
                 "Keep access: Confirm who manages the domain and website accounts, and check that they can sign in on their own.",
             ])
             await expect(checklist.get_by_role("list")).to_have_class("handover-checklist")

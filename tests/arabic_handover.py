@@ -53,6 +53,10 @@ async def main():
                 await expect(rows).to_have_count(3)
                 for i, step in enumerate(("طلب حجز تجريبي", "الموعد الجديد", "حسابات الإدارة")):
                     await expect(rows.nth(i)).to_contain_text(step)
+                await expect(rows.nth(1)).to_contain_text("من ٥ لـ٦ المسا")
+                visitor = rows.nth(1).locator(".handover-visitor-check")
+                await expect(visitor).to_contain_text("بنافذة خاصة، بدون تسجيل دخول")
+                await expect(visitor).to_have_css("display", "block")
                 await expect(checklist).to_have_class("handover-checklist")
                 assert await checklist.evaluate("el => el.tagName") == "OL"
                 await expect(rows.last).to_contain_text("يدخل بحسابه")
@@ -87,7 +91,10 @@ async def main():
                 await english_title.press("Enter")
                 english = english_title.locator("..")
                 await expect(english.locator(".handover-checklist")).to_contain_text("Send a test booking request from a phone")
-                await expect(english.locator(".handover-checklist")).to_contain_text("Change a class time")
+                await expect(english.locator(".handover-checklist")).to_contain_text("from 5 to 6 p.m.")
+                en_visitor = english.locator(".handover-visitor-check")
+                await expect(en_visitor).to_contain_text("in a private window without signing in")
+                await expect(en_visitor).to_contain_text("should show 6 p.m.")
                 back = english.get_by_role("link", name="قائمة فحص التسليم بالعربي")
                 await expect(back).to_have_attribute("hreflang", "ar")
                 target = await back.bounding_box()
