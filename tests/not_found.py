@@ -168,8 +168,32 @@ async def main():
                             await expect(page).to_have_url(origin + "/#case-" + slug)
                             target = page.locator("#case-" + slug)
                             await expect(target.get_by_role("heading", level=3)).to_be_in_viewport()
+                        for label, slug, title in (
+                            ("حجز خدمات", "booking", "2Wash"),
+                            ("حضور الطلاب", "edutracker", "EduTracker"),
+                            ("إجابات من المستندات", "clientmore", "clientMORE"),
+                            ("ترتيب الملفات", "doc-sorter", "Doc-sorter"),
+                        ):
+                            assert (await page.goto(origin + path)).status == 404
+                            panel = page.locator(".recovery-ar-examples")
+                            summary = panel.locator("summary")
+                            await summary.press("Enter")
+                            await expect(panel).to_have_attribute("open", "")
+                            link = panel.get_by_role("link", name=label, exact=True)
+                            await link.focus()
+                            await expect(link).to_be_focused()
+                            box = await link.bounding_box()
+                            assert box and box["height"] >= 44 and box["x"] >= -1
+                            assert box["x"] + box["width"] <= width + 1
+                            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                            if engine.name == "chromium" and width == 390 and slug == "doc-sorter":
+                                await panel.screenshot(path=output / "not-found-arabic-examples-390.png",
+                                                       animations="disabled")
+                            await link.press("Enter")
+                            await expect(page).to_have_url(origin + f"/ar.html#example-{slug}-ar")
+                            await expect(page.get_by_role("article", name=title, exact=True)).to_be_visible()
                         await page.close()
-                        print(f"{engine.name} {width}px: all three no-script example routes from a nested 404")
+                        print(f"{engine.name} {width}px: 7 English and Arabic no-script examples from a nested 404")
                     for width, scripts, query, project in (
                         (390, True, "EduTracker", "EduTracker"),
                         (390, True, "مشغل وسائط", "VividPlay"),
