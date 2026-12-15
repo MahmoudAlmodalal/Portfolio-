@@ -1106,6 +1106,21 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 
 .comparison-example p { margin: 0; }
+.library-status-key {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5em), 1fr));
+  gap: .3rem;
+  margin: .1rem 0;
+}
+.library-status-key div {
+  min-inline-size: 0;
+  padding: .35em .5em;
+  border: 1px solid var(--border);
+  background: var(--paper-strong);
+  overflow-wrap: anywhere;
+}
+.library-status-key dt { width: fit-content; max-inline-size: 100%; font-weight: 750; color: var(--accent-dark); }
+.library-status-key dd { margin: 0; }
 .comparison-example .marketplace-owner-note {
   padding-block-start: .5em;
   border-block-start: 1px dashed var(--border);

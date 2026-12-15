@@ -24,6 +24,13 @@ async def main():
                 await expect(case.get_by_text("Demo page screenshot", exact=True)).to_be_visible()
                 await expect(case.get_by_text("search by title or author", exact=False)).to_be_visible()
                 await expect(case.get_by_text("aren’t a library’s actual inventory", exact=False)).to_be_visible()
+                key = case.locator(".library-status-key")
+                await expect(key.locator("dt")).to_have_text(["متاح", "معار", "مباع"])
+                await expect(key.locator("dd")).to_have_text(["Available", "On loan", "Sold"])
+                assert await key.evaluate("el => el.scrollWidth <= el.clientWidth")
+                if engine.name == "chromium" and not scripts:
+                    await case.locator(".comparison-example").screenshot(
+                        path=output / "bookflow-bilingual-status-key-390.png", animations="disabled")
                 demo = case.get_by_role("link", name="Open Arabic demo", exact=True)
                 await expect(demo).to_have_attribute("href", DEMO)
                 frame = case.locator(".project-card-img")
