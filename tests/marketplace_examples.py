@@ -29,6 +29,13 @@ async def main():
                 await expect(market.get_by_role("heading")).to_be_in_viewport()
                 if scripts:
                     await expect(market).to_be_focused()
+                    if engine.name == "webkit":
+                        # Mimic a late gallery shift without fetching an external image.
+                        shift = await page.add_style_tag(
+                            content="html { overflow-anchor: none; } #case-souqi-marketplace { margin-top: 560px; }")
+                        await expect(market.get_by_role("heading")).to_be_in_viewport(ratio=1)
+                        await expect(market).to_be_focused()
+                        await shift.evaluate("el => el.remove()")
                 await expect(market.get_by_text("browse the harvest collection", exact=False)).to_be_visible()
                 await expect(market.get_by_text("does not show a completed order or payment.", exact=False)).to_be_visible()
                 decision = market.locator(".marketplace-owner-note")
@@ -36,6 +43,7 @@ async def main():
                 await expect(decision).to_contain_text("that seller or someone on your team")
                 assert await decision.evaluate("el => el.scrollWidth <= el.clientWidth")
                 if engine.name == "chromium" and scripts:
+                    await page.screenshot(path=output / "souqi-catalogue-jump-390.png", animations="disabled")
                     photo = market.locator("img")
                     await photo.scroll_into_view_if_needed()
                     await asyncio.wait_for(photo.evaluate("img => img.decode()"), timeout=10)

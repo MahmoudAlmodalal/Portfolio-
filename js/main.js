@@ -893,6 +893,31 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
       clearOldTeamTargetPaint();
       target.focus({ preventScroll: true });
       target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      if (link.hasAttribute('data-marketplace-jump')) {
+        // Gallery layout may move after the filter opens. Keep the case's
+        // title visible, without pulling the visitor back after input.
+        const heading = target.querySelector('.project-title');
+        const correction = new AbortController();
+        const stop = () => correction.abort();
+        for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange', 'popstate']) {
+          window.addEventListener(type, stop, { signal: correction.signal, passive: true });
+        }
+        const alignHeading = () => {
+          if (correction.signal.aborted || document.activeElement !== target || location.hash !== link.hash) return;
+          const box = heading?.getBoundingClientRect();
+          if (!box?.height) return;
+          const top = Math.max(0, nav?.getBoundingClientRect().bottom ?? 0);
+          const dock = document.getElementById('mobile-dock')?.getBoundingClientRect();
+          const bottom = dock?.height ? Math.min(innerHeight, dock.top) : innerHeight;
+          if (box.top < top + 12 || box.bottom > bottom - 12) {
+            window.scrollTo({ top: window.scrollY + box.top - top - 24, behavior: 'instant' });
+          }
+        };
+        alignHeading();
+        requestAnimationFrame(alignHeading);
+        for (const delay of [80, 220, 420]) setTimeout(alignHeading, delay);
+        setTimeout(stop, 500);
+      }
       return;
     }
     // Clearing the category/query can still leave a later gallery card
