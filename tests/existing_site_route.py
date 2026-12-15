@@ -82,6 +82,10 @@ async def main():
                 check = answer.locator(".repair-verification")
                 await expect(check).to_contain_text("If there’s a test copy")
                 await expect(check).to_contain_text("approve the change before it goes live")
+                await expect(check).to_contain_text("“Request received,” not “Booking confirmed.”")
+                statuses = answer.get_by_role("link", name="Compare request received and booking confirmed")
+                await expect(statuses).to_have_attribute("href", "#booking-status-question")
+                assert (await statuses.bounding_box())["height"] >= 44
                 email = answer.get_by_role("link", name="Draft an email about the issue")
                 target = urlsplit(await email.get_attribute("href"))
                 assert target.scheme == "mailto"

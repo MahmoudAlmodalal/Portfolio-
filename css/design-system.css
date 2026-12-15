@@ -2430,6 +2430,7 @@ button:focus-visible {
   min-block-size: 46px;
 }
 .repair-language-route,
+.repair-status-route,
 #running-costs .process-estimate-link,
 .process-estimate-link.handover-language { min-block-size: 46px; }
 

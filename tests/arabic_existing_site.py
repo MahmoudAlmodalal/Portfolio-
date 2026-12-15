@@ -81,6 +81,20 @@ async def main():
                 await return_link.press("Enter")
                 await expect(page).to_have_url(url + "#repair-question-ar")
                 await expect(title).to_be_in_viewport()
+                if await card.get_attribute("open") is None:
+                    await title.press("Enter")
+                states = card.get_by_role("link", name="شوف الفرق بين وصول الطلب وتأكيد الموعد")
+                await expect(states).to_have_attribute("href", "#booking-status-ar-question")
+                assert (await states.bounding_box())["height"] >= 44
+                await expect(card.locator(".repair-verification")).to_contain_text("«طلبك وصل» لحد ما الفريق يأكّد")
+                if name == "chromium" and width == 390:
+                    await states.screenshot(path=output / "arabic-repair-booking-status-route-390.png", animations="disabled")
+                await states.press("Enter")
+                await expect(page).to_have_url(url + "#booking-status-ar-question")
+                booking_question = page.locator("#booking-status-ar-question")
+                await expect(booking_question).to_be_in_viewport()
+                await booking_question.press("Enter")
+                await expect(page.locator('[data-booking-state="received"]')).to_contain_text("وصول الطلب مش تأكيد")
                 await page.close()
             for width, scripts in ((390, True), (320, False)):
                 page = await browser.new_page(viewport={"width": width, "height": 844},

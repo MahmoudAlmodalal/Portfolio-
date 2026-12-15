@@ -203,7 +203,7 @@ async def main():
             await question.focus()
             await page.keyboard.press("Enter")
             await expect(questions.locator("details[open] p").first).to_contain_text("without assuming you need to start over")
-            await expect(questions.get_by_text("booking went through.", exact=False)).to_be_visible()
+            await expect(questions.get_by_text("the team received their request.", exact=False)).to_be_visible()
             repair_email = questions.get_by_role("link", name="Draft an email about the issue")
             assert (await repair_email.bounding_box())["height"] >= 44
             await page.keyboard.press("Tab")
