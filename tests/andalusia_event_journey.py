@@ -15,7 +15,7 @@ async def main():
     async with async_playwright() as p:
         for engine in (p.chromium, p.firefox, p.webkit):
             browser = await engine.launch()
-            for width, scripts in ((390, False), (1440, True)):
+            for width, scripts in ((320, False), (390, False), (1440, True)):
                 page = await browser.new_page(viewport={"width": width, "height": 844},
                                               java_script_enabled=scripts, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
@@ -54,7 +54,20 @@ async def main():
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 if engine.name == "chromium" and width == 390:
                     await rtl.screenshot(path=output / "andalusia-event-example-ar-390.png", animations="disabled")
-                await ar_card.get_by_role("link", name="التفاصيل بالإنجليزي").press("Enter")
+                events = ar_card.get_by_role("link", name="افتح فعاليات أندلسيا تبويب جديد")
+                await expect(events).to_have_attribute("href", "https://cms-drab-eight.vercel.app/events")
+                await expect(events).to_have_attribute("target", "_blank")
+                await expect(events).to_have_attribute("rel", "noopener noreferrer")
+                await events.focus()
+                await expect(events).to_be_focused()
+                assert (await events.bounding_box())["height"] >= 44
+                if engine.name == "chromium" and width == 390:
+                    await ar_card.locator(".sample-actions").screenshot(
+                        path=output / "andalusia-public-events-link-390.png", animations="disabled")
+                await page.keyboard.press("Tab")
+                english = ar_card.get_by_role("link", name="التفاصيل بالإنجليزي")
+                await expect(english).to_be_focused()
+                await page.keyboard.press("Enter")
                 await expect(page).to_have_url(EN)
                 await expect(block).to_be_visible()
                 await page.close()

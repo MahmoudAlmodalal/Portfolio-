@@ -323,6 +323,13 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   font-weight: 700;
 }
 .sample-site:hover { border-color: var(--brick); }
+.sample-site-tab {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: .4em;
+  font-size: .88em;
+  font-weight: 400;
+  color: var(--quiet);
+}
 /* The related example is an in-page comparison, not an external demo. */
 .sample-scope-choice {
   min-inline-size: 0;
