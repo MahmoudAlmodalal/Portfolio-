@@ -854,7 +854,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   letter-spacing: normal;
   padding: .32rem .55rem;
 }
-/* Keep the full marketplace screenshot readable; its preview action lives below the image. */
+/* Keep selected saved screenshots unobstructed by putting preview actions below. */
 #projects .additional-projects-grid .project-live-preview--full {
   aspect-ratio: auto;
 }
