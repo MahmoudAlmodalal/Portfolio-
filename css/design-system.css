@@ -763,11 +763,14 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   border-block-start: 1px solid var(--border);
 }
 .project-no-results .project-recovery-contact p { margin: 0; flex: 1 1 17rem; }
+.project-recovery-links { display: flex; flex-wrap: wrap; gap: .25rem .8rem; min-inline-size: 0; }
 .project-recovery-contact a {
   display: inline-flex;
   align-items: center;
   gap: .45rem;
-  min-height: 44px;
+  min-block-size: 46px;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   color: var(--accent-dark);
   font-weight: 650;
   text-decoration: underline;

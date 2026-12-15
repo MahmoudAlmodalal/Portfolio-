@@ -81,7 +81,29 @@ async def main():
             await search.fill("« ، ؟ »")
             await expect(page.locator("#project-no-results")).to_be_hidden()
             await expect(cards).to_have_count(10)
-            print(f"{engine.name}: 5 pasted phrases and a keyboard file-sorting recovery")
+            # A shareable no-match URL stays intact when taking a local Arabic
+            # route. The search phrase is not included in the Arabic link.
+            query = "«حجز، 7x9z؟»"
+            shared = URL + "?" + urlencode({"find": query}) + "#projects"
+            await page.goto(shared)
+            arabic = empty.get_by_role("link", name="جرّب دليل الأمثلة بالعربي")
+            await expect(arabic).to_have_attribute("href", "ar.html#sample-chooser")
+            await expect(arabic).to_have_attribute("hreflang", "ar")
+            await expect(arabic).to_have_attribute("referrerpolicy", "no-referrer")
+            await arabic.focus()
+            target = await arabic.bounding_box()
+            assert target and target["height"] >= 44, (engine.name, target)
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            if engine.name == "chromium":
+                await empty.screenshot(path=output / "no-match-arabic-guide-390.png", animations="disabled")
+            await arabic.press("Enter")
+            await expect(page).to_have_url((ROOT / "ar.html").as_uri() + "#sample-chooser")
+            await expect(page.get_by_role("navigation", name="أمثلة حسب احتياجك")).to_be_in_viewport()
+            await page.go_back()
+            await expect(page).to_have_url(shared)
+            await expect(search).to_have_value(query)
+            await expect(empty).to_be_visible()
+            print(f"{engine.name}: 5 pasted phrases and both keyboard recovery paths")
             await browser.close()
 
 
