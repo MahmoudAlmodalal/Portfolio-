@@ -195,7 +195,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .sample-grid figure { margin: 0; }
 .sample-grid .sample-marketplace img { aspect-ratio: 4 / 3; object-fit: contain; }
 @media (min-width: 701px) {
-  .sample-grid .sample-marketplace {
+  .sample-grid :is(.sample-marketplace, .sample-workflow) {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -737,6 +737,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
     break-inside: avoid;
   }
   .portfolio-ar .sample-marketplace { grid-column: 1 / -1; }
+  .portfolio-ar .sample-grid .sample-workflow { display: none !important; }
   .portfolio-ar .sample-copy { display: block; padding: 0; }
   .portfolio-ar .sample-copy h3 { margin: 0 0 3pt; font: 700 14pt/1.35 system-ui, sans-serif; }
   .portfolio-ar .sample-copy .sample-outcome { margin: 0; font: 11pt/1.6 system-ui, sans-serif; color: #241914; }
