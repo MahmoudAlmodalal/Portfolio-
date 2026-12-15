@@ -26,10 +26,13 @@ async def main():
                 header = page.locator(".arabic-print-header")
                 await expect(header).to_be_hidden()
                 action = page.locator("#gallery-print-action")
+                fallback = page.locator(".gallery-print-fallback")
                 button = page.locator("#samples").get_by_role("button", name="اطبع مختارات الأعمال")
                 if scripts:
                     await expect(action).to_be_visible()
-                    await expect(action.locator("p")).to_be_visible()
+                    await expect(action.locator("#print-arabic-note")).to_be_visible()
+                    await expect(action.locator(".gallery-print-help")).to_contain_text("الحفظ كملف PDF")
+                    await expect(fallback).to_have_count(0)
                     assert (await button.bounding_box())["height"] >= 44
                     if engine.name == "chromium" and width == 390:
                         await action.screenshot(path=output / "arabic-gallery-print-action-390.png", animations="disabled")
@@ -41,10 +44,16 @@ async def main():
                 else:
                     await expect(action).to_be_hidden()
                     await expect(button).to_have_count(0)
+                    await expect(fallback).to_contain_text("من قائمة المتصفح")
+                    await expect(fallback).to_be_visible()
+                    assert await fallback.evaluate("el => el.scrollWidth <= el.clientWidth")
+                    if engine.name == "chromium" and width == 390:
+                        await fallback.screenshot(path=output / "arabic-gallery-print-fallback-390.png", animations="disabled")
                 qr = page.locator(".arabic-print-contact .print-site-qr img")
                 await expect(qr).to_be_hidden()
                 await page.emulate_media(media="print")
                 await expect(action).to_be_hidden()
+                await expect(fallback).to_be_hidden()
                 await expect(qr).to_be_visible()
                 await expect(qr).to_have_attribute("src", "images/portfolio-site-qr.svg")
                 await expect(qr).to_have_attribute("loading", "eager")

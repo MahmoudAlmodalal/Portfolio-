@@ -982,6 +982,16 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   background: var(--paper);
 }
 .gallery-print-action p { margin: 0; color: var(--quiet); font-size: .87rem; }
+.gallery-print-help { min-inline-size: 0; }
+.gallery-print-help p + p { margin-block-start: .2rem; }
+.gallery-print-fallback {
+  max-inline-size: 42rem;
+  padding: .3rem .6rem;
+  border-inline-start: 2px solid var(--brick);
+  background: var(--paper);
+  color: var(--quiet);
+  font-size: .87rem;
+}
 .print-arabic-work:not([hidden]) {
   display: block;
   min-height: 46px;
