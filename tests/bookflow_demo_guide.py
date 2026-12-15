@@ -55,6 +55,13 @@ async def main():
                 shop = page.get_by_role("article", name="BookHaven", exact=True)
                 await expect(shop).to_be_focused()
                 await expect(shop.get_by_text("Presentation mockup", exact=True)).to_be_visible()
+                reading = shop.locator(".mockup-reading-points")
+                await expect(reading.locator("dt")).to_have_text(["Reader view", "Staff view"])
+                await expect(reading.locator("dd").first).to_contain_text("phone shows a book")
+                await expect(reading.locator("dd").last).to_contain_text("not real sales data")
+                assert await reading.evaluate("el => el.scrollWidth <= el.clientWidth")
+                if engine.name == "chromium" and not scripts:
+                    await reading.screenshot(path=output / "bookhaven-reader-staff-390.png", animations="disabled")
                 back_to_library = shop.get_by_role("link", name="Managing loans? See BookFlow")
                 await back_to_library.focus()
                 await expect(back_to_library).to_be_focused()

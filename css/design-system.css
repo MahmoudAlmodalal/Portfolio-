@@ -1106,6 +1106,20 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 
 .comparison-example p { margin: 0; }
+.mockup-reading-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr));
+  gap: .4rem;
+  margin: .55rem 0 0;
+}
+.mockup-reading-points div {
+  padding: .45em .55em;
+  border-inline-start: 2px solid var(--accent-dark);
+  background: var(--surface-quiet);
+  overflow-wrap: anywhere;
+}
+.mockup-reading-points dt { font-weight: 700; color: var(--accent-dark); }
+.mockup-reading-points dd { margin: 0; }
 .library-status-key {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5em), 1fr));
