@@ -42,9 +42,11 @@ async def main():
                 await expect(opened).to_have_url(ILLUSTRATION)
                 await expect(opened.locator("svg title")).to_have_text("رحلة الموعد في مركز العناية بالسيارات")
                 await expect(opened.locator("svg [data-step]")).to_have_text(["موعد قادم", "قيد الخدمة", "مكتمل"])
-                await opened.evaluate("document.fonts.ready")
+                # The SVG uses only system fonts. A standalone SVG document can
+                # leave FontFaceSet.ready pending in a script-disabled browser.
+                await opened.locator("svg").wait_for(state="visible", timeout=8000)
                 diagram = opened.locator("svg")
-                geometry = await diagram.evaluate("""svg => {
+                geometry = await asyncio.wait_for(diagram.evaluate("""svg => {
                     const frame = svg.getBoundingClientRect();
                     const view = svg.viewBox.baseVal;
                     const labels = Array.from(svg.querySelectorAll('text'), el => {
@@ -52,17 +54,17 @@ async def main():
                         return [b.x, b.y, b.x + b.width, b.y + b.height];
                     });
                     return {frame: [frame.width, frame.height], view: [view.width, view.height], labels};
-                }""")
+                }"""), timeout=10)
                 assert geometry["frame"][0] <= width + 1, (engine.name, width, geometry)
                 view_w, view_h = geometry["view"]
                 assert all(27 <= x1 < x2 <= view_w - 27 and 26 <= y1 < y2 <= view_h - 26
                            for x1, y1, x2, y2 in geometry["labels"]), (engine.name, width, geometry)
                 if engine.name == "chromium" and width == 390:
                     await opened.screenshot(path=output / "arabic-booking-queue-diagram-390.png",
-                                            animations="disabled")
+                                            animations="disabled", timeout=10000)
                 await expect(page).to_have_url(URL)
                 await context.close()
-                print(f"{engine.name} {width}px text={scale}%: Arabic roles and local illustration, no live booking")
+                print(f"{engine.name} {width}px text={scale}%: Arabic roles and local illustration, no live booking", flush=True)
             await browser.close()
 
 

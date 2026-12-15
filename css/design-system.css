@@ -2176,6 +2176,18 @@ button:focus-visible {
   font-size: .9rem;
   line-height: 1.45;
 }
+.process-steps .handover-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  min-block-size: 46px;
+  max-inline-size: 100%;
+  color: var(--accent-on-dark);
+  font-size: .86rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-underline-offset: .2em;
+}
 .process-deliverable strong {
   color: var(--accent-on-dark);
 }

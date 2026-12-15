@@ -26,8 +26,16 @@ async def main():
                 checklist = faq.get_by_role("list")
                 await expect(title).to_have_text("كيف بنجرّب الموقع وبنستلمه؟")
                 await expect(checklist).to_be_hidden()
-                await title.focus()
-                await page.keyboard.press("Enter")
+                link = page.get_by_role("link", name="شوف قائمة فحص التسليم")
+                await expect(link).to_have_attribute("href", "#handover-question-ar")
+                await link.focus()
+                assert (await link.bounding_box())["height"] >= 44
+                if engine.name == "chromium" and width == 390:
+                    await link.screenshot(path=output / "arabic-handover-shortcut-390.png", animations="disabled")
+                await link.press("Enter")
+                await expect(page).to_have_url((ROOT / "ar.html").as_uri() + "#handover-question-ar")
+                await expect(title).to_be_focused()
+                await title.press("Enter")
                 await expect(faq).to_have_attribute("open", "")
                 rows = checklist.get_by_role("listitem")
                 await expect(rows).to_have_count(3)
