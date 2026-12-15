@@ -23,6 +23,13 @@ async def main():
                 await page.goto(URL)
                 if scale == 200:
                     await page.add_style_tag(content="html { font-size: 200% !important; }")
+                contribution = page.locator("#example-booking-ar .sample-contribution")
+                await expect(contribution).to_contain_text("طوّرت خطوات الحجز للعميل")
+                await expect(contribution).to_contain_text("يديروا أكثر من فرع")
+                assert await contribution.evaluate("el => el.scrollWidth <= el.clientWidth")
+                if engine.name == "chromium" and width == 390:
+                    await contribution.screenshot(path=output / "arabic-2wash-contribution-390.png",
+                                                  animations="disabled")
                 story = page.locator(".booking-journey-ar")
                 items = story.get_by_role("list", name="نفس الموعد من جهتين").get_by_role("listitem")
                 await expect(items.locator("strong")).to_have_text(["العميل", "المركز"])

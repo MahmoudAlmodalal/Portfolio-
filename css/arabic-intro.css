@@ -264,6 +264,15 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .sample-copy { display: flex; flex-direction: column; flex: 1; }
 .sample-copy .kicker { color: var(--brick); font-size: .78rem; margin: 0 0 .3rem; }
 .sample-copy .sample-outcome { color: var(--ink); font-weight: 700; margin-top: .6rem; }
+.sample-copy .sample-contribution {
+  margin-block: .35em .5em;
+  padding: .4em .6em;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: .87em;
+}
+.sample-contribution strong { color: var(--brick); }
+
 .booking-status-connection {
   border-block-start: 1px solid var(--line);
   margin-block-start: .65em;
