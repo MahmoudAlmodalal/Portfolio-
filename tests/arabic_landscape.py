@@ -47,8 +47,10 @@ async def main():
                     if scripts:
                         await page.add_style_tag(content="html {font-size: 200% !important;}")
                     skip = page.get_by_role("link", name="انتقل إلى المحتوى", exact=True)
+                    await expect(skip).to_have_css("clip-path", "inset(50%)")
                     await page.keyboard.press("Tab")
                     await expect(skip).to_be_focused()
+                    await expect(skip).to_have_css("clip-path", "none")
                     await expect(skip).to_be_in_viewport(ratio=1)
                     assert (await skip.bounding_box())["height"] >= 44
                     if engine.name == "chromium" and width == 667 and scripts:
@@ -56,6 +58,7 @@ async def main():
                     await page.keyboard.press("Enter")
                     await expect(page).to_have_url((ROOT / "ar.html").as_uri() + "#intro")
                     await expect(page.locator("main#intro")).to_be_focused()
+                    await expect(skip).to_have_css("clip-path", "inset(50%)")
                     await page.keyboard.press("Tab")
                     await expect(hero.get_by_role("link", name="احكِ لي عن مشروعك", exact=True)).to_be_focused()
                     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")

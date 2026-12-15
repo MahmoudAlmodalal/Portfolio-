@@ -34,7 +34,13 @@ async def main():
                 message = example.locator("blockquote")
                 await expect(message).to_be_hidden()
                 if scripts:
-                    form = page.locator("#brief-form")
+                    form = page.get_by_role("form", name="مسودة رسالة")
+                    intro = form.locator(".brief-form-intro")
+                    draft_note = "بتراجع المسودة وبتعدّلها قبل ما تفتحها بالبريد. الموقع ما ببعت أو بحفظ إجاباتك."
+                    await expect(form).to_have_accessible_description(draft_note)
+                    await expect(intro.locator(".brief-note")).to_have_text(draft_note)
+                    assert await intro.evaluate("""el => el.getBoundingClientRect().bottom <=
+                        el.nextElementSibling.nextElementSibling.getBoundingClientRect().top""")
                     audience = form.get_by_role("textbox", name="مين رح يستخدمه؟", exact=True)
                     need = form.get_by_role("textbox", name="شو المهمة اللي بدك تسهّلها؟", exact=True)
                     extra = form.locator("#brief-extra")
@@ -45,6 +51,7 @@ async def main():
                     await expect(form.locator(".brief-extra")).to_contain_text("اختياري")
                     if engine.name == "chromium":
                         await form.screenshot(path=output / "arabic-brief-required-390.png", animations="disabled")
+                        await intro.screenshot(path=output / "arabic-draft-before-fields-390.png", animations="disabled")
                     await form.get_by_role("button", name="جهّز مسودة الرسالة").press("Enter")
                     await expect(audience).to_be_focused()
                     await expect(page.locator("#brief-preview")).to_be_hidden()

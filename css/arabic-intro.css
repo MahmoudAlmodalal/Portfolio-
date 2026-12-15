@@ -28,8 +28,10 @@ a { color: var(--brick); text-underline-offset: .24em; }
   background: var(--surface);
   font-weight: 700;
   transform: translateY(calc(-100% - 1rem));
+  clip-path: inset(50%);
+  pointer-events: none;
 }
-.skip:focus { transform: none; }
+.skip:focus { transform: none; clip-path: none; pointer-events: auto; }
 #intro:focus-visible { outline-offset: -3px; }
 .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .45rem 1.2rem; border-bottom: 1px solid var(--line); padding-block: .8rem; }
 .top a, .actions a, .primary, .sample-copy a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -720,7 +722,13 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 }
 .brief-extra input { unicode-bidi: plaintext; }
 .brief-form button { min-height: 44px; cursor: pointer; font: inherit; font-weight: 700; }
-.brief-note { margin: .45rem 0 0; color: #e3c7b6; font-size: .84rem; }
+.brief-form-intro {
+  margin-block-end: .8rem;
+  padding-block-end: .65rem;
+  border-block-end: 1px solid #785b49;
+}
+.brief-form-intro h3 { font-size: 1.05rem; }
+.brief-note { margin: .25rem 0 0; color: #e3c7b6; font-size: .9rem; }
 .brief-preview { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid #785b49; }
 .brief-preview textarea { resize: vertical; margin-bottom: .65rem; }
 .brief-update-note:not(:empty) {
