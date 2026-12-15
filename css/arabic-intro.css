@@ -14,8 +14,23 @@ body { margin: 0; line-height: 1.75; overflow-wrap: anywhere; }
 a { color: var(--brick); text-underline-offset: .24em; }
 :focus-visible { outline: 3px solid #a53e21; outline-offset: 4px; }
 .wrap { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
-.skip { position: absolute; z-index: 2; padding: .5rem; background: var(--surface); transform: translateY(-200%); }
+.skip {
+  position: fixed;
+  inset-block-start: .65rem;
+  inset-inline-start: .65rem;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 46px;
+  max-inline-size: calc(100% - 1.3rem);
+  padding: .35rem .65rem;
+  border: 1px solid var(--brick);
+  background: var(--surface);
+  font-weight: 700;
+  transform: translateY(calc(-100% - 1rem));
+}
 .skip:focus { transform: none; }
+#intro:focus-visible { outline-offset: -3px; }
 .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .45rem 1.2rem; border-bottom: 1px solid var(--line); padding-block: .8rem; }
 .top a, .actions a, .primary, .sample-copy a { display: inline-flex; align-items: center; min-height: 44px; }
 .top .mark { font-size: 1.14rem; text-decoration: none; font-weight: 700; color: var(--ink); gap: .25rem; }

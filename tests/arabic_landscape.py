@@ -42,6 +42,23 @@ async def main():
                         await zoom.evaluate("style => style.remove()")
                     await hero.get_by_role("link", name="شوف أمثلة", exact=True).press("Enter")
                     await expect(page).to_have_url((ROOT / "ar.html").as_uri() + "#samples")
+                    await page.goto((ROOT / "ar.html").as_uri())
+                    await page.reload()
+                    if scripts:
+                        await page.add_style_tag(content="html {font-size: 200% !important;}")
+                    skip = page.get_by_role("link", name="انتقل إلى المحتوى", exact=True)
+                    await page.keyboard.press("Tab")
+                    await expect(skip).to_be_focused()
+                    await expect(skip).to_be_in_viewport(ratio=1)
+                    assert (await skip.bounding_box())["height"] >= 44
+                    if engine.name == "chromium" and width == 667 and scripts:
+                        await page.screenshot(path=output / "arabic-skip-to-content-200.png", animations="disabled")
+                    await page.keyboard.press("Enter")
+                    await expect(page).to_have_url((ROOT / "ar.html").as_uri() + "#intro")
+                    await expect(page.locator("main#intro")).to_be_focused()
+                    await page.keyboard.press("Tab")
+                    await expect(hero.get_by_role("link", name="احكِ لي عن مشروعك", exact=True)).to_be_focused()
+                    assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                     await page.close()
                     print(f"{engine.name} {width}x{height} scripts={scripts}: both Arabic actions visible at entry")
             await browser.close()
