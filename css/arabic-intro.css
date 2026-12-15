@@ -236,6 +236,12 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .sample-copy { display: flex; flex-direction: column; flex: 1; }
 .sample-copy .kicker { color: var(--brick); font-size: .78rem; margin: 0 0 .3rem; }
 .sample-copy .sample-outcome { color: var(--ink); font-weight: 700; margin-top: .6rem; }
+.booking-status-connection {
+  border-block-start: 1px solid var(--line);
+  margin-block-start: .65em;
+  padding-block-start: .4em;
+}
+.booking-status-connection p { margin: 0; }
 .booking-journey-ar a {
   min-height: 46px;
   gap: .3em;

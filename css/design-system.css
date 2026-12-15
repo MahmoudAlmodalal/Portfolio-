@@ -1300,6 +1300,16 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   margin-block: .2rem;
 }
 #booking-workflow-note { font-size: .82rem; color: var(--muted); }
+.booking-status-connection {
+  border-block-start: 1px solid var(--border);
+  margin-block-start: .65em;
+  padding-block-start: .4em;
+}
+.booking-status-connection a {
+  min-block-size: 46px;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
 
 /* Read what the example can do before following its actions. */
 .additional-projects-grid .project-card:has(> .case-access-note) {

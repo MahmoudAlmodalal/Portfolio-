@@ -63,6 +63,15 @@ async def main():
                     await opened.screenshot(path=output / "arabic-booking-queue-diagram-390.png",
                                             animations="disabled", timeout=10000)
                 await expect(page).to_have_url(URL)
+                await opened.close()
+                status_link = story.get_by_role("link", name="شوف مثال حالات الحجز")
+                assert (await status_link.bounding_box())["height"] >= 44
+                await status_link.press("Enter")
+                await expect(page).to_have_url((ROOT / "ar.html").as_uri() + "#booking-status-ar-question")
+                summary = page.locator("#booking-status-ar-question")
+                await expect(summary).to_be_in_viewport()
+                await summary.press("Enter")
+                await expect(page.locator("#booking-status-ar .booking-last-spot")).to_be_visible()
                 await context.close()
                 print(f"{engine.name} {width}px text={scale}%: Arabic roles and local illustration, no live booking", flush=True)
             await browser.close()
