@@ -21,17 +21,30 @@ async def main():
                 await page.route("https://**/*", lambda route: route.abort())
                 en = EN + "#booking-status-question"
                 ar = AR + "#booking-status-ar-question"
-                await page.goto(en)
                 if width == 320:
-                    await page.add_style_tag(content="html { font-size: 200% !important; }")
+                    # Apply the preference before fragment layout on both pages.
+                    await page.add_init_script("""(() => {
+                        const apply = () => {
+                            if (!document.documentElement) return false;
+                            document.documentElement.style.setProperty('font-size', '200%', 'important');
+                            return true;
+                        };
+                        if (!apply()) {
+                            const observer = new MutationObserver(() => {
+                                if (apply()) observer.disconnect();
+                            });
+                            observer.observe(document, {childList: true});
+                        }
+                    })()""")
+                await page.goto(en)
                 for url, panel_id, states, link_name, other in (
                     (en, "booking-status", ["Request received:", "Booking confirmed:", "Time slot full:"],
                      "مثال حالة الحجز بالعربي", ar),
                     (ar, "booking-status-ar", ["طلبك وصل:", "حجزك تأكّد:", "الموعد ممتلئ:"],
                      "Booking status example in English", en),
                 ):
-                    if width == 320 and url == ar:
-                        await page.add_style_tag(content="html { font-size: 200% !important; }")
+                    if width == 320:
+                        await expect(page.locator("html")).to_have_css("font-size", "32px")
                     panel = page.locator("#" + panel_id)
                     summary = panel.locator("summary")
                     await expect(summary).to_be_in_viewport()
