@@ -122,7 +122,14 @@ window.addEventListener('hashchange', updatePrimaryLocation);
 // Lazy content can move a jumped-to heading after native or scripted scrolling.
 function keepFocusedJumpVisible(target, heading, hash, { trackLateScroll = false, from = null } = {}) {
   const correction = new AbortController();
-  const stop = () => correction.abort();
+  const stop = (event) => {
+    // WebKit can finish dispatching the key activation of the source link
+    // after its click handler started this adjustment.
+    if (trackLateScroll && event?.type === 'keydown' && event.target === from && event.key === 'Enter') return;
+    if (trackLateScroll && (event?.type === 'hashchange' || event?.type === 'popstate') &&
+        location.hash === hash) return;
+    correction.abort();
+  };
   for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange', 'popstate']) {
     window.addEventListener(type, stop, { signal: correction.signal, passive: true, capture: true });
   }
@@ -139,7 +146,11 @@ function keepFocusedJumpVisible(target, heading, hash, { trackLateScroll = false
     const bottom = dock?.height ? Math.min(innerHeight, dock.top) : innerHeight;
     const bottomClipped = box.bottom > bottom - 12 && box.height <= bottom - top - 36;
     if (box.top < top + 12 || box.top >= bottom || bottomClipped) {
-      window.scrollTo({ top: window.scrollY + box.top - top - 24, behavior: 'instant' });
+      if (trackLateScroll) {
+        heading.scrollIntoView({ behavior: 'instant', block: 'center' });
+      } else {
+        window.scrollTo({ top: window.scrollY + box.top - top - 24, behavior: 'instant' });
+      }
     }
   };
   if (trackLateScroll) {

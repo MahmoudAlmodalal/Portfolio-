@@ -70,12 +70,24 @@ async def main():
                     await card.screenshot(path=output / f"existing-site-shortcut-{source}-390.png", animations="disabled")
                 replay_late_scroll = engine.name == "webkit" and scripts and source == "skills" and width == 390
                 if replay_late_scroll:
-                    await jump.evaluate("""el => el.addEventListener('click', () => {
-                        setTimeout(() => {
-                            window.scrollBy({top: innerHeight, behavior: 'instant'});
-                            document.body.dataset.repairScrollTest = 'done';
-                        }, 70);
-                    }, {once: true})""")
+                    await jump.evaluate("""el => {
+                        const events = [];
+                        window.repairTestEvents = events;
+                        const snapshot = (type, target) => {
+                            if (events.length < 20) events.push([type, target?.id || target?.tagName,
+                                Math.round(performance.now()), Math.round(window.scrollY)]);
+                        };
+                        for (const type of ['keydown', 'click', 'popstate', 'hashchange', 'scroll']) {
+                            window.addEventListener(type, ev => snapshot(type, ev.target), {capture: true});
+                        }
+                        el.addEventListener('click', () => {
+                            setTimeout(() => {
+                                window.scrollBy({top: innerHeight, behavior: 'instant'});
+                                snapshot('simulated scroll', el);
+                                document.body.dataset.repairScrollTest = 'done';
+                            }, 70);
+                        }, {once: true});
+                    }""")
                 await jump.press("Enter")
                 await expect(page).to_have_url(URL + "#existing-site-repair")
                 question = page.locator("#existing-site-repair")
@@ -89,7 +101,7 @@ async def main():
                     snapshot = await question.evaluate("""el => ({
                         active: document.activeElement?.id || document.activeElement?.tagName,
                         top: el.getBoundingClientRect().top, scroll: window.scrollY,
-                        open: el.parentElement.open, viewport: innerHeight
+                        open: el.parentElement.open, viewport: innerHeight, events: window.repairTestEvents
                     })""")
                     print(f"{engine.name} {width}px {source} scripts={scripts}: {snapshot}", flush=True)
                     raise
