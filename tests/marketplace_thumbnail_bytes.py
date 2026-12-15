@@ -1,59 +1,100 @@
-"""Only low-density phones use the smaller saved Andalusia and Souqi images."""
+"""Check saved thumbnail selection and recovery after an actual image request fails."""
 import asyncio
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Thread
 from urllib.parse import urlsplit
 
 from playwright.async_api import async_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
-URL = (ROOT / "index.html").as_uri()
 CASES = (
     ("case-andalusia", "andalusia-cms"),
     ("case-souqi-marketplace", "souqi-market"),
 )
 
 
-async def main():
+async def loaded(img, page, context):
+    try:
+        await img.scroll_into_view_if_needed(timeout=7000)
+        await page.wait_for_function(
+            "im => im.complete && im.naturalWidth > 0",
+            arg=await img.element_handle(), timeout=10000)
+        await img.evaluate("im => im.decode()")
+    except Exception as error:
+        state = await img.evaluate("im => [im.currentSrc, im.srcset, im.complete, im.naturalWidth]")
+        raise AssertionError((context, state)) from error
+
+
+async def check(origin):
     output = ROOT / "qa-artifacts"
     output.mkdir(exist_ok=True)
     async with async_playwright() as p:
         for engine in (p.chromium, p.firefox, p.webkit):
             browser = await engine.launch()
             for width, density, small in ((390, 1, True), (390, 2, False), (1440, 1, False)):
-                page = await browser.new_page(viewport={"width": width, "height": 900},
-                                              device_scale_factor=density, reduced_motion="reduce")
-                await page.route("https://**/*", lambda route: route.abort())
-                await page.goto(URL + "#projects")
                 actual, originals = 0, 0
                 for slug, name in CASES:
+                    page = await browser.new_page(viewport={"width": width, "height": 844},
+                                                  device_scale_factor=density, reduced_motion="reduce")
+                    await page.route("https://**/*", lambda route: route.abort())
+                    target = f"{origin}/index.html#{slug}"
+                    await page.goto(target)
                     card = page.locator("#" + slug)
-                    img = card.locator(".project-card-img img")
-                    await img.scroll_into_view_if_needed()
-                    await asyncio.wait_for(img.evaluate("im => im.decode()"), 12)
+                    frame = card.locator(".project-card-img")
+                    img = frame.locator("img")
+                    context = (engine.name, width, density, slug)
+                    await loaded(img, page, context)
                     source = Path(urlsplit(await img.evaluate("im => im.currentSrc")).path).name
-                    assert source == f"{name}{'-480' if small else ''}.webp", (engine.name, width, density, source)
-                    actual += (ROOT / "images" / "live" / source).stat().st_size
-                    originals += (ROOT / "images" / "live" / f"{name}.webp").stat().st_size
-                    if small and engine.name == "chromium" and slug == "case-souqi-marketplace":
-                        await card.screenshot(path=output / "souqi-lightweight-thumbnail-390.png",
-                                              animations="disabled")
+                    original = f"{name}.webp"
+                    assert source == f"{name}{'-480' if small else ''}.webp", (context, source)
+                    actual += (ROOT / "images/live" / source).stat().st_size
+                    originals += (ROOT / "images/live" / original).stat().st_size
+                    if small and name == "souqi-market":
+                        if engine.name == "chromium":
+                            await card.screenshot(path=output / "souqi-lightweight-thumbnail-390.png",
+                                                  animations="disabled")
+                        await frame.press("Enter")
+                        full = page.get_by_role("dialog").locator("#lightbox-img")
+                        await expect(full).to_have_attribute("src", f"{origin}/images/live/{original}")
+                        await loaded(full, page, (*context, "full-size"))
+                        assert await full.evaluate("im => im.naturalWidth") == 1200
+                    assert await page.evaluate("document.documentElement.scrollWidth === innerWidth"), context
+                    await page.close()
                     if small:
-                        await img.dispatch_event("error")
-                        assert await img.get_attribute("srcset") is None
-                        await page.wait_for_function("im => im.currentSrc === im.src && im.complete && im.naturalWidth === 1200",
-                                                     arg=await img.element_handle(), timeout=7000)
+                        fallback = await browser.new_page(viewport={"width": width, "height": 844},
+                                                          reduced_motion="reduce", device_scale_factor=1)
+                        requests = []
+                        fallback.on("request", lambda req: requests.append(req.url.rsplit("/", 1)[-1])
+                                    if req.url.endswith((f"/{source}", f"/{original}")) else None)
+                        await fallback.route("https://**/*", lambda route: route.abort())
+                        await fallback.route(f"**/{source}", lambda route: route.fulfill(status=404, body="missing"))
+                        await fallback.goto(target)
+                        recovered_frame = fallback.locator(f"#{slug} .project-card-img")
+                        recovered = recovered_frame.locator("img")
+                        await loaded(recovered, fallback, (*context, "fallback"))
+                        assert await recovered.get_attribute("srcset") is None, context
+                        assert await recovered.evaluate("im => im.currentSrc === im.src && im.naturalWidth === 1200"), context
+                        assert requests == [source, original], (context, requests)
+                        await expect(recovered_frame).to_have_attribute("aria-haspopup", "dialog")
+                        await fallback.close()
                 if small:
                     assert actual < originals * .4
-                    await page.locator("#case-souqi-marketplace .project-card-img").press("Enter")
-                    dialog = page.get_by_role("dialog")
-                    await expect(dialog.locator("#lightbox-img")).to_have_attribute(
-                        "src", (ROOT / "images/live/souqi-market.webp").as_uri())
-                    assert await dialog.locator("#lightbox-img").evaluate("async im => { await im.decode(); return im.naturalWidth; }") == 1200
-                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
-                print(f"{engine.name} {width}px @{density}x: {actual} selected / {originals} original bytes")
-                await page.close()
+                print(f"{engine.name} {width}px @{density}x: {actual} selected / {originals} original bytes", flush=True)
             await browser.close()
 
 
+def main():
+    with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(ROOT))) as server:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            asyncio.run(check(f"http://127.0.0.1:{server.server_port}"))
+        finally:
+            server.shutdown()
+            thread.join()
+
+
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()
