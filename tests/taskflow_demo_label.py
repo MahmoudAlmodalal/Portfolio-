@@ -22,6 +22,22 @@ async def main():
                 await page.goto(URL)
                 case = page.get_by_role("article", name="TaskFlow Workspace", exact=True)
                 await expect(case.get_by_text("Tasks stay in this browser.", exact=False)).to_be_visible()
+                flow = case.get_by_role("list", name="Try one task from start to finish:")
+                steps = flow.get_by_role("listitem")
+                await expect(steps.locator("strong")).to_have_text(["1. Add a task", "2. Mark it done"])
+                await expect(steps.first).to_contain_text("Review a proposal")
+                await expect(steps.first.locator("b")).to_have_text("Today")
+                await expect(steps.nth(1).locator("b")).to_have_text("Completed")
+                assert await flow.evaluate("el => el.scrollWidth <= el.clientWidth")
+                if engine.name == "chromium" and not scripts:
+                    await case.locator(".comparison-example").screenshot(
+                        path=output / "taskflow-sample-walkthrough-390.png", animations="disabled")
+                if not scripts:
+                    zoom = await page.add_style_tag(content="html {font-size:200% !important;}")
+                    assert await flow.evaluate("el => el.scrollWidth <= el.clientWidth")
+                    assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                    await zoom.evaluate("style => style.remove()")
+
                 await expect(case.get_by_role("link", name="Open demo page", exact=True)).to_have_attribute("href", DEMO)
                 if not scripts:
                     frame = case.get_by_role("link", name="Open the TaskFlow Workspace demo", exact=True)
