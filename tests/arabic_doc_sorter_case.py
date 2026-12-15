@@ -42,6 +42,18 @@ async def main():
                 await expect(card).to_be_focused()
                 steps = card.locator(".event-journey")
                 await expect(steps.locator("code")).to_have_text(["invoice.pdf", "expenses.xlsx"])
+                for name in await steps.locator(".sample-file-name code").all():
+                    geometry = await name.evaluate("""el => {
+                        const range = document.createRange();
+                        range.selectNodeContents(el);
+                        const boxes = [...range.getClientRects()].filter(b => b.width > 0);
+                        return {lines: boxes.length, visible: boxes.every(b => b.left >= -1
+                                && b.right <= innerWidth + 1)};
+                    }""")
+                    assert geometry == {"lines": 1, "visible": True}, (engine.name, width, geometry)
+                if engine.name == "chromium" and width == 320:
+                    await steps.screenshot(path=output / "arabic-doc-sorter-filenames-320.png",
+                                           animations="disabled")
                 await expect(steps).to_contain_text("بدون ما ترفع ملفاتك أو تغيّرها")
                 await expect(card.get_by_role("link", name="افتح صفحة التجربة")).to_have_attribute(
                     "href", "https://mahmoudalmodalal.github.io/docu-sort/")
