@@ -1365,6 +1365,21 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 .additional-projects-grid .project-actions a.project-link::after,
 .case-secondary-actions a.project-link::after { display: none; }
+.additional-projects-grid .project-demo-link {
+  flex-wrap: wrap;
+  gap: .2rem .4rem;
+  min-block-size: 46px;
+}
+.project-demo-tab {
+  display: inline-block;
+  max-inline-size: 100%;
+  padding: .1em .35em;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2);
+  color: var(--muted);
+  font: 600 .72rem/1.25 var(--sans);
+  text-decoration: none;
+}
 
 /* ==========================================================================
    Services and Process — flat, no per-card colours, no green primary

@@ -76,7 +76,23 @@ async def main():
                     await expect(page).to_have_url(URL + "#" + slug)
                     case = page.get_by_role("article", name=title, exact=True)
                     await expect(case).to_be_in_viewport()
-                    await expect(case.get_by_role("link", name=action, exact=True)).to_have_attribute("href", href)
+                    demo = case.get_by_role("link", name=action, exact=True)
+                    await expect(demo).to_have_attribute("href", href)
+                    await expect(demo).to_have_attribute("target", "_blank")
+                    await expect(demo).to_have_accessible_description("Opens in a new tab.")
+                    badge = demo.locator(".project-demo-tab")
+                    await expect(badge).to_have_text("New tab")
+                    dimensions = await demo.evaluate("""link => {
+                        const l = link.getBoundingClientRect();
+                        const b = link.querySelector('.project-demo-tab').getBoundingClientRect();
+                        return [l.height, l.left, l.right, b.width, b.left, b.right, innerWidth];
+                    }""")
+                    height, left, right, badge_width, badge_left, badge_right, viewport = dimensions
+                    assert (height >= 44 and badge_width > 0 and left >= -1 and right <= viewport + 1
+                            and badge_left >= left - 1 and badge_right <= right + 1), (engine.name, width, dimensions)
+                    if engine.name == "chromium" and width == 390 and slug == "case-doc-sorter":
+                        await case.locator(".project-actions").screenshot(
+                            path=output / "demo-new-tab-label-390.png", animations="disabled")
                     await page.go_back()
                     await expect(page).to_have_url(URL + "#browser-demo-title")
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
