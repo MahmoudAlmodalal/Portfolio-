@@ -78,7 +78,8 @@ async def main():
                 await title.press("Enter")
                 switch = faq.get_by_role("link", name="Handover checklist in English")
                 await expect(switch).to_have_attribute("hreflang", "en")
-                assert (await switch.bounding_box())["height"] >= 44
+                target = await switch.bounding_box()
+                assert target and target["height"] >= 44, (engine.name, width, "switch to English", target)
                 await switch.press("Enter")
                 await expect(page).to_have_url((ROOT / "index.html").as_uri() + "#handover-question")
                 english_title = page.locator("#handover-question")
@@ -89,7 +90,11 @@ async def main():
                 await expect(english.locator(".handover-checklist")).to_contain_text("Change a class time")
                 back = english.get_by_role("link", name="قائمة فحص التسليم بالعربي")
                 await expect(back).to_have_attribute("hreflang", "ar")
-                assert (await back.bounding_box())["height"] >= 44
+                target = await back.bounding_box()
+                assert target and target["height"] >= 44, (engine.name, width, "switch to Arabic", target)
+                if engine.name == "chromium" and width == 390:
+                    await english.screenshot(path=output / "english-handover-language-390.png",
+                                             animations="disabled", timeout=10000)
                 if scale == 200:
                     await expect(page.locator("html")).to_have_css("font-size", "32px")
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")

@@ -2283,7 +2283,8 @@ button:focus-visible {
   font-weight: 600;
 }
 .process-estimate-link:focus-visible { outline-color: var(--accent-on-dark); }
-#running-costs .process-estimate-link { min-block-size: 46px; }
+#running-costs .process-estimate-link,
+.process-estimate-link.handover-language { min-block-size: 46px; }
 
 
 .process-repair-example {
