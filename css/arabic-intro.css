@@ -326,6 +326,17 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 }
 .policy-update-example p { margin-block: .2rem .55rem; }
 .support-example-ar li { grid-template-columns: minmax(0, 1fr); }
+
+/* Distinguish the three support decisions without relying on color alone. */
+.support-example-ar [data-answer-path] {
+  padding: .4em .55em;
+  border-inline-start: 3px solid var(--answer-tone);
+  background: var(--surface);
+}
+.support-example-ar [data-answer-path="policy"] { --answer-tone: #305e49; }
+.support-example-ar [data-answer-path="missing"] { --answer-tone: #84501f; }
+.support-example-ar [data-answer-path="staff"] { --answer-tone: #355477; }
+.support-example-ar [data-answer-path] > strong { color: var(--answer-tone); }
 .support-example-ar > .answer-source {
   margin: .35rem 0 .55rem;
   padding: .5em;

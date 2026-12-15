@@ -69,7 +69,26 @@ async def main():
                     await expect(source).to_be_visible()
                     await expect(source).to_contain_text("سياسة افتراضية، بند ٢" if lang == "ar" else "Made-up policy, section 2")
                     await expect(source).to_contain_text("١٤ يوم من الاستلام" if lang == "ar" else "14 days of delivery")
-                    await expect(example.get_by_role("listitem").locator("strong")).to_have_text(labels)
+                    paths = example.get_by_role("listitem")
+                    await expect(paths.locator("strong")).to_have_text(labels)
+                    decisions = await paths.evaluate_all(r"""items => {
+                        function luminance(color) {
+                            return color.match(/[0-9.]+/g).slice(0, 3).map(Number).map(v => {
+                                v /= 255;
+                                return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+                            }).reduce((total, v, i) => total + v * [.2126, .7152, .0722][i], 0);
+                        }
+                        return items.map(el => {
+                            const css = getComputedStyle(el);
+                            const label = getComputedStyle(el.querySelector('strong')).color;
+                            const a = luminance(label), b = luminance(css.backgroundColor);
+                            return {path: el.dataset.answerPath, edge: css.borderInlineStartWidth,
+                                    tint: css.borderInlineStartColor, contrast: (Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
+                        });
+                    }""")
+                    assert [d["path"] for d in decisions] == ["policy", "missing", "staff"]
+                    assert len({d["tint"] for d in decisions}) == 3
+                    assert all(d["edge"] == "3px" and d["contrast"] >= 4.5 for d in decisions), decisions
                     for phrase in phrases:
                         await expect(example).to_contain_text(phrase)
                     await example.scroll_into_view_if_needed()

@@ -1297,6 +1297,17 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   list-style: none;
 }
 .support-example li { min-inline-size: 0; padding: .5rem .6rem; border: 1px solid var(--border); background: var(--paper-strong); }
+
+/* Distinguish the three support decisions without relying on color alone. */
+.support-example [data-answer-path] {
+  padding: .4em .55em;
+  border-inline-start: 3px solid var(--answer-tone);
+  background: var(--paper-strong);
+}
+.support-example [data-answer-path="policy"] { --answer-tone: #305e49; }
+.support-example [data-answer-path="missing"] { --answer-tone: #84501f; }
+.support-example [data-answer-path="staff"] { --answer-tone: #355477; }
+.support-example [data-answer-path] > strong { color: var(--answer-tone); }
 .support-example strong, .support-example span { display: block; }
 .support-example .policy-update-example strong { display: inline; }
 .support-example strong { color: var(--accent-dark); font-size: .8rem; }
