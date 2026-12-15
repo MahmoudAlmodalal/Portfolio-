@@ -817,6 +817,13 @@ function canFinishCaseFocus(target, previousFocus) {
 
 // A scripted history change does not reliably apply the native :target style.
 let paintedTeamTarget = null;
+let nextTeamReturn = null;
+window.addEventListener('hashchange', event => {
+  const pending = nextTeamReturn;
+  if (!pending || event.newURL === pending.destination) return;
+  nextTeamReturn = null;
+  if (event.oldURL === pending.destination && event.newURL === pending.from) restoreTeamOrigin(pending.hash);
+});
 function holdTeamTargetPaint(target) {
   paintedTeamTarget?.classList.remove('is-team-jump-target');
   paintedTeamTarget = target?.closest('.additional-projects-grid') ? target : null;
@@ -847,7 +854,10 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
     // succession: move focus now rather than in the earlier link's callback.
     if (link.hasAttribute('data-paired-example') && target?.getClientRects().length) {
       event.preventDefault();
-      if (location.hash !== link.hash) history.pushState(history.state, '', link.hash);
+      if (location.hash !== link.hash) {
+        nextTeamReturn = null;
+        history.pushState(history.state, '', link.hash);
+      }
       clearOldTeamTargetPaint();
       target.focus({ preventScroll: true });
       target.scrollIntoView({ behavior: 'instant', block: 'start' });
@@ -861,10 +871,14 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
       if (location.hash !== link.hash) {
         // The old scroll coordinate won't point to the same link after filters
         // expand the cards above it. Store the link in this history entry.
+        const from = location.href;
         const state = { ...history.state };
-        history.replaceState({ ...state, portfolioTeamReturn: link.hash }, '', location.href);
+        history.replaceState({ ...state, portfolioTeamReturn: link.hash }, '', from);
         delete state.portfolioTeamReturn;
         history.pushState(state, '', link.hash);
+        // WebKit can return a null state for a native fragment history entry.
+        // Keep only this exact next return in memory; it is not persisted.
+        nextTeamReturn = { from, destination: location.href, hash: link.hash };
       }
       const adjustment = new AbortController();
       const stop = () => adjustment.abort();
@@ -917,7 +931,13 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
 
 // Return to the source control instead of a stale pixel offset after a team jump.
 window.addEventListener('popstate', event => {
-  const hash = event.state?.portfolioTeamReturn;
+  const pending = nextTeamReturn;
+  nextTeamReturn = null;
+  restoreTeamOrigin(event.state?.portfolioTeamReturn
+    ?? (pending?.from === location.href ? pending.hash : null));
+});
+
+function restoreTeamOrigin(hash) {
   const origin = [...document.querySelectorAll('.service-proof-link[data-team-example]')]
     .find(link => hash && link.hash === hash);
   if (!origin) return;
@@ -926,9 +946,12 @@ window.addEventListener('popstate', event => {
   const nativeAnchor = origin.closest('section');
   const adjustment = new AbortController();
   const stop = () => adjustment.abort();
-  for (const name of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'popstate']) {
+  for (const name of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
     window.addEventListener(name, stop, { signal: adjustment.signal, passive: true });
   }
+  window.addEventListener('popstate', () => {
+    if (location.href !== entry) stop();
+  }, { signal: adjustment.signal });
   function restoreOrigin() {
     if (adjustment.signal.aborted || location.href !== entry || !origin.getClientRects().length) return;
     const current = document.activeElement;
@@ -941,7 +964,7 @@ window.addEventListener('popstate', event => {
   requestAnimationFrame(() => requestAnimationFrame(restoreOrigin));
   for (const delay of [80, 220]) setTimeout(restoreOrigin, delay);
   setTimeout(stop, 300);
-});
+}
 
 if (filterBar && filterButtons.length) {
   const initialActive = [...filterButtons].find(btn => btn.dataset.filter === sharedCategory)
@@ -1133,7 +1156,10 @@ if (mobileDock) {
       if (event.defaultPrevented || (event.detail > 0 && event.button !== 0) ||
           event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
-      if (location.hash !== pair.link.hash) history.pushState(history.state, '', pair.link.hash);
+      if (location.hash !== pair.link.hash) {
+        nextTeamReturn = null;
+        history.pushState(history.state, '', pair.link.hash);
+      }
       clickedDock = pair;
       setDockCurrent(pair);
       const isTop = pair.link.hash === '#hero-title';
