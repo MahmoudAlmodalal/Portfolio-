@@ -2306,6 +2306,20 @@ button:focus-visible {
   font-weight: 700;
   text-underline-offset: .2em;
 }
+.process-steps .process-preview-messages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10em), 1fr));
+  gap: .35em;
+  margin: .55em 0 0;
+  font-size: .84rem;
+  overflow-wrap: anywhere;
+}
+.process-preview-messages > div {
+  padding: .4em .55em;
+  border: 1px solid rgba(255, 248, 237, .28);
+}
+.process-preview-messages dt { color: var(--accent-on-dark); }
+.process-preview-messages dd { margin: 0; color: var(--cream); font-weight: 700; }
 .process-steps .process-deliverable {
   color: var(--cream);
   background: rgba(255, 248, 237, .065);

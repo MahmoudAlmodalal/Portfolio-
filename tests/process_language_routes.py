@@ -41,6 +41,14 @@ async def main():
                 english = page.locator("#process")
                 await expect(english.locator(".process-example")).to_contain_text("add online payments only if they’re needed")
                 await expect(english.locator(".process-steps li")).to_have_count(3)
+                messages = english.locator(".process-preview-messages")
+                await expect(messages.locator("dt")).to_have_text(
+                    ["Before the team approves", "After the team approves"])
+                await expect(messages.locator("dd")).to_have_text(["Request received", "Booking confirmed"])
+                assert await messages.evaluate("el => el.scrollWidth <= el.clientWidth")
+                if engine.name == "chromium" and width == 390:
+                    await messages.screenshot(path=output / "english-project-preview-messages-390.png",
+                                              animations="disabled")
                 switch = english.get_by_role("link", name="خطوات الشغل بالعربي", exact=True)
                 await expect(switch).to_have_attribute("hreflang", "ar")
                 await switch.focus()
