@@ -15,6 +15,7 @@ on:
       - "tests/**"
       - "scripts/install_qa_browsers.sh"
       - "images/portfolio-share*.jpg"
+      - "images/portfolio-site-qr.svg"
       - "images/live/*-480.webp"
       - "images/mahmoud-headshot*.webp"
       - ".github/workflows/portfolio-visual-qa.yml"

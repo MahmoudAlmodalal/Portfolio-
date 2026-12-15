@@ -2687,7 +2687,17 @@ body.lightbox-open { touch-action: auto; }
     font: 10.5pt/1.45 system-ui, sans-serif;
   }
   .portfolio-home .featured-project .project-title { font-size: 14pt; font-weight: 700; margin-bottom: 3pt; }
-  .portfolio-home .portfolio-print-contact { border-top: 1pt solid #d7c8b8; padding-top: 9pt; }
+  .portfolio-home .portfolio-print-contact {
+    border-top: 1pt solid #d7c8b8;
+    padding-top: 8pt;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 103pt;
+    gap: 14pt;
+    align-items: center;
+    break-inside: avoid;
+  }
+  .portfolio-home .print-site-qr { margin: 0; text-align: center; font-size: 9pt; line-height: 1.3; }
+  .portfolio-home .print-site-qr img { display: block; width: 29mm; height: 29mm; margin: 0 auto 3pt; }
   .portfolio-home .portfolio-print-contact h2 { font-size: 15pt; }
   .portfolio-home .portfolio-print-contact a { color: #241914; text-decoration: underline; }
 }

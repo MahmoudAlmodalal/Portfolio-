@@ -34,7 +34,14 @@ async def main():
                     assert await page.evaluate("printCalls") == 1
                 else:
                     await expect(button).to_have_count(0)
+                qr = page.locator(".arabic-print-contact .print-site-qr img")
+                await expect(qr).to_be_hidden()
                 await page.emulate_media(media="print")
+                await expect(qr).to_be_visible()
+                await expect(qr).to_have_attribute("src", "images/portfolio-site-qr.svg")
+                assert await qr.evaluate("async img => { await img.decode(); return img.naturalWidth > 0; }")
+                size = await qr.bounding_box()
+                assert size and size["width"] >= 108 and size["height"] >= 108
                 await expect(header).to_be_visible()
                 await expect(page.locator("html")).to_have_attribute("dir", "rtl")
                 await expect(page.locator(".sample-grid article:visible h3")).to_have_text(CASES)
