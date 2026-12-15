@@ -25,7 +25,7 @@ async def main():
                 clear = page.locator("#project-search-clear")
                 row = page.locator(".project-search-row")
                 await expect(search).to_have_accessible_description(
-                    "Use a project name or task. You can search in Arabic too: حجز مواعيد.")
+                    "Search in English or Arabic: حجز مواعيد.")
                 example = page.locator("#project-search-hint bdi")
                 await expect(example).to_have_attribute("lang", "ar")
                 await search.fill(await example.inner_text())
@@ -49,6 +49,8 @@ async def main():
                 if engine.name == "chromium" and width == 320:
                     await page.locator("#project-search-ui").screenshot(
                         path=output / f"gallery-search-320-{zoom}pct.png", animations="disabled")
+                    await page.locator(".projects-heading").screenshot(
+                        path=output / f"gallery-search-language-hint-320-{zoom}pct.png", animations="disabled")
                 await clear.press("Enter")
                 await expect(search).to_be_focused()
                 await expect(search).to_have_value("")
