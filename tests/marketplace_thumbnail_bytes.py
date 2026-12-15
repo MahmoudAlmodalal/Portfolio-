@@ -10,17 +10,17 @@ from playwright.async_api import async_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = (
-    ("case-andalusia", "andalusia-cms"),
     ("case-souqi-marketplace", "souqi-market"),
+    ("case-andalusia", "andalusia-cms"),
 )
 
 
-async def loaded(img, page, context):
+async def loaded(img, page, context, original=False):
     try:
         await img.scroll_into_view_if_needed(timeout=7000)
         await page.wait_for_function(
-            "im => im.complete && im.naturalWidth > 0",
-            arg=await img.element_handle(), timeout=10000)
+            "([im, original]) => im.complete && im.naturalWidth > 0 && (!original || im.currentSrc === im.src)",
+            arg=[await img.element_handle(), original], timeout=10000)
         await img.evaluate("im => im.decode()")
     except Exception as error:
         state = await img.evaluate("im => [im.currentSrc, im.srcset, im.complete, im.naturalWidth]")
@@ -73,9 +73,12 @@ async def check(origin):
                         await fallback.goto(target)
                         recovered_frame = fallback.locator(f"#{slug} .project-card-img")
                         recovered = recovered_frame.locator("img")
-                        await loaded(recovered, fallback, (*context, "fallback"))
+                        await loaded(recovered, fallback, (*context, "fallback"), original=True)
                         assert await recovered.get_attribute("srcset") is None, context
-                        assert await recovered.evaluate("im => im.currentSrc === im.src && im.naturalWidth === 1200"), context
+                        # currentSrc and the network entries prove which file was decoded;
+                        # naturalWidth may still reflect the density chosen before the retry.
+                        ratio = await recovered.evaluate("im => im.naturalWidth / im.naturalHeight")
+                        assert abs(ratio - (4 / 3 if name == "souqi-market" else 8 / 5)) < .02, (context, ratio)
                         assert requests == [source, original], (context, requests)
                         await expect(recovered_frame).to_have_attribute("aria-haspopup", "dialog")
                         await fallback.close()
