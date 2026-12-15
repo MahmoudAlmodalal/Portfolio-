@@ -36,10 +36,11 @@ async def main():
                 for lang, filename, anchor, selector, labels, phrases in (
                     ("ar", "ar.html", "example-clientmore-ar", ".support-example-ar",
                      ["الجواب مكتوب", "الجواب مش موجود", "قرار لموظف"],
-                     ["وين مذكورة", "ما لقيت جواب لهالسؤال", "الموظف بيراجع الطلب", "مش محادثة حقيقية"]),
+                     ["معك ١٤ يوم من الاستلام، حسب البند ٢", "ما لقيت جواب لهالسؤال",
+                      "الموظف بيراجع الطلب", "مش محادثة حقيقية"]),
                     ("en", "index.html", "case-clientmore", ".support-example",
                      ["Answer from the policy", "No answer in the policy", "Needs a decision"],
-                     ["point to where it’s stated", "I can’t find that in our policy",
+                     ["14 days from delivery, per section 2", "I can’t find that in our policy",
                       "Let a support person handle the exception", "not a customer conversation or a live test"]),
                 ):
                     await page.goto((ROOT / filename).as_uri() + ("#skills" if lang == "en" else "#" + anchor))
@@ -64,6 +65,10 @@ async def main():
                         await card.get_by_text("About clientMORE", exact=True).press("Enter")
                     example = card.locator(selector)
                     await expect(example).to_be_visible()
+                    source = example.locator(".answer-source")
+                    await expect(source).to_be_visible()
+                    await expect(source).to_contain_text("سياسة افتراضية، بند ٢" if lang == "ar" else "Made-up policy, section 2")
+                    await expect(source).to_contain_text("١٤ يوم من الاستلام" if lang == "ar" else "14 days of delivery")
                     await expect(example.get_by_role("listitem").locator("strong")).to_have_text(labels)
                     for phrase in phrases:
                         await expect(example).to_contain_text(phrase)
@@ -71,7 +76,7 @@ async def main():
                     geometry = await example.evaluate("""el => {
                         const b = el.getBoundingClientRect();
                         return {left: b.left, right: b.right, viewport: innerWidth,
-                            widths: [el, ...el.querySelectorAll('li')].map(n => [n.scrollWidth, n.clientWidth])};
+                            widths: [el, ...el.querySelectorAll('li, .answer-source')].map(n => [n.scrollWidth, n.clientWidth])};
                     }""")
                     assert geometry["left"] >= -1 and geometry["right"] <= width + 1 and all(
                         scroll <= client + 1 for scroll, client in geometry["widths"]
