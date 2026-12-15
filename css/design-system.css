@@ -1626,6 +1626,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   overflow-wrap: anywhere;
 }
 .pilot-restore-check p { margin: 0; }
+.pilot-proof .pilot-proof-actions { display: flex; flex: 0 1 auto; flex-wrap: wrap; gap: .25rem .7rem; }
+.pilot-proof-actions a { max-inline-size: 100%; overflow-wrap: anywhere; }
 
 #existing-site-repair { scroll-margin-top: 5.75rem; }
 
