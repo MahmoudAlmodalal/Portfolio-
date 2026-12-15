@@ -306,6 +306,8 @@ document.querySelectorAll('[data-sample-image]').forEach(img => {
 const printArabicWork = document.getElementById('print-arabic-work');
 if (printArabicWork && typeof window.print === 'function') {
   printArabicWork.hidden = false;
+  const printAction = document.getElementById('gallery-print-action');
+  if (printAction) printAction.hidden = false;
   printArabicWork.addEventListener('click', () => window.print());
 }
 

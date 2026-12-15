@@ -955,10 +955,21 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 
 
 .arabic-print-only { display: none; }
+.gallery-print-action:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .75rem;
+  max-inline-size: 42rem;
+  margin-block: .2rem .65rem;
+  padding: .45rem .65rem;
+  border-inline-start: 2px solid var(--brick);
+  background: var(--paper);
+}
+.gallery-print-action p { margin: 0; color: var(--quiet); font-size: .87rem; }
 .print-arabic-work:not([hidden]) {
   display: block;
   min-height: 46px;
-  margin-block-start: .35rem;
   padding: .25rem .55rem;
   border: 1px solid var(--brick);
   border-radius: 3px;
