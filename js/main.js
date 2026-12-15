@@ -807,7 +807,9 @@ const exampleShortcuts = document.querySelector('.case-index-panel');
 if (exampleShortcuts) {
   const compactShortcuts = window.matchMedia('(max-width: 600px)');
   const adaptShortcuts = () => {
-    const focusInside = exampleShortcuts.querySelector('nav')?.contains(document.activeElement);
+    const active = document.activeElement;
+    // Preserve a focused index control even when it sits outside the list.
+    const focusInside = active !== exampleShortcuts.querySelector('summary') && exampleShortcuts.contains(active);
     exampleShortcuts.open = !compactShortcuts.matches || focusInside;
   };
   adaptShortcuts();

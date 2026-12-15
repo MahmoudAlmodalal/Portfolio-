@@ -42,6 +42,27 @@ async def main():
                 if width == 320:
                     await expect(page.locator("html")).to_have_css("font-size", "32px")
                 navigation = page.get_by_role("navigation", name="Examples you can try in a browser")
+                shortcut = page.get_by_role("link", name="Try a sample in your browser")
+                if not await shortcut.is_visible():
+                    await page.get_by_text("Jump to an example", exact=True).press("Enter")
+                await expect(shortcut).to_have_attribute("href", "#browser-demo-title")
+                await shortcut.focus()
+                box = await shortcut.bounding_box()
+                assert box and box["height"] >= 44 and box["x"] >= 0 and box["x"] + box["width"] <= width + 1, (
+                    engine.name, width, scripts, box)
+                if engine.name == "chromium" and width == 390:
+                    await shortcut.screenshot(path=output / "demo-index-shortcut-390.png", animations="disabled")
+                if width == 1440:
+                    await page.set_viewport_size({"width": 390, "height": 900})
+                    await expect(shortcut).to_be_focused()
+                    await expect(shortcut).to_be_visible()
+                    await page.set_viewport_size({"width": width, "height": 900})
+                    await expect(shortcut).to_be_focused()
+                await shortcut.press("Enter")
+                await expect(page).to_have_url(URL + "#browser-demo-title")
+                heading = navigation.get_by_role("heading")
+                await expect(heading).to_be_focused()
+                await expect(heading).to_be_in_viewport()
                 await expect(navigation.get_by_role("link")).to_have_count(2)
                 for name, slug, title, action, href in CASES:
                     link = navigation.get_by_role("link", name=name, exact=True)
@@ -57,7 +78,7 @@ async def main():
                     await expect(case).to_be_in_viewport()
                     await expect(case.get_by_role("link", name=action, exact=True)).to_have_attribute("href", href)
                     await page.go_back()
-                    await expect(page).to_have_url(URL + "#projects")
+                    await expect(page).to_have_url(URL + "#browser-demo-title")
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts}: two demo cards and no external launch")
