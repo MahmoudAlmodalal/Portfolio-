@@ -24,10 +24,24 @@ async def main():
                 page = await browser.new_page(viewport={"width": width, "height": 900},
                                               java_script_enabled=scripts, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
+                if width == 320:
+                    await page.add_init_script("""(() => {
+                        const apply = () => {
+                            if (!document.documentElement) return false;
+                            document.documentElement.style.setProperty('font-size', '200%', 'important');
+                            return true;
+                        };
+                        if (!apply()) {
+                            const observer = new MutationObserver(() => {
+                                if (apply()) observer.disconnect();
+                            });
+                            observer.observe(document, {childList: true});
+                        }
+                    })()""")
                 for source, dest, title, label, purpose in PAIRS:
                     await page.goto(HOME + f"#case-{source}")
                     if width == 320:
-                        await page.add_style_tag(content="html { font-size: 200% !important; }")
+                        await expect(page.locator("html")).to_have_css("font-size", "32px")
                     card = page.locator(f"#case-{source}")
                     callout = card.locator(".website-example-choice")
                     link = callout.get_by_role("link", name=label, exact=True)
