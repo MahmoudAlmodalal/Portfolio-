@@ -57,7 +57,9 @@ async def main():
                         await expect(dialog).to_be_visible()
                         close = dialog.get_by_role("button", name="سكّر المعاينة", exact=True)
                         await expect(close).to_be_focused()
-                        assert (await close.bounding_box())["height"] >= 44
+                        hit_box = await close.bounding_box()
+                        assert hit_box and hit_box["height"] >= 44 and hit_box["width"] >= 44, (
+                            engine.name, width, key, hit_box)
                         picture = dialog.get_by_role("img")
                         await expect(picture).to_be_visible()
                         await expect(picture).to_have_attribute("src", (ROOT / "images/live" / filename).as_uri())
