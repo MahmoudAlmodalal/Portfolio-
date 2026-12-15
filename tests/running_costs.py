@@ -33,6 +33,12 @@ async def main():
                     assert await panel.evaluate("(node) => node.open")
                     await expect(panel.get_by_role("listitem")).to_have_count(3)
                     await expect(panel.get_by_text(optional, exact=True)).to_be_visible()
+                    support = panel.locator(".running-support-note")
+                    await expect(support).to_be_visible()
+                    for phrase in (("إذا تعطّل الحجز", "إلها تكلفة منفصلة") if lang == "ar"
+                                   else ("if booking stops working", "quoted separately")):
+                        await expect(support).to_contain_text(phrase)
+                    assert await support.evaluate("(note) => note.scrollWidth <= note.clientWidth")
                     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                     assert await panel.evaluate("(node) => node.scrollWidth === node.clientWidth")
                     if engine.name == "chromium" and width == 390:

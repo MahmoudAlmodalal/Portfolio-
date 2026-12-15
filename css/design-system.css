@@ -3134,3 +3134,10 @@ body.lightbox-open { touch-action: auto; }
   cursor: pointer;
 }
 .attendance-sync-check p { margin: .1em 0 .55em; color: var(--muted); }
+
+/* Keep the support agreement distinct from recurring third-party bills. */
+.running-support-note {
+  margin-block: .7rem .4rem;
+  padding-inline-start: .6em;
+  border-inline-start: 2px solid var(--accent-on-dark);
+}
