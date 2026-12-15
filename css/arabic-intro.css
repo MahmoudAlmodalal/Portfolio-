@@ -166,6 +166,12 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 }
 .sample-preview-guide dt { color: var(--ink); font-weight: 700; }
 .sample-preview-guide dd { margin: 0; color: var(--quiet); }
+.sample-preview-guide .preview-zoom-note {
+  margin: .35rem 0 0;
+  padding-inline-start: .55rem;
+  border-inline-start: 2px solid var(--brick);
+}
+.sample-preview-guide .preview-zoom-note strong { color: var(--ink); }
 .sample-preview-guide dd a {
   display: flex;
   flex-wrap: wrap;

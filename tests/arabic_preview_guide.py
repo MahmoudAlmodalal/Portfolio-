@@ -35,6 +35,10 @@ async def main():
                     await expect(guide).to_have_attribute("open", "")
                     await expect(guide.locator("dt")).to_have_text(["لقطة محفوظة", "رسم توضيحي", "صورة شاشة دخول"])
                     await expect(guide).to_contain_text("مش شاشة شغّالة أو سجلّ عملاء")
+                    zoom_note = guide.locator(".preview-zoom-note")
+                    await expect(zoom_note).to_contain_text("معاينة داخل الصفحة")
+                    await expect(zoom_note).to_contain_text("الرابط بيفتح الصورة مباشرة")
+                    assert await zoom_note.evaluate("el => el.scrollWidth <= el.clientWidth")
                     for control in await guide.get_by_role("link").all():
                         b = await control.bounding_box()
                         assert b and b["height"] >= 44 and b["x"] >= 0 and b["x"] + b["width"] <= width + 1
@@ -62,6 +66,22 @@ async def main():
                     await expect(card).to_have_attribute("id", fragment)
                     await expect(card).to_be_in_viewport()
                     await expect(card.locator("figcaption")).to_contain_text(caption)
+                    if name == "EduTracker":
+                        zoom = card.get_by_role("link", name="كبّر لقطة EduTracker", exact=True)
+                        original = (ROOT / "images/live/edutracker.webp").as_uri()
+                        if scripts:
+                            await expect(zoom).to_have_attribute("aria-haspopup", "dialog")
+                            await zoom.press("Enter")
+                            dialog = page.get_by_role("dialog")
+                            await expect(dialog.get_by_role("link", name="افتح ملف الصورة الأصلي")).to_have_attribute("href", original)
+                            await page.keyboard.press("Escape")
+                            await expect(zoom).to_be_focused()
+                            await expect(page).to_have_url(BASE + "#" + fragment)
+                        else:
+                            await zoom.press("Enter")
+                            await expect(page).to_have_url(original)
+                            await page.go_back()
+                            await expect(page).to_have_url(BASE + "#" + fragment)
                     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.close()
                 print(f"{engine.name} {width}px text {scale}% scripts={scripts}: both local examples")

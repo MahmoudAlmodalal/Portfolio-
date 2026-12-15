@@ -1170,11 +1170,14 @@ async def main():
             await page.keyboard.press("Enter")
             await expect(page).to_have_url(address + "#process-ar")
             plan = page.get_by_role("region", name="كيف بنشتغل على مشروعك؟")
-            headings = plan.get_by_role("heading", level=3)
+            steps = plan.locator(".plan-steps")
+            headings = steps.get_by_role("heading", level=3)
             await expect(headings).to_have_text([
                 "نتّفق على أول نسخة", "بتجرّبها قبل الإطلاق", "بنسلّمك طريقة التشغيل"
             ])
-            boxes = [await el.bounding_box() for el in await plan.get_by_role("listitem").all()]
+            entries = steps.get_by_role("listitem")
+            await expect(entries).to_have_count(3)
+            boxes = [await el.bounding_box() for el in await entries.all()]
             if width <= 760:
                 assert boxes[0]["y"] < boxes[1]["y"] < boxes[2]["y"]
             else:
