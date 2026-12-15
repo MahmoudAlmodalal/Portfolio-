@@ -60,6 +60,29 @@ async def main():
                 assert parse_qs(urlsplit(await email.get_attribute("href")).query)["body"] == [
                     (await draft.input_value()).replace("\n", "\r\n")]
                 await expect(page).to_have_url(URL)
+                await draft.fill(MANUAL_DRAFT)
+                case = page.locator("#example-edutracker-ar")
+                similar = case.get_by_role("link", name="بدي مشروع مشابه")
+                await similar.press("Enter")
+                review = page.get_by_role("link", name="راجع المثال")
+                await expect(review).to_have_attribute("href", "#example-edutracker-ar")
+                await expect(page.locator("#brief-example-title")).to_have_text("EduTracker")
+                await expect(draft).to_have_value(MANUAL_DRAFT)
+                assert (await review.bounding_box())["height"] >= 44
+                if engine.name == "chromium" and width == 390:
+                    await page.locator("#brief-example").screenshot(
+                        path=output / "arabic-draft-review-example-390.png", animations="disabled")
+                await review.press("Enter")
+                await expect(page).to_have_url(URL.split("#")[0] + "#example-edutracker-ar")
+                await expect(case).to_be_in_viewport()
+                await similar.press("Enter")
+                await expect(page).to_have_url(URL)
+                await expect(draft).to_have_value(MANUAL_DRAFT)
+                assert parse_qs(urlsplit(await email.get_attribute("href")).query)["body"] == [MANUAL_DRAFT]
+                await page.get_by_role("button", name="شيل المثال").press("Enter")
+                await expect(review).to_have_count(0)
+                await expect(draft).to_have_value(MANUAL_DRAFT)
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.close()
                 print(f"{engine.name} {width}px, text {scale}%: keep or replace, no email sent")
             await browser.close()

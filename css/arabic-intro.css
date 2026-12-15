@@ -595,6 +595,18 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .brief-example[hidden] { display: none; }
 .brief-example p { margin: 0; }
 .brief-example small { display: block; color: #e3c7b6; }
+.brief-example-actions { display: flex; flex-wrap: wrap; gap: .35rem .65rem; }
+#brief-example-review:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: .25em;
+  min-block-size: 46px;
+  padding-inline: .2em;
+  color: #ffc0a4;
+  font-weight: 700;
+  font-size: .88rem;
+  text-underline-offset: .18em;
+}
 #brief-example-clear {
   padding: .4rem .55rem;
   color: var(--surface);

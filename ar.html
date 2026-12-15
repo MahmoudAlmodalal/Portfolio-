@@ -526,7 +526,10 @@
         <form class="brief-form" id="brief-form" hidden>
           <div class="brief-example" id="brief-example" hidden>
             <p>المثال اللي اخترته: <strong><bdi id="brief-example-title"></bdi></strong><small>بنضيفه لما تجهّز المسودة.</small></p>
-            <button type="button" id="brief-example-clear">شيل المثال</button>
+            <div class="brief-example-actions">
+              <a id="brief-example-review" hidden>راجع المثال <span aria-hidden="true">↑</span></a>
+              <button type="button" id="brief-example-clear">شيل المثال</button>
+            </div>
           </div>
           <div class="brief-fields">
             <label for="brief-audience">مين رح يستخدمه؟ <span class="brief-required" aria-hidden="true">مطلوب</span>

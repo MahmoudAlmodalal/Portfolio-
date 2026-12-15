@@ -22,12 +22,20 @@ let briefCopyRevision = 0;
 const briefExample = document.getElementById('brief-example');
 const briefExampleTitle = document.getElementById('brief-example-title');
 const briefExampleClear = document.getElementById('brief-example-clear');
+const briefExampleReview = document.getElementById('brief-example-review');
 let selectedExample = '';
 
 if (brief && briefExample && briefExampleTitle && briefExampleClear) {
   document.querySelectorAll('[data-brief-example]').forEach(link => {
-    link.addEventListener('click', () => {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
       selectedExample = link.dataset.briefExample || '';
+      const article = link.closest('#samples article[id]');
+      if (briefExampleReview) {
+        if (selectedExample && article) briefExampleReview.href = '#' + article.id;
+        else briefExampleReview.removeAttribute('href');
+        briefExampleReview.hidden = !briefExampleReview.hasAttribute('href');
+      }
       briefExampleTitle.textContent = selectedExample;
       briefExample.hidden = !selectedExample;
       brief.dispatchEvent(new Event('brief-example-change'));
@@ -35,6 +43,10 @@ if (brief && briefExample && briefExampleTitle && briefExampleClear) {
   });
   briefExampleClear.addEventListener('click', () => {
     selectedExample = '';
+    if (briefExampleReview) {
+      briefExampleReview.hidden = true;
+      briefExampleReview.removeAttribute('href');
+    }
     briefExample.hidden = true;
     brief.dispatchEvent(new Event('brief-example-change'));
     document.getElementById('brief-audience')?.focus();
