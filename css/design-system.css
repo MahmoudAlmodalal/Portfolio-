@@ -678,6 +678,14 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   margin-bottom: .85rem;
   max-width: 33rem;
 }
+.project-search-hint {
+  margin: 0 0 .35rem;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.project-search-hint bdi { font-weight: 700; color: var(--text); }
 .project-search-ui label {
   display: block;
   color: var(--text);

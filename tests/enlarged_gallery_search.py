@@ -24,7 +24,13 @@ async def main():
                 search = page.get_by_role("searchbox", name="Find a project")
                 clear = page.locator("#project-search-clear")
                 row = page.locator(".project-search-row")
-                await search.fill("حجز مواعيد")
+                await expect(search).to_have_accessible_description(
+                    "Use a project name or task. You can search in Arabic too: حجز مواعيد.")
+                example = page.locator("#project-search-hint bdi")
+                await expect(example).to_have_attribute("lang", "ar")
+                await search.fill(await example.inner_text())
+                await expect(page.locator("#case-2wash")).to_be_visible()
+                assert await example.locator("..").evaluate("el => el.scrollWidth <= el.clientWidth")
                 await expect(clear).to_be_enabled()
                 # Read the three boxes in one frame: filling the field can
                 # scroll while fonts and images earlier in the page settle.
