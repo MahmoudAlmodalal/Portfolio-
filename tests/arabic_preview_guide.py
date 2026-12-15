@@ -79,6 +79,26 @@ async def main():
                             await card.locator(".sample-actions").screenshot(
                                 path=output / "arabic-doc-sorter-demo-route-390.png", animations="disabled")
                     if name == "EduTracker":
+                        actions = card.locator(".sample-actions")
+                        current_gap, former_gap, font_size = await actions.evaluate("""el => {
+                            const example = el.previousElementSibling;
+                            const firstLink = el.querySelector('a');
+                            const gap = () => firstLink.getBoundingClientRect().top -
+                                example.getBoundingClientRect().bottom;
+                            const current = gap();
+                            el.style.marginBlockStart = 'auto';
+                            const former = gap();
+                            el.style.removeProperty('margin-block-start');
+                            return [current, former, parseFloat(getComputedStyle(document.documentElement).fontSize)];
+                        }""")
+                        assert 0 <= current_gap <= font_size * 2, (engine.name, width, current_gap, font_size)
+                        if width == 1440:
+                            assert former_gap - current_gap >= 2 * font_size, (engine.name, width, current_gap, former_gap)
+                        if engine.name == "chromium" and width == 1440:
+                            await card.locator(".sample-copy").screenshot(
+                                path=output / "arabic-edutracker-actions-near-example.png", animations="disabled")
+                        await expect(actions.get_by_role("link", name="افتح موقع EduTracker")).to_have_attribute(
+                            "href", "https://edutracker.site/")
                         zoom = card.get_by_role("link", name="كبّر لقطة EduTracker", exact=True)
                         original = (ROOT / "images/live/edutracker.webp").as_uri()
                         if scripts:

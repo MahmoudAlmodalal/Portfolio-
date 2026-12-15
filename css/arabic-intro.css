@@ -352,7 +352,15 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   #example-doc-sorter-ar .event-journey { padding-inline: 8px; }
   #example-doc-sorter-ar .sample-file-name { display: block; }
 }
-.sample-actions { display: flex; flex-wrap: wrap; gap: .25rem .85rem; padding-top: .4rem; margin-top: auto; }
+/* Keep the next action close to its explanation, even in equal-height cards. */
+.sample-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .85rem;
+  margin-block-start: .25rem;
+  padding-block-start: .55rem;
+  border-block-start: 1px solid var(--line);
+}
 .sample-actions a { gap: .25rem; font-size: .85rem; }
 .sample-actions .sample-site {
   padding: .35rem .6rem;
