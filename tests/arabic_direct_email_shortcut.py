@@ -38,10 +38,14 @@ async def main():
                 if scripts:
                     await page.get_by_label("مين رح يستخدمه؟").fill("فريق صغير")
                 shortcut = page.get_by_role("link", name="شوف البريد المباشر بدون تعبئة النموذج")
-                box = await shortcut.bounding_box()
-                assert box and box["height"] >= 44 and box["x"] >= 0 and box["x"] + box["width"] <= width + 1
+                await shortcut.scroll_into_view_if_needed()
                 await shortcut.focus()
                 await expect(shortcut).to_be_focused()
+                box = await shortcut.bounding_box()
+                assert box and box["height"] >= 44 and box["x"] >= 0 and box["x"] + box["width"] <= width + 1, (
+                    engine.name, width, scripts, box)
+                if engine.name == "firefox" and width == 390:
+                    await shortcut.screenshot(path=output / "arabic-direct-email-firefox-390.png", animations="disabled")
                 if engine.name == "chromium" and width == 390:
                     await shortcut.screenshot(path=output / "arabic-direct-email-shortcut-390.png",
                                               animations="disabled")
