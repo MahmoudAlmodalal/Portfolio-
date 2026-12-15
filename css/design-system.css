@@ -1142,6 +1142,13 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   border-inline-start: 2px solid var(--accent-dark);
   background: var(--surface-quiet);
 }
+/* This is a separate row within the existing actions area, not a second
+   sibling asking for the same named grid area. */
+.project-actions .case-enquiry-choice {
+  flex: 0 0 100%;
+  min-inline-size: 0;
+  margin-block-start: .1rem;
+}
 .case-enquiry-choice p { margin: 0; color: var(--text); font-size: .9rem; line-height: 1.45; }
 .case-enquiry-choice a { min-block-size: 46px; max-inline-size: 100%; overflow-wrap: anywhere; }
 

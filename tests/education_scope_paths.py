@@ -33,8 +33,14 @@ async def main():
                 await expect(broader).to_have_accessible_description(
                     "If school staff also handle tuition and family messages, compare a broader tool.")
                 assert (await broader.bounding_box())["height"] >= 44
+                actions = registration.locator(".project-actions")
+                panel = actions.locator(".case-enquiry-choice")
+                bounds = await panel.bounding_box()
+                for primary in await actions.locator(":scope > a").all():
+                    anchor = await primary.bounding_box()
+                    assert anchor["y"] + anchor["height"] <= bounds["y"] + 1, (engine.name, width, anchor, bounds)
                 if engine.name == "chromium" and scripts:
-                    await registration.locator(".case-enquiry-choice").screenshot(
+                    await actions.screenshot(
                         path=output / f"class-registration-scope-{width}.png", animations="disabled")
                 await broader.press("Enter")
                 await expect(page).to_have_url(re.compile(r"#case-edutracker$"))

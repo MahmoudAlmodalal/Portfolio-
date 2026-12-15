@@ -46,6 +46,14 @@ async def main():
                     await expect(link).to_have_attribute("href", "#contact")
                     box = await link.bounding_box()
                     assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
+                    actions = card.locator(".project-actions")
+                    panel = actions.locator(".case-enquiry-choice")
+                    bounds = await panel.bounding_box()
+                    for primary in await actions.locator(":scope > a").all():
+                        anchor = await primary.bounding_box()
+                        assert anchor["y"] + anchor["height"] <= bounds["y"] + 1, (engine.name, width, title, anchor, bounds)
+                    if engine.name == "chromium" and width == 390 and scripts and slug == "case-doc-sorter":
+                        await actions.screenshot(path=output / "demo-enquiry-actions-390.png", animations="disabled")
                     await link.focus()
                     await expect(link).to_be_focused()
                     await link.press("Enter")
