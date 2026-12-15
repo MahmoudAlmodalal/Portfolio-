@@ -35,6 +35,18 @@ async def main():
                 await expect(draft).to_have_value(re.compile("Doc-sorter"))
                 await draft.fill(MANUAL)
                 reset = page.get_by_role("button", name="ابدأ مسودة جديدة", exact=True)
+                await expect(reset).to_have_accessible_description("ما بتنمسح المسودة الحالية إلا إذا أكّدت.")
+                await expect(page.locator("#brief-restart-note")).to_be_visible()
+                layout = await reset.evaluate("""el => {
+                    const panel = el.closest('.brief-preview');
+                    const actions = panel.querySelector('.brief-draft-actions').getBoundingClientRect();
+                    const restart = el.getBoundingClientRect();
+                    return {gap: restart.top - actions.bottom, height: restart.height};
+                }""")
+                assert layout["gap"] >= 12 and layout["height"] >= 43.99, layout
+                if engine.name == "chromium" and width == 390:
+                    await page.locator(".brief-restart").screenshot(
+                        path=output / "arabic-draft-new-draft-warning-390.png", animations="disabled")
                 await reset.press("Enter")
                 panel = page.get_by_role("group", name="تمسح المسودة الحالية؟")
                 cancel = panel.get_by_role("button", name="خلّي المسودة", exact=True)
