@@ -883,7 +883,8 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
     }
     // Align immediately for paired examples and disclosure headings. In
     // WebKit a native fragment can leave the heading offscreen at large text.
-    const immediateJump = link.hasAttribute('data-paired-example') || link.hasAttribute('data-summary-jump');
+    const summaryJump = link.hasAttribute('data-summary-jump');
+    const immediateJump = link.hasAttribute('data-paired-example') || summaryJump;
     if (immediateJump && target?.getClientRects().length) {
       event.preventDefault();
       if (location.hash !== link.hash) {
@@ -893,14 +894,14 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
       clearOldTeamTargetPaint();
       target.focus({ preventScroll: true });
       target.scrollIntoView({ behavior: 'instant', block: 'start' });
-      if (link.hasAttribute('data-marketplace-jump')) {
-        // Gallery layout may move after the filter opens. Keep the case's
-        // title visible, without pulling the visitor back after input.
-        const heading = target.querySelector('.project-title');
+      if (summaryJump || link.hasAttribute('data-marketplace-jump')) {
+        // Late layout changes can move the destination, particularly in
+        // WebKit at large text. Do not pull the visitor back after input.
+        const heading = summaryJump ? target : target.querySelector('.project-title');
         const correction = new AbortController();
         const stop = () => correction.abort();
         for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange', 'popstate']) {
-          window.addEventListener(type, stop, { signal: correction.signal, passive: true });
+          window.addEventListener(type, stop, { signal: correction.signal, passive: true, capture: true });
         }
         const alignHeading = () => {
           if (correction.signal.aborted || document.activeElement !== target || location.hash !== link.hash) return;
@@ -909,7 +910,8 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
           const top = Math.max(0, nav?.getBoundingClientRect().bottom ?? 0);
           const dock = document.getElementById('mobile-dock')?.getBoundingClientRect();
           const bottom = dock?.height ? Math.min(innerHeight, dock.top) : innerHeight;
-          if (box.top < top + 12 || box.bottom > bottom - 12) {
+          const bottomClipped = box.bottom > bottom - 12 && box.height <= bottom - top - 36;
+          if (box.top < top + 12 || box.top >= bottom || bottomClipped) {
             window.scrollTo({ top: window.scrollY + box.top - top - 24, behavior: 'instant' });
           }
         };

@@ -56,10 +56,31 @@ async def main():
                 await expect(followup).to_be_focused()
                 target = await followup.bounding_box()
                 assert target and target["height"] >= 44, (engine.name, width, target)
+                delayed_alignment = engine.name == "webkit" and scale == 200
+                if delayed_alignment:
+                    # Model a late browser scroll after the immediate fragment alignment.
+                    await followup.evaluate("""el => el.addEventListener('click', () => {
+                        setTimeout(() => {
+                            window.scrollBy({top: innerHeight, behavior: 'instant'});
+                            document.body.dataset.delayedTestScroll = 'done';
+                        }, 40);
+                    }, {once:true})""")
                 await followup.press("Enter")
                 await expect(page).to_have_url((ROOT / "index.html").as_uri() + "#team-followup-question")
                 summary = page.locator("#team-followup-question")
+                if delayed_alignment:
+                    await expect(page.locator("body")).to_have_attribute("data-delayed-test-scroll", "done")
                 await expect(summary).to_be_in_viewport()
+                if delayed_alignment:
+                    await page.wait_for_function("""() => {
+                        const summary = document.getElementById('team-followup-question');
+                        const headerBottom = document.querySelector('nav').getBoundingClientRect().bottom;
+                        const dockTop = document.getElementById('mobile-dock').getBoundingClientRect().top;
+                        const r = summary.getBoundingClientRect();
+                        return r.top >= Math.max(0, headerBottom) && r.bottom <= Math.min(innerHeight, dockTop);
+                    }""")
+                    await page.screenshot(
+                        path=output / "trainer-followup-webkit-320-enlarged.png", animations="disabled")
                 if scripts:
                     await expect(summary).to_be_focused()
                     await page.keyboard.press("Enter")
