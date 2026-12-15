@@ -40,8 +40,21 @@ async def main():
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 if engine.name == "chromium" and width == 390:
                     await proof.screenshot(path=output / "inventory-pilot-proof-390.png", animations="disabled")
+                await page.goto((ROOT / "ar.html").as_uri() + "#restore-check-ar")
+                restore = page.locator("#restore-check-ar")
+                summary = restore.locator("summary")
+                await expect(summary).to_be_in_viewport()
+                example = restore.locator(".handover-scope")
+                await expect(example).to_be_hidden()
+                await summary.press("Enter")
+                await expect(example).to_be_visible()
+                for phrase in ("١٢ قطعة من منتج تجريبي", "فتح صورة المنتج", "ما بنحوّل للنظام الجديد"):
+                    await expect(example).to_contain_text(phrase)
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                if engine.name == "chromium" and width == 390:
+                    await restore.screenshot(path=output / "arabic-restore-check-390.png", animations="disabled")
                 await page.close()
-                print(f"{engine.name} {width}px: pilot scope and evidence link readable without JavaScript")
+                print(f"{engine.name} {width}px: English pilot and Arabic restore example usable without JavaScript")
             await browser.close()
 
 
