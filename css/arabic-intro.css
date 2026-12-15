@@ -823,6 +823,21 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   font-weight: 700;
   cursor: pointer;
 }
+#start-simple-question-ar { scroll-margin-block-start: 5.5rem; }
+.start-simple-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr));
+  gap: .4rem;
+  margin-block: .4rem .7rem;
+}
+.start-simple-choices div {
+  padding: .45em .6em;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  min-inline-size: 0;
+}
+.start-simple-choices dt { font-weight: 700; color: var(--brick); }
+.start-simple-choices dd { margin: .15em 0 0; }
 .plan-access summary:focus-visible { outline-offset: -3px; }
 .plan-repair .repair-language-route { margin-block: .15rem .55rem; }
 .plan-access p { margin: .15rem 0 .75rem; }

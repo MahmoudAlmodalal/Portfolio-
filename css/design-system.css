@@ -2422,6 +2422,21 @@ button:focus-visible {
   font-weight: 600;
 }
 .process-estimate-link:focus-visible { outline-color: var(--accent-on-dark); }
+#start-simple-question { scroll-margin-block-start: 5.5rem; }
+.start-simple-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr));
+  gap: .4rem;
+  margin-block: .4rem .7rem;
+}
+.start-simple-choices div {
+  padding: .45em .6em;
+  border: 1px solid rgba(255, 248, 237, .35);
+  background: rgba(255, 248, 237, .055);
+  min-inline-size: 0;
+}
+.start-simple-choices dt { font-weight: 700; color: var(--accent-on-dark); }
+.start-simple-choices dd { margin: .15em 0 0; }
 #estimate-question { scroll-margin-block-start: 5.75rem; }
 #estimate-question:target { outline: 2px solid currentColor; outline-offset: -3px; }
 .process-estimate-link.estimate-language-link {
@@ -2430,6 +2445,7 @@ button:focus-visible {
   min-block-size: 46px;
 }
 .repair-language-route,
+.start-simple-language,
 .repair-status-route,
 #running-costs .process-estimate-link,
 .process-estimate-link.handover-language { min-block-size: 46px; }

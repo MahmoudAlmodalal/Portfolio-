@@ -56,6 +56,24 @@ async def main():
                     await expect(other_summary).to_be_focused()
                     await other_summary.press("Enter")
                     await expect(page.locator(other_panel).get_by_text(other_optional, exact=True)).to_be_visible()
+                    simple_id = "#start-simple-question-ar" if other_lang == "ar" else "#start-simple-question"
+                    simple = page.locator(simple_id)
+                    simple_panel = simple.locator("..")
+                    await expect(simple_panel.locator("dl")).to_be_hidden()
+                    await simple.press("Enter")
+                    await expect(simple_panel.locator("dt")).to_have_count(2)
+                    await expect(simple_panel.locator("dd").first).to_contain_text(
+                        "نموذج جاهز" if other_lang == "ar" else "ready-made form")
+                    await expect(simple_panel.locator("dd").nth(1)).to_contain_text(
+                        "مين براجع كل طلب" if other_lang == "ar" else "who handles each request")
+                    assert await simple_panel.evaluate("el => el.scrollWidth <= el.clientWidth")
+                    if engine.name == "chromium" and width == 390 and other_lang == "ar":
+                        await simple_panel.screenshot(path=output / "arabic-start-simple-booking-390.png", animations="disabled")
+                    same_topic = simple_panel.get_by_role("link")
+                    assert (await same_topic.bounding_box())["height"] >= 44
+                    await same_topic.press("Enter")
+                    await expect(page).to_have_url((ROOT / file).as_uri() + (
+                        "#start-simple-question-ar" if lang == "ar" else "#start-simple-question"))
                 await page.close()
                 print(f"{engine.name} {width}px: keyboard opens and closes operating costs in both languages")
             await browser.close()

@@ -193,7 +193,7 @@ async def main():
             for step in await page.locator(".process-steps li").all():
                 await expect(step.locator(".process-deliverable")).to_be_visible()
             questions = page.locator(".process-questions-list")
-            await expect(questions.locator("details")).to_have_count(7)
+            await expect(questions.locator("details")).to_have_count(8)
             await expect(questions.locator("#booking-status-question")).to_have_text(
                 "How does a customer know a booking is confirmed?"
             )
