@@ -62,7 +62,14 @@ async def main():
                 await expect(page.locator("#case-phone-sales").get_by_role("heading", name="Phone Sales")).to_be_in_viewport()
                 await page.go_back()
                 await expect(page).to_have_url(AR + "#example-souqi-ar")
-                await card.get_by_role("link", name="التفاصيل بالإنجليزي").press("Enter")
+                english = card.get_by_role("link", name="التفاصيل بالإنجليزي", exact=True)
+                await expect(english).to_have_attribute("hreflang", "en")
+                await expect(english).to_have_accessible_description("سوقي")
+                await expect(english.locator(".sample-language-code")).to_be_visible()
+                if engine.name == "chromium" and width == 390 and not scripts:
+                    await card.locator(".sample-actions").screenshot(
+                        path=output / "arabic-case-english-destination-390.png", animations="disabled")
+                await english.press("Enter")
                 await expect(page).to_have_url(SOUQI_EN)
                 await expect(page.get_by_role("heading", name="Souqi — Marketplace", level=1)).to_be_in_viewport()
                 await expect(page.locator("figcaption")).to_contain_text("not a completed order or payment")
