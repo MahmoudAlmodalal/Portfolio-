@@ -226,8 +226,13 @@ async def main():
             await expect(checklist.locator("li")).to_have_text([
                 "Try it: Send a test enquiry and check where it arrives.",
                 "Update it: Change opening hours and confirm the new times show up.",
-                "Keep access: Know who manages the domain and website accounts.",
+                "Keep access: Confirm who manages the domain and website accounts, and check that they can sign in on their own.",
             ])
+            await expect(checklist.get_by_role("list")).to_have_class("handover-checklist")
+            if width == 390:
+                Path("qa-artifacts").mkdir(exist_ok=True)
+                await checklist.screenshot(path="qa-artifacts/english-handover-steps-390.png",
+                                           animations="disabled")
             await page.keyboard.press("Enter")
             await expect(checklist).to_be_hidden()
             await expect(page.get_by_role("link", name="Tell me what you need")).to_have_attribute("href", "#contact")

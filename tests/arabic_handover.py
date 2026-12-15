@@ -33,6 +33,17 @@ async def main():
                 await expect(rows).to_have_count(3)
                 for i, step in enumerate(("طلب حجز تجريبي", "الموعد الجديد", "حسابات الإدارة")):
                     await expect(rows.nth(i)).to_contain_text(step)
+                await expect(checklist).to_have_class("handover-checklist")
+                assert await checklist.evaluate("el => el.tagName") == "OL"
+                await expect(rows.last).to_contain_text("يدخل بحسابه")
+                order = await rows.evaluate_all("""items => items.map(li => {
+                    const b = li.getBoundingClientRect();
+                    return [b.top, b.bottom, b.left, b.right, li.scrollWidth, li.clientWidth];
+                })""")
+                for pos, (top, bottom, left, right, scroll, client) in enumerate(order):
+                    assert left >= -1 and right <= width + 1 and scroll <= client + 1, (engine.name, width, order)
+                    if pos:
+                        assert top >= order[pos - 1][1] - 1, (engine.name, width, order)
                 assert (await title.bounding_box())["height"] >= 44
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 if engine.name == "chromium" and scale == 100:

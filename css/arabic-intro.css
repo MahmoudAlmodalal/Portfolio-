@@ -365,6 +365,22 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border-inline-start: 3px solid var(--brick);
   background: var(--paper);
 }
+/* Number the example tasks in reading order; the list remains readable at text zoom. */
+.handover-checklist {
+  display: grid;
+  gap: .35rem;
+  padding-inline-start: 1.55em;
+  margin-block: .45rem 0;
+}
+.handover-checklist li {
+  padding: .4rem min(.65rem, 3vw);
+  min-inline-size: 0;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.handover-checklist li::marker { color: var(--brick); font-weight: 700; }
+.handover-checklist strong { display: block; color: var(--brick); }
+
 .handover-scope { margin-block-end: .8rem; }
 .plan-estimate .plan-contact { display: block; padding-block: .45rem; }
 :is(.estimate-scope, .handover-scope) p:first-child { margin-block-start: 0; }

@@ -2238,6 +2238,22 @@ button:focus-visible {
   padding-inline-start: 1.25rem;
 }
 
+/* Number the example tasks in reading order; the list remains readable at text zoom. */
+.handover-checklist {
+  display: grid;
+  gap: .35rem;
+  padding-inline-start: 1.55em;
+  margin-block: .45rem 0;
+}
+.handover-checklist li {
+  padding: .4rem min(.65rem, 3vw);
+  min-inline-size: 0;
+  background: rgba(255, 248, 237, .075);
+  overflow-wrap: anywhere;
+}
+.handover-checklist li::marker { color: var(--accent-on-dark); font-weight: 700; }
+.handover-checklist strong { display: block; color: var(--accent-on-dark); }
+
 .process-handover li::marker { color: var(--accent-on-dark); }
 .process-handover strong { color: var(--accent-on-dark); }
 .process-estimate-link {
