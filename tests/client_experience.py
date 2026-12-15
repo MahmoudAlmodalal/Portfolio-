@@ -833,7 +833,10 @@ async def main():
             await expect(share_field).to_have_value((ROOT / "ar.html").as_uri())
             await page.get_by_role("link", name="شوف أمثلة").click()
             samples = page.locator("#samples")
-            await expect(samples.locator("figure figcaption")).to_have_count(5)
+            await expect(samples.locator(".sample-grid article h3")).to_have_text(
+                ["2Wash", "EduTracker", "clientMORE", "أندلسيا", "سوقي", "Doc-sorter"]
+            )
+            await expect(samples.locator(".sample-grid article figure figcaption")).to_have_count(6)
             edutracker = samples.get_by_role("link", name="افتح موقع EduTracker")
             await expect(edutracker).to_have_attribute("href", "https://edutracker.site/")
             await edutracker.scroll_into_view_if_needed()

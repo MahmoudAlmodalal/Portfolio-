@@ -863,9 +863,16 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
       target.scrollIntoView({ behavior: 'instant', block: 'start' });
       return;
     }
-    // The team shortcuts can open an example just revealed by clearing a
-    // filter. Avoid competing with the browser's stale native fragment jump.
-    if (link.hasAttribute('data-team-example') && target?.getClientRects().length) {
+    // Clearing the category/query can still leave a later gallery card
+    // behind Show more. Open the gallery before choosing the team route,
+    // otherwise the native fallback never records the source to return to.
+    const teamShortcut = link.hasAttribute('data-team-example');
+    if (teamShortcut && target?.classList.contains('is-collapsed')) {
+      isProjectsExpanded = true;
+      renderProjectsState();
+    }
+    // Avoid competing with the browser's stale native fragment jump.
+    if (teamShortcut && target?.getClientRects().length) {
       event.preventDefault();
       holdTeamTargetPaint(target);
       if (location.hash !== link.hash) {

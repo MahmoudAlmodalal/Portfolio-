@@ -45,12 +45,11 @@ async def main():
                     if scripts and slug != "case-edutracker":
                         await expect(target).to_have_css("content-visibility", "visible")
                         if width == 1440:
-                            # The native fragment and the handled jump are both
-                            # valid; the mobile grid already paints every card.
-                            rendered = await target.evaluate("""el =>
-                                el.matches(':target, .is-team-jump-target')""")
-                            assert rendered, (browser_type.name, width, slug)
-                            assert await page.locator(".is-team-jump-target").count() <= 1
+                            # The filtered gallery is collapsed on entry.
+                            # A native fragment can reveal the card but will
+                            # not record the shortcut for keyboard Back.
+                            await expect(target).to_have_class(re.compile(r"\bis-team-jump-target\b"))
+                            await expect(page.locator(".is-team-jump-target")).to_have_count(1)
                     if scripts:
                         await expect(target).to_be_focused()
                     capture_bookflow = (browser_type.name == "webkit" and width == 1440
