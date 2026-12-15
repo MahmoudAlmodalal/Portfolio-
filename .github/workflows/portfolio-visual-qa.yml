@@ -53,6 +53,9 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP"
+      - name: Verify confirmation before clearing an unsent Arabic enquiry
+        if: matrix.check == 'focused-journeys'
+        run: python tests/arabic_draft_reset.py
       - name: Verify the illustrated booking states in Arabic and English
         if: matrix.check == 'focused-journeys'
         run: python tests/booking_status_explanations.py

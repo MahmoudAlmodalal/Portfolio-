@@ -13,6 +13,11 @@ const mail = document.getElementById('brief-email');
 const directMail = document.getElementById('arabic-contact-email');
 const briefCopy = document.getElementById('brief-copy');
 const briefCopyStatus = document.getElementById('brief-copy-status');
+const startOver = document.getElementById('brief-start-over');
+const resetConfirmation = document.getElementById('brief-reset-confirmation');
+const cancelReset = document.getElementById('brief-cancel-reset');
+const confirmReset = document.getElementById('brief-confirm-reset');
+const resetStatus = document.getElementById('brief-reset-status');
 let briefCopyRevision = 0;
 const briefExample = document.getElementById('brief-example');
 const briefExampleTitle = document.getElementById('brief-example-title');
@@ -87,6 +92,8 @@ if (brief && audience && need && draft && preview && mail && directMail) {
     generatedText = draft.value;
     generatedFrom = snapshot();
     if (replaceConfirmation) replaceConfirmation.hidden = true;
+    if (resetConfirmation) resetConfirmation.hidden = true;
+    if (resetStatus) resetStatus.textContent = '';
     refreshEmailLink();
     preview.hidden = false;
     updateDraftNote();
@@ -97,6 +104,7 @@ if (brief && audience && need && draft && preview && mail && directMail) {
 
   brief.addEventListener('submit', (event) => {
     event.preventDefault();
+    if (resetConfirmation) resetConfirmation.hidden = true;
     if (!fieldsAreReady()) return;
     if (generatedText !== null && draft.value !== generatedText && replaceConfirmation && keepDraft && replaceDraft) {
       replaceConfirmation.hidden = false;
@@ -112,6 +120,34 @@ if (brief && audience && need && draft && preview && mail && directMail) {
   replaceDraft?.addEventListener('click', () => {
     if (fieldsAreReady()) generateDraft();
   });
+  if (startOver && resetConfirmation && cancelReset && confirmReset && resetStatus) {
+    startOver.addEventListener('click', () => {
+      if (replaceConfirmation) replaceConfirmation.hidden = true;
+      resetConfirmation.hidden = false;
+      cancelReset.focus();
+    });
+    cancelReset.addEventListener('click', () => {
+      resetConfirmation.hidden = true;
+      startOver.focus();
+    });
+    confirmReset.addEventListener('click', () => {
+      if (resetConfirmation.hidden) return;
+      brief.reset();
+      selectedExample = '';
+      if (briefExample) briefExample.hidden = true;
+      if (briefExampleTitle) briefExampleTitle.textContent = '';
+      generatedText = null;
+      generatedFrom = null;
+      refreshEmailLink();
+      mail.href = base;
+      resetConfirmation.hidden = true;
+      if (replaceConfirmation) replaceConfirmation.hidden = true;
+      preview.hidden = true;
+      updateDraftNote();
+      audience.focus();
+      resetStatus.textContent = 'انمسحت المسودة من هالصفحة. بتقدر تبدأ من جديد.';
+    });
+  }
   draft.addEventListener('input', refreshEmailLink);
   if (briefCopy && briefCopyStatus) {
     briefCopy.addEventListener('click', async () => {

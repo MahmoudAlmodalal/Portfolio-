@@ -492,7 +492,17 @@
               <button class="brief-copy" type="button" id="brief-copy">انسخ نص المسودة</button>
             </div>
             <p class="brief-copy-status" id="brief-copy-status" role="status"></p>
+            <button class="brief-copy" id="brief-start-over" type="button">ابدأ مسودة جديدة</button>
+            <div class="brief-replace-confirmation" id="brief-reset-confirmation" role="group" aria-labelledby="brief-reset-question" aria-describedby="brief-reset-help" hidden>
+              <p id="brief-reset-question"><strong>تمسح المسودة الحالية؟</strong></p>
+              <p id="brief-reset-help">رح ينمسح نص المسودة والحقول والمثال المختار من هاي الصفحة فقط. ما رح تنرسل رسالة.</p>
+              <div class="brief-actions">
+                <button class="primary" id="brief-cancel-reset" type="button">خلّي المسودة</button>
+                <button class="brief-copy" id="brief-confirm-reset" type="button">امسح وابدأ من جديد</button>
+              </div>
+            </div>
           </div>
+          <p class="brief-copy-status" id="brief-reset-status" role="status"></p>
         </form>
         <div class="contact-example-ar">
           <details>
