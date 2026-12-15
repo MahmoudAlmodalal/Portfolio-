@@ -87,6 +87,18 @@ async def main():
                     if engine.name == "chromium" and width == 390:
                         await example.screenshot(path=output / f"document-answer-boundaries-{lang}-390.png",
                                                  animations="disabled")
+                    update = example.locator(".policy-update-example")
+                    question = update.locator("summary")
+                    await expect(update.locator("p").first).to_be_hidden()
+                    assert (await question.bounding_box())["height"] >= 44
+                    await question.press("Enter")
+                    await expect(update.locator("p").first).to_contain_text("يشير للبند المحدّث" if lang == "ar" else "cite the updated section")
+                    await expect(update.locator("p").nth(1)).to_contain_text(
+                        "خليه للمراجعة" if lang == "ar" else "hold it for review")
+                    await expect(update.locator("p").nth(1)).to_be_visible()
+                    assert await update.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and width == 390 and lang == "ar":
+                        await update.screenshot(path=output / "arabic-policy-update-example-390.png", animations="disabled")
                 await page.close()
                 print(f"{engine.name} {width}px scripts={js} text={scale}%: bilingual answer boundaries", flush=True)
             await browser.close()

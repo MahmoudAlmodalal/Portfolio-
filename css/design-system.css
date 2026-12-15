@@ -1054,7 +1054,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   margin-top: .7rem;
   border-bottom: 1px solid var(--border);
 }
-.project-details summary {
+.project-details > summary {
   cursor: pointer;
   min-height: 44px;
   display: flex;
@@ -1065,9 +1065,9 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   color: var(--accent-dark);
   list-style: none;
 }
-.project-details summary::-webkit-details-marker { display: none; }
-.project-details summary::after { content: "+"; font-size: 1.25rem; }
-.project-details[open] summary::after { content: "−"; }
+.project-details > summary::-webkit-details-marker { display: none; }
+.project-details > summary::after { content: "+"; font-size: 1.25rem; }
+.project-details[open] > summary::after { content: "−"; }
 .project-detail-body {
   padding-bottom: .8rem;
 }
@@ -1122,6 +1122,20 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 .mockup-reading-points dt { font-weight: 700; color: var(--accent-dark); }
 .mockup-reading-points dd { margin: 0; }
+/* Keep the hypothetical policy-update check compact and optional. */
+.policy-update-example {
+  margin-block-start: .55rem;
+  padding-inline: .45rem;
+  border-block-start: 1px solid var(--border);
+}
+.policy-update-example summary {
+  min-block-size: 46px;
+  padding-block: .4rem;
+  color: var(--accent-dark);
+  font-weight: 700;
+  cursor: pointer;
+}
+.policy-update-example p { margin-block: .2rem .55rem; }
 .library-status-key {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5em), 1fr));
@@ -1284,6 +1298,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 .support-example li { min-inline-size: 0; padding: .5rem .6rem; border: 1px solid var(--border); background: var(--paper-strong); }
 .support-example strong, .support-example span { display: block; }
+.support-example .policy-update-example strong { display: inline; }
 .support-example strong { color: var(--accent-dark); font-size: .8rem; }
 .support-example span { margin-top: .25rem; color: var(--text); font-size: .83rem; line-height: 1.45; }
 .support-example > p { margin: .5rem 0 0; color: var(--muted); font-size: .8rem; line-height: 1.45; }

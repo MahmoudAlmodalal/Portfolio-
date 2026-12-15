@@ -296,6 +296,20 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 }
 .event-journey :is(ol, ul) { list-style: none; margin: 0; padding: 0; }
 .event-journey li { display: grid; gap: .12em; padding-block: .35rem; border-block-start: 1px solid var(--line); }
+/* Keep the hypothetical policy-update check compact and optional. */
+.policy-update-example {
+  margin-block-start: .55rem;
+  padding-inline: .45rem;
+  border-block-start: 1px solid var(--line);
+}
+.policy-update-example summary {
+  min-block-size: 46px;
+  padding-block: .4rem;
+  color: var(--brick);
+  font-weight: 700;
+  cursor: pointer;
+}
+.policy-update-example p { margin-block: .2rem .55rem; }
 .support-example-ar li { grid-template-columns: minmax(0, 1fr); }
 .support-example-ar > .answer-source {
   margin: .35rem 0 .55rem;
