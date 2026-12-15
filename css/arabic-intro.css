@@ -495,6 +495,26 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   max-width: 100%;
   font-weight: 700;
 }
+.about-ar-followup {
+  max-inline-size: 56ch;
+  margin-block-start: .65rem;
+  padding-inline: clamp(.45rem, 2vw, .85rem);
+  border-inline-start: 2px solid var(--brick);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.about-ar-followup summary { min-block-size: 46px; padding-block: .5em; font-weight: 700; cursor: pointer; }
+.about-ar-followup p { margin: .25em 0 .55em; }
+.about-ar-followup-outcomes {
+  display: grid;
+  gap: .35rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr));
+  margin: .5em 0;
+}
+.about-ar-followup-outcomes div { padding: .4em; border: 1px solid var(--line); }
+.about-ar-followup-outcomes dt { font-weight: 700; }
+.about-ar-followup-outcomes dd { margin: 0; color: var(--brick); }
+.about-ar-followup-note { color: var(--quiet); font-size: .86em; }
 @media (max-width: 480px) {
   .about-ar-card { grid-template-columns: minmax(0, 1fr); }
 }

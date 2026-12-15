@@ -46,6 +46,20 @@ async def main():
                 assert await teaching.evaluate("el => el.scrollWidth <= el.clientWidth")
                 if engine.name == "chromium" and scale == 100:
                     await card.screenshot(path=output / f"arabic-meet-mahmoud-{width}.png", animations="disabled")
+                sample = card.locator(".about-ar-followup")
+                outcome = sample.locator(".about-ar-followup-outcomes")
+                await expect(outcome).to_be_hidden()
+                action = sample.locator("summary")
+                assert (await action.bounding_box())["height"] >= 44
+                await action.press("Enter")
+                await expect(outcome.locator("dt")).to_have_text(["تقرير الحضور", "شرائح التدريب"])
+                await expect(outcome.locator("dd")).to_have_text(["مكتمل", "لسه مطلوبة"])
+                await expect(sample.locator(".about-ar-followup-note")).to_contain_text("مش محادثة حقيقية")
+                assert await sample.evaluate("el => el.scrollWidth <= el.clientWidth")
+                if engine.name == "chromium" and width == 390:
+                    await sample.screenshot(path=output / "arabic-trainer-followup-390.png", animations="disabled")
+                await action.press("Enter")
+                await expect(outcome).to_be_hidden()
                 contact = card.get_by_role("link", name="احكِ لي عن شغلك")
                 cv = card.get_by_role("link", name="السيرة الذاتية بالإنجليزي")
                 await expect(cv).to_have_attribute("hreflang", "en")
