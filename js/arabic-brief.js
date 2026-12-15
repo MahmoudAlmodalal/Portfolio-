@@ -286,3 +286,63 @@ if (printArabicWork && typeof window.print === 'function') {
   printArabicWork.hidden = false;
   printArabicWork.addEventListener('click', () => window.print());
 }
+
+// Use the full-size saved image in place, but preserve the native link for
+// no-script visitors, new-tab shortcuts and browsers without modal support.
+const sampleDialog = document.getElementById('sample-zoom-dialog');
+const zoomImage = document.getElementById('sample-zoom-image');
+const zoomTitle = document.getElementById('sample-zoom-title');
+const zoomCaption = document.getElementById('sample-zoom-caption');
+const zoomStatus = document.getElementById('sample-zoom-status');
+const zoomOriginal = document.getElementById('sample-zoom-original');
+if (sampleDialog?.showModal && zoomImage && zoomTitle && zoomCaption && zoomStatus && zoomOriginal) {
+  let zoomTrigger = null;
+  zoomImage.addEventListener('error', () => {
+    if (!sampleDialog.open) return;
+    zoomImage.hidden = true;
+    zoomStatus.textContent = 'ما قدرنا نعرض الصورة. جرّب فتح الملف الأصلي.';
+  });
+  zoomImage.addEventListener('load', () => {
+    if (!sampleDialog.open) return;
+    zoomImage.hidden = false;
+    zoomStatus.textContent = '';
+  });
+  sampleDialog.addEventListener('close', () => {
+    if (sampleDialog.open) return;
+    const trigger = zoomTrigger;
+    zoomTrigger = null;
+    zoomImage.hidden = true;
+    zoomImage.removeAttribute('src');
+    if (trigger?.isConnected && !trigger.hidden &&
+        (document.activeElement === document.body || sampleDialog.contains(document.activeElement))) {
+      trigger.focus({ preventScroll: true });
+    }
+  });
+  for (const link of document.querySelectorAll('.sample-grid [data-sample-original]')) {
+    const source = link.getAttribute('href');
+    if (!source?.startsWith('images/live/')) continue;
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+          event.ctrlKey || event.shiftKey || event.altKey || sampleDialog.open) return;
+      const figure = link.closest('figure');
+      const name = link.closest('article')?.querySelector('h3')?.textContent.trim();
+      zoomTitle.textContent = name ? 'معاينة: ' + name : 'معاينة الصورة';
+      zoomCaption.textContent = figure?.querySelector('[data-sample-caption]')?.textContent.trim() || '';
+      zoomStatus.textContent = 'جاري تحميل الصورة…';
+      zoomOriginal.href = link.href;
+      const alt = figure?.querySelector('img')?.alt || '';
+      zoomImage.alt = alt;
+      if (alt) zoomImage.removeAttribute('aria-hidden');
+      else zoomImage.setAttribute('aria-hidden', 'true');
+      try {
+        sampleDialog.showModal();
+      } catch {
+        return;
+      }
+      event.preventDefault();
+      zoomTrigger = link;
+      zoomImage.src = link.href;
+    });
+  }
+}

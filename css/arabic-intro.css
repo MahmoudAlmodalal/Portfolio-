@@ -799,3 +799,35 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 #booking-status-ar [data-booking-state="confirmed"] strong { color: #305e49; }
 #booking-status-ar [data-booking-state="full"] { border-block-start-color: #893833; }
 #booking-status-ar [data-booking-state="full"] strong { color: #893833; }
+
+.sample-zoom-dialog {
+  box-sizing: border-box;
+  width: min(960px, calc(100% - 20px));
+  max-width: none;
+  max-height: calc(100vh - 20px);
+  max-height: calc(100dvh - 20px);
+  padding: clamp(8px, 3vw, 20px);
+  border: 2px solid var(--brick);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink);
+  overflow: auto;
+}
+.sample-zoom-dialog::backdrop { background: rgba(30, 19, 13, .76); }
+.sample-zoom-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .65rem; }
+.sample-zoom-bar form { margin: 0; }
+.sample-zoom-bar button {
+  min-block-size: 44px;
+  padding: .25em .5em;
+  border: 1px solid var(--brick);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--brick);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sample-zoom-dialog p { margin: .35rem 0; }
+.sample-zoom-media img:not([hidden]) { display: block; max-width: 100%; width: auto; height: auto; max-height: 56vh; max-height: 56dvh; margin-inline: auto; object-fit: contain; }
+.sample-zoom-media p:empty { display: none; }
+.sample-zoom-dialog > a { display: inline-flex; align-items: center; gap: .25em; min-block-size: 44px; }

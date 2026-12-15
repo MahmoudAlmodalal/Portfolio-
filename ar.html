@@ -555,6 +555,20 @@
       </nav>
     </div>
   </footer>
+  <dialog class="sample-zoom-dialog" id="sample-zoom-dialog" aria-labelledby="sample-zoom-title" aria-describedby="sample-zoom-caption">
+    <div class="sample-zoom-bar">
+      <h2 id="sample-zoom-title">معاينة الصورة</h2>
+      <form method="dialog">
+        <button type="submit" autofocus>سكّر المعاينة</button>
+      </form>
+    </div>
+    <p id="sample-zoom-caption"></p>
+    <div class="sample-zoom-media">
+      <img id="sample-zoom-image" alt="" aria-hidden="true" hidden>
+      <p id="sample-zoom-status" role="status"></p>
+    </div>
+    <a id="sample-zoom-original" href="images/live/edutracker.webp">افتح ملف الصورة الأصلي <span aria-hidden="true">↗</span></a>
+  </dialog>
   <script src="js/arabic-brief.js" defer></script>
 </body>
 </html>
