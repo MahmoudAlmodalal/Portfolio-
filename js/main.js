@@ -573,6 +573,7 @@ const toggleProjectsBtn = document.getElementById('projects-toggle-btn');
 let isProjectsExpanded = false;
 let activeCategory = 'all';
 let projectSearchTerms = [];
+let exactProjectTitles = new Set();
 const searchField = document.getElementById('project-search');
 const searchClear = document.getElementById('project-search-clear');
 const searchUI = document.getElementById('project-search-ui');
@@ -620,7 +621,9 @@ function normalizeProjectSearch(text) {
 
 function applyProjectQuery() {
   const query = searchField.value;
-  projectSearchTerms = normalizeProjectSearch(query).split(' ').filter(Boolean);
+  const normalized = normalizeProjectSearch(query);
+  projectSearchTerms = normalized.split(' ').filter(Boolean);
+  exactProjectTitles = normalized ? (projectTitlesByName.get(normalized) || new Set()) : new Set();
   searchClear.disabled = !query;
 }
 
@@ -655,6 +658,15 @@ if (projectShareBtn && projectShareStatus && projectShareFallback && projectShar
   });
 }
 
+// Exact names take precedence over words that happen to appear in a description.
+const projectTitlesByName = new Map();
+for (const card of [...featuredCards, ...additionalCards]) {
+  const name = normalizeProjectSearch(card.querySelector('.project-title')?.textContent || '');
+  if (!name) continue;
+  if (!projectTitlesByName.has(name)) projectTitlesByName.set(name, new Set());
+  projectTitlesByName.get(name).add(card);
+}
+
 // Index what a project does, not repeated buttons and preview labels.
 const projectSearchText = new Map([...featuredCards, ...additionalCards].map(card => {
   const info = card.querySelectorAll([
@@ -668,6 +680,7 @@ const projectSearchText = new Map([...featuredCards, ...additionalCards].map(car
 }));
 
 function projectMatchesQuery(card) {
+  if (exactProjectTitles.size) return exactProjectTitles.has(card);
   return projectSearchTerms.every(word => (projectSearchText.get(card) || '').includes(word));
 }
 

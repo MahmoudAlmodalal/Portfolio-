@@ -35,6 +35,11 @@ async def main():
                 await expect(search).to_have_value(pasted)
                 assert await cards.evaluate_all("items => items.map(item => item.id)") == baseline
                 await expect(page.locator("#project-no-results")).to_be_hidden()
+                if expected == "case-phone-sales":
+                    assert baseline == ["case-phone-sales"], (normal, baseline)
+                    if engine.name == "chromium":
+                        await page.locator(".project-discovery").screenshot(
+                            path=output / "portfolio-exact-phone-sales-390.png", animations="disabled")
                 if expected == "case-doc-sorter":
                     assert baseline == ["case-doc-sorter"], (normal, baseline)
                     if engine.name == "chromium" and normal == "فرز الفواتير":
@@ -51,6 +56,8 @@ async def main():
                 await page.goto(URL + "?" + urlencode({"find": pasted}) + "#projects")
                 await expect(search).to_have_value(pasted)
                 assert await cards.evaluate_all("items => items.map(item => item.id)") == baseline
+            await search.fill("sales summary")
+            await expect(cards.locator(".project-title")).to_have_text(["BookHaven"])
             await search.fill("«حجز، 7x9z؟»")
             empty = page.locator("#project-no-results")
             await expect(empty).to_be_visible()
