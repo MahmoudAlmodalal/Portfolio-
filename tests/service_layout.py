@@ -52,12 +52,16 @@ async def main():
                 ):
                     link = team.get_by_role("link", name=name, exact=True)
                     await expect(link).to_have_accessible_description(description)
-                    assert (await link.bounding_box())["height"] >= 44
+                    target = await link.bounding_box()
+                    assert target and target["height"] >= 44, (engine.name, width, name, target)
                 last_business = cards.nth(0).get_by_role("link", name="Multi-seller marketplace Souqi")
                 first_team = cards.nth(1).get_by_role("link", name="School attendance EduTracker")
                 await last_business.focus()
                 await page.keyboard.press("Tab")
                 await expect(first_team).to_be_focused()
+                if engine.name == "firefox" and width == 1099:
+                    await team.screenshot(path=output / "team-service-outcomes-firefox-1099.png",
+                                          animations="disabled", timeout=10000)
                 if engine.name == "chromium" and width == 1440:
                     await grid.screenshot(path=output / "services-desktop-layout-1440.png", animations="disabled")
                 if engine.name == "chromium" and width == 390:
