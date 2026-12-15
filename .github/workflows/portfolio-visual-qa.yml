@@ -312,6 +312,9 @@ jobs:
       - name: Verify the client message example
         if: matrix.check == 'focused-journeys'
         run: python tests/first_message_example.py
+      - name: Verify the fictional mystery case and public preview
+        if: matrix.check == 'focused'
+        run: python tests/mystery_case_preview.py
       - name: Verify the file archiving example and demo boundaries
         if: matrix.check == 'focused-journeys'
         run: python tests/doc_sorter_example.py
