@@ -54,8 +54,28 @@ async def main():
                 else:
                     await expect(page).to_have_url(IMAGE)
                     await expect(page.locator("svg title")).to_have_text("Conceptual personal task and priority management dashboard")
+                if not scripts:
+                    await page.goto(URL)
+                route = card.get_by_role("link", name="Find the TaskFlow demo", exact=True)
+                await expect(route).to_have_accessible_description(
+                    "Quick Tasks is a sketch. TaskFlow is a separate example you can try.")
+                assert (await route.bounding_box())["height"] >= 44
+                await route.focus()
+                await expect(route).to_be_focused()
+                if engine.name == "chromium" and width == 390 and scripts:
+                    await card.locator(".website-example-choice").screenshot(
+                        path=output / "quick-tasks-demo-choice-390.png", animations="disabled")
+                tabs_before = len(page.context.pages)
+                await page.keyboard.press("Enter")
+                await expect(page).to_have_url((ROOT / "index.html").as_uri() + "#case-taskflow-workspace")
+                target = page.get_by_role("article", name="TaskFlow Workspace", exact=True)
+                await expect(target).to_be_in_viewport()
+                await expect(target.get_by_role("link", name="Open demo page", exact=True)).to_be_visible()
+                assert len(page.context.pages) == tabs_before
+                await page.go_back()
+                await expect(page).to_have_url(URL)
                 await page.close()
-                print(f"{engine.name} {width}px scripts={scripts}: local illustration, no live dashboard or repo visit")
+                print(f"{engine.name} {width}px scripts={scripts}: illustration and distinct TaskFlow demo route")
             await browser.close()
 
 

@@ -240,7 +240,8 @@ jobs:
         run: python tests/gallery_arabic_route.py
       - name: Check TaskFlow demo wording
         if: matrix.check == 'focused'
-        run: python tests/taskflow_demo_label.py
+        timeout-minutes: 3
+        run: python -u tests/taskflow_demo_label.py
       - name: Verify Arabic introduction in landscape
         if: matrix.check == 'focused'
         run: python tests/arabic_landscape.py
@@ -689,6 +690,12 @@ jobs:
                       await direct.wait_for_timeout(260)
                       await direct.screenshot(path=f"qa-artifacts/{label}-case-link-recovery.png", animations="disabled")
                       await direct.close()
+                  taskflow = await browser.new_page(viewport={"width": 390, "height": 844},
+                                                    java_script_enabled=False, reduced_motion="reduce")
+                  await taskflow.goto(url + "#case-taskflow-workspace")
+                  await taskflow.locator("#case-taskflow-workspace .comparison-example").screenshot(
+                      path="qa-artifacts/mobile-taskflow-example.png", animations="disabled", timeout=10000)
+                  await taskflow.close()
                   for width, height in ((320, 540), (390, 600)):
                       short_ar = await browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
                       await short_ar.goto(pathlib.Path("ar.html").resolve().as_uri())

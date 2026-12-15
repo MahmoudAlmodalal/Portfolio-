@@ -18,8 +18,10 @@ async def main():
             for scripts in (False, True):
                 page = await browser.new_page(viewport={"width": 390, "height": 844},
                                               java_script_enabled=scripts, reduced_motion="reduce")
+                page.set_default_timeout(8000)
+                print(f"{engine.name} scripts={scripts}: loading the TaskFlow case", flush=True)
                 await page.route("https://**/*", lambda route: route.abort())
-                await page.goto(URL)
+                await page.goto(URL, wait_until="domcontentloaded")
                 case = page.get_by_role("article", name="TaskFlow Workspace", exact=True)
                 await expect(case.get_by_text("Tasks stay in this browser.", exact=False)).to_be_visible()
                 flow = case.get_by_role("list", name="Try one task from start to finish:")
@@ -29,9 +31,7 @@ async def main():
                 await expect(steps.first.locator("b")).to_have_text("Today")
                 await expect(steps.nth(1).locator("b")).to_have_text("Completed")
                 assert await flow.evaluate("el => el.scrollWidth <= el.clientWidth")
-                if engine.name == "chromium" and not scripts:
-                    await case.locator(".comparison-example").screenshot(
-                        path=output / "taskflow-sample-walkthrough-390.png", animations="disabled")
+                print(f"{engine.name} scripts={scripts}: both task steps are readable", flush=True)
                 if not scripts:
                     zoom = await page.add_style_tag(content="html {font-size:200% !important;}")
                     assert await flow.evaluate("el => el.scrollWidth <= el.clientWidth")
@@ -56,7 +56,9 @@ async def main():
                 if engine.name == "chromium" and not scripts:
                     await frame.scroll_into_view_if_needed()
                     await asyncio.wait_for(frame.locator("img").evaluate("img => img.decode()"), timeout=10)
-                    await case.screenshot(path=output / "taskflow-demo-limits-390.png", animations="disabled")
+                    print("Chromium: capturing the TaskFlow card", flush=True)
+                    await case.screenshot(path=output / "taskflow-demo-limits-390.png",
+                                          animations="disabled", timeout=10000)
                 await page.close()
                 print(f"{engine.name} scripts={scripts}: demo destination and storage scope are clear")
             await browser.close()
