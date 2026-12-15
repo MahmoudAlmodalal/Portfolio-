@@ -33,10 +33,15 @@ async def main():
                 assert await flow.evaluate("el => el.scrollWidth <= el.clientWidth")
                 print(f"{engine.name} scripts={scripts}: both task steps are readable", flush=True)
                 if not scripts:
-                    zoom = await page.add_style_tag(content="html {font-size:200% !important;}")
+                    # The stylesheet helper can hang while script execution is
+                    # disabled. Change this single test preference directly.
+                    root = page.locator("html")
+                    await root.evaluate("el => el.style.setProperty('font-size', '200%', 'important')")
+                    await expect(root).to_have_css("font-size", "32px")
                     assert await flow.evaluate("el => el.scrollWidth <= el.clientWidth")
                     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
-                    await zoom.evaluate("style => style.remove()")
+                    await root.evaluate("el => el.style.removeProperty('font-size')")
+                    print(f"{engine.name}: no-script layout stays readable at 200%", flush=True)
 
                 await expect(case.get_by_role("link", name="Open demo page", exact=True)).to_have_attribute("href", DEMO)
                 if not scripts:

@@ -241,21 +241,31 @@ document.querySelectorAll('.sample-grid article[id]').forEach(card => {
   const field = fallback?.querySelector('input');
   if (!button || !status || !fallback || !field) return;
   button.hidden = false;
-
+  let revision = 0;
   button.addEventListener('click', async () => {
-    const link = new URL(window.location.href);
+    const current = ++revision;
+    const origin = window.location.href;
+    const startingFocus = document.activeElement;
+    const link = new URL(origin);
     link.search = '';
     link.hash = card.id;
+    status.textContent = '';
     try {
       await navigator.clipboard.writeText(link.href);
+      if (current !== revision || window.location.href !== origin) return;
       status.textContent = 'تم نسخ رابط المثال.';
       fallback.hidden = true;
     } catch {
-      status.textContent = 'النسخ التلقائي غير متاح. الرابط محدّد للنسخ.';
+      if (current !== revision || window.location.href !== origin) return;
       field.value = link.href;
       fallback.hidden = false;
-      field.focus();
-      field.select();
+      if (document.activeElement === startingFocus) {
+        field.focus();
+        field.select();
+        status.textContent = 'النسخ التلقائي غير متاح. الرابط محدّد للنسخ.';
+      } else {
+        status.textContent = 'النسخ التلقائي غير متاح. بتقدر تنسخ الرابط من الحقل.';
+      }
     }
   });
 });

@@ -1556,6 +1556,21 @@ async def main():
             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
             Path("qa-artifacts").mkdir(exist_ok=True)
             await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard',
+                {configurable: true, value: {writeText: () => new Promise((resolve, reject) => {
+                    window.rejectSampleClipboard = reject;
+                })}})""")
+            await button.press("Enter")
+            other = andalusia.get_by_role("link", name="التفاصيل بالإنجليزي")
+            await other.focus()
+            await page.evaluate("() => window.rejectSampleClipboard(new Error('simulated denial'))")
+            await expect(andalusia.locator("[data-sample-share-status]")).to_have_text(
+                "النسخ التلقائي غير متاح. بتقدر تنسخ الرابط من الحقل.")
+            await expect(field).to_have_value(address + "#example-andalusia-ar")
+            await expect(other).to_be_focused()
+            if width == 390:
+                await andalusia.locator("[data-sample-share-manual]").screenshot(
+                    path="qa-artifacts/arabic-share-fallback-preserves-focus-390.png", animations="disabled")
+            await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard',
                 {configurable: true, value: {writeText: async () => {}}})""")
             target = edu if width == 1440 else andalusia
             await target.get_by_role("button", name="انسخ رابط المثال").click()
