@@ -65,8 +65,28 @@ async def main():
                     await img.evaluate("el => el.decode()")
                     target = example if scale == 200 else case
                     await target.screenshot(path=output / f"doc-sorter-reading-{width}.png", animations="disabled")
+                compare = case.get_by_role("link", name="See the policy answers example")
+                await expect(compare).to_have_accessible_description(
+                    "If the files are already organized but staff keep digging for the same answer, start with one policy.")
+                assert (await compare.bounding_box())["height"] >= 44
+                await compare.focus()
+                if engine.name == "chromium" and width == 390:
+                    await case.locator(".website-example-choice").screenshot(
+                        path=output / "sort-files-or-answer-questions-390.png", animations="disabled")
+                await page.keyboard.press("Enter")
+                await expect(page).to_have_url(URL.split("#")[0] + "#case-clientmore")
+                support = page.get_by_role("article", name="clientMORE", exact=True)
+                await expect(support).to_be_in_viewport()
+                await support.get_by_text("About clientMORE", exact=True).press("Enter")
+                await expect(support.locator(".support-example")).to_contain_text("No answer in the policy")
+                back = support.get_by_role("link", name="See the file sorting example")
+                await expect(back).to_have_accessible_description(
+                    "If the files are scattered, organize them first. The team may not need an answer tool yet.")
+                await back.press("Enter")
+                await expect(page).to_have_url(URL)
+                await expect(case).to_be_in_viewport()
                 await page.close()
-                print(f"{engine.name} {width}px text={scale}%: file mapping, preview/copy distinction, and link order")
+                print(f"{engine.name} {width}px text={scale}%: file preview and reciprocal policy decision routes")
             await browser.close()
 
 
