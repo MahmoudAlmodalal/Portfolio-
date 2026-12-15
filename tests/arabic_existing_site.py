@@ -66,6 +66,37 @@ async def main():
                 await page.go_back()
                 await expect(page).to_have_url(url)
                 await page.close()
+            for width, scripts in ((390, True), (320, False)):
+                page = await browser.new_page(viewport={"width": width, "height": 844},
+                                              java_script_enabled=scripts, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                await page.goto(url + "#contact")
+                panel = page.locator(".contact-repair-ar")
+                repair = panel.get_by_role("link", name="شوف شو توصف عن المشكلة")
+                await expect(repair).to_have_attribute("href", "#repair-question-ar")
+                if scripts:
+                    await page.locator("#brief-audience").fill("فريق تجريبي")
+                    await page.locator("#brief-need").fill("تأكيد موعد تجريبي")
+                    await page.get_by_role("button", name="جهّز مسودة الرسالة").click()
+                    edited = "مثال تجريبي: صفحة الموعد لا توضح إن كان الطلب وصل."
+                    await page.locator("#brief-draft").fill(edited)
+                await repair.focus()
+                assert (await repair.bounding_box())["height"] >= 44
+                if name == "chromium" and scripts:
+                    await panel.screenshot(path=output / "arabic-contact-repair-route-390.png", animations="disabled")
+                await repair.press("Enter")
+                await expect(page).to_have_url(url + "#repair-question-ar")
+                title = page.locator("#repair-question-ar")
+                await expect(title).to_be_in_viewport()
+                await title.press("Enter")
+                await expect(page.locator("#improve-existing-ar")).to_have_attribute("open", "")
+                await expect(page.get_by_role("link", name="جهّز رسالة عن المشكلة")).to_be_visible()
+                await page.go_back()
+                await expect(page).to_have_url(url + "#contact")
+                if scripts:
+                    await expect(page.locator("#brief-draft")).to_have_value(edited)
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                await page.close()
             print(f"{name}: 320/390/1440px, no scripts; intro shortcut, repair example and mail draft href verified")
             await browser.close()
 
