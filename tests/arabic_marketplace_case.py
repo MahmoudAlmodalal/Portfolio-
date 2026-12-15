@@ -62,10 +62,23 @@ async def main():
                 await page.go_back()
                 await expect(page).to_have_url(AR + "#example-souqi-ar")
                 await card.get_by_role("link", name="التفاصيل بالإنجليزي").press("Enter")
-                await expect(page).to_have_url(EN + "#case-souqi-marketplace")
+                await expect(page).to_have_url(EN + "#title-case-souqi-marketplace")
                 english_case = page.locator("#case-souqi-marketplace")
                 await expect(english_case).to_have_css("content-visibility", "visible")
-                await expect(english_case.get_by_role("heading", name="Souqi — Marketplace")).to_be_in_viewport()
+                heading = english_case.get_by_role("heading", name="Souqi — Marketplace")
+                try:
+                    await expect(heading).to_be_in_viewport()
+                except AssertionError:
+                    print(engine.name, width, scripts, await heading.evaluate("""el => ({
+                        headingTop: el.getBoundingClientRect().top,
+                        scrollY, innerHeight, hash: location.hash,
+                        focusedId: document.activeElement?.id
+                    })"""), flush=True)
+                    await page.screenshot(path=output / "souqi-heading-failure.png", animations="disabled", timeout=8000)
+                    raise
+                if engine.name == "webkit" and width == 390 and not scripts:
+                    await page.screenshot(path=output / "souqi-english-heading-webkit-390.png",
+                                          animations="disabled", timeout=8000)
                 arabic_link = english_case.get_by_role("link", name="المثال بالعربي")
                 await expect(arabic_link).to_have_attribute("href", "ar.html#example-souqi-ar")
                 # Use the same tab sequence as a reader. A scripted scroll
