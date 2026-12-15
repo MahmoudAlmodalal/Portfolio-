@@ -6,7 +6,7 @@ from playwright.async_api import async_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = (ROOT / "ar.html").as_uri() + "#example-booking-ar"
-ILLUSTRATION = (ROOT / "images/illustrations/car-care-queue.svg").as_uri()
+ILLUSTRATION = (ROOT / "images/illustrations/car-care-queue-ar.svg").as_uri()
 
 
 async def main():
@@ -28,7 +28,7 @@ async def main():
                 await expect(items.locator("strong")).to_have_text(["العميل", "المركز"])
                 await expect(items.nth(0)).to_contain_text("بيحجز الوقت المناسب")
                 await expect(items.nth(1)).to_contain_text("قيد الخدمة، وبعدين مكتمل")
-                link = story.get_by_role("link", name="شوف رسم الرحلة بالإنجليزي")
+                link = story.get_by_role("link", name="شوف رسم الرحلة بالعربي")
                 await expect(link).to_have_accessible_description("بيفتح بتبويب جديد. رسم توضيحي، مش لقطة من لوحة حجوزات حيّة.")
                 await link.focus()
                 await expect(link).to_be_focused()
@@ -40,7 +40,26 @@ async def main():
                     await link.press("Enter")
                 opened = await next_tab.value
                 await expect(opened).to_have_url(ILLUSTRATION)
-                await expect(opened.locator("svg title")).to_have_text("Car-care partner workflow")
+                await expect(opened.locator("svg title")).to_have_text("رحلة الموعد في مركز العناية بالسيارات")
+                await expect(opened.locator("svg [data-step]")).to_have_text(["موعد قادم", "قيد الخدمة", "مكتمل"])
+                await opened.evaluate("document.fonts.ready")
+                diagram = opened.locator("svg")
+                geometry = await diagram.evaluate("""svg => {
+                    const frame = svg.getBoundingClientRect();
+                    const view = svg.viewBox.baseVal;
+                    const labels = Array.from(svg.querySelectorAll('text'), el => {
+                        const b = el.getBBox();
+                        return [b.x, b.y, b.x + b.width, b.y + b.height];
+                    });
+                    return {frame: [frame.width, frame.height], view: [view.width, view.height], labels};
+                }""")
+                assert geometry["frame"][0] <= width + 1, (engine.name, width, geometry)
+                view_w, view_h = geometry["view"]
+                assert all(27 <= x1 < x2 <= view_w - 27 and 26 <= y1 < y2 <= view_h - 26
+                           for x1, y1, x2, y2 in geometry["labels"]), (engine.name, width, geometry)
+                if engine.name == "chromium" and width == 390:
+                    await opened.screenshot(path=output / "arabic-booking-queue-diagram-390.png",
+                                            animations="disabled")
                 await expect(page).to_have_url(URL)
                 await context.close()
                 print(f"{engine.name} {width}px text={scale}%: Arabic roles and local illustration, no live booking")

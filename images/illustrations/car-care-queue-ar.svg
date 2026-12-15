@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 840 1000"
+     role="img" xml:lang="ar" aria-labelledby="title description" preserveAspectRatio="xMidYMin meet">
+  <title id="title">رحلة الموعد في مركز العناية بالسيارات</title>
+  <desc id="description">رسم توضيحي بالعربية يبيّن ثلاث حالات: موعد قادم، قيد الخدمة، ثم مكتمل. لا يعرض حجوزات أو بيانات حقيقية.</desc>
+  <rect width="840" height="1000" fill="#f9f7f0"/>
+  <rect x="27" y="26" width="786" height="948" rx="23" fill="#fffdf8" stroke="#d7c8b8" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" fill="#2b1d14">
+    <g direction="rtl" unicode-bidi="embed">
+      <text x="760" y="101" fill="#9f3600" font-weight="700" font-size="32">رحلة الحجز من جهة المركز</text>
+      <text x="760" y="178" font-weight="700" font-size="49">من الحجز لنهاية الخدمة</text>
+      <text x="760" y="235" fill="#65574c" font-size="30">ثلاث حالات تساعد الفريق يتابع نفس الموعد.</text>
+    </g>
+    <g fill="#f4efe6" stroke="#ddcfc2" stroke-width="2">
+      <rect x="75" y="284" width="690" height="153" rx="15"/>
+      <rect x="75" y="481" width="690" height="153" rx="15"/>
+      <rect x="75" y="678" width="690" height="153" rx="15"/>
+    </g>
+    <g fill="#9f3600">
+      <circle cx="704" cy="360" r="33"/><circle cx="704" cy="557" r="33"/><circle cx="704" cy="754" r="33"/>
+    </g>
+    <g font-size="33" font-weight="700" text-anchor="middle" fill="#fffdf8">
+      <text x="704" y="372">١</text><text x="704" y="569">٢</text><text x="704" y="766">٣</text>
+    </g>
+    <g direction="rtl" unicode-bidi="embed">
+      <g font-size="40" font-weight="700">
+        <text x="643" y="349" data-step="1">موعد قادم</text>
+        <text x="643" y="546" data-step="2">قيد الخدمة</text>
+        <text x="643" y="743" data-step="3">مكتمل</text>
+      </g>
+      <g fill="#65574c" font-size="31">
+        <text x="643" y="400">شوف الموعد الجاي بالقائمة.</text>
+        <text x="643" y="597">تابع شغل الفريق على الموعد.</text>
+        <text x="643" y="794">خلّص الخدمة وانتقل للي بعده.</text>
+      </g>
+      <text x="760" y="911" fill="#65574c" font-size="29">رسم توضيحي، مش لقطة من لوحة حجوزات حيّة.</text>
+    </g>
+  </g>
+  <path d="M704 445v27m-7-8 7 8 7-8m-7 178v27m-7-8 7 8 7-8"
+        fill="none" stroke="#9f3600" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
