@@ -1180,6 +1180,12 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .event-journey li { display: grid; gap: .16em; padding-block: .4rem; border-block-start: 1px solid var(--border); }
 .event-journey li strong { color: var(--accent-dark); }
 .event-journey > p { margin: .35rem 0 0; color: var(--muted); font-size: .9em; }
+.event-journey > .event-language-check {
+  margin-block: .35rem .25rem;
+  padding-block-start: .45rem;
+  border-block-start: 1px solid var(--border);
+  color: var(--text);
+}
 .comparison-example .comparison-price-note {
   margin-top: .35rem;
   color: var(--muted);

@@ -266,7 +266,7 @@ async def main():
                 const checklistTitle = card.querySelector('#contact-brief-title');
                 const checklist = card.querySelector('.contact-brief');
                 const otherLinks = card.querySelector('.contact-links');
-                const controls = card.querySelector('.contact-card-header');
+                const controls = card.querySelector('.contact-email-start');
                 const measure = () => link.getBoundingClientRect().top - card.getBoundingClientRect().top;
                 const now = measure();
                 const precedes = !!(controls.compareDocumentPosition(checklistTitle) & Node.DOCUMENT_POSITION_FOLLOWING);
