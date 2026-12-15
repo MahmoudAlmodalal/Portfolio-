@@ -97,8 +97,15 @@ async def main():
                         if engine.name == "chromium" and width == 1440:
                             await card.locator(".sample-copy").screenshot(
                                 path=output / "arabic-edutracker-actions-near-example.png", animations="disabled")
-                        await expect(actions.get_by_role("link", name="افتح موقع EduTracker")).to_have_attribute(
-                            "href", "https://edutracker.site/")
+                        public_site = actions.get_by_role("link", name="افتح موقع EduTracker", exact=True)
+                        await expect(public_site).to_have_attribute("href", "https://edutracker.site/")
+                        await expect(public_site).to_have_accessible_description(
+                            "بيفتح الصفحة العامة خارج البورتفوليو بنفس التبويب.")
+                        assert await public_site.get_attribute("target") is None
+                        await expect(public_site.locator(".sample-site-arrow")).to_be_visible()
+                        if engine.name == "chromium" and width == 390:
+                            await actions.screenshot(
+                                path=output / "arabic-edutracker-external-route-390.png", animations="disabled")
                         zoom = card.get_by_role("link", name="كبّر لقطة EduTracker", exact=True)
                         original = (ROOT / "images/live/edutracker.webp").as_uri()
                         if scripts:
