@@ -35,10 +35,14 @@ async def main():
                 assert (await broader.bounding_box())["height"] >= 44
                 actions = registration.locator(".project-actions")
                 panel = actions.locator(".case-enquiry-choice")
-                bounds = await panel.bounding_box()
-                for primary in await actions.locator(":scope > a").all():
-                    anchor = await primary.bounding_box()
-                    assert anchor["y"] + anchor["height"] <= bounds["y"] + 1, (engine.name, width, anchor, bounds)
+                await panel.scroll_into_view_if_needed()
+                # Read all rectangles in one layout pass. Lazy cards above this one
+                # can move the viewport between independent WebKit calls.
+                panel_top, bottoms = await actions.evaluate("""el => [
+                    el.querySelector('.case-enquiry-choice').getBoundingClientRect().top,
+                    [...el.querySelectorAll(':scope > a')].map(a => a.getBoundingClientRect().bottom),
+                ]""")
+                assert bottoms and all(edge <= panel_top + 1 for edge in bottoms), (engine.name, width, panel_top, bottoms)
                 if engine.name == "chromium" and scripts:
                     await actions.screenshot(
                         path=output / f"class-registration-scope-{width}.png", animations="disabled")

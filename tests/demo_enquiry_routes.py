@@ -48,10 +48,16 @@ async def main():
                     assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
                     actions = card.locator(".project-actions")
                     panel = actions.locator(".case-enquiry-choice")
-                    bounds = await panel.bounding_box()
-                    for primary in await actions.locator(":scope > a").all():
-                        anchor = await primary.bounding_box()
-                        assert anchor["y"] + anchor["height"] <= bounds["y"] + 1, (engine.name, width, title, anchor, bounds)
+                    await panel.scroll_into_view_if_needed()
+                    # Read all rectangles in one layout pass. Lazy cards above this one
+                    # can move the viewport between independent WebKit calls.
+                    panel_top, bottoms = await actions.evaluate("""el => [
+                        el.querySelector('.case-enquiry-choice').getBoundingClientRect().top,
+                        [...el.querySelectorAll(':scope > a')].map(a => a.getBoundingClientRect().bottom),
+                    ]""")
+                    assert bottoms and all(edge <= panel_top + 1 for edge in bottoms), (engine.name, width, title, panel_top, bottoms)
+                    if engine.name == "webkit" and width == 320 and slug == "case-bookflow-lms":
+                        await actions.screenshot(path=output / "bookflow-actions-webkit-320-text200.png", animations="disabled")
                     if engine.name == "chromium" and width == 390 and scripts and slug == "case-doc-sorter":
                         await actions.screenshot(path=output / "demo-enquiry-actions-390.png", animations="disabled")
                     await link.focus()
