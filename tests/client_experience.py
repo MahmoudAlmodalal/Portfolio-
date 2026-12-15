@@ -1677,9 +1677,12 @@ async def main():
             await expect(page).to_have_url(address + "#contact")
             await expect(page.locator("section#contact")).to_be_focused()
             await page.keyboard.press("Tab")
-            target = (page.get_by_role("link", name="Start a project email") if locale == "en"
-                      else page.get_by_label("مين رح يستخدمه؟"))
-            await expect(target).to_be_focused()
+            if locale == "en":
+                await expect(page.get_by_role("link", name="Start a project email")).to_be_focused()
+            else:
+                await expect(page.get_by_role("link", name="شوف البريد المباشر بدون تعبئة النموذج")).to_be_focused()
+                await page.keyboard.press("Tab")
+                await expect(page.get_by_label("مين رح يستخدمه؟")).to_be_focused()
             if locale == "en" and width == 390:
                 await page.screenshot(path="qa-artifacts/contact-skip-arrival-en.png", animations="disabled")
             print(f"{width}px {locale}: second Tab offers contact shortcut; Enter and Tab reach the first contact action")

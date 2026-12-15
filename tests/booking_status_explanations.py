@@ -53,6 +53,13 @@ async def main():
                     await summary.press("Enter")
                     await expect(panel).to_have_attribute("open", "")
                     await expect(panel.locator("li strong")).to_have_text(states)
+                    cards = panel.get_by_role("list").get_by_role("listitem")
+                    await expect(cards).to_have_count(3)
+                    boxes = [await card.bounding_box() for card in await cards.all()]
+                    assert all(b and b["width"] > 0 and b["x"] >= -1 and b["x"]+b["width"] <= width+1
+                               for b in boxes), (engine.name, width, url, boxes)
+                    if width == 320:
+                        assert all(a["y"] + a["height"] <= b["y"] + 1 for a, b in zip(boxes, boxes[1:])), boxes
                     assert (await summary.bounding_box())["height"] >= 44
                     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                     if engine.name == "chromium" and width == 390:

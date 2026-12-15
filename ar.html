@@ -393,10 +393,10 @@
         <p>بنسمي كل حالة بوضوح، عشان العميل يعرف شو عليه يعمل بعد ما يختار الموعد.</p>
         <div class="handover-scope">
           <p><strong>مثال لنسخة تجريبية، مش حجز فعلي:</strong></p>
-          <ul>
-            <li><strong>طلبك وصل:</strong> الفريق لسه بدّه يراجع الموعد. وصول الطلب مش تأكيد.</li>
-            <li><strong>حجزك تأكّد:</strong> بعد موافقة الفريق، بنعرض الدورة والموعد المؤكّدين.</li>
-            <li><strong>الموعد ممتلئ:</strong> بنطلب من العميل يختار موعد ثاني؛ ما بنسجّل حجز على الموعد الممتلئ.</li>
+          <ul class="booking-status-grid" role="list">
+            <li data-booking-state="received"><strong>طلبك وصل:</strong><span>الفريق لسه بدّه يراجع الموعد. وصول الطلب مش تأكيد.</span></li>
+            <li data-booking-state="confirmed"><strong>حجزك تأكّد:</strong><span>بعد موافقة الفريق، بنعرض الدورة والموعد المؤكّدين.</span></li>
+            <li data-booking-state="full"><strong>الموعد ممتلئ:</strong><span>بنطلب من العميل يختار موعد ثاني؛ ما بنسجّل حجز على الموعد الممتلئ.</span></li>
           </ul>
         </div>
         <a class="process-language-route" href="index.html#booking-status-question" hreflang="en" lang="en" dir="ltr">Booking status example in English <span aria-hidden="true">↗</span></a>

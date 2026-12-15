@@ -2701,3 +2701,28 @@ body.lightbox-open { touch-action: auto; }
   .portfolio-home .portfolio-print-contact h2 { font-size: 15pt; }
   .portfolio-home .portfolio-print-contact a { color: #241914; text-decoration: underline; }
 }
+
+/* Booking states are separate alternatives, not consecutive actions. */
+#booking-status .process-handover .booking-status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .45rem;
+  padding: 0;
+  list-style: none;
+}
+#booking-status .booking-status-grid li {
+  min-inline-size: 0;
+  margin: 0;
+  padding: .35rem .5rem .55rem;
+  border: 1px solid rgba(255, 248, 237, .24);
+  border-block-start: 2px solid currentColor;
+  background: rgba(255, 248, 237, .06);
+  overflow-wrap: anywhere;
+}
+#booking-status .booking-status-grid strong { display: block; margin-block-end: .2rem; }
+#booking-status [data-booking-state="received"] { border-block-start-color: #ffd1a6; }
+#booking-status [data-booking-state="received"] strong { color: #ffd1a6; }
+#booking-status [data-booking-state="confirmed"] { border-block-start-color: #adeacc; }
+#booking-status [data-booking-state="confirmed"] strong { color: #adeacc; }
+#booking-status [data-booking-state="full"] { border-block-start-color: #ffc1b0; }
+#booking-status [data-booking-state="full"] strong { color: #ffc1b0; }

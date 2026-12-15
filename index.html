@@ -975,10 +975,10 @@
         <p>Give each status its own message so the customer knows what to do next.</p>
         <div class="process-handover">
           <p><strong>Example for a preview, not a live booking:</strong></p>
-          <ul>
-            <li><strong>Request received:</strong> The team still needs to review the request. The place is not confirmed.</li>
-            <li><strong>Booking confirmed:</strong> When the team approves it, show the confirmed class and time.</li>
-            <li><strong>Time slot full:</strong> Ask the customer to choose another time instead of creating a booking for a full slot.</li>
+          <ul class="booking-status-grid" role="list">
+            <li data-booking-state="received"><strong>Request received:</strong><span>The team still needs to review the request. The place is not confirmed.</span></li>
+            <li data-booking-state="confirmed"><strong>Booking confirmed:</strong><span>When the team approves it, show the confirmed class and time.</span></li>
+            <li data-booking-state="full"><strong>Time slot full:</strong><span>Ask the customer to choose another time instead of creating a booking for a full slot.</span></li>
           </ul>
           <a class="process-estimate-link" href="ar.html#booking-status-ar-question" hreflang="ar" lang="ar" dir="rtl">مثال حالة الحجز بالعربي <span aria-hidden="true">↗</span></a>
         </div>
