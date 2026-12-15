@@ -44,6 +44,10 @@ async def main():
                 await expect(checklist).to_have_class("handover-checklist")
                 assert await checklist.evaluate("el => el.tagName") == "OL"
                 await expect(rows.last).to_contain_text("يدخل بحسابه")
+                note = faq.locator(".handover-recheck")
+                await expect(note).to_be_visible()
+                await expect(note).to_contain_text("بنعيد التجربة قبل ما نفتح النموذج للزبائن")
+                assert await note.evaluate("el => el.scrollWidth <= el.clientWidth")
                 order = await rows.evaluate_all("""items => items.map(li => {
                     const b = li.getBoundingClientRect();
                     return [b.top, b.bottom, b.left, b.right, li.scrollWidth, li.clientWidth];

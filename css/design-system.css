@@ -2265,6 +2265,11 @@ button:focus-visible {
 }
 .handover-checklist li::marker { color: var(--accent-on-dark); font-weight: 700; }
 .handover-checklist strong { display: block; color: var(--accent-on-dark); }
+.process-questions-list .process-handover .handover-recheck {
+  margin-block: .7rem 0;
+  padding-block-start: .6rem;
+  border-block-start: 1px dashed currentColor;
+}
 
 .process-handover li::marker { color: var(--accent-on-dark); }
 .process-handover strong { color: var(--accent-on-dark); }

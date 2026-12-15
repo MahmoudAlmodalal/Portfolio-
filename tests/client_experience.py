@@ -233,6 +233,10 @@ async def main():
                 "Keep access: Confirm who manages the domain and website accounts, and check that they can sign in on their own.",
             ])
             await expect(checklist.get_by_role("list")).to_have_class("handover-checklist")
+            note = checklist.locator(".handover-recheck")
+            await expect(note).to_be_visible()
+            await expect(note).to_contain_text("try again before opening the form to customers")
+            assert await note.evaluate("el => el.scrollWidth <= el.clientWidth")
             if width == 390:
                 Path("qa-artifacts").mkdir(exist_ok=True)
                 await checklist.screenshot(path="qa-artifacts/english-handover-steps-390.png",

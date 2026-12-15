@@ -392,6 +392,11 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 }
 .handover-checklist li::marker { color: var(--brick); font-weight: 700; }
 .handover-checklist strong { display: block; color: var(--brick); }
+.handover-scope .handover-recheck {
+  margin-block: .7rem 0;
+  padding-block-start: .6rem;
+  border-block-start: 1px dashed currentColor;
+}
 
 .handover-scope { margin-block-end: .8rem; }
 .plan-estimate .plan-contact { display: block; padding-block: .45rem; }
