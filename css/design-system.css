@@ -2388,6 +2388,13 @@ button:focus-visible {
   font-weight: 600;
 }
 .process-estimate-link:focus-visible { outline-color: var(--accent-on-dark); }
+#estimate-question { scroll-margin-block-start: 5.75rem; }
+#estimate-question:target { outline: 2px solid currentColor; outline-offset: -3px; }
+.process-estimate-link.estimate-language-link {
+  display: flex;
+  inline-size: fit-content;
+  min-block-size: 46px;
+}
 #running-costs .process-estimate-link,
 .process-estimate-link.handover-language { min-block-size: 46px; }
 

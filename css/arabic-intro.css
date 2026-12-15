@@ -465,6 +465,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .work-plan .handover-language { margin-block: .35rem 0; }
 .handover-scope { margin-block-end: .8rem; }
 .plan-estimate .plan-contact { display: block; padding-block: .45rem; }
+.plan-estimate .estimate-language-link { margin-block: .15rem .45rem; }
 :is(.estimate-scope, .handover-scope) p:first-child { margin-block-start: 0; }
 :is(.estimate-scope, .handover-scope) ul { margin-block: .35rem 0; padding-inline-start: 1.25em; }
 :is(.estimate-scope, .handover-scope) li + li { margin-block-start: .25rem; }
