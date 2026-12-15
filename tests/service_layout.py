@@ -43,6 +43,16 @@ async def main():
                     assert abs(a["x"] - b["x"]) < 2 and abs(b["x"] - c["x"]) < 2 and a["bottom"] < b["y"] < c["y"], data
                 if width == 1099:
                     assert abs(a["y"] - b["y"]) < 2 and b["x"] > a["right"], data
+                team = cards.nth(1)
+                for name, description in (
+                    ("School attendance EduTracker", "Record attendance even if the internet drops."),
+                    ("Student sign-ups Registration System", "See a design for adding students to a class list."),
+                    ("Library loans BookFlow LMS", "See whether a book is on the shelf or on loan."),
+                    ("File archiving Doc-sorter", "Sort invoices and spreadsheets into separate folders."),
+                ):
+                    link = team.get_by_role("link", name=name, exact=True)
+                    await expect(link).to_have_accessible_description(description)
+                    assert (await link.bounding_box())["height"] >= 44
                 last_business = cards.nth(0).get_by_role("link", name="Multi-seller marketplace Souqi")
                 first_team = cards.nth(1).get_by_role("link", name="School attendance EduTracker")
                 await last_business.focus()
@@ -52,6 +62,7 @@ async def main():
                     await grid.screenshot(path=output / "services-desktop-layout-1440.png", animations="disabled")
                 if engine.name == "chromium" and width == 390:
                     await cards.first.screenshot(path=output / "services-mobile-unchanged-390.png", animations="disabled")
+                    await team.screenshot(path=output / "team-service-outcomes-390.png", animations="disabled")
                 await page.close()
                 print(f"{engine.name} {width}px: service geometry and keyboard order verified", flush=True)
             await browser.close()
