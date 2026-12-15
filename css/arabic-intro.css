@@ -817,7 +817,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .sample-zoom-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .65rem; }
 .sample-zoom-bar form { margin: 0; }
 /* A 2px buffer keeps the measured target above 44px after pixel rounding. */
-.sample-zoom-bar button {
+.sample-zoom-dialog button {
   min-block-size: 46px;
   min-inline-size: 46px;
   padding: .25em .5em;

@@ -295,22 +295,41 @@ const zoomTitle = document.getElementById('sample-zoom-title');
 const zoomCaption = document.getElementById('sample-zoom-caption');
 const zoomStatus = document.getElementById('sample-zoom-status');
 const zoomOriginal = document.getElementById('sample-zoom-original');
-if (sampleDialog?.showModal && zoomImage && zoomTitle && zoomCaption && zoomStatus && zoomOriginal) {
+const zoomRetry = document.getElementById('sample-zoom-retry');
+if (sampleDialog?.showModal && zoomImage && zoomTitle && zoomCaption && zoomStatus && zoomOriginal && zoomRetry) {
   let zoomTrigger = null;
+  let retryingZoom = false;
   zoomImage.addEventListener('error', () => {
     if (!sampleDialog.open) return;
+    retryingZoom = false;
     zoomImage.hidden = true;
-    zoomStatus.textContent = 'ما قدرنا نعرض الصورة. جرّب فتح الملف الأصلي.';
+    zoomRetry.hidden = false;
+    zoomStatus.textContent = 'ما قدرنا نعرض الصورة. جرّب تحميلها مرة ثانية أو افتح الملف الأصلي.';
   });
   zoomImage.addEventListener('load', () => {
     if (!sampleDialog.open) return;
+    retryingZoom = false;
     zoomImage.hidden = false;
+    if (document.activeElement === zoomRetry) sampleDialog.querySelector('form button')?.focus({ preventScroll: true });
+    zoomRetry.hidden = true;
     zoomStatus.textContent = '';
+  });
+  zoomRetry.addEventListener('click', () => {
+    if (!sampleDialog.open || retryingZoom) return;
+    retryingZoom = true;
+    zoomStatus.textContent = 'جاري إعادة تحميل الصورة…';
+    const source = zoomOriginal.href;
+    zoomImage.removeAttribute('src');
+    requestAnimationFrame(() => {
+      if (sampleDialog.open && retryingZoom && zoomOriginal.href === source) zoomImage.src = source;
+    });
   });
   sampleDialog.addEventListener('close', () => {
     if (sampleDialog.open) return;
     const trigger = zoomTrigger;
     zoomTrigger = null;
+    retryingZoom = false;
+    zoomRetry.hidden = true;
     zoomImage.hidden = true;
     zoomImage.removeAttribute('src');
     if (trigger?.isConnected && !trigger.hidden &&
@@ -329,6 +348,8 @@ if (sampleDialog?.showModal && zoomImage && zoomTitle && zoomCaption && zoomStat
       const name = link.closest('article')?.querySelector('h3')?.textContent.trim();
       zoomTitle.textContent = name ? 'معاينة: ' + name : 'معاينة الصورة';
       zoomCaption.textContent = figure?.querySelector('[data-sample-caption]')?.textContent.trim() || '';
+      retryingZoom = false;
+      zoomRetry.hidden = true;
       zoomStatus.textContent = 'جاري تحميل الصورة…';
       zoomOriginal.href = link.href;
       const alt = figure?.querySelector('img')?.alt || '';

@@ -69,6 +69,22 @@ async def main():
                         assert box and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
                         if engine.name == "chromium" and width == 390 and key == "doc-sorter":
                             await page.screenshot(path=output / "arabic-image-in-page-390.png", animations="disabled")
+                        if key == "doc-sorter" and width == 390:
+                            # A synthetic missing local image is enough to
+                            # exercise the recovery UI without touching the real asset.
+                            await picture.evaluate("img => img.src = 'images/live/qa-missing-zoom-image.webp'")
+                            retry = dialog.get_by_role("button", name="جرّب تحميل الصورة مرة ثانية")
+                            await expect(retry).to_be_visible()
+                            await expect(dialog.get_by_role("status")).to_contain_text("ما قدرنا نعرض الصورة")
+                            await expect(close).to_be_focused()
+                            if engine.name == "chromium":
+                                await page.screenshot(path=output / "arabic-image-retry-390.png",
+                                                      animations="disabled")
+                            await retry.press("Enter")
+                            await expect(picture).to_be_visible()
+                            await expect(picture).to_have_attribute("src", (ROOT / "images/live" / filename).as_uri())
+                            await expect(retry).to_have_count(0)
+                            await expect(close).to_be_focused()
                         if key == "doc-sorter":
                             await close.press("Enter")
                         else:
