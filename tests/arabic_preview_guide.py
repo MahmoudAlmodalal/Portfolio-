@@ -33,13 +33,26 @@ async def main():
                     await expect(summary).to_be_focused()
                     await page.keyboard.press("Enter")
                     await expect(guide).to_have_attribute("open", "")
-                    await expect(guide.locator("dt")).to_have_text(["لقطة محفوظة", "رسم توضيحي"])
+                    await expect(guide.locator("dt")).to_have_text(["لقطة محفوظة", "رسم توضيحي", "صورة شاشة دخول"])
                     await expect(guide).to_contain_text("مش شاشة شغّالة أو سجلّ عملاء")
                     for control in await guide.get_by_role("link").all():
                         b = await control.bounding_box()
                         assert b and b["height"] >= 44 and b["x"] >= 0 and b["x"] + b["width"] <= width + 1
                     if engine.name == "chromium" and width == 390 and name == "EduTracker":
                         await guide.screenshot(path=output / "arabic-gallery-preview-guide-390.png", animations="disabled")
+                    if name == "EduTracker":
+                        picture = guide.get_by_role("link", name="افتح صورة شاشة الدخول")
+                        await expect(picture).to_have_accessible_description(
+                            "صورة محفوظة بتبويب جديد، مش صفحة تسجيل دخول شغّالة.")
+                        async with page.context.expect_page(timeout=10000) as next_tab:
+                            await picture.press("Enter")
+                        saved = await next_tab.value
+                        await expect(saved).to_have_url((ROOT / "images/live/noor-al-huda.webp").as_uri())
+                        await expect(saved.locator("img")).to_be_visible(timeout=8000)
+                        await expect(saved.locator("form, input")).to_have_count(0)
+                        await saved.close()
+                        await expect(page).to_have_url(BASE)
+                        await expect(guide).to_have_attribute("open", "")
                     link = guide.get_by_role("link", name=label, exact=True)
                     await link.focus()
                     await expect(link).to_be_focused()
