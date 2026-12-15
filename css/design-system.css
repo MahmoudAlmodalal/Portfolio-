@@ -524,6 +524,44 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   overflow-wrap: anywhere;
 }
 
+/* Interactive examples are links to case studies, separate from saved images. */
+.browser-demo-choices {
+  display: block;
+  max-width: 44rem;
+  margin-block: .55rem .2rem;
+  padding: .7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2);
+  background: var(--surface-quiet);
+}
+.browser-demo-choices h4 { margin: 0 0 .35rem; font-size: 1rem; }
+.browser-demo-choices ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .45rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.browser-demo-choices li {
+  min-inline-size: 0;
+  padding: .25rem .55rem .55rem;
+  border-inline-start: 2px solid var(--accent-dark);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.browser-demo-choices a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-height: 46px;
+  max-inline-size: 100%;
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+.browser-demo-choices p { margin: 0; color: var(--text-muted); font-size: .82rem; line-height: 1.45; }
+.browser-demo-choices > p { margin-top: .45rem; }
+
 .case-index-panel > summary { display: none; }
 @media (max-width: 600px) {
   .case-index-panel { margin-bottom: .65rem; }
