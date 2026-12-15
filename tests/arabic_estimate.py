@@ -53,6 +53,20 @@ async def main():
                     }).slice(0, 12);
                 }""")
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth"), overflow
+                async def verify_choices(panel):
+                    choice = panel.locator(".estimate-choices")
+                    await expect(choice.get_by_role("listitem")).to_have_count(2)
+                    blocks = await choice.get_by_role("listitem").evaluate_all("""items => items.map(el => {
+                        const {x, y, width, height} = el.getBoundingClientRect();
+                        return {x, y, width, height, fits: el.scrollWidth <= el.clientWidth + 1};
+                    })""")
+                    assert all(0 <= b["x"] and b["x"] + b["width"] <= width + 1 and b["fits"] for b in blocks)
+                    if width <= 390:
+                        assert blocks[0]["y"] + blocks[0]["height"] <= blocks[1]["y"] + 1, blocks
+                    else:
+                        assert abs(blocks[0]["y"] - blocks[1]["y"]) <= 1, blocks
+
+                await verify_choices(card)
                 if engine.name == "chromium" and width in (390, 1440):
                     await card.screenshot(path=output / f"arabic-estimate-{width}.png", animations="disabled")
                 await page.keyboard.press("Tab")
@@ -83,6 +97,7 @@ async def main():
                 await expect(estimate).to_have_attribute("open", "")
                 await expect(estimate.locator("li").first).to_contain_text("request a time")
                 await expect(estimate.locator("li").nth(1)).to_contain_text("Estimate separately")
+                await verify_choices(estimate)
                 back = estimate.get_by_role("link", name="شو يلزم لتقدير التكلفة؟ بالعربي")
                 await expect(back).to_have_attribute("hreflang", "ar")
                 assert (await back.bounding_box())["height"] >= 44

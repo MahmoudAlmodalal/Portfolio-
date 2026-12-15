@@ -1289,3 +1289,22 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   #booking-status-ar .handover-scope { padding-inline: min(.85rem, 2vw); }
   #booking-status-ar .booking-status-grid li { padding-inline: min(.5rem, 2vw); }
 }
+
+/* Treat first-version needs and add-ons as two separate scope choices. */
+#estimate-ar .estimate-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.75rem), 1fr));
+  gap: .4em;
+  list-style: none;
+  padding: 0;
+}
+#estimate-ar .estimate-choices li {
+  min-inline-size: 0;
+  margin: 0;
+  padding: .4em .55em;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+#estimate-ar .estimate-choices li:first-child { border-inline-start: 3px solid var(--brick); }
+#estimate-ar .estimate-choices strong { display: block; }

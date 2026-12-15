@@ -3175,3 +3175,22 @@ body.lightbox-open { touch-action: auto; }
   }
   #booking-status .booking-status-grid li { padding-inline: min(.5rem, 2vw); }
 }
+
+/* Treat first-version needs and add-ons as two separate scope choices. */
+#estimate-en .estimate-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.75rem), 1fr));
+  gap: .4em;
+  list-style: none;
+  padding: 0;
+}
+#estimate-en .estimate-choices li {
+  min-inline-size: 0;
+  margin: 0;
+  padding: .4em .55em;
+  border: 1px solid rgba(255, 248, 237, .26);
+  background: rgba(255, 248, 237, .045);
+  overflow-wrap: anywhere;
+}
+#estimate-en .estimate-choices li:first-child { border-inline-start: 3px solid var(--accent-on-dark); }
+#estimate-en .estimate-choices strong { display: block; }
