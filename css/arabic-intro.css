@@ -272,6 +272,27 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   font-weight: 700;
 }
 .sample-site:hover { border-color: var(--brick); }
+/* The related example is an in-page comparison, not an external demo. */
+.sample-scope-choice {
+  min-inline-size: 0;
+  padding: .45rem min(.65rem, 3vw) .1rem;
+  margin-block-start: .65rem;
+  border-inline-start: 2px solid var(--brick);
+  background: var(--paper);
+}
+.sample-scope-choice p { margin: 0; color: var(--quiet); font-size: .86rem; }
+.sample-scope-choice a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-block-size: 46px;
+  max-inline-size: 100%;
+  color: var(--brick);
+  font-weight: 700;
+  font-size: .86rem;
+  overflow-wrap: anywhere;
+  text-underline-offset: .2em;
+}
 .work-plan {
   border-top: 1px solid var(--line);
   padding-block: clamp(1.8rem, 5vw, 3.4rem);

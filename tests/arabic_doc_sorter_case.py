@@ -63,6 +63,24 @@ async def main():
                     await card.locator("img").evaluate("image => image.decode()")
                     await card.screenshot(path=output / "arabic-doc-sorter-390.png", animations="disabled")
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                panel = card.locator(".sample-scope-choice")
+                compare = panel.get_by_role("link", name="شوف مثال الرد من المستندات")
+                assert (await compare.bounding_box())["height"] >= 44
+                await expect(compare).to_have_accessible_description(
+                    "إذا الملفات مرتّبة بس الفريق بضيع وقت وهو بدوّر على إجابات للأسئلة المتكرّرة، شوف خيار الرد من المستندات.")
+                if engine.name == "chromium" and width == 390:
+                    await panel.screenshot(path=output / "arabic-files-or-document-answers-390.png",
+                                           animations="disabled")
+                await compare.press("Enter")
+                await expect(page).to_have_url(AR + "#example-clientmore-ar")
+                support = page.get_by_role("article", name="clientMORE", exact=True)
+                await expect(support).to_be_focused()
+                reverse = support.get_by_role("link", name="شوف مثال ترتيب الملفات")
+                assert (await reverse.bounding_box())["height"] >= 44
+                await reverse.press("Enter")
+                await expect(page).to_have_url(AR + "#example-doc-sorter-ar")
+                await expect(card).to_be_focused()
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await card.get_by_role("link", name="التفاصيل بالإنجليزي").press("Enter")
                 await expect(page).to_have_url(EN + "#case-doc-sorter")
                 english = page.locator("#case-doc-sorter")
