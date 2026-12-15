@@ -21,8 +21,16 @@ async def main():
                 await page.route("https://**/*", lambda route: route.abort())
                 await page.goto(AR)
                 example = page.locator(".contact-example-ar")
-                note = example.get_by_text("ما تبعث كلمات مرور أو بيانات عملاء.", exact=False)
+                note = page.locator("#contact-share-note-ar")
                 await expect(note).to_be_visible()
+                await expect(note).to_contain_text("غطّي أسماء العملاء وأرقامهم")
+                await expect(note).to_contain_text("ما تبعث كلمات مرور أو بيانات عملاء.")
+                entry = page.locator("#brief-extra" if scripts else "#brief-fallback a")
+                await expect(entry).to_have_accessible_description(re.compile("رابط عام أو وصف قصير"))
+                await expect(entry).to_be_visible()
+                assert await note.evaluate("(note, entry) => Boolean(note.compareDocumentPosition(entry) & Node.DOCUMENT_POSITION_FOLLOWING)", await entry.element_handle())
+                if engine.name == "chromium" and width == 390:
+                    await page.locator(".contact-intro-ar").screenshot(path=output / "arabic-contact-safe-sharing-390.png", animations="disabled")
                 message = example.locator("blockquote")
                 await expect(message).to_be_hidden()
                 if scripts:

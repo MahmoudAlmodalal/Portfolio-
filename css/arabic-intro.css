@@ -521,6 +521,15 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .contact { background: var(--ink); color: var(--surface); padding-block: 2.5rem; }
 .contact .kicker { color: #ffc0a4; }
 .contact .primary { background: var(--surface); color: var(--ink); }
+.contact-share-note {
+  max-inline-size: 42rem;
+  margin-block: .65rem 1rem;
+  padding: .5rem .75rem;
+  border-inline-start: 3px solid #ffc0a4;
+  color: #ead5c8;
+  font-size: .9rem;
+}
+.contact-share-note strong { color: #ffc0a4; }
 .brief-fallback { margin-block: .85rem 1.1rem; }
 .brief-fallback .primary { gap: .35em; }
 .contact-example-ar {

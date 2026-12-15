@@ -500,12 +500,15 @@
     </section>
     <section class="contact" id="contact" tabindex="-1" aria-labelledby="contact-heading">
       <div class="wrap">
-        <p class="kicker">خلّينا نحكي</p>
-        <h2 id="contact-heading">شو بدك يصير أسهل في مشروعك؟</h2>
-        <p>احكِ لي مين رح يستخدمه، وشو أول مهمة بدك تحسّنها. لو عندك موعد أو مثال، ابعثه مع الرسالة.</p>
+        <header class="contact-intro-ar">
+          <p class="kicker">خلّينا نحكي</p>
+          <h2 id="contact-heading">شو بدك يصير أسهل في مشروعك؟</h2>
+          <p>احكِ لي مين رح يستخدمه، وشو أول مهمة بدك تحسّنها.</p>
+          <p class="contact-share-note" id="contact-share-note-ar"><strong>شو تبعث؟</strong> رابط عام أو وصف قصير بكفّي. إذا أرفقت صورة، غطّي أسماء العملاء وأرقامهم. ما تبعث كلمات مرور أو بيانات عملاء.</p>
+        </header>
         <a class="contact-email-shortcut" href="#direct-email-ar">شوف البريد المباشر بدون تعبئة النموذج <span aria-hidden="true">↓</span></a>
         <div class="brief-fallback" id="brief-fallback">
-          <a class="primary" href="mailto:ghg17273@gmail.com?subject=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9&amp;body=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D9%88%D8%AF%D8%8C%0D%0A%0D%0A%D9%85%D9%8A%D9%86%20%D8%B1%D8%AD%20%D9%8A%D8%B3%D8%AA%D8%AE%D8%AF%D9%85%20%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D8%9F%0D%0A%0D%0A%D8%B4%D9%88%20%D8%A7%D9%84%D9%85%D9%87%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%8A%20%D8%A8%D8%AF%D9%86%D8%A7%20%D9%86%D8%B3%D9%87%D9%91%D9%84%D9%87%D8%A7%D8%9F%0D%0A%0D%0A%D9%85%D9%88%D8%B9%D8%AF%20%D8%A3%D9%88%20%D8%B1%D8%A7%D8%A8%D8%B7%20%D8%B9%D8%A7%D9%85%20%28%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%D9%8A%29%3A%0D%0A%0D%0A%D8%B4%D9%83%D8%B1%D8%A7%D9%8B%21" aria-describedby="brief-fallback-note">افتح مسودة جاهزة بالبريد <span aria-hidden="true">↗</span></a>
+          <a class="primary" href="mailto:ghg17273@gmail.com?subject=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9&amp;body=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D9%88%D8%AF%D8%8C%0D%0A%0D%0A%D9%85%D9%8A%D9%86%20%D8%B1%D8%AD%20%D9%8A%D8%B3%D8%AA%D8%AE%D8%AF%D9%85%20%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D8%9F%0D%0A%0D%0A%D8%B4%D9%88%20%D8%A7%D9%84%D9%85%D9%87%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%8A%20%D8%A8%D8%AF%D9%86%D8%A7%20%D9%86%D8%B3%D9%87%D9%91%D9%84%D9%87%D8%A7%D8%9F%0D%0A%0D%0A%D9%85%D9%88%D8%B9%D8%AF%20%D8%A3%D9%88%20%D8%B1%D8%A7%D8%A8%D8%B7%20%D8%B9%D8%A7%D9%85%20%28%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%D9%8A%29%3A%0D%0A%0D%0A%D8%B4%D9%83%D8%B1%D8%A7%D9%8B%21" aria-describedby="contact-share-note-ar brief-fallback-note">افتح مسودة جاهزة بالبريد <span aria-hidden="true">↗</span></a>
           <p id="brief-fallback-note">بتفتح مسودة تقدر تعدّلها في تطبيق البريد. ما بتنرسل أي رسالة من الصفحة.</p>
         </div>
         <form class="brief-form" id="brief-form" hidden>
@@ -522,7 +525,7 @@
             </label>
           </div>
           <label class="brief-extra" for="brief-extra">موعد أو رابط مثال <span>اختياري</span>
-            <input id="brief-extra" name="extra" maxlength="160" placeholder="مثلاً: قبل ٢٠ يناير أو رابط صفحة عامة">
+            <input id="brief-extra" name="extra" maxlength="160" aria-describedby="contact-share-note-ar" placeholder="مثلاً: قبل ٢٠ يناير أو رابط صفحة عامة">
           </label>
           <button type="submit" class="primary">جهّز مسودة الرسالة</button>
           <p class="brief-note">المسودة بتتجهّز عندك فقط. الموقع ما ببعت أو بحفظ إجاباتك.</p>
@@ -565,7 +568,6 @@
             <p>مثال للتوضيح، اكتب رسالتك بطريقتك.</p>
             <blockquote>مرحبًا محمود، عندي محل صيانة. الزبائن بتتصل عشان تعرف إذا أجهزتها جاهزة. بدي الزبون يقدر يعرف حالة جهازه بدون ما يتصل، والموظف يحدّث الحالة من مكان واحد.</blockquote>
           </details>
-          <p>رابط عام أو وصف قصير بكفّي. ما تبعث كلمات مرور أو بيانات عملاء.</p>
         </div>
         <p class="contact-direct"><a href="index.html#contact" lang="en" hreflang="en" dir="ltr">Contact in English <span aria-hidden="true">↗</span></a></p>
         <div class="contact-address-actions" id="direct-email-ar" tabindex="-1" role="group" aria-label="البريد المباشر">
