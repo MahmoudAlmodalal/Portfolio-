@@ -23,10 +23,15 @@ async def main():
                 card = page.locator("#case-edutracker")
                 block = card.locator(".attendance-journey")
                 await expect(block).to_be_hidden()
-                await card.locator("summary").press("Enter")
+                await card.locator(".project-details > summary").press("Enter")
                 await expect(block.get_by_role("listitem").locator("strong")).to_have_text(
                     ["Start attendance", "Keep taking attendance offline"])
                 await expect(block).to_contain_text("not offline payments or messaging")
+                english_check = block.locator(".attendance-sync-check")
+                await expect(english_check.locator("p")).to_be_hidden()
+                await english_check.locator("summary").press("Enter")
+                await expect(english_check.locator("p")).to_contain_text("the school register still shows 17")
+                await expect(english_check.locator("p")).to_contain_text("the last entry hasn’t reached it yet")
                 assert await block.evaluate("(node) => node.scrollWidth === node.clientWidth")
                 if engine.name == "chromium" and width == 390:
                     await block.screenshot(path=output / "attendance-en-390.png", animations="disabled")
@@ -37,6 +42,16 @@ async def main():
                 await expect(rtl.get_by_role("listitem").locator("strong")).to_have_text(
                     ["يبدأ تسجيل الحضور", "يكمّل بدون إنترنت"])
                 await expect(rtl).to_contain_text("مش عن الدفع أو الرسائل بدون إنترنت")
+                arabic_check = rtl.locator(".attendance-sync-check")
+                check = arabic_check.locator("summary")
+                await expect(arabic_check.locator("p")).to_be_hidden()
+                await check.focus()
+                await expect(check).to_be_focused()
+                assert (await check.bounding_box())["height"] >= 43.99
+                await page.keyboard.press("Enter")
+                await expect(arabic_check.locator("p")).to_contain_text("سجّل حضور ١٨ طالب")
+                await expect(arabic_check.locator("p")).to_contain_text("سجل المدرسة لسه بيعرض ١٧")
+                await expect(arabic_check.locator("p")).to_contain_text("مثال افتراضي")
                 await expect(ar_card.locator("figcaption")).to_contain_text("مش من سجلّ الطلاب")
                 assert await rtl.evaluate("(node) => node.scrollWidth === node.clientWidth")
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")

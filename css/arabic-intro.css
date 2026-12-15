@@ -1181,3 +1181,14 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .sample-zoom-media img:not([hidden]) { display: block; max-width: 100%; width: auto; height: auto; max-height: 56vh; max-height: 56dvh; margin-inline: auto; object-fit: contain; }
 .sample-zoom-media p:empty { display: none; }
 .sample-zoom-dialog > a { display: inline-flex; align-items: center; gap: .25em; min-block-size: 46px; }
+
+/* Optional check: attendance entered on a device versus the shared register. */
+.attendance-sync-check { border-block-start: 1px solid var(--line); }
+.attendance-sync-check summary {
+  min-block-size: 44px;
+  padding-block: .4em;
+  color: var(--brick);
+  font-weight: 700;
+  cursor: pointer;
+}
+.attendance-sync-check p { margin: .1em 0 .55em; color: var(--quiet); }

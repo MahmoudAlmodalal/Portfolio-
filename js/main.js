@@ -119,16 +119,43 @@ window.addEventListener(
 window.addEventListener('resize', updatePrimaryLocation, { passive: true });
 window.addEventListener('hashchange', updatePrimaryLocation);
 
+// Lazy content can move a jumped-to heading after native or scripted scrolling.
+function keepFocusedJumpVisible(target, heading, hash) {
+  const correction = new AbortController();
+  const stop = () => correction.abort();
+  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange', 'popstate']) {
+    window.addEventListener(type, stop, { signal: correction.signal, passive: true, capture: true });
+  }
+  const align = () => {
+    if (correction.signal.aborted || document.activeElement !== target || location.hash !== hash) return;
+    const box = heading?.getBoundingClientRect();
+    if (!box?.height) return;
+    const top = Math.max(0, nav?.getBoundingClientRect().bottom ?? 0);
+    const dock = document.getElementById('mobile-dock')?.getBoundingClientRect();
+    const bottom = dock?.height ? Math.min(innerHeight, dock.top) : innerHeight;
+    const bottomClipped = box.bottom > bottom - 12 && box.height <= bottom - top - 36;
+    if (box.top < top + 12 || box.top >= bottom || bottomClipped) {
+      window.scrollTo({ top: window.scrollY + box.top - top - 24, behavior: 'instant' });
+    }
+  };
+  align();
+  requestAnimationFrame(align);
+  for (const delay of [80, 220, 420]) setTimeout(align, delay);
+  setTimeout(stop, 500);
+}
+
 // A link to the repair FAQ should open the relevant answer, not the rest of the guide.
 function revealExistingSiteAnswer() {
   if (window.location.hash !== '#existing-site-repair') return;
   const summary = document.getElementById('existing-site-repair');
   if (!summary?.parentElement) return;
+  const previousFocus = document.activeElement;
   summary.parentElement.open = true;
   requestAnimationFrame(() => {
-    if (window.location.hash !== '#existing-site-repair') return;
+    if (window.location.hash !== '#existing-site-repair' || !canFinishCaseFocus(summary, previousFocus)) return;
     summary.focus({ preventScroll: true });
     summary.scrollIntoView({ behavior: 'instant', block: 'start' });
+    keepFocusedJumpVisible(summary, summary, '#existing-site-repair');
   });
 }
 window.addEventListener('hashchange', revealExistingSiteAnswer);
@@ -895,30 +922,7 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
       target.focus({ preventScroll: true });
       target.scrollIntoView({ behavior: 'instant', block: 'start' });
       if (summaryJump || link.hasAttribute('data-marketplace-jump')) {
-        // Late layout changes can move the destination, particularly in
-        // WebKit at large text. Do not pull the visitor back after input.
-        const heading = summaryJump ? target : target.querySelector('.project-title');
-        const correction = new AbortController();
-        const stop = () => correction.abort();
-        for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange', 'popstate']) {
-          window.addEventListener(type, stop, { signal: correction.signal, passive: true, capture: true });
-        }
-        const alignHeading = () => {
-          if (correction.signal.aborted || document.activeElement !== target || location.hash !== link.hash) return;
-          const box = heading?.getBoundingClientRect();
-          if (!box?.height) return;
-          const top = Math.max(0, nav?.getBoundingClientRect().bottom ?? 0);
-          const dock = document.getElementById('mobile-dock')?.getBoundingClientRect();
-          const bottom = dock?.height ? Math.min(innerHeight, dock.top) : innerHeight;
-          const bottomClipped = box.bottom > bottom - 12 && box.height <= bottom - top - 36;
-          if (box.top < top + 12 || box.top >= bottom || bottomClipped) {
-            window.scrollTo({ top: window.scrollY + box.top - top - 24, behavior: 'instant' });
-          }
-        };
-        alignHeading();
-        requestAnimationFrame(alignHeading);
-        for (const delay of [80, 220, 420]) setTimeout(alignHeading, delay);
-        setTimeout(stop, 500);
+        keepFocusedJumpVisible(target, summaryJump ? target : target.querySelector('.project-title'), link.hash);
       }
       return;
     }

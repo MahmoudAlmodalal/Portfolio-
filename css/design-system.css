@@ -3123,3 +3123,14 @@ body.lightbox-open { touch-action: auto; }
 #booking-status [data-booking-state="confirmed"] strong { color: #adeacc; }
 #booking-status [data-booking-state="full"] { border-block-start-color: #ffc1b0; }
 #booking-status [data-booking-state="full"] strong { color: #ffc1b0; }
+
+/* Optional check: attendance entered on a device versus the shared register. */
+.attendance-sync-check { border-block-start: 1px solid var(--border); }
+.attendance-sync-check summary {
+  min-block-size: 44px;
+  padding-block: .4em;
+  color: var(--accent-dark);
+  font-weight: 700;
+  cursor: pointer;
+}
+.attendance-sync-check p { margin: .1em 0 .55em; color: var(--muted); }

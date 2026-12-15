@@ -68,10 +68,20 @@ async def main():
                                           animations="disabled")
                 if engine.name == "chromium" and width == 390 and scripts:
                     await card.screenshot(path=output / f"existing-site-shortcut-{source}-390.png", animations="disabled")
+                replay_late_scroll = engine.name == "webkit" and scripts and source == "skills" and width == 390
+                if replay_late_scroll:
+                    await jump.evaluate("""el => el.addEventListener('click', () => {
+                        setTimeout(() => {
+                            window.scrollBy({top: innerHeight, behavior: 'instant'});
+                            document.body.dataset.repairScrollTest = 'done';
+                        }, 70);
+                    }, {once: true})""")
                 await jump.press("Enter")
                 await expect(page).to_have_url(URL + "#existing-site-repair")
                 question = page.locator("#existing-site-repair")
                 await expect(question).to_have_text("I already have a site or tool.")
+                if replay_late_scroll:
+                    await expect(page.locator("body")).to_have_attribute("data-repair-scroll-test", "done")
                 await expect(question).to_be_in_viewport()
                 await expect(question).to_be_focused()
                 if not scripts:
