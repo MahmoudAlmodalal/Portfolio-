@@ -15,7 +15,7 @@ async def main():
     async with async_playwright() as p:
         for engine in (p.chromium, p.firefox, p.webkit):
             browser = await engine.launch()
-            for width in (320, 390, 1440):
+            for width, scale, columns in ((320, 100, 2), (390, 100, 2), (1440, 100, 6), (320, 200, 1)):
                 page = await browser.new_page(viewport={"width": width, "height": 900},
                                               java_script_enabled=False, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
@@ -23,6 +23,10 @@ async def main():
                 for name in CARDS:
                     start = URL + "#" + name
                     await page.goto(start)
+                    if scale == 200:
+                        await page.locator("html").evaluate(
+                            "el => el.style.setProperty('font-size', '200%', 'important')")
+                        await expect(page.locator("html")).to_have_css("font-size", "32px")
                     card = page.locator("#" + name)
                     switch = card.get_by_role("link", name="اختَر مثال ثاني", exact=True)
                     await switch.focus()
@@ -36,15 +40,28 @@ async def main():
                     await expect(page).to_have_url(URL + "#sample-chooser")
                     await expect(chooser).to_be_focused()
                     await expect(chooser).to_be_in_viewport()
+                    controls = await chooser.get_by_role("link").evaluate_all("""links => links.map(link => {
+                        const {x, y, width, height} = link.getBoundingClientRect();
+                        return {x, y, width, height, fits: link.scrollWidth <= link.clientWidth};
+                    })""")
+                    assert len(controls) == 6, controls
+                    first_row = [box for box in controls if abs(box["y"] - controls[0]["y"]) < 1]
+                    assert len(first_row) == columns, (engine.name, width, scale, controls)
+                    assert all(a["x"] > b["x"] for a, b in zip(first_row, first_row[1:])), first_row
+                    assert all(box["height"] >= 44 and box["x"] >= 0 and
+                               box["x"] + box["width"] <= width + 1 and box["fits"]
+                               for box in controls), controls
+                    assert max(box["width"] for box in controls) - min(box["width"] for box in controls) <= 1
                     if capture:
                         await page.screenshot(path=output / "arabic-chooser-destination-390.png", animations="disabled")
+                        await chooser.screenshot(path=output / "arabic-example-choices-grid-390.png", animations="disabled")
                     await page.keyboard.press("Tab")
                     await expect(chooser.get_by_role("link", name="حجز خدمات")).to_be_focused()
                     await page.go_back()
                     await expect(page).to_have_url(start)
                     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.close()
-                print(f"{engine.name} {width}px: 6 return links, chooser focus, next key, and browser Back")
+                print(f"{engine.name} {width}px at {scale}%: {columns} columns, 6 return links, focus and Back")
             await browser.close()
 
 
