@@ -261,6 +261,21 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   overflow-wrap: anywhere;
 }
 .marketplace-owner-note strong { color: var(--brick); }
+.event-journey .marketplace-catalogue-note {
+  border-block-start: 1px solid var(--line);
+  margin-block-start: .65em;
+  padding-block-start: .55em;
+}
+.marketplace-catalogue-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-block-size: 46px;
+  max-inline-size: 100%;
+  color: var(--brick);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
 /* Avoid breaking a filename at its extension when text is enlarged. */
 .sample-file-name { white-space: nowrap; font-size: .9em; }
 @media (max-width: 360px) {

@@ -50,6 +50,17 @@ async def main():
                     if width == 390:
                         await card.locator(".sample-copy").screenshot(path=output / "arabic-souqi-story-390.png",
                                                                     animations="disabled")
+                catalogue = card.get_by_role("link", name="شوف مثال كتالوج بالإنجليزي")
+                await expect(catalogue).to_have_accessible_description(
+                    "إذا بدّك تعرض المنتجات بدون ما تدير حسابات لبائعين، ممكن تبدأ بكتالوج أبسط.")
+                await expect(catalogue).to_have_attribute("hreflang", "en")
+                target = await catalogue.bounding_box()
+                assert target and target["height"] >= 44, (engine.name, width, target)
+                await catalogue.press("Enter")
+                await expect(page).to_have_url(EN + "#case-phone-sales")
+                await expect(page.locator("#case-phone-sales").get_by_role("heading", name="Phone Sales")).to_be_in_viewport()
+                await page.go_back()
+                await expect(page).to_have_url(AR + "#example-souqi-ar")
                 await card.get_by_role("link", name="التفاصيل بالإنجليزي").press("Enter")
                 await expect(page).to_have_url(EN + "#case-souqi-marketplace")
                 english_case = page.locator("#case-souqi-marketplace")
