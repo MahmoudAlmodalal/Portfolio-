@@ -810,6 +810,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   cursor: pointer;
 }
 .plan-access summary:focus-visible { outline-offset: -3px; }
+.plan-repair .repair-language-route { margin-block: .15rem .55rem; }
 .plan-access p { margin: .15rem 0 .75rem; }
 .plan-access + .plan-access { margin-block-start: .55rem; }
 .plan-quick-answers {

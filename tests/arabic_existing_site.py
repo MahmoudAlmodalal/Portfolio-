@@ -63,8 +63,24 @@ async def main():
                     await card.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
                     await expect(card).to_be_in_viewport(ratio=1)
                     await card.screenshot(path=output / f"arabic-existing-site-{width}.png", animations="disabled")
-                await page.go_back()
-                await expect(page).to_have_url(url)
+                english_link = card.get_by_role("link", name="Website improvements in English")
+                await expect(english_link).to_have_attribute("hreflang", "en")
+                assert (await english_link.bounding_box())["height"] >= 44
+                if name == "chromium" and width == 390:
+                    await english_link.screenshot(
+                        path=output / "arabic-repair-language-route-390.png", animations="disabled")
+                await english_link.press("Enter")
+                english_url = (ROOT / "index.html").as_uri() + "#existing-site-repair"
+                await expect(page).to_have_url(english_url)
+                question = page.locator("#existing-site-repair")
+                await expect(question).to_be_in_viewport()
+                await question.press("Enter")
+                return_link = page.get_by_role("link", name="تحسين موقع موجود بالعربي")
+                await expect(return_link).to_have_attribute("hreflang", "ar")
+                assert (await return_link.bounding_box())["height"] >= 44
+                await return_link.press("Enter")
+                await expect(page).to_have_url(url + "#repair-question-ar")
+                await expect(title).to_be_in_viewport()
                 await page.close()
             for width, scripts in ((390, True), (320, False)):
                 page = await browser.new_page(viewport={"width": width, "height": 844},

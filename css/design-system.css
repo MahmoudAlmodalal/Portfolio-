@@ -2414,6 +2414,7 @@ button:focus-visible {
   inline-size: fit-content;
   min-block-size: 46px;
 }
+.repair-language-route,
 #running-costs .process-estimate-link,
 .process-estimate-link.handover-language { min-block-size: 46px; }
 
