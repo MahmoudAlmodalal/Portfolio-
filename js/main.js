@@ -881,9 +881,10 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
         filterBar?.querySelector('[data-filter="all"]')?.click();
       }
     }
-    // The reciprocal catalogue/market links are often activated in quick
-    // succession: move focus now rather than in the earlier link's callback.
-    if (link.hasAttribute('data-paired-example') && target?.getClientRects().length) {
+    // Align immediately for paired examples and disclosure headings. In
+    // WebKit a native fragment can leave the heading offscreen at large text.
+    const immediateJump = link.hasAttribute('data-paired-example') || link.hasAttribute('data-summary-jump');
+    if (immediateJump && target?.getClientRects().length) {
       event.preventDefault();
       if (location.hash !== link.hash) {
         nextTeamReturn = null;

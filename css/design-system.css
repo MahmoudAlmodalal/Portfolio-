@@ -1998,7 +1998,15 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   font-size: .85rem;
   line-height: 1.45;
 }
-.contact-first-message-note { margin: -.4rem 0 1.15rem; }
+.contact-first-message-note {
+  max-inline-size: 56ch;
+  margin: 0 0 .85rem;
+  padding: .55rem .75rem;
+  border-inline-start: 2px solid var(--accent-on-dark);
+  background: rgba(255, 248, 237, .055);
+  opacity: 1;
+}
+.contact-first-message-note strong { color: var(--accent-on-dark); }
 .contact-language {
   display: inline-flex;
   align-items: center;

@@ -60,7 +60,11 @@ async def main():
                 await expect(page).to_have_url((ROOT / "index.html").as_uri() + "#team-followup-question")
                 summary = page.locator("#team-followup-question")
                 await expect(summary).to_be_in_viewport()
-                await summary.press("Enter")
+                if scripts:
+                    await expect(summary).to_be_focused()
+                    await page.keyboard.press("Enter")
+                else:
+                    await summary.press("Enter")
                 demo = page.locator(".team-followup-preview")
                 await expect(demo.locator(".team-followup-outcomes dd")).to_have_text(["Complete", "Still waiting"])
                 await expect(demo.locator(".team-followup-note")).to_contain_text("not a live Telegram or OneDrive")

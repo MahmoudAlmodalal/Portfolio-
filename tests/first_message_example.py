@@ -1,5 +1,6 @@
 """A visitor can read a sample without starting or replacing their email."""
 import asyncio
+import re
 from pathlib import Path
 
 from playwright.async_api import async_playwright, expect
@@ -22,6 +23,13 @@ async def main():
                 example = contact.locator(".contact-message-example")
                 summary = example.locator("summary")
                 draft = contact.get_by_role("link", name="Start a project email")
+                note = contact.locator("#contact-first-message-note")
+                await expect(note).to_be_visible()
+                await expect(draft).to_have_accessible_description(re.compile("Hide customer names and numbers"))
+                assert await note.evaluate("(note, draft) => Boolean(note.compareDocumentPosition(draft) & Node.DOCUMENT_POSITION_FOLLOWING)", await draft.element_handle())
+                if engine.name == "chromium" and width == 390:
+                    await contact.locator(".contact-email-start").screenshot(
+                        path=output / "english-contact-safe-sharing-390.png", animations="disabled")
                 original = await draft.get_attribute("href")
                 assert original.startswith("mailto:")
                 await expect(example.locator("blockquote")).to_be_hidden()

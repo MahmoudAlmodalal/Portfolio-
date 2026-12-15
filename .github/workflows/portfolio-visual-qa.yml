@@ -738,6 +738,9 @@ jobs:
                           await samples.screenshot(path="qa-artifacts/desktop-arabic-samples.png", animations="disabled")
                           await samples.locator("#example-souqi-ar").screenshot(path="qa-artifacts/desktop-arabic-souqi.png", animations="disabled")
                       await arabic.get_by_role("link", name="احكِ لي عن مشروعك").click()
+                      if label == "mobile":
+                          await arabic.locator(".contact-intro-ar").screenshot(
+                              path="qa-artifacts/mobile-arabic-contact-guidance.png", animations="disabled")
                       await arabic.get_by_label("مين رح يستخدمه؟").fill("موظفو مركز التدريب")
                       await arabic.get_by_label("شو المهمة اللي بدك تسهّلها؟").fill("تنظيم حجوزات الدورات")
                       await arabic.get_by_role("button", name="جهّز مسودة الرسالة").click()

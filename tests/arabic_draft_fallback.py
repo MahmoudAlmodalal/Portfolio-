@@ -37,7 +37,9 @@ async def check(origin):
                     await expect(draft).to_be_focused()
                     assert (await draft.bounding_box())["height"] >= 44
                     await expect(draft).to_have_accessible_description(
-                        "بتفتح مسودة تقدر تعدّلها في تطبيق البريد. ما بتنرسل أي رسالة من الصفحة."
+                        "بتفتح مسودة تقدر تعدّلها في تطبيق البريد. ما بتنرسل أي رسالة من الصفحة. "
+                        "شو تبعث؟ رابط عام أو وصف قصير بكفّي. إذا أرفقت صورة، غطّي أسماء العملاء وأرقامهم. "
+                        "ما تبعث كلمات مرور أو بيانات عملاء."
                     )
                     target = urlsplit(await draft.get_attribute("href"))
                     assert (target.scheme, target.path) == ("mailto", "ghg17273@gmail.com")

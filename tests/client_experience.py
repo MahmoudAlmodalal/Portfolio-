@@ -1658,7 +1658,9 @@ async def main():
             await page.goto(URL + "#contact")
             start = page.get_by_role("link", name="Start a project email")
             await expect(start).to_have_accessible_description(
-                "Opens an editable draft in your email app. Nothing is sent from this page."
+                "Opens an editable draft in your email app. Nothing is sent from this page. "
+                "Before you share: A public link or a short description is enough. "
+                "Hide customer names and numbers in screenshots. Leave out passwords and customer records."
             )
             assert urlsplit(await start.get_attribute("href")).scheme == "mailto"
             await expect(page.locator(".contact-first-message-note")).to_contain_text("Leave out passwords and customer records.")
