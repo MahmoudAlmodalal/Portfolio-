@@ -83,8 +83,33 @@ async def main():
                     if engine.name == "chromium" and width == 390 and method == "Escape":
                         await page.locator(".project-discovery").screenshot(
                             path=output / "gallery-clear-keeps-category-390.png", animations="disabled")
+                shared = URL + "?work=ai-automation&find=Phone+Sales&from=sample#projects"
+                await page.goto(shared)
+                across = page.get_by_role("button", name="Search all categories")
+                await expect(across).to_be_visible()
+                if engine.name == "chromium" and width == 390:
+                    await page.locator("#project-no-results").screenshot(
+                        path=output / "gallery-shared-category-recovery-before-390.png", animations="disabled")
+                await across.press("Enter")
+                await expect(search).to_be_focused()
+                await expect(matches.locator(".project-title")).to_have_text(["Phone Sales"])
+                assert parse_qs(urlsplit(page.url).query) == {"find": ["Phone Sales"], "from": ["sample"]}
+                assert urlsplit(page.url).fragment == "projects"
+                await page.reload()
+                await expect(search).to_have_value("Phone Sales")
+                await expect(all_category).to_have_attribute("aria-pressed", "true")
+                await expect(matches.locator(".project-title")).to_have_text(["Phone Sales"])
+                if engine.name == "chromium" and width == 390:
+                    await page.locator(".project-discovery").screenshot(
+                        path=output / "gallery-shared-category-recovery-after-390.png", animations="disabled")
+                await page.goto(shared)
+                await search.fill("EduTracker")
+                await across.press("Enter")
+                await expect(search).to_have_value("EduTracker")
+                await expect(matches.locator(".project-title")).to_have_text(["EduTracker"])
+                assert parse_qs(urlsplit(page.url).query) == {"from": ["sample"]}
                 await page.close()
-                print(f"{engine.name} {width}px: reset matching and empty views, focus, and reload")
+                print(f"{engine.name} {width}px: reset, broaden shared searches, focus and reload")
             await browser.close()
 
 

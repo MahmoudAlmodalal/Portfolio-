@@ -1060,6 +1060,15 @@ projectRecoveryAllCategories?.addEventListener('click', () => {
   const allButton = filterBar?.querySelector('[data-filter="all"]');
   if (!allButton || !searchField) return;
   applyProjectCategory(allButton);
+  // On a shared search, don't bring the discarded category back on reload.
+  // Keep a previously shared phrase only if it still matches the input;
+  // a newly typed phrase belongs in the URL only when the visitor shares it.
+  const url = new URL(location.href);
+  if (url.searchParams.has('work')) {
+    url.searchParams.delete('work');
+    if (url.searchParams.get('find') !== searchField.value) url.searchParams.delete('find');
+    history.replaceState(history.state, '', url.href);
+  }
   renderProjectsState();
   searchField.focus();
 });
