@@ -1407,6 +1407,31 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   border-color: var(--border);
 }
 
+.service-answer-choices {
+  display: grid;
+  gap: .35rem;
+  margin: .65rem 0 .75rem;
+  min-inline-size: 0;
+}
+.service-answer-choices div {
+  min-inline-size: 0;
+  padding: .4rem .6rem;
+  border-inline-start: 2px solid var(--accent-dark);
+  background: var(--paper-strong);
+  overflow-wrap: anywhere;
+}
+.service-answer-choices dt {
+  color: var(--accent-dark);
+  font-size: .82rem;
+  font-weight: 700;
+}
+.service-answer-choices dd {
+  margin: 0;
+  color: var(--text);
+  font-size: .84rem;
+  line-height: 1.45;
+}
+
 .service-index {
   color: var(--accent);
 }

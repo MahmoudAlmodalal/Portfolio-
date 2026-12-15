@@ -42,9 +42,23 @@ async def main():
                      ["point to where it’s stated", "I can’t find that in our policy",
                       "Let a support person handle the exception", "not a customer conversation or a live test"]),
                 ):
-                    await page.goto((ROOT / filename).as_uri() + "#" + anchor)
+                    await page.goto((ROOT / filename).as_uri() + ("#skills" if lang == "en" else "#" + anchor))
                     if scale == 200:
                         await expect(page.locator("html")).to_have_css("font-size", "32px")
+                    if lang == "en":
+                        summary = page.locator(".service-answer-choices")
+                        await expect(summary.locator("dt")).to_have_text(
+                            ["Written in the policy", "Not covered or an exception"])
+                        await expect(summary.locator("dd").nth(1)).to_contain_text("leave the decision to staff")
+                        assert await summary.evaluate("""el => {
+                            const b = el.getBoundingClientRect();
+                            return b.left >= -1 && b.right <= innerWidth + 1 && el.scrollWidth <= el.clientWidth + 1;
+                        }""")
+                        if engine.name == "chromium" and width == 390:
+                            await summary.screenshot(path=output / "service-document-answer-options-390.png",
+                                                     animations="disabled")
+                        await page.get_by_role("link", name="See the clientMORE example").press("Enter")
+                        await expect(page).to_have_url((ROOT / filename).as_uri() + "#" + anchor)
                     card = page.locator("#" + anchor)
                     if lang == "en":
                         await card.get_by_text("About clientMORE", exact=True).press("Enter")
