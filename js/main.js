@@ -583,6 +583,7 @@ const projectRecoveryAllCategories = document.getElementById('project-recovery-a
 const moreExamplesHead = document.querySelector('.additional-projects-head');
 const featuredGrid = document.querySelector('.featured-projects');
 const projectShareBtn = document.getElementById('project-share-btn');
+const projectShareScope = document.getElementById('project-share-scope');
 const projectResetBtn = document.getElementById('project-reset-btn');
 const projectResultsToggle = document.getElementById('project-results-toggle');
 const projectShareStatus = document.getElementById('project-share-status');
@@ -633,7 +634,7 @@ function currentProjectShareUrl() {
   url.hash = 'projects';
   if (projectCategorySlugs.has(activeCategory)) url.searchParams.set('work', projectCategorySlugs.get(activeCategory));
   const query = (searchField?.value || '').trim().slice(0, 120);
-  if (query) url.searchParams.set('find', query);
+  if (query && projectSearchTerms.length) url.searchParams.set('find', query);
   return url.href;
 }
 
@@ -711,7 +712,16 @@ function updateVisibleProjectCount() {
   if (projectRecoveryPrompt) projectRecoveryPrompt.textContent = hasOtherMatches
     ? 'There’s a match in another category. Keep your search and look across all categories.'
     : 'Start over or try one of these examples.';
-  if (projectShareBtn) projectShareBtn.hidden = !matches.length || !(activeCategory !== 'all' || projectSearchTerms.length);
+  const hasCategory = activeCategory !== 'all';
+  const hasSearch = projectSearchTerms.length > 0;
+  const canShare = matches.length > 0 && (hasCategory || hasSearch);
+  if (projectShareBtn) projectShareBtn.hidden = !canShare;
+  if (projectShareScope) {
+    projectShareScope.hidden = !canShare;
+    projectShareScope.textContent = !canShare ? '' : hasSearch
+      ? (hasCategory ? 'The link includes your search text and selected category.' : 'The link includes your search text.')
+      : 'The link includes the selected category only.';
+  }
   if (projectResetBtn) projectResetBtn.hidden = activeCategory === 'all' || !projectSearchTerms.length;
   // A clipboard permission prompt may settle after the visitor changes the results.
   // Ignore responses for old results or older copy attempts.

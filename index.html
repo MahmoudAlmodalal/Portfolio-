@@ -158,9 +158,10 @@
         <div class="project-filter-summary">
           <p class="project-count" id="project-count" role="status" aria-live="polite" aria-atomic="true"></p>
           <button class="project-share-btn project-results-toggle" type="button" id="project-results-toggle" aria-controls="additional-projects-grid" aria-expanded="false" hidden>Show all results</button>
-          <button class="project-share-btn" type="button" id="project-share-btn" hidden>Copy results link</button>
+          <button class="project-share-btn" type="button" id="project-share-btn" aria-describedby="project-share-scope" hidden>Copy results link</button>
           <button class="project-share-btn" type="button" id="project-reset-btn" hidden>Reset search &amp; category</button>
         </div>
+        <p class="project-share-scope" id="project-share-scope" hidden></p>
         <p class="project-share-status" id="project-share-status" role="status" hidden></p>
         <div class="project-share-fallback" id="project-share-fallback" hidden>
           <label for="project-share-url">Copy this link</label>

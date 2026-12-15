@@ -380,6 +380,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   cursor: pointer;
 }
 .project-share-btn:hover { border-color: var(--accent); }
+.project-share-scope,
 .project-share-status,
 .project-share-fallback {
   flex: 1 0 100%;
@@ -399,6 +400,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   border-radius: var(--radius-2);
 }
 .project-share-btn[hidden],
+.project-share-scope[hidden],
 .project-share-status[hidden],
 .project-share-fallback[hidden] { display: none; }
 @media (max-width: 580px) {

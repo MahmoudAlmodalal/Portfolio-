@@ -31,6 +31,9 @@ async def main():
             fallback = page.locator("#project-share-fallback")
             field = page.locator("#project-share-url")
 
+            scope = page.locator("#project-share-scope")
+            await expect(scope).to_be_visible()
+            await expect(button).to_have_accessible_description("The link includes your search text.")
             await button.click()
             await page.wait_for_function("window.shareAttempts.length === 1")
             await search.fill("حضور")
@@ -61,7 +64,17 @@ async def main():
                 finder = page.locator(".project-discovery")
                 await finder.scroll_into_view_if_needed()
                 await finder.screenshot(path=output / "share-current-results-390.png", animations="disabled")
-            print(f"{engine.name}: ignores stale success/failure; manual link and focus match the current Arabic search")
+            await page.get_by_role("button", name="Business tools", exact=True).click()
+            await expect(button).to_have_accessible_description("The link includes your search text and selected category.")
+            await search.fill("« ، ؟ »")
+            await expect(button).to_have_accessible_description("The link includes the selected category only.")
+            await button.press("Enter")
+            await page.wait_for_function("window.shareAttempts.length === 4")
+            assert parse_qs(urlsplit(await page.evaluate("window.shareAttempts[3].value")).query) == {"work": ["business"]}
+            await page.evaluate("window.shareAttempts[3].resolve()")
+            await page.get_by_role("button", name="All", exact=True).click()
+            await expect(scope).to_be_hidden()
+            print(f"{engine.name}: ignores stale copy replies and describes exactly what the link includes")
             await browser.close()
 
 
