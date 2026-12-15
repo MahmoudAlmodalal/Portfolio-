@@ -255,6 +255,12 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .support-example-ar li { grid-template-columns: minmax(0, 1fr); }
 .event-journey li strong { color: var(--brick); }
 .event-journey > p { margin: .35rem 0 0; color: var(--quiet); font-size: .9em; }
+.event-journey .marketplace-owner-note {
+  padding-block-start: .5em;
+  border-block-start: 1px dashed var(--line);
+  overflow-wrap: anywhere;
+}
+.marketplace-owner-note strong { color: var(--brick); }
 /* Avoid breaking a filename at its extension when text is enlarged. */
 .sample-file-name { white-space: nowrap; font-size: .9em; }
 @media (max-width: 360px) {

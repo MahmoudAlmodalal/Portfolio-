@@ -26,6 +26,10 @@ async def main():
                 card = page.get_by_role("article", name="سوقي", exact=True)
                 await expect(card).to_be_focused()
                 await expect(card.locator(".event-journey")).to_contain_text("مش طلب مكتمل ولا عملية دفع")
+                decision = card.locator(".marketplace-owner-note")
+                await expect(decision).to_be_visible()
+                await expect(decision).to_contain_text("البائع نفسه أو حدا من فريقك")
+                assert await decision.evaluate("el => el.scrollWidth <= el.clientWidth")
                 image = card.locator("img")
                 await image.scroll_into_view_if_needed()
                 await page.wait_for_function("img => img.complete && img.naturalWidth > 0",

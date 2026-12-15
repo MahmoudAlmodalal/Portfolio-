@@ -31,6 +31,10 @@ async def main():
                     await expect(market).to_be_focused()
                 await expect(market.get_by_text("browse the harvest collection", exact=False)).to_be_visible()
                 await expect(market.get_by_text("does not show a completed order or payment.", exact=False)).to_be_visible()
+                decision = market.locator(".marketplace-owner-note")
+                await expect(decision).to_be_visible()
+                await expect(decision).to_contain_text("that seller or someone on your team")
+                assert await decision.evaluate("el => el.scrollWidth <= el.clientWidth")
                 if engine.name == "chromium" and scripts:
                     photo = market.locator("img")
                     await photo.scroll_into_view_if_needed()
