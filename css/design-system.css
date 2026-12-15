@@ -783,16 +783,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 
 /* Finish layout for a directly linked gallery card so a native URL
    fragment can land on it without switching other cards out of lazy layout. */
-.additional-projects-grid > .project-card:is(:target, .is-team-jump-target),
-#case-souqi-marketplace:has(> #title-case-souqi-marketplace:target) {
+.additional-projects-grid > .project-card:is(:target, .is-team-jump-target) {
   content-visibility: visible;
-}
-#title-case-souqi-marketplace {
-  scroll-margin-block-start: 92px;
-}
-#title-case-souqi-marketplace:target {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
 }
 /* A shared case is independent of the portfolio's current filters. */
 :is(.featured-project, .additional-projects-grid > .project-card):is(:target, :focus) { outline: 2px solid var(--accent); outline-offset: 3px; }

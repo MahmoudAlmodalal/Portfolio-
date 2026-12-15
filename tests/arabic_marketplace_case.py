@@ -7,6 +7,7 @@ from playwright.async_api import async_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
 AR = (ROOT / "ar.html").as_uri()
 EN = (ROOT / "index.html").as_uri()
+SOUQI_EN = (ROOT / "souqi-en.html").as_uri()
 
 
 async def main():
@@ -62,42 +63,21 @@ async def main():
                 await page.go_back()
                 await expect(page).to_have_url(AR + "#example-souqi-ar")
                 await card.get_by_role("link", name="التفاصيل بالإنجليزي").press("Enter")
-                await expect(page).to_have_url(EN + "#title-case-souqi-marketplace")
-                english_case = page.locator("#case-souqi-marketplace")
-                await expect(english_case).to_have_css("content-visibility", "visible")
-                heading = english_case.get_by_role("heading", name="Souqi — Marketplace")
-                try:
-                    await expect(heading).to_be_in_viewport()
-                except AssertionError:
-                    print(engine.name, width, scripts, await heading.evaluate("""el => ({
-                        headingTop: el.getBoundingClientRect().top,
-                        scrollY, innerHeight, hash: location.hash,
-                        focusedId: document.activeElement?.id
-                    })"""), flush=True)
-                    await page.screenshot(path=output / "souqi-heading-failure.png", animations="disabled", timeout=8000)
-                    raise
-                if engine.name == "webkit" and width == 390 and not scripts:
-                    await page.screenshot(path=output / "souqi-english-heading-webkit-390.png",
-                                          animations="disabled", timeout=8000)
-                arabic_link = english_case.get_by_role("link", name="المثال بالعربي")
+                await expect(page).to_have_url(SOUQI_EN)
+                await expect(page.get_by_role("heading", name="Souqi — Marketplace", level=1)).to_be_in_viewport()
+                await expect(page.locator("figcaption")).to_contain_text("not a completed order or payment")
+                await expect(page.locator("main")).to_contain_text("that seller or someone on your team")
+                await expect(page.get_by_role("link", name="See the full portfolio case")).to_have_attribute(
+                    "href", "index.html#case-souqi-marketplace")
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                arabic_link = page.get_by_role("link", name="المثال بالعربي")
                 await expect(arabic_link).to_have_attribute("href", "ar.html#example-souqi-ar")
-                # Use the same tab sequence as a reader. A scripted scroll
-                # before focus can fight WebKit's native fragment placement.
-                tabbed = []
-                for _ in range(7):
-                    await page.keyboard.press("Tab")
-                    active = page.locator(":focus")
-                    assert await active.evaluate("el => el.closest('#case-souqi-marketplace') !== null"), tabbed
-                    tabbed.append(await active.inner_text())
-                    if await arabic_link.evaluate("el => el === document.activeElement"):
-                        break
+                await page.keyboard.press("Tab")
                 await expect(arabic_link).to_be_focused()
                 await expect(arabic_link).to_be_in_viewport(ratio=0.9)
-                if engine.name == "webkit" and width == 390 and scripts:
-                    await page.screenshot(path=output / "souqi-arabic-keyboard-return-webkit-390.png",
-                                          animations="disabled")
-                # Target the link for the keypress so capturing evidence
-                # does not make page-level focus timing part of activation.
+                if engine.name == "webkit" and width == 390 and not scripts:
+                    await page.screenshot(path=output / "souqi-english-reading-webkit-390.png",
+                                          animations="disabled", timeout=8000)
                 await arabic_link.press("Enter")
                 await expect(page).to_have_url(AR + "#example-souqi-ar")
                 await card.get_by_role("link", name="بدي مشروع مشابه").press("Enter")

@@ -8,6 +8,7 @@ on:
       - "index.html"
       - "404.html"
       - "ar.html"
+      - "souqi-en.html"
       - "professional-cv.html"
       - "resume.html"
       - "css/**"
