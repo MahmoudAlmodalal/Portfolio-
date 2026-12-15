@@ -89,7 +89,10 @@ async def main():
                 await enquiry.focus()
                 await expect(enquiry).to_be_focused()
                 box = await enquiry.bounding_box()
-                assert box and box["height"] >= 44 and 0 <= box["x"] <= width - box["width"] + 1, box
+                await expect(enquiry).to_have_css("min-height", "44px")
+                # Layout coordinates can differ by a tiny fraction of a CSS pixel.
+                assert box and box["height"] >= 44 - 0.01, box
+                assert 0 <= box["x"] <= width - box["width"] + 1, box
                 if engine.name == "chromium" and width == 390:
                     await card.locator(".sample-actions").screenshot(
                         path=output / "arabic-souqi-enquiry-button-390.png", animations="disabled")
