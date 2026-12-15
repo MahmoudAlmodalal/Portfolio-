@@ -54,6 +54,20 @@ async def main():
             await search.fill("«حجز، 7x9z؟»")
             empty = page.locator("#project-no-results")
             await expect(empty).to_be_visible()
+            ask = empty.get_by_role("link", name="Tell me about your project")
+            await expect(ask).to_have_attribute("href", "#contact")
+            assert (await ask.bounding_box())["height"] >= 44
+            await ask.focus()
+            if engine.name == "chromium":
+                await empty.screenshot(path=output / "no-portfolio-match-enquiry-390.png", animations="disabled")
+            await ask.press("Enter")
+            await expect(page.locator("#contact .contact-title")).to_be_in_viewport()
+            await expect(page.locator("#contact-example")).to_be_hidden()
+            email = page.get_by_role("link", name="Start a project email")
+            assert "7x9z" not in await email.get_attribute("href")
+            await page.go_back()
+            await expect(search).to_have_value("«حجز، 7x9z؟»")
+            await expect(empty).to_be_visible()
             recovery = empty.get_by_role("button", name="File sorting example", exact=True)
             await recovery.focus()
             assert (await recovery.bounding_box())["height"] >= 44

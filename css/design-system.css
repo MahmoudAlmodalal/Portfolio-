@@ -735,6 +735,28 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .project-recovery-actions button:first-child:not([hidden]),
 .project-recovery-actions button:first-child[hidden] + button { background: var(--bg-deep); color: var(--cream); }
 .project-recovery-actions button:hover { box-shadow: var(--shadow-1); }
+/* Give visitors an alternative when the gallery doesn't have their example. */
+.project-recovery-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  margin-block-start: .9rem;
+  padding-block-start: .5rem;
+  border-block-start: 1px solid var(--border);
+}
+.project-no-results .project-recovery-contact p { margin: 0; flex: 1 1 17rem; }
+.project-recovery-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  color: var(--accent-dark);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 .project-search-ui[hidden],
 .project-no-results[hidden],
 .featured-projects[hidden],
