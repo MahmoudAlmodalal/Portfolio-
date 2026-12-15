@@ -108,7 +108,7 @@ jobs:
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_draft_replace.py
       - name: Verify the catalogue and marketplace gallery shortcuts
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'interactions'
         run: python tests/commerce_case_index.py
       - name: Verify direct links to the saved Arabic case images
         if: matrix.check == 'focused-journeys'
@@ -210,7 +210,7 @@ jobs:
         if: matrix.check == 'focused'
         run: python tests/bookflow_demo_guide.py
       - name: Verify phone navigation labels and targets
-        if: matrix.check == 'focused'
+        if: matrix.check == 'interactions'
         run: python tests/mobile_dock_labels.py
       - name: Verify the real estate design and contact route
         if: matrix.check == 'focused'
@@ -255,10 +255,10 @@ jobs:
         if: matrix.check == 'focused-journeys'
         run: python tests/inventory_pilot_proof.py
       - name: Verify the gallery search with enlarged text
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'interactions'
         run: python tests/enlarged_gallery_search.py
       - name: Verify direct links between the full and Arabic galleries
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'interactions'
         run: python tests/gallery_language_links.py
       - name: Verify the bilingual school attendance example
         if: matrix.check == 'focused-journeys'
@@ -282,13 +282,13 @@ jobs:
         if: matrix.check == 'focused-journeys'
         run: python tests/share_current_results.py
       - name: Verify team tool examples
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'interactions'
         run: python tests/team_tool_examples.py
       - name: Verify Arabic footer navigation
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'interactions'
         run: python tests/arabic_footer.py
       - name: Verify native thumbnail destinations
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'interactions'
         run: python tests/native_preview_destinations.py
       - name: Verify catalogue and marketplace paths
         if: matrix.check == 'focused-journeys'
@@ -858,7 +858,7 @@ jobs:
           asyncio.run(asyncio.wait_for(main(), timeout=300))
           PY
       - name: Verify both contact language routes
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'interactions'
         run: python tests/contact_languages.py
       - name: Run portfolio interaction checks
         if: matrix.check == 'interactions'
