@@ -53,6 +53,9 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP"
+      - name: Verify website examples for enquiries and bilingual updates
+        if: matrix.check == 'focused-journeys'
+        run: python tests/website_example_choices.py
       - name: Verify the Arabic file sorting example and English counterpart
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_doc_sorter_case.py

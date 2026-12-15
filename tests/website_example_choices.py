@@ -1,0 +1,55 @@
+"""Compare a simple enquiry site with a bilingual site a team can update."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+HOME = (ROOT / "index.html").as_uri()
+PAIRS = (
+    ("summit", "andalusia", "Andalusia CMS", "See the Andalusia example",
+     "Need your team to update events in both languages?"),
+    ("andalusia", "summit", "Summit Creative Studio", "See the Summit example",
+     "Only need to show services and take enquiries?"),
+)
+
+
+async def main():
+    evidence = ROOT / "qa-artifacts"
+    evidence.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for width, scripts in ((390, False), (320, True), (1440, True)):
+                page = await browser.new_page(viewport={"width": width, "height": 900},
+                                              java_script_enabled=scripts, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                for source, dest, title, label, purpose in PAIRS:
+                    await page.goto(HOME + f"#case-{source}")
+                    if width == 320:
+                        await page.add_style_tag(content="html { font-size: 200% !important; }")
+                    card = page.locator(f"#case-{source}")
+                    callout = card.locator(".website-example-choice")
+                    link = callout.get_by_role("link", name=label, exact=True)
+                    await expect(link).to_have_accessible_description(purpose)
+                    await expect(link).to_have_attribute("href", f"#case-{dest}")
+                    await link.focus()
+                    await expect(link).to_be_focused()
+                    box = await link.bounding_box()
+                    assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
+                    assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                    if engine.name == "chromium" and width == 390:
+                        await callout.screenshot(path=evidence / f"website-choice-{source}-390.png",
+                                                 animations="disabled")
+                    await link.press("Enter")
+                    await expect(page).to_have_url(HOME + f"#case-{dest}")
+                    await expect(page.get_by_role("article", name=title, exact=True)).to_be_in_viewport()
+                    await page.go_back()
+                    await expect(page).to_have_url(HOME + f"#case-{source}")
+                await page.close()
+                print(f"{engine.name} {width}px scripts={scripts}: both website choices and Back")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

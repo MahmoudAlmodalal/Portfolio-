@@ -1056,6 +1056,22 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   font-size: .78rem;
 }
 
+.website-example-choice {
+  margin-block: .8rem .45rem;
+  padding: .6rem .7rem .2rem;
+  background: var(--surface-quiet);
+  border-inline-start: 2px solid var(--accent-dark);
+}
+.website-example-choice p {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.45;
+}
+.website-example-choice a {
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  overflow-wrap: anywhere;
+}
 .website-example-actions {
   display: flex;
   flex-wrap: wrap;
