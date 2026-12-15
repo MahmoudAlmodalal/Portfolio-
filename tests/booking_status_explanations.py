@@ -55,6 +55,16 @@ async def main():
                     await expect(panel.locator("li strong")).to_have_text(states)
                     cards = panel.get_by_role("list").get_by_role("listitem")
                     await expect(cards).to_have_count(3)
+                    full = cards.last
+                    await expect(full).to_have_attribute("data-booking-state", "full")
+                    for phrase in (("موعد ٥ المسا ممتلئ", "اعرض ٦ كخيار بديل", "ما بنسجّل حجز على موعد ٥")
+                                   if url == ar else ("5 p.m. is full", "offer 6 p.m. as an alternative",
+                                                      "Don’t create a booking for 5 p.m.")):
+                        await expect(full).to_contain_text(phrase)
+                    await expect(full.get_by_role("button")).to_have_count(0)
+                    await expect(full.get_by_role("link")).to_have_count(0)
+                    if engine.name == "chromium" and width == 390 and url == ar:
+                        await full.screenshot(path=output / "arabic-booking-alternative-390.png", animations="disabled")
                     example = panel.locator(".booking-last-spot")
                     await expect(example).to_be_visible()
                     for phrase in (
