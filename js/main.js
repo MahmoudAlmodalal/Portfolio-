@@ -120,14 +120,18 @@ window.addEventListener('resize', updatePrimaryLocation, { passive: true });
 window.addEventListener('hashchange', updatePrimaryLocation);
 
 // Lazy content can move a jumped-to heading after native or scripted scrolling.
-function keepFocusedJumpVisible(target, heading, hash) {
+function keepFocusedJumpVisible(target, heading, hash, { trackLateScroll = false, from = null } = {}) {
   const correction = new AbortController();
   const stop = () => correction.abort();
   for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange', 'popstate']) {
     window.addEventListener(type, stop, { signal: correction.signal, passive: true, capture: true });
   }
   const align = () => {
-    if (correction.signal.aborted || document.activeElement !== target || location.hash !== hash) return;
+    if (correction.signal.aborted || location.hash !== hash) return;
+    if (document.activeElement !== target) {
+      if (!trackLateScroll || !canFinishCaseFocus(target, from)) return stop();
+      target.focus({ preventScroll: true });
+    }
     const box = heading?.getBoundingClientRect();
     if (!box?.height) return;
     const top = Math.max(0, nav?.getBoundingClientRect().bottom ?? 0);
@@ -138,10 +142,23 @@ function keepFocusedJumpVisible(target, heading, hash) {
       window.scrollTo({ top: window.scrollY + box.top - top - 24, behavior: 'instant' });
     }
   };
+  if (trackLateScroll) {
+    // A late scroll can land between the layout checks. Recheck on the next
+    // frame, but stop after user input or when focus leaves this jump.
+    let pending = false;
+    window.addEventListener('scroll', () => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => {
+        pending = false;
+        align();
+      });
+    }, { signal: correction.signal, passive: true });
+  }
   align();
   requestAnimationFrame(align);
-  for (const delay of [80, 220, 420]) setTimeout(align, delay);
-  setTimeout(stop, 500);
+  for (const delay of (trackLateScroll ? [80, 220, 420, 650] : [80, 220, 420])) setTimeout(align, delay);
+  setTimeout(stop, trackLateScroll ? 850 : 500);
 }
 
 // Open and align the repair answer as one action. Native fragment scrolling
@@ -149,10 +166,11 @@ function keepFocusedJumpVisible(target, heading, hash) {
 const repairSummary = document.getElementById('existing-site-repair');
 const repairHash = '#existing-site-repair';
 function focusExistingSiteAnswer() {
+  const from = document.activeElement;
   repairSummary.parentElement.open = true;
   repairSummary.focus({ preventScroll: true });
   repairSummary.scrollIntoView({ behavior: 'instant', block: 'start' });
-  keepFocusedJumpVisible(repairSummary, repairSummary, repairHash);
+  keepFocusedJumpVisible(repairSummary, repairSummary, repairHash, { trackLateScroll: true, from });
 }
 
 function revealExistingSiteAnswer() {

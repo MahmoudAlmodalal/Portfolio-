@@ -82,8 +82,17 @@ async def main():
                 await expect(question).to_have_text("I already have a site or tool.")
                 if replay_late_scroll:
                     await expect(page.locator("body")).to_have_attribute("data-repair-scroll-test", "done")
-                await expect(question).to_be_in_viewport()
-                await expect(question).to_be_focused()
+                try:
+                    await expect(question).to_be_in_viewport()
+                    await expect(question).to_be_focused()
+                except AssertionError:
+                    snapshot = await question.evaluate("""el => ({
+                        active: document.activeElement?.id || document.activeElement?.tagName,
+                        top: el.getBoundingClientRect().top, scroll: window.scrollY,
+                        open: el.parentElement.open, viewport: innerHeight
+                    })""")
+                    print(f"{engine.name} {width}px {source} scripts={scripts}: {snapshot}", flush=True)
+                    raise
                 if replay_late_scroll:
                     await page.screenshot(path=output / "existing-site-landing-webkit-390.png",
                                           animations="disabled")
