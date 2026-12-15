@@ -647,6 +647,15 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   text-underline-offset: .18em;
 }
 .plan-repair #repair-email-note { font-size: .9rem; color: var(--quiet); }
+.plan-repair .repair-return {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-block-size: 46px;
+  color: var(--brick);
+  font-weight: 700;
+  text-underline-offset: .2em;
+}
 @media (max-width: 600px) { .brief-fields { grid-template-columns: 1fr; } }
 .site-footer-ar {
   border-block-start: 1px solid var(--line);

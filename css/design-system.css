@@ -2224,6 +2224,16 @@ button:focus-visible {
   text-underline-offset: .2em;
 }
 
+.process-repair-example .repair-return {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-block-size: 46px;
+  margin-inline-start: .5rem;
+  color: var(--accent-dark);
+  font-weight: 650;
+  text-underline-offset: .2em;
+}
 .process-repair-link:hover {
   text-decoration-thickness: .13em;
 }

@@ -91,7 +91,12 @@ async def main():
                 await title.press("Enter")
                 await expect(page.locator("#improve-existing-ar")).to_have_attribute("open", "")
                 await expect(page.get_by_role("link", name="جهّز رسالة عن المشكلة")).to_be_visible()
-                await page.go_back()
+                back_to_contact = page.get_by_role("link", name="ارجع لقسم التواصل")
+                await expect(back_to_contact).to_have_attribute("href", "#contact")
+                if name == "chromium" and scripts:
+                    await page.locator("#improve-existing-ar").screenshot(
+                        path=output / "arabic-repair-back-to-contact-390.png", animations="disabled")
+                await back_to_contact.press("Enter")
                 await expect(page).to_have_url(url + "#contact")
                 if scripts:
                     await expect(page.locator("#brief-draft")).to_have_value(edited)

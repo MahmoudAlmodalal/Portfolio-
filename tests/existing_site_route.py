@@ -90,8 +90,16 @@ async def main():
                     await page.locator("details:has(#existing-site-repair)").screenshot(
                         path=output / "existing-site-checklist-390.png", animations="disabled"
                     )
-                await page.go_back()
-                await expect(page).to_have_url(start)
+                if source == "contact":
+                    back_to_contact = answer.get_by_role("link", name="Back to contact")
+                    await expect(back_to_contact).to_have_attribute("href", "#contact")
+                    assert (await back_to_contact.bounding_box())["height"] >= 44
+                    await back_to_contact.press("Enter")
+                    await expect(page).to_have_url(start)
+                    await expect(page.get_by_role("link", name="Start a project email")).to_be_visible()
+                else:
+                    await page.go_back()
+                    await expect(page).to_have_url(start)
                 await page.close()
                 print(f"{engine.name} {width}px text={scale}% scripts={scripts} {source}: correct FAQ, draft target, and browser Back")
             await browser.close()
