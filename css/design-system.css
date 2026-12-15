@@ -1562,6 +1562,15 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   background: var(--surface-quiet);
 }
 .team-followup-steps strong { color: var(--accent-dark); }
+.team-followup-outcomes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .45rem;
+  margin-block: .55rem .75rem;
+}
+.team-followup-outcomes div { padding: .4em .6em; border: 1px solid var(--border); }
+.team-followup-outcomes dt { font-weight: 700; }
+.team-followup-outcomes dd { margin: 0; font-weight: 650; color: var(--accent-dark); }
 .team-followup-preview .team-followup-note { color: var(--muted); font-size: .88rem; }
 .team-followup-preview a {
   display: inline-flex;
