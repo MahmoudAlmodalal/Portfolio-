@@ -48,6 +48,26 @@ async def main():
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 if engine.name == "chromium" and scale == 100:
                     await steps.screenshot(path=output / f"arabic-client-deliverables-{width}.png", animations="disabled")
+                quick = page.get_by_role("navigation", name="جواب سريع حسب مرحلتك")
+                await expect(quick.get_by_role("link")).to_have_count(3)
+                if engine.name == "chromium" and width == 390:
+                    await quick.screenshot(path=output / "arabic-quick-project-answers-390.png", animations="disabled")
+                for target, phrase in (
+                    ("estimate-question-ar", "إضافات بنقدّرها لحالها"),
+                    ("handover-question-ar", "حدّد مين بفريقك بيدير عنوان الموقع"),
+                    ("running-costs-ar-question", "كم بتكلّف خدمة إبقاء الموقع متاح"),
+                ):
+                    link = quick.locator(f'a[href="#{target}"]')
+                    assert (await link.bounding_box())["height"] >= 44
+                    await link.press("Enter")
+                    await expect(page).to_have_url(URL.split("#")[0] + f"#{target}")
+                    summary = page.locator(f"#{target}")
+                    await expect(summary).to_be_in_viewport()
+                    answer = summary.locator("..")
+                    await summary.press("Enter")
+                    await expect(answer).to_have_attribute("open", "")
+                    await expect(answer.get_by_text(phrase, exact=False)).to_be_visible()
+                    await summary.press("Enter")
                 await page.close()
                 print(f"{engine.name} {width}px text={scale}%: all three deliverables stay in reading order")
             await browser.close()

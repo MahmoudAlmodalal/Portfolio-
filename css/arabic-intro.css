@@ -778,6 +778,36 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .plan-access summary:focus-visible { outline-offset: -3px; }
 .plan-access p { margin: .15rem 0 .75rem; }
 .plan-access + .plan-access { margin-block-start: .55rem; }
+.plan-quick-answers {
+  margin-block: 1rem;
+  padding: .65rem .75rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.plan-quick-answers h3 { margin: 0 0 .3rem; font-size: 1rem; }
+.plan-quick-answers ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .3rem .55rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.plan-quick-answers a {
+  display: flex;
+  align-items: center;
+  gap: .3em;
+  min-block-size: 46px;
+  padding-inline: .55rem;
+  border: 1px solid var(--line);
+  color: var(--brick);
+  background: var(--surface);
+  font-size: .9rem;
+  font-weight: 700;
+  text-underline-offset: .16em;
+}
+.plan-access summary:target { outline: 2px solid currentColor; outline-offset: -3px; }
+#estimate-question-ar { scroll-margin-block-start: 5.5rem; }
 .plan-repair .repair-scenario {
   padding: .65rem .8rem;
   border-inline-start: 3px solid var(--brick);
