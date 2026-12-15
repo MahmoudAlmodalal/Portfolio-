@@ -26,7 +26,21 @@ async def main():
                 message = example.locator("blockquote")
                 await expect(message).to_be_hidden()
                 if scripts:
-                    await page.locator("#brief-need").fill("تنظيم الحجوزات")
+                    form = page.locator("#brief-form")
+                    audience = form.get_by_role("textbox", name="مين رح يستخدمه؟", exact=True)
+                    need = form.get_by_role("textbox", name="شو المهمة اللي بدك تسهّلها؟", exact=True)
+                    extra = form.locator("#brief-extra")
+                    await expect(audience).to_have_attribute("required", "")
+                    await expect(need).to_have_attribute("required", "")
+                    await expect(extra).not_to_have_attribute("required", "")
+                    await expect(form.locator(".brief-required")).to_have_text(["مطلوب", "مطلوب"])
+                    await expect(form.locator(".brief-extra")).to_contain_text("اختياري")
+                    if engine.name == "chromium":
+                        await form.screenshot(path=output / "arabic-brief-required-390.png", animations="disabled")
+                    await form.get_by_role("button", name="جهّز مسودة الرسالة").press("Enter")
+                    await expect(audience).to_be_focused()
+                    await expect(page.locator("#brief-preview")).to_be_hidden()
+                    await need.fill("تنظيم الحجوزات")
                 else:
                     await expect(page.locator("#brief-fallback a")).to_have_attribute("href", re.compile("^mailto:"))
                 summary = example.locator("summary")

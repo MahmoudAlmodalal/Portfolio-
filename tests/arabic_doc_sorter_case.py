@@ -89,6 +89,9 @@ async def main():
                 await link.press("Enter")
                 await expect(page).to_have_url(AR + "#example-doc-sorter-ar")
                 if scripts:
+                    # The plain link works before the deferred draft script loads.
+                    # This path checks the enhanced handoff, so wait for the form.
+                    await expect(page.locator("#brief-form")).to_be_visible()
                     await card.get_by_role("link", name="بدي مشروع مشابه").press("Enter")
                     await expect(page).to_have_url(AR + "#contact")
                     await expect(page.locator("#brief-example-title")).to_have_text("Doc-sorter")

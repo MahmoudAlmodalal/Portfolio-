@@ -594,7 +594,17 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   font-weight: 400;
 }
 .brief-extra { margin-bottom: .85rem; }
-.brief-extra span { margin-inline-start: .3rem; font-size: .8rem; font-weight: 400; color: #e3c7b6; }
+.brief-extra span, .brief-required {
+  display: inline-block;
+  margin-inline-start: .3em;
+  font-size: .8em;
+  font-weight: 400;
+  color: #e3c7b6;
+}
+.brief-required {
+  padding-inline: .3em;
+  border-inline-start: 1px solid currentColor;
+}
 .brief-extra input { unicode-bidi: plaintext; }
 .brief-form button { min-height: 44px; cursor: pointer; font: inherit; font-weight: 700; }
 .brief-note { margin: .45rem 0 0; color: #e3c7b6; font-size: .84rem; }
