@@ -28,6 +28,22 @@ async def main():
                             "el => el.style.setProperty('font-size', '200%', 'important')")
                         await expect(page.locator("html")).to_have_css("font-size", "32px")
                     card = page.locator("#" + name)
+                    if width <= 420:
+                        actions = card.locator(".sample-actions")
+                        buttons = await actions.get_by_role("link").evaluate_all("""links => links.map(link => {
+                            const {x, y, width, height} = link.getBoundingClientRect();
+                            return {x, y, width, height, fits: link.scrollWidth <= link.clientWidth + 1};
+                        })""")
+                        assert len(buttons) in (2, 3), (name, buttons)
+                        same_row = [box for box in buttons if abs(box["y"] - buttons[0]["y"]) < 1]
+                        assert len(same_row) == (2 if width == 390 else 1), (engine.name, name, width, scale, buttons)
+                        assert max(box["width"] for box in buttons) - min(box["width"] for box in buttons) < 1
+                        assert all(box["height"] >= 43.99 and box["x"] >= 0 and
+                                   box["x"] + box["width"] <= width + 1 and box["fits"]
+                                   for box in buttons), (engine.name, name, width, scale, buttons)
+                        if engine.name == "chromium" and name == "example-booking-ar" and (width, scale) in ((390, 100), (320, 200)):
+                            await actions.screenshot(
+                                path=output / f"arabic-case-actions-grid-{width}-text{scale}.png", animations="disabled")
                     switch = card.get_by_role("link", name="اختَر مثال ثاني", exact=True)
                     await switch.focus()
                     await expect(switch).to_be_focused()

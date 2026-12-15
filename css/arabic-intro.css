@@ -373,6 +373,21 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border-block-start: 1px solid var(--line);
 }
 .sample-actions a { gap: .25rem; font-size: .85rem; }
+@media (max-width: 420px) {
+  .sample-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: .4rem;
+  }
+  .sample-actions > :is(a, button) {
+    min-inline-size: 0;
+    justify-content: center;
+    text-align: center;
+    flex-wrap: wrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
 .sample-actions .sample-language-link { gap: .4em; }
 .sample-language-code {
   flex: none;
