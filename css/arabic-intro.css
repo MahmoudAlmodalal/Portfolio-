@@ -908,6 +908,12 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   overflow-wrap: anywhere;
 }
 #booking-status-ar .booking-status-grid strong { display: block; margin-block-end: .2rem; }
+#booking-status-ar .booking-last-spot {
+  margin-block: .65rem 0;
+  padding-block-start: .55rem;
+  border-block-start: 1px dashed var(--line);
+  overflow-wrap: anywhere;
+}
 #booking-status-ar [data-booking-state="received"] { border-block-start-color: #84501f; }
 #booking-status-ar [data-booking-state="received"] strong { color: #84501f; }
 #booking-status-ar [data-booking-state="confirmed"] { border-block-start-color: #305e49; }

@@ -2948,6 +2948,12 @@ body.lightbox-open { touch-action: auto; }
   overflow-wrap: anywhere;
 }
 #booking-status .booking-status-grid strong { display: block; margin-block-end: .2rem; }
+#booking-status .process-handover .booking-last-spot {
+  margin-block: .65rem 0;
+  padding-block-start: .55rem;
+  border-block-start: 1px dashed var(--border);
+  overflow-wrap: anywhere;
+}
 #booking-status [data-booking-state="received"] { border-block-start-color: #ffd1a6; }
 #booking-status [data-booking-state="received"] strong { color: #ffd1a6; }
 #booking-status [data-booking-state="confirmed"] { border-block-start-color: #adeacc; }

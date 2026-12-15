@@ -55,6 +55,14 @@ async def main():
                     await expect(panel.locator("li strong")).to_have_text(states)
                     cards = panel.get_by_role("list").get_by_role("listitem")
                     await expect(cards).to_have_count(3)
+                    example = panel.locator(".booking-last-spot")
+                    await expect(example).to_be_visible()
+                    for phrase in (
+                        ("حجز واحد بس", "موعد بديل متاح") if url == ar
+                        else ("Only one booking should be confirmed", "an available alternative")
+                    ):
+                        await expect(example).to_contain_text(phrase)
+                    assert await example.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     boxes = [await card.bounding_box() for card in await cards.all()]
                     assert all(b and b["width"] > 0 and b["x"] >= -1 and b["x"]+b["width"] <= width+1
                                for b in boxes), (engine.name, width, url, boxes)
