@@ -24,6 +24,7 @@ async def main():
                 if scripts:
                     await page.get_by_role("searchbox", name="Find a project").fill("عقارات")
                     await expect(page.locator(".project-card:visible")).to_have_count(1)
+                    await expect(card).to_have_css("content-visibility", "visible")
                 await expect(card.get_by_text("Concept illustration", exact=True)).to_be_visible()
                 await expect(card.locator(".case-access-note")).to_contain_text("not a live search or current inventory")
                 assert (await card.get_by_role("link", name="View on Mostaql").get_attribute("href")).startswith("https://mostaql.com/portfolio/3416259-")

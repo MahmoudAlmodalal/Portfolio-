@@ -886,6 +886,10 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   box-shadow: var(--shadow-2);
 }
 
+/* Lay out the only matching card immediately, not the hidden gallery cards.
+   This lets WebKit identify the intended lazy-loaded illustration as visible. */
+.additional-projects-grid.is-single-result > .project-card { content-visibility: visible; }
+
 /* Give a lone search result space to read without enlarging its image on phones. */
 @media (min-width: 701px) {
   .additional-projects-grid.is-single-result {
@@ -1110,6 +1114,15 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   min-block-size: 44px;
   overflow-wrap: anywhere;
 }
+.case-enquiry-choice {
+  margin-block: .75rem 0;
+  padding: .55rem .7rem .25rem;
+  border-inline-start: 2px solid var(--accent-dark);
+  background: var(--surface-quiet);
+}
+.case-enquiry-choice p { margin: 0; color: var(--text); font-size: .9rem; line-height: 1.45; }
+.case-enquiry-choice a { min-block-size: 46px; max-inline-size: 100%; overflow-wrap: anywhere; }
+
 .website-example-actions {
   display: flex;
   flex-wrap: wrap;
