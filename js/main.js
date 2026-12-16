@@ -684,6 +684,8 @@ const moreExamplesHead = document.querySelector('.additional-projects-head');
 const featuredGrid = document.querySelector('.featured-projects');
 const projectShareBtn = document.getElementById('project-share-btn');
 const projectShareScope = document.getElementById('project-share-scope');
+const projectShareCategory = document.getElementById('project-share-category');
+const projectShareCategoryNote = document.getElementById('project-share-category-note');
 const projectResetBtn = document.getElementById('project-reset-btn');
 const projectResultsToggle = document.getElementById('project-results-toggle');
 const projectShareStatus = document.getElementById('project-share-status');
@@ -728,35 +730,37 @@ function applyProjectQuery() {
   searchClear.disabled = !query;
 }
 
-function currentProjectShareUrl() {
+function currentProjectShareUrl(includeSearch) {
   const url = new URL(window.location.href);
   url.search = '';
   url.hash = 'projects';
   if (projectCategorySlugs.has(activeCategory)) url.searchParams.set('work', projectCategorySlugs.get(activeCategory));
   const query = (searchField?.value || '').trim().slice(0, 120);
-  if (query && projectSearchTerms.length) url.searchParams.set('find', query);
+  if (includeSearch && query && projectSearchTerms.length) url.searchParams.set('find', query);
   return url.href;
 }
 
 if (projectShareBtn && projectShareStatus && projectShareFallback && projectShareUrl) {
   projectShareStatus.hidden = false;
-  projectShareBtn.addEventListener('click', async () => {
+  const copyProjectLink = async (includeSearch) => {
     const version = ++projectShareVersion;
-    const url = currentProjectShareUrl();
+    const url = currentProjectShareUrl(includeSearch);
     try {
       await navigator.clipboard.writeText(url);
       if (version !== projectShareVersion) return;
       projectShareFallback.hidden = true;
-      projectShareStatus.textContent = 'Results link copied.';
+      projectShareStatus.textContent = includeSearch ? 'Results link copied.' : 'Category link copied without your search text.';
     } catch {
       if (version !== projectShareVersion) return;
-      projectShareStatus.textContent = 'Copy the link below.';
+      projectShareStatus.textContent = includeSearch ? 'Copy the link below.' : 'Copy the category link below.';
       projectShareUrl.value = url;
       projectShareFallback.hidden = false;
       projectShareUrl.focus();
       projectShareUrl.select();
     }
-  });
+  };
+  projectShareBtn.addEventListener('click', () => copyProjectLink(true));
+  projectShareCategory?.addEventListener('click', () => copyProjectLink(false));
 }
 
 // Exact names take precedence over words that happen to appear in a description.
@@ -819,6 +823,9 @@ function updateVisibleProjectCount() {
   const hasSearch = projectSearchTerms.length > 0;
   const canShare = matches.length > 0 && (hasCategory || hasSearch);
   if (projectShareBtn) projectShareBtn.hidden = !canShare;
+  const shareCategoryOnly = canShare && hasCategory && hasSearch;
+  if (projectShareCategory) projectShareCategory.hidden = !shareCategoryOnly;
+  if (projectShareCategoryNote) projectShareCategoryNote.hidden = !shareCategoryOnly;
   if (projectShareScope) {
     projectShareScope.hidden = !canShare;
     projectShareScope.textContent = !canShare ? '' : hasSearch

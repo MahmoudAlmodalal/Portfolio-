@@ -26,6 +26,7 @@ async def main():
                 }});
             }""")
             button = page.get_by_role("button", name="Copy results link")
+            category_share = page.get_by_role("button", name="Copy category only")
             search = page.get_by_role("searchbox", name="Find a project")
             status = page.locator("#project-share-status")
             fallback = page.locator("#project-share-fallback")
@@ -33,6 +34,7 @@ async def main():
 
             scope = page.locator("#project-share-scope")
             await expect(scope).to_be_visible()
+            await expect(category_share).to_be_hidden()
             await expect(button).to_have_accessible_description("The link includes your search text.")
             await button.click()
             await page.wait_for_function("window.shareAttempts.length === 1")
@@ -66,12 +68,31 @@ async def main():
                 await finder.screenshot(path=output / "share-current-results-390.png", animations="disabled")
             await page.get_by_role("button", name="Business tools", exact=True).click()
             await expect(button).to_have_accessible_description("The link includes your search text and selected category.")
+            await expect(category_share).to_have_accessible_description(
+                "Category-only links leave out what you typed.")
+            await category_share.press("Enter")
+            await page.wait_for_function("window.shareAttempts.length === 4")
+            await page.evaluate("window.shareAttempts[3].deny()")
+            await expect(status).to_have_text("Copy the category link below.")
+            await expect(field).to_be_focused()
+            assert parse_qs(urlsplit(await field.input_value()).query) == {"work": ["business"]}
+            await expect(search).to_have_value("حضور")
+            await expect(page.locator("#case-edutracker")).to_be_visible()
+            assert (await category_share.bounding_box())["height"] >= 44
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            if engine.name == "chromium":
+                await page.locator(".project-discovery").screenshot(
+                    path=output / "share-category-only-390.png", animations="disabled")
+                await page.set_viewport_size({"width": 1440, "height": 900})
+                await page.locator(".project-discovery").screenshot(
+                    path=output / "share-category-only-1440.png", animations="disabled")
             await search.fill("« ، ؟ »")
+            await expect(category_share).to_be_hidden()
             await expect(button).to_have_accessible_description("The link includes the selected category only.")
             await button.press("Enter")
-            await page.wait_for_function("window.shareAttempts.length === 4")
-            assert parse_qs(urlsplit(await page.evaluate("window.shareAttempts[3].value")).query) == {"work": ["business"]}
-            await page.evaluate("window.shareAttempts[3].resolve()")
+            await page.wait_for_function("window.shareAttempts.length === 5")
+            assert parse_qs(urlsplit(await page.evaluate("window.shareAttempts[4].value")).query) == {"work": ["business"]}
+            await page.evaluate("window.shareAttempts[4].resolve()")
             await page.get_by_role("button", name="All", exact=True).click()
             await expect(scope).to_be_hidden()
             print(f"{engine.name}: ignores stale copy replies and describes exactly what the link includes")
