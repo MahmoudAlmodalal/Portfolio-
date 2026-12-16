@@ -888,8 +888,21 @@ jobs:
                           print("CV PDF print check: 2 pages")
                       await resume.get_by_role("link", name="Text-only CV").press("Enter")
                       assert resume.url == pathlib.Path("resume.html").resolve().as_uri()
-                      await resume.get_by_role("heading", level=1).wait_for()
-                      assert await resume.evaluate("document.documentElement.scrollWidth === innerWidth")
+                      # Both CVs have the same heading. Confirm the text CV
+                      # and its CSS are ready before measuring the new layout.
+                      await resume.wait_for_load_state("load")
+                      await resume.locator("body.text-resume h1").wait_for()
+                      widths = await resume.evaluate("""async () => {
+                          await document.fonts.ready;
+                          await new Promise(requestAnimationFrame);
+                          return {
+                              viewport: innerWidth,
+                              root: document.documentElement.scrollWidth,
+                              body: document.body.scrollWidth,
+                              page: document.querySelector('.page').getBoundingClientRect().width
+                          };
+                      }""")
+                      assert widths["root"] == widths["viewport"], (width, widths)
                       assert await resume.get_by_role("img").count() == 0
                       if width in (390, 1440):
                           await resume.screenshot(path=f"qa-artifacts/text-cv-{width}.png", animations="disabled")
