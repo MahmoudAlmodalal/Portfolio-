@@ -6,10 +6,6 @@ from playwright.async_api import async_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = (ROOT / "index.html").as_uri() + "#projects"
-MEASURE = """() => Math.round(
-    document.querySelector('#case-2wash').getBoundingClientRect().top -
-    document.querySelector('#projects h2').getBoundingClientRect().top
-)"""
 OLD_LAYOUT = """#projects .projects-heading { margin-bottom: 1rem; }
 .case-index { display: block; margin: 0 0 .8rem; }
 .case-index-title { margin: 0 0 .55rem; }
@@ -45,13 +41,31 @@ async def main():
                     await page.wait_for_function("img => img.complete && img.naturalWidth > 0",
                                                  arg=await photo.element_handle())
                     await page.screenshot(path=output / f"desktop-work-{kind}-1440.png", animations="disabled")
-                return await page.evaluate(MEASURE)
-
-            old = await page.add_style_tag(content=OLD_LAYOUT)
-            before = await snapshot("before")
-            await old.evaluate("el => el.remove()")
-            after = await snapshot("after")
-            assert before - after >= 20, (engine.name, before, after)
+            # Keep both measurements in one rendering opportunity. Lazy
+            # images and viewport-dependent styles may settle between
+            # screenshots, but must not affect the comparison of the two CSS layouts.
+            before, after, parts = await page.evaluate("""oldCss => {
+                const heading = document.querySelector('#projects h2');
+                const first = document.querySelector('#case-2wash');
+                const size = () => [
+                    Math.round(first.getBoundingClientRect().top - heading.getBoundingClientRect().top),
+                    ...['.projects-heading', '.case-index-panel', '.project-discovery'].map(selector =>
+                        Math.round(document.querySelector(selector).getBoundingClientRect().height)),
+                ];
+                const old = document.createElement('style');
+                old.textContent = oldCss;
+                document.head.append(old);
+                const before = size();
+                old.remove();
+                const after = size();
+                return [before[0], after[0], {before: before.slice(1), after: after.slice(1)}];
+            }""", OLD_LAYOUT)
+            assert before - after >= 20, (engine.name, before, after, parts)
+            if engine.name == "chromium":
+                old = await page.add_style_tag(content=OLD_LAYOUT)
+                await snapshot("before")
+                await old.evaluate("el => el.remove()")
+                await snapshot("after")
             print(f"{engine.name} desktop heading to first case: {before}px -> {after}px")
             for control in (search, categories, shortcuts):
                 await expect(control).to_be_in_viewport()

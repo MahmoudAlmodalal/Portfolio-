@@ -1103,9 +1103,26 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .case-arabic-link {
   display: inline-flex;
   align-items: center;
+  justify-content: flex-start;
+  gap: .4em;
   min-height: 44px;
+  max-inline-size: 100%;
   font-family: Tahoma, Arial, sans-serif;
   letter-spacing: normal;
+}
+.case-arabic-text { min-inline-size: 0; overflow-wrap: anywhere; }
+.case-language-code {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-inline-size: 1.75em;
+  padding: .15em .2em;
+  color: var(--accent-dark);
+  background: var(--surface);
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font: 700 .72em/1.1 var(--mono);
+  text-decoration: none;
 }
 
 .comparison-story > p { margin: 0; }

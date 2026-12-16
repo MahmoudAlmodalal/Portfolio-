@@ -105,6 +105,16 @@ async def main():
                 await expect(english.get_by_role("heading", name="Doc-sorter", exact=True)).to_be_in_viewport()
                 link = english.get_by_role("link", name="المثال بالعربي")
                 await expect(link).to_have_attribute("href", "ar.html#example-doc-sorter-ar")
+                await expect(link).to_have_accessible_name("المثال بالعربي")
+                await expect(link.locator(".case-language-code")).to_have_text("AR")
+                assert await link.evaluate("""a => {
+                    const b = a.getBoundingClientRect();
+                    return b.left >= 0 && b.right <= innerWidth + 1 && b.height >= 44 &&
+                        a.scrollWidth <= a.clientWidth + 1;
+                }""")
+                if engine.name == "chromium" and width == 390:
+                    await english.locator(".project-actions").screenshot(
+                        path=output / "doc-sorter-arabic-language-link-390.png", animations="disabled")
                 await link.focus()
                 await expect(link).to_be_focused()
                 await page.keyboard.press("Enter")
