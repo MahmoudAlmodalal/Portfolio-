@@ -102,6 +102,16 @@ async def main():
                         "border-left-width" if other_lang == "ar" else "border-right-width", "0px")
                     assert await next_step.evaluate("el => el.scrollWidth <= el.clientWidth")
                     assert await simple_panel.evaluate("el => el.scrollWidth <= el.clientWidth")
+                    phone_note = simple_panel.locator(".start-simple-phone")
+                    await expect(phone_note).to_be_visible()
+                    await expect(phone_note).to_contain_text(
+                        "بدون ما ينزّل إشي" if other_lang == "ar" else "without installing anything")
+                    await expect(phone_note).to_contain_text(
+                        "قدّر التطبيق لحاله" if other_lang == "ar" else "Estimate an app separately")
+                    assert await phone_note.evaluate("el => el.scrollWidth <= el.clientWidth")
+                    if engine.name == "chromium" and width == 390:
+                        await phone_note.screenshot(
+                            path=output / f"phone-link-before-app-{other_lang}-390.png", animations="disabled")
                     if engine.name == "chromium" and width == 390:
                         await next_step.screenshot(
                             path=output / f"start-simple-switch-{other_lang}-390.png", animations="disabled")
