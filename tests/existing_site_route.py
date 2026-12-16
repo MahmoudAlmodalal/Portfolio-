@@ -133,7 +133,11 @@ async def main():
                     gap: el.getBoundingClientRect().top - el.previousElementSibling.getBoundingClientRect().bottom
                 })""")
                 assert sizes["scroll"] <= sizes["client"] and sizes["gap"] > 0, (engine.name, width, scale, sizes)
+                if width == 320 and scale == 200:
+                    assert sizes["client"] >= width * .65, (engine.name, width, scale, sizes)
                 if engine.name == "chromium" and width == 320 and source == "hero":
+                    await saved.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
+                    await expect(saved).to_be_in_viewport(ratio=1)
                     await saved.screenshot(path=output / "repair-saved-link-en-320-text200.png", animations="disabled")
                 if engine.name == "chromium" and width == 1440 and source == "hero":
                     await saved.screenshot(path=output / "repair-saved-link-en-1440.png", animations="disabled")

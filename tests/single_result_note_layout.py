@@ -29,6 +29,13 @@ async def main():
                 await expect(jump).to_be_hidden()
                 await search.fill(case)
                 await expect(page.locator(".project-card:visible .project-title")).to_have_text([case])
+                section_head = page.locator(".additional-projects-head")
+                await expect(section_head.get_by_role("heading", name="Matching examples.", exact=True)).to_be_visible()
+                await expect(section_head.locator("p[data-gallery-query-copy]")).to_be_visible()
+                await expect(section_head.locator("p[data-gallery-browse-copy]")).to_be_hidden()
+                if engine.name == "chromium" and scale == 100 and width in (390, 1440):
+                    await section_head.get_by_role("heading", name="Matching examples.", exact=True).screenshot(
+                        path=output / f"gallery-matching-examples-{width}.png", animations="disabled")
                 card = page.get_by_role("article", name=case, exact=True)
                 if scale == 200:
                     await page.add_style_tag(content="html { font-size: 200% !important; }")
@@ -79,6 +86,10 @@ async def main():
                     await card.screenshot(path=output / "single-result-note-previous-layout-1440.png",
                                           animations="disabled")
                     await old.evaluate("el => el.remove()")
+                await search.press("Escape")
+                await expect(search).to_have_value("")
+                await expect(section_head.get_by_role("heading", name="More work to explore.", exact=True)).to_be_visible()
+                await expect(section_head.locator("p[data-gallery-query-copy]")).to_be_hidden()
                 await page.close()
                 print(f"{engine.name} {width}px text={scale}%: {case} preview, note and actions fit and stay in order")
             await browser.close()

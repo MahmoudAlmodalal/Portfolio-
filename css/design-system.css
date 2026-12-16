@@ -2697,6 +2697,15 @@ button:focus-visible {
 @media (max-width: 650px) {
   .process-questions { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 420px) {
+  /* The page, card and inset each add a gutter. Cap them so text zoom
+     does not leave the repair instructions in a very narrow column. */
+  .process-questions.container { padding-inline: min(1.5rem, 6vw); }
+  .process-repair-example {
+    margin-inline: min(.85rem, 4vw);
+    padding-inline: min(.8rem, 4vw);
+  }
+}
 .lightbox-keys {
   display: none;
   margin: .08rem 0 0;

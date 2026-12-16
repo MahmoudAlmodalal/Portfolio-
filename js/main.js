@@ -681,6 +681,8 @@ const projectRecoveryHeading = projectNoResults?.querySelector('h3');
 const projectRecoveryPrompt = document.getElementById('project-recovery-prompt');
 const projectRecoveryAllCategories = document.getElementById('project-recovery-all-categories');
 const moreExamplesHead = document.querySelector('.additional-projects-head');
+const galleryBrowseCopy = moreExamplesHead?.querySelectorAll('[data-gallery-browse-copy]');
+const galleryQueryCopy = moreExamplesHead?.querySelectorAll('[data-gallery-query-copy]');
 const featuredGrid = document.querySelector('.featured-projects');
 const projectShareBtn = document.getElementById('project-share-btn');
 const projectShareScope = document.getElementById('project-share-scope');
@@ -861,6 +863,9 @@ function renderProjectsState() {
 
   const matchingAdditional = additionalCards.filter(projectMatches);
   if (moreExamplesHead) moreExamplesHead.hidden = matchingAdditional.length === 0;
+  const showQueryCopy = projectSearchTerms.length > 0;
+  galleryBrowseCopy?.forEach(node => { node.hidden = showQueryCopy; });
+  galleryQueryCopy?.forEach(node => { node.hidden = !showQueryCopy; });
   if (additionalGrid) {
     additionalGrid.hidden = matchingAdditional.length === 0;
     additionalGrid.classList.toggle('is-single-result', !hasFeaturedMatches && matchingAdditional.length === 1);
@@ -922,7 +927,14 @@ function revealProjectHeading(heading, container = heading) {
 projectResultJump?.addEventListener('click', () => {
   if (projectResultJump.hidden) return;
   const target = [...featuredCards, ...additionalCards].find(card => card.style.display !== 'none');
-  if (target) revealProjectHeading(target.querySelector('.project-title'), target);
+  const heading = target?.querySelector('.project-title');
+  if (!heading) return;
+  // A card can be taller than the screen. Align its title, not its image,
+  // and correct a late browser scroll only while the title remains focused.
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+  heading.scrollIntoView({ behavior: 'instant', block: 'center' });
+  keepFocusedJumpVisible(heading, heading, location.hash, { trackLateScroll: true, from: projectResultJump });
 });
 
 projectResultsToggle?.addEventListener('click', () => {
