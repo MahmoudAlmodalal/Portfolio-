@@ -93,6 +93,19 @@ async def main():
             query = "«حجز، 7x9z؟»"
             shared = URL + "?" + urlencode({"find": query}) + "#projects"
             await page.goto(shared)
+            repair = empty.get_by_role("link", name="Describe a problem with your site")
+            await expect(repair).to_have_attribute("href", "#existing-site-repair")
+            assert (await repair.bounding_box())["height"] >= 44
+            await repair.press("Enter")
+            await expect(page).to_have_url(shared.replace("#projects", "#existing-site-repair"))
+            prompt = page.locator("#existing-site-repair")
+            await expect(prompt).to_be_in_viewport()
+            await expect(prompt).to_be_focused()
+            await expect(page.locator(".repair-reproduce")).to_be_visible()
+            await page.go_back()
+            await expect(page).to_have_url(shared)
+            await expect(search).to_have_value(query)
+            await expect(empty).to_be_visible()
             arabic = empty.get_by_role("link", name="جرّب دليل الأمثلة بالعربي")
             await expect(arabic).to_have_attribute("href", "ar.html#sample-chooser")
             await expect(arabic).to_have_attribute("hreflang", "ar")
@@ -110,7 +123,7 @@ async def main():
             await expect(page).to_have_url(shared)
             await expect(search).to_have_value(query)
             await expect(empty).to_be_visible()
-            print(f"{engine.name}: 5 pasted phrases and both keyboard recovery paths")
+            print(f"{engine.name}: 5 pasted phrases and keyboard recovery paths")
             await browser.close()
 
 
