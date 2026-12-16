@@ -70,8 +70,9 @@ async def main():
                 await expect(markers).to_have_text(["Sample records", "No file uploads", "This browser only"])
                 assert await markers.evaluate_all("""items => items.every(el => {
                     const r = el.getBoundingClientRect();
+                    const link = el.previousElementSibling.getBoundingClientRect();
                     return r.left >= 0 && r.right <= innerWidth + 1 &&
-                        el.scrollWidth <= el.clientWidth + 1;
+                        r.top - link.bottom >= 5 && el.scrollWidth <= el.clientWidth + 1;
                 })"""), (engine.name, width)
                 if engine.name == "chromium" and width == 320:
                     await navigation.screenshot(path=output / "browser-demo-scope-320-text200.png",

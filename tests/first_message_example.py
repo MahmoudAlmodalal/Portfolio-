@@ -25,6 +25,14 @@ async def main():
                 draft = contact.get_by_role("link", name="Start a project email")
                 note = contact.locator("#contact-first-message-note")
                 await expect(note).to_be_visible()
+                await expect(note.locator("strong")).to_have_text(["Before you share:", "Leave out"])
+                cards = await note.locator("p").evaluate_all("""items => items.map(el => ({
+                    ...el.getBoundingClientRect().toJSON(), fits: el.scrollWidth <= el.clientWidth + 1,
+                }))""")
+                assert len(cards) == 2 and all(c["left"] >= 0 and c["right"] <= width + 1 and c["fits"]
+                                               for c in cards), (engine.name, width, cards)
+                if width <= 390:
+                    assert cards[0]["bottom"] <= cards[1]["top"], (engine.name, width, cards)
                 await expect(draft).to_have_accessible_description(re.compile("Hide customer names and numbers"))
                 assert await note.evaluate("(note, draft) => Boolean(note.compareDocumentPosition(draft) & Node.DOCUMENT_POSITION_FOLLOWING)", await draft.element_handle())
                 if engine.name == "chromium" and width == 390:
