@@ -32,9 +32,9 @@ jobs:
   preview:
     name: Portfolio QA (${{ matrix.check }})
     runs-on: ubuntu-24.04
-    # Keep enough time for the checks even when an OS mirror needs a retry.
-    # The separate install cap still stops a stalled mirror.
-    timeout-minutes: 17
+    # Leave time for the same browser checks after a slow download.
+    # Browser setup remains separately capped.
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -52,7 +52,7 @@ jobs:
         if: matrix.check == 'renders'
         run: python tests/test_qa_browser_install.py -v
       - name: Install browsers for this group
-        timeout-minutes: 8
+        timeout-minutes: 11
         env:
           GROUP: ${{ matrix.check }}
         run: |

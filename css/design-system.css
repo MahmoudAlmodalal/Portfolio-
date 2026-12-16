@@ -1010,6 +1010,19 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   }
 }
 
+/* A lone broken concept image should not reserve the whole illustration height. */
+.additional-projects-grid.is-single-result .project-card > .project-card-img.preview-unavailable:not([href]) {
+  aspect-ratio: auto;
+  min-block-size: 7rem;
+}
+.additional-projects-grid.is-single-result .project-card-img.preview-unavailable:not([href]) img {
+  display: none;
+}
+.additional-projects-grid.is-single-result .project-card-img.preview-unavailable:not([href]) .card-image-fallback {
+  position: relative;
+  min-block-size: 7rem;
+}
+
 .project-contribution p { margin: 0 0 .45rem; }
 .project-contribution .project-contribution-label {
   color: var(--text);
