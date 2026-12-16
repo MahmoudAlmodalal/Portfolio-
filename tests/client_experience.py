@@ -713,6 +713,12 @@ async def main():
                 "href", "https://mahmoudalmodalal.github.io/summit-creative-studio/"
             )
             await expect(summit.get_by_role("heading", name="Summit Creative Studio")).to_be_visible()
+            fallback = summit.locator(".card-image-fallback")
+            await expect(fallback.locator(".card-image-fallback-next")).to_have_text("Open project link")
+            assert await fallback.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+            if width == 390:
+                await fallback.screenshot(path="qa-artifacts/card-image-fallback-link-390.png",
+                                          animations="disabled")
             assert not errors, errors
             print(f"{width}px: contact, categories, gallery, keyboard, and layout passed")
             await page.close()
@@ -1611,6 +1617,10 @@ async def main():
                 await preview.locator("img").evaluate("img => img.src = 'images/qa-mockup-unavailable.webp'")
                 await expect(card.get_by_text("Preview image unavailable")).to_be_visible()
                 await expect(card.locator(".project-card-img")).not_to_have_attribute("href", re.compile(".+"))
+                fallback = card.locator(".card-image-fallback")
+                await expect(fallback.locator(".card-image-fallback-next")).to_have_text("Read the project details below")
+                await fallback.screenshot(path="qa-artifacts/card-image-fallback-mockup-1440.png",
+                                          animations="disabled")
             await page.close()
         plain = await browser.new_page(java_script_enabled=False, reduced_motion="reduce")
         await plain.goto(URL)

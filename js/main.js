@@ -547,7 +547,14 @@ if (lightbox) {
       name.textContent = title;
       const note = document.createElement('span');
       note.textContent = 'Preview image unavailable';
-      fallback.append(name, note);
+      const next = document.createElement('span');
+      next.className = 'card-image-fallback-next';
+      if (frame.matches('a[href]')) {
+        next.textContent = 'Open project link';
+      } else {
+        next.textContent = 'Read the project details below';
+      }
+      fallback.append(name, note, next);
       frame.append(fallback);
     }
     img.addEventListener('error', showThumbnailFallback);

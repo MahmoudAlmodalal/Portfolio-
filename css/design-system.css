@@ -946,6 +946,12 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 .card-image-fallback strong { color: var(--text); font-size: clamp(1.1rem, 3vw, 1.65rem); }
 .card-image-fallback span { font-size: .85rem; }
+.card-image-fallback-next { font-weight: 650; overflow-wrap: anywhere; }
+.project-card-img.preview-unavailable[href] .card-image-fallback-next {
+  color: var(--accent-dark);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
 .project-card-img.preview-unavailable:focus-visible .card-image-fallback { border-color: var(--accent-dark); }
 
 /* Project cards: 2px radius, flat, hairline border. */
