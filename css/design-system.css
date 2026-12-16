@@ -1597,10 +1597,11 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   border-radius: var(--radius-2);
 }
 .service-proof-link {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: .5rem;
-  align-self: flex-start;
+  align-self: stretch;
   min-height: 44px;
   padding-top: .35rem;
   margin-top: auto;
@@ -1717,13 +1718,26 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 .service-proof-options .service-proof-link {
   min-block-size: 46px;
-  gap: .05rem .35rem;
-  flex-wrap: wrap;
+  gap: .5rem;
   padding: .25rem 0;
   margin: 0;
   border-top: 1px solid var(--border);
   color: var(--accent-dark);
   font-size: .9rem;
+}
+.service-proof-label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.service-proof-arrow {
+  display: grid;
+  place-items: center;
+  min-inline-size: 1.55em;
+  min-block-size: 1.55em;
+  color: var(--accent-dark);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50%;
 }
 .service-example-name {
   color: var(--text-muted, var(--text));

@@ -43,6 +43,20 @@ async def main():
                     assert abs(a["x"] - b["x"]) < 2 and abs(b["x"] - c["x"]) < 2 and a["bottom"] < b["y"] < c["y"], data
                 if width == 1099:
                     assert abs(a["y"] - b["y"]) < 2 and b["x"] > a["right"], data
+                proof = cards.locator(".service-proof-link")
+                await expect(proof).to_have_count(9)
+                await expect(proof.locator(".service-proof-arrow")).to_have_text(["↑"] * 9)
+                for link in await proof.all():
+                    assert await link.evaluate("""link => {
+                        const target = document.getElementById(link.hash.slice(1));
+                        const outer = link.getBoundingClientRect();
+                        const arrow = link.querySelector('.service-proof-arrow').getBoundingClientRect();
+                        const label = link.querySelector('.service-proof-label').getBoundingClientRect();
+                        return target && !link.target &&
+                            !!(target.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+                            outer.height >= 44 && label.right <= arrow.left + 1 &&
+                            outer.right - arrow.right <= 2;
+                    }"""), (engine.name, width, await link.get_attribute("href"))
                 team = cards.nth(1)
                 for name, description in (
                     ("School attendance EduTracker", "Record attendance even if the internet drops."),
@@ -65,7 +79,7 @@ async def main():
                 if engine.name == "chromium" and width == 1440:
                     await grid.screenshot(path=output / "services-desktop-layout-1440.png", animations="disabled")
                 if engine.name == "chromium" and width == 390:
-                    await cards.first.screenshot(path=output / "services-mobile-unchanged-390.png", animations="disabled")
+                    await cards.first.screenshot(path=output / "services-mobile-example-links-390.png", animations="disabled")
                     await team.screenshot(path=output / "team-service-outcomes-390.png", animations="disabled")
                 await page.close()
                 print(f"{engine.name} {width}px: service geometry and keyboard order verified", flush=True)
