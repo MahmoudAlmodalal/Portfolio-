@@ -64,9 +64,18 @@ async def main():
                 await expect(catalogue.get_by_role("heading")).to_be_in_viewport()
                 await page.go_back()
                 await expect(page).to_have_url(re.compile(r"#case-souqi-marketplace$"))
-                await expect(market.get_by_role("heading")).to_be_in_viewport()
+                if scripts:
+                    await expect(market.get_by_role("heading")).to_be_in_viewport()
+                    if engine.name == "firefox":
+                        await page.screenshot(
+                            path=output / "firefox-marketplace-back-390.png", animations="disabled")
+                else:
+                    # Native history may restore the source link's scroll position
+                    # rather than scrolling to a heading above that link again.
+                    await expect(market).to_be_in_viewport()
                 await page.go_forward()
                 await expect(page).to_have_url(re.compile(r"#case-phone-sales$"))
+                await expect(catalogue).to_be_in_viewport()
                 if scripts:
                     await expect(catalogue.get_by_role("heading")).to_be_in_viewport()
                     # Test discovery from the search page independently of the prior case anchor.
