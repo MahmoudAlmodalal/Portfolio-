@@ -11,6 +11,7 @@ CASES = (
     ("case-2wash", "2wash"),
     ("case-edutracker", "edutracker"),
     ("case-clientmore", "clientmore"),
+    ("case-phone-sales", "phone-sales"),
 )
 
 
@@ -39,8 +40,22 @@ async def main():
                     await card.locator(".project-card-img").screenshot(
                         path=output / "responsive-booking-thumbnail-390.png", animations="disabled"
                     )
+                if use_small and name == "phone-sales":
+                    assert (ROOT / "images" / "live" / source).stat().st_size * 2 < (
+                        ROOT / "images" / "live" / "phone-sales.webp").stat().st_size
+                    await card.locator(".project-card-img").screenshot(
+                        path=output / "responsive-phone-sales-390.png", animations="disabled"
+                    )
             if use_small:
                 assert used_bytes < original_bytes * .6
+                await page.locator("#case-phone-sales .project-card-img").press("Enter")
+                phone_preview = page.get_by_role("dialog", name="Phone Sales")
+                phone_full = phone_preview.locator("#lightbox-img")
+                await phone_full.evaluate("img => img.decode()")
+                assert await phone_full.evaluate("img => img.naturalWidth") == 1200
+                assert (await phone_preview.get_by_role("link", name="Open original image").get_attribute(
+                    "href")).endswith("/images/live/phone-sales.webp")
+                await page.keyboard.press("Escape")
                 await page.locator("#case-2wash .project-card-img").press("Enter")
                 viewer = page.get_by_role("dialog", name="2Wash")
                 full = viewer.locator("#lightbox-img")
