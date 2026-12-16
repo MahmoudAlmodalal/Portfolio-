@@ -146,8 +146,12 @@ async def main():
                         page = await browser.new_page(viewport={"width": width, "height": 844},
                                                       java_script_enabled=False, reduced_motion="reduce")
                         await page.route("https://**/*", lambda request: request.abort())
-                        for label, slug in (("Online booking", "2wash"), ("School attendance", "edutracker"),
-                                            ("Answers from documents", "clientmore")):
+                        for label, slug, title in (
+                            ("Online booking", "2wash", "2Wash"),
+                            ("School attendance", "edutracker", "EduTracker"),
+                            ("Answers from documents", "clientmore", "clientMORE"),
+                            ("Bilingual event website", "andalusia", "Andalusia CMS"),
+                        ):
                             assert (await page.goto(origin + path)).status == 404
                             if width == 320:
                                 await expect(page.locator("html")).to_have_css("font-size", "32px")
@@ -167,12 +171,13 @@ async def main():
                             await link.press("Enter")
                             await expect(page).to_have_url(origin + "/#case-" + slug)
                             target = page.locator("#case-" + slug)
-                            await expect(target.get_by_role("heading", level=3)).to_be_in_viewport()
+                            await expect(target.get_by_role("heading", name=title, exact=True)).to_be_in_viewport()
                         for label, slug, title in (
                             ("حجز خدمات", "booking", "2Wash"),
                             ("حضور الطلاب", "edutracker", "EduTracker"),
                             ("إجابات من المستندات", "clientmore", "clientMORE"),
                             ("ترتيب الملفات", "doc-sorter", "Doc-sorter"),
+                            ("موقع فعاليات بلغتين", "andalusia", "أندلسيا"),
                         ):
                             assert (await page.goto(origin + path)).status == 404
                             panel = page.locator(".recovery-ar-examples")
@@ -186,14 +191,14 @@ async def main():
                             assert box and box["height"] >= 44 and box["x"] >= -1
                             assert box["x"] + box["width"] <= width + 1
                             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
-                            if engine.name == "chromium" and width == 390 and slug == "doc-sorter":
+                            if engine.name == "chromium" and width == 390 and slug == "andalusia":
                                 await panel.screenshot(path=output / "not-found-arabic-examples-390.png",
                                                        animations="disabled")
                             await link.press("Enter")
                             await expect(page).to_have_url(origin + f"/ar.html#example-{slug}-ar")
                             await expect(page.get_by_role("article", name=title, exact=True)).to_be_visible()
                         await page.close()
-                        print(f"{engine.name} {width}px: 7 English and Arabic no-script examples from a nested 404")
+                        print(f"{engine.name} {width}px: 9 English and Arabic no-script examples from a nested 404")
                     for width, scripts, query, project in (
                         (390, True, "EduTracker", "EduTracker"),
                         (390, True, "مشغل وسائط", "VividPlay"),
