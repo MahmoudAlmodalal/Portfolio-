@@ -1028,6 +1028,20 @@ function clearOldTeamTargetPaint() {
 window.addEventListener('hashchange', clearOldTeamTargetPaint);
 window.addEventListener('popstate', clearOldTeamTargetPaint);
 
+// Restore the heading when revisiting an explicit commerce comparison jump,
+// rather than a stale pixel offset saved while the source link was focused.
+const commerceCaseHashes = new Set(['#case-phone-sales', '#case-souqi-marketplace']);
+window.addEventListener('popstate', event => {
+  const hash = event.state?.portfolioCommerceCase;
+  if (hash !== location.hash || !commerceCaseHashes.has(hash)) return;
+  const target = document.getElementById(hash.slice(1));
+  const heading = target?.querySelector('.project-title');
+  if (!heading?.getClientRects().length) return;
+  keepFocusedJumpVisible(target, heading, hash, {
+    trackLateScroll: true, from: document.activeElement
+  });
+});
+
 // A direct example link must still work after a visitor selects a filter.
 document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link) => {
   link.addEventListener('click', (event) => {
@@ -1050,18 +1064,25 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
     const immediateJump = link.hasAttribute('data-paired-example') || summaryJump || stableHeadingJump;
     if (immediateJump && target?.getClientRects().length) {
       event.preventDefault();
+      const commerceJump = link.hasAttribute('data-marketplace-jump') && commerceCaseHashes.has(link.hash);
       if (location.hash !== link.hash) {
         nextTeamReturn = null;
-        history.pushState(history.state, '', link.hash);
+        const state = { ...history.state };
+        if (commerceJump && commerceCaseHashes.has(location.hash)) {
+          history.replaceState({ ...state, portfolioCommerceCase: location.hash }, '');
+        }
+        if (commerceJump) state.portfolioCommerceCase = link.hash;
+        else delete state.portfolioCommerceCase;
+        history.pushState(state, '', link.hash);
       }
       clearOldTeamTargetPaint();
       target.focus({ preventScroll: true });
       target.scrollIntoView({ behavior: 'instant', block: 'start' });
       const websiteChoice = link.hasAttribute('data-website-choice-jump');
-      if (summaryJump || stableHeadingJump || websiteChoice || link.hasAttribute('data-marketplace-jump')) {
+      if (summaryJump || stableHeadingJump || websiteChoice || commerceJump) {
         keepFocusedJumpVisible(
           target, summaryJump || stableHeadingJump ? target : target.querySelector('.project-title'), link.hash,
-          { trackLateScroll: websiteChoice || stableHeadingJump, from: link }
+          { trackLateScroll: websiteChoice || stableHeadingJump || commerceJump, from: link }
         );
       }
       return;

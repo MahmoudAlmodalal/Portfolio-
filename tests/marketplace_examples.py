@@ -68,6 +68,7 @@ async def main():
                 await page.go_forward()
                 await expect(page).to_have_url(re.compile(r"#case-phone-sales$"))
                 if scripts:
+                    await expect(catalogue.get_by_role("heading")).to_be_in_viewport()
                     # Test discovery from the search page independently of the prior case anchor.
                     await page.goto(URL + "#projects")
                     await page.reload()
