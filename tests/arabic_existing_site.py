@@ -39,7 +39,14 @@ async def main():
                 await title.press("Enter")
                 await expect(card).to_have_attribute("open", "")
                 await expect(card.get_by_text("رسالة تأكيد", exact=False)).to_be_visible()
+                record = card.locator(".repair-reproduce")
+                await expect(record).to_contain_text("آخر زر انضغط")
+                await expect(record).to_contain_text("مش حجز حقيقي")
                 check = card.locator(".repair-verification")
+                await expect(check).to_contain_text("على نفس الموبايل")
+                if name == "chromium" and width == 390:
+                    await card.locator(".repair-scenario").screenshot(
+                        path=output / "repair-same-phone-ar-390.png", animations="disabled")
                 await expect(check).to_contain_text("إذا فيه نسخة تجريبية")
                 await expect(check).to_contain_text("مين يوافق قبل ما ننشر التعديل")
                 await title.press("Tab")

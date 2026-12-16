@@ -632,6 +632,8 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
     gap: .85em 1.65em;
   }
   #restore-check-ar .handover-checklist li {
+    /* Row spacing comes from the grid gap, not mobile list margins. */
+    margin-block-start: 0;
     border: 1px solid var(--line);
     border-radius: .4em;
     padding-block: .7em;

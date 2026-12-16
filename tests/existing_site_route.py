@@ -113,7 +113,13 @@ async def main():
                 await expect(page.locator("details:has(#existing-site-repair)")).to_have_attribute("open", "")
                 answer = page.locator(".process-repair-example")
                 await expect(answer).to_contain_text("don’t see a confirmation")
+                record = answer.locator(".repair-reproduce")
+                await expect(record).to_contain_text("last button the customer tapped")
+                await expect(record).to_contain_text("not a real booking")
                 check = answer.locator(".repair-verification")
+                await expect(check).to_contain_text("on the same phone")
+                if engine.name == "chromium" and width == 1440 and source == "hero":
+                    await check.screenshot(path=output / "repair-same-phone-en-1440.png", animations="disabled")
                 await expect(check).to_contain_text("If there’s a test copy")
                 await expect(check).to_contain_text("approve the change before it goes live")
                 await expect(check).to_contain_text("“Request received,” not “Booking confirmed.”")
