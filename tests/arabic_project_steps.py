@@ -70,7 +70,7 @@ async def main():
                 for target, phrase in (
                     ("estimate-question-ar", "إضافات بنقدّرها لحالها"),
                     ("handover-question-ar", "حدّد مين بفريقك بيدير عنوان الموقع"),
-                    ("running-costs-ar-question", "كم بتكلّف خدمة إبقاء الموقع متاح"),
+                    ("running-costs-ar-question", "٣ فواتير تراجعها قبل الإطلاق"),
                 ):
                     link = quick.locator(f'a[href="#{target}"]')
                     assert (await link.bounding_box())["height"] >= 44
@@ -82,6 +82,14 @@ async def main():
                     await summary.press("Enter")
                     await expect(answer).to_have_attribute("open", "")
                     await expect(answer.get_by_text(phrase, exact=False)).to_be_visible()
+                    if target == "running-costs-ar-question":
+                        bills = answer.get_by_role("list", name=phrase)
+                        await expect(bills.locator(".bill-trigger")).to_have_text([
+                            "وقت التجديد", "طول ما الموقع شغّال", "إذا فعّلتها",
+                        ])
+                        if engine.name == "chromium" and width == 390:
+                            await bills.screenshot(path=output / "arabic-quick-answer-running-costs-390.png",
+                                                   animations="disabled")
                     await summary.press("Enter")
                 await page.close()
                 print(f"{engine.name} {width}px text={scale}%: all three deliverables stay in reading order")
