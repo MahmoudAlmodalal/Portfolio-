@@ -25,7 +25,20 @@ async def main():
                 clear = page.locator("#project-search-clear")
                 row = page.locator(".project-search-row")
                 await expect(search).to_have_accessible_description(
-                    "Search in English or Arabic: حجز مواعيد.")
+                    "Search in English or Arabic: حجز مواعيد. Press Enter to go to the first match.")
+                guide = page.locator("#project-search-keyboard")
+                await expect(guide).to_have_text("Press Enter to go to the first match.")
+                await expect(guide).to_be_visible()
+                guide_fits = await guide.evaluate("""guide => {
+                    const field = document.querySelector('#project-search');
+                    const rect = guide.getBoundingClientRect();
+                    const range = document.createRange();
+                    range.selectNodeContents(guide);
+                    const lines = Array.from(range.getClientRects());
+                    return lines.length > 0 && rect.bottom <= field.getBoundingClientRect().top + 1
+                        && lines.every(line => line.left >= rect.left - 1 && line.right <= rect.right + 1);
+                }""")
+                assert guide_fits, (engine.name, width, zoom)
                 example = page.locator("#project-search-hint bdi")
                 await expect(example).to_have_attribute("lang", "ar")
                 await search.fill(await example.inner_text())

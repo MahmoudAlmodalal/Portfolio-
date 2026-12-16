@@ -714,6 +714,12 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   font-weight: 600;
   margin-bottom: .35rem;
 }
+.project-search-keyboard {
+  margin: 0 0 .4rem;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.45;
+}
 .project-search-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
