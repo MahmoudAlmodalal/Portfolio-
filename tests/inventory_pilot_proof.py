@@ -57,9 +57,15 @@ async def main():
                 await expect(example).to_be_visible()
                 for phrase in ("١٢ قطعة من منتج تجريبي", "فتح صورة المنتج", "ما بنحوّل للنظام الجديد"):
                     await expect(example).to_contain_text(phrase)
+                steps = example.get_by_role("list", name="مثال افتراضي: استعادة مخزون منتج")
+                await expect(steps.get_by_role("listitem").locator("strong")).to_have_text(
+                    ["قبل النسخ:", "بعد الاستعادة:", "قرار النقل:"])
+                await expect(steps.get_by_role("listitem").last).to_contain_text("العدد صحيح بس الصورة ما فتحت")
+                await expect(example.locator(".handover-recheck")).to_contain_text("مش دليل إن كل المنتجات رجعت")
+                assert await steps.evaluate("el => [el, ...el.children].every(row => row.scrollWidth <= row.clientWidth + 1)")
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
-                if engine.name == "chromium" and width == 390:
-                    await restore.screenshot(path=output / "arabic-restore-check-390.png", animations="disabled")
+                if engine.name == "chromium" and width in (390, 1440):
+                    await restore.screenshot(path=output / f"arabic-restore-check-{width}.png", animations="disabled")
                 await page.close()
                 print(f"{engine.name} {width}px: English pilot and Arabic restore example usable without JavaScript")
             await browser.close()
