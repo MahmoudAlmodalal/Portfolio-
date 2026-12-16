@@ -45,8 +45,17 @@ async def main():
                 if engine.name == "chromium" and scale == 100 and width in (390, 1440):
                     await page.locator(".project-filter-summary").screenshot(
                         path=output / f"gallery-jump-to-result-{width}.png", animations="disabled")
-                await jump.press("Enter")
                 title = card.get_by_role("heading", name=case, exact=True)
+                if width == 800:
+                    await search.press("Enter")
+                    await expect(title).to_be_focused()
+                    await expect(title).to_be_in_viewport(ratio=1)
+                    await expect(search).to_have_value(case)
+                    await expect(page).to_have_url(HOME + "#projects")
+                    if engine.name == "webkit":
+                        await page.screenshot(path=output / "gallery-search-enter-webkit-800.png",
+                                              animations="disabled")
+                await jump.press("Enter")
                 await expect(title).to_be_focused()
                 await expect(title).to_be_in_viewport()
                 await expect(search).to_have_value(case)

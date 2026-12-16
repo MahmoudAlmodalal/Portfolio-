@@ -932,9 +932,7 @@ function revealProjectHeading(heading, container = heading) {
   container.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'start' });
 }
 
-projectResultJump?.addEventListener('click', () => {
-  if (projectResultJump.hidden) return;
-  const target = [...featuredCards, ...additionalCards].find(card => card.style.display !== 'none');
+function revealSearchMatch(target, from) {
   const heading = target?.querySelector('.project-title');
   if (!heading) return;
   // A card can be taller than the screen. Align its title, not its image,
@@ -942,7 +940,13 @@ projectResultJump?.addEventListener('click', () => {
   heading.tabIndex = -1;
   heading.focus({ preventScroll: true });
   heading.scrollIntoView({ behavior: 'instant', block: 'center' });
-  keepFocusedJumpVisible(heading, heading, location.hash, { trackLateScroll: true, from: projectResultJump });
+  keepFocusedJumpVisible(heading, heading, location.hash, { trackLateScroll: true, from });
+}
+
+projectResultJump?.addEventListener('click', () => {
+  if (projectResultJump.hidden) return;
+  const target = [...featuredCards, ...additionalCards].find(card => card.style.display !== 'none');
+  revealSearchMatch(target, projectResultJump);
 });
 
 projectResultsToggle?.addEventListener('click', () => {
@@ -1222,7 +1226,7 @@ if (searchField && searchUI && searchClear) {
     event.preventDefault();
     const first = [...featuredCards, ...additionalCards]
       .find(card => card.style.display !== 'none');
-    if (first) revealProjectHeading(first.querySelector('.project-title'), first);
+    if (first) revealSearchMatch(first, searchField);
     else if (projectNoResults) revealProjectHeading(projectNoResults.querySelector('h3'), projectNoResults);
   });
   searchClear.addEventListener('click', clearProjectQuery);
