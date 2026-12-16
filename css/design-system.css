@@ -1210,6 +1210,12 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 .library-status-key dt { width: fit-content; max-inline-size: 100%; font-weight: 750; color: var(--accent-dark); }
 .library-status-key dd { margin: 0; }
+.library-status-key dd > span {
+  display: block;
+  margin-block-start: .25em;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
 .taskflow-walkthrough {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr));

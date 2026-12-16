@@ -26,7 +26,15 @@ async def main():
                 await expect(case.get_by_text("aren’t a library’s actual inventory", exact=False)).to_be_visible()
                 key = case.locator(".library-status-key")
                 await expect(key.locator("dt")).to_have_text(["متاح", "معار", "مباع"])
-                await expect(key.locator("dd")).to_have_text(["Available", "On loan", "Sold"])
+                await expect(key.locator("dd strong")).to_have_text(["Available", "On loan", "Sold"])
+                await expect(key.locator("dd span")).to_have_text([
+                    "Check the shelf for a copy.",
+                    "Check with staff before promising a return date.",
+                    "Look for another copy to lend.",
+                ])
+                assert await key.evaluate("el => [...el.children].every(row => row.scrollWidth <= row.clientWidth + 1)")
+                if engine.name == "chromium" and not scripts:
+                    await key.screenshot(path=output / "bookflow-status-next-steps-390.png", animations="disabled")
                 assert await key.evaluate("el => el.scrollWidth <= el.clientWidth")
                 if engine.name == "chromium" and not scripts:
                     await case.locator(".comparison-example").screenshot(
