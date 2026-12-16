@@ -61,6 +61,9 @@ async def main():
                         return {x, y, width, height, fits: link.scrollWidth <= link.clientWidth};
                     })""")
                     assert len(controls) == 6, controls
+                    descriptions = ("2Wash", "EduTracker", "clientMORE", "أندلسيا", "سوقي", "Doc-sorter")
+                    for option, description in zip(await chooser.get_by_role("link").all(), descriptions):
+                        await expect(option).to_have_accessible_description(description)
                     first_row = [box for box in controls if abs(box["y"] - controls[0]["y"]) < 1]
                     assert len(first_row) == columns, (engine.name, width, scale, controls)
                     assert all(a["x"] > b["x"] for a, b in zip(first_row, first_row[1:])), first_row
@@ -71,6 +74,9 @@ async def main():
                     if capture:
                         await page.screenshot(path=output / "arabic-chooser-destination-390.png", animations="disabled")
                         await chooser.screenshot(path=output / "arabic-example-choices-grid-390.png", animations="disabled")
+                    if engine.name == "chromium" and width == 320 and scale == 200 and name == "example-booking-ar":
+                        await chooser.screenshot(path=output / "arabic-example-choices-grid-320-text200.png",
+                                                 animations="disabled")
                     await page.keyboard.press("Tab")
                     await expect(chooser.get_by_role("link", name="حجز خدمات")).to_be_focused()
                     await page.go_back()

@@ -140,10 +140,17 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border-radius: 4px;
   font-size: .85rem;
   font-weight: 700;
-  text-underline-offset: .2em;
+  text-decoration: none;
   overflow-wrap: anywhere;
 }
-.sample-shortcuts a span { color: var(--brick); flex: none; }
+.sample-choice-copy {
+  display: grid;
+  gap: .08em;
+  min-inline-size: 0;
+}
+.sample-choice-copy strong { text-decoration: underline; text-underline-offset: .2em; }
+.sample-choice-copy small { color: var(--quiet); font-size: .9em; font-weight: 400; }
+.sample-choice-arrow { color: var(--brick); flex: none; }
 .sample-shortcuts a:hover { border-color: var(--brick); }
 .sample-shortcuts { scroll-margin-block-start: 1rem; }
 .sample-copy .sample-choose-again {
