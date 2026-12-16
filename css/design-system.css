@@ -380,7 +380,14 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   cursor: pointer;
 }
 .project-share-btn:hover { border-color: var(--accent); }
-.project-result-jump { border-color: currentColor; text-decoration: underline; text-underline-offset: .18em; }
+.project-result-jump {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  text-align: start;
+  border-color: currentColor;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
 .project-share-scope,
 .project-share-status,
 .project-share-fallback {

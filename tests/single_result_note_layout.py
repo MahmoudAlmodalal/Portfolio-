@@ -41,6 +41,9 @@ async def main():
                     await page.add_style_tag(content="html { font-size: 200% !important; }")
                     await page.wait_for_function("parseFloat(getComputedStyle(document.documentElement).fontSize) === 32")
                 await expect(jump).to_be_visible()
+                await expect(jump).to_have_accessible_name(f"Jump to result: {case}")
+                await expect(jump.locator("bdi")).to_have_text(case)
+                assert await jump.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 assert (await jump.bounding_box())["height"] >= 44, (engine.name, width, scale)
                 if engine.name == "chromium" and scale == 100 and width in (390, 1440):
                     await page.locator(".project-filter-summary").screenshot(
@@ -112,6 +115,8 @@ async def main():
                     await old.evaluate("el => el.remove()")
                 await search.press("Escape")
                 await expect(search).to_have_value("")
+                await expect(jump).to_be_hidden()
+                await expect(jump.locator("bdi")).to_have_text("")
                 await expect(section_head.get_by_role("heading", name="More work to explore.", exact=True)).to_be_visible()
                 await expect(section_head.locator("p[data-gallery-query-copy]")).to_be_hidden()
                 await page.close()

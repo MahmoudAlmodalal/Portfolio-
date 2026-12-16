@@ -693,6 +693,7 @@ const projectShareCategoryNote = document.getElementById('project-share-category
 const projectResetBtn = document.getElementById('project-reset-btn');
 const projectResultsToggle = document.getElementById('project-results-toggle');
 const projectResultJump = document.getElementById('project-result-jump');
+const projectResultName = document.getElementById('project-result-name');
 const projectShareStatus = document.getElementById('project-share-status');
 const projectShareFallback = document.getElementById('project-share-fallback');
 const projectShareUrl = document.getElementById('project-share-url');
@@ -826,7 +827,12 @@ function updateVisibleProjectCount() {
     : 'Start over or try one of these examples.';
   const hasCategory = activeCategory !== 'all';
   const hasSearch = projectSearchTerms.length > 0;
-  if (projectResultJump) projectResultJump.hidden = !hasSearch || matches.length !== 1;
+  if (projectResultJump) {
+    const singleTitle = hasSearch && matches.length === 1
+      ? matches[0].querySelector('.project-title')?.textContent?.trim() || '' : '';
+    projectResultJump.hidden = !singleTitle;
+    if (projectResultName) projectResultName.textContent = singleTitle;
+  }
   const canShare = matches.length > 0 && (hasCategory || hasSearch);
   if (projectShareBtn) projectShareBtn.hidden = !canShare;
   const shareCategoryOnly = canShare && hasCategory && hasSearch;
