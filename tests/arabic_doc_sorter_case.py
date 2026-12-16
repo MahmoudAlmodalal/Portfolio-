@@ -97,11 +97,19 @@ async def main():
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await card.get_by_role("link", name="التفاصيل بالإنجليزي").press("Enter")
                 await expect(page).to_have_url(EN + "#case-doc-sorter")
+                # The URL can change before the new page finishes processing
+                # its initial fragment. Don't type into the departing document.
+                await page.wait_for_load_state("domcontentloaded")
+                await expect(page.locator("html")).to_have_attribute("lang", "en")
                 english = page.locator("#case-doc-sorter")
+                await expect(english.get_by_role("heading", name="Doc-sorter", exact=True)).to_be_in_viewport()
                 link = english.get_by_role("link", name="المثال بالعربي")
                 await expect(link).to_have_attribute("href", "ar.html#example-doc-sorter-ar")
-                await link.press("Enter")
+                await link.focus()
+                await expect(link).to_be_focused()
+                await page.keyboard.press("Enter")
                 await expect(page).to_have_url(AR + "#example-doc-sorter-ar")
+                await expect(card).to_be_focused()
                 if scripts:
                     # The plain link works before the deferred draft script loads.
                     # This path checks the enhanced handoff, so wait for the form.
