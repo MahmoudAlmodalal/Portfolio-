@@ -80,6 +80,16 @@ async def main():
                 ):
                     await page.goto(URL + "#" + anchor)
                     route = page.locator("#" + anchor).get_by_role("link", name=label)
+                    await expect(route).to_be_visible()
+                    actions = page.locator("#" + anchor + " .commerce-actions")
+                    await expect(actions.get_by_role("link").first).to_have_text(re.compile(label))
+                    await route.focus()
+                    await expect(route).to_be_focused()
+                    await page.keyboard.press("Tab")
+                    site = actions.get_by_role("link", name=re.compile(r"^(View|Visit) website"))
+                    await expect(site).to_be_focused()
+                    await page.keyboard.press("Shift+Tab")
+                    await expect(route).to_be_focused()
                     assert (await route.bounding_box())["height"] >= 44
                     if scripts and engine.name == "chromium":
                         await route.locator("..").screenshot(

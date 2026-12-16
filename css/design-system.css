@@ -1393,6 +1393,11 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   min-inline-size: 0;
   margin-block-start: .1rem;
 }
+.additional-projects-grid .commerce-actions {
+  align-self: start;
+  margin-block-start: .15rem;
+  row-gap: .25rem;
+}
 .case-enquiry-choice p { margin: 0; color: var(--text); font-size: .9rem; line-height: 1.45; }
 .case-enquiry-choice a { min-block-size: 46px; max-inline-size: 100%; overflow-wrap: anywhere; }
 
