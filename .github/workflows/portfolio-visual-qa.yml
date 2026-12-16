@@ -676,7 +676,11 @@ jobs:
                       await search.fill("Summit Creative Studio")
                       missing = page.locator(".project-card:visible", has=page.get_by_role("heading", name="Summit Creative Studio", exact=True))
                       await missing.locator("img").scroll_into_view_if_needed()
-                      await missing.locator("img").evaluate("(img) => { img.src = 'images/qa-unavailable-thumbnail.webp'; }")
+                      # Fail the responsive candidates and the original to exercise both fallback stages.
+                      await missing.locator("img").evaluate('''img => {
+                        img.setAttribute('srcset', 'images/qa-unavailable-small.webp 480w, images/qa-unavailable-large.webp 1200w');
+                        img.src = 'images/qa-unavailable-original.webp';
+                      }''')
                       await missing.get_by_text("Preview image unavailable").wait_for()
                       await missing.screenshot(path=f"qa-artifacts/{label}-missing-thumbnail.png", animations="disabled")
                       await page.close()
