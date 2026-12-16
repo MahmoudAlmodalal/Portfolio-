@@ -64,10 +64,12 @@ async def main():
                             && box.bottom <= (dock?.height ? Math.min(innerHeight, dock.top) : innerHeight);
                     }""")
                     assert aligned, (engine.name, width, 'Enter result is clipped after scroll has settled')
-                    if engine.name == "webkit":
-                        await page.screenshot(path=output / "gallery-search-enter-settled-webkit-800.png")
-                        await expect(title).to_be_focused()
-                        await expect(title).to_be_in_viewport(ratio=1)
+                    print(f"{engine.name}: Enter result stays focused and unobstructed after scrolling",
+                          flush=True)
+                    # WebKit's screenshot call can change focus and scroll.
+                    # Keep all browser assertions above on the unmodified page.
+                    if engine.name == "chromium":
+                        await page.screenshot(path=output / "gallery-search-enter-settled-chromium-800.png")
                 await jump.press("Enter")
                 await expect(title).to_be_focused()
                 await expect(title).to_be_in_viewport()
