@@ -36,12 +36,12 @@ async def main():
                 # A lazy image can enter the viewport before its selected
                 # resource is loaded. Check the chosen source once ready.
                 await page.wait_for_function(
-                    """({case, expected}) => {
-                        const img = document.querySelector('#' + case + ' .project-card-img img');
+                    """({caseId, expected}) => {
+                        const img = document.querySelector('#' + caseId + ' .project-card-img img');
                         return img?.complete && img.naturalWidth > 0 &&
                             new URL(img.currentSrc).pathname.endsWith('/' + expected);
                     }""",
-                    arg={"case": case, "expected": expected},
+                    arg={"caseId": case, "expected": expected},
                 )
                 await img.evaluate("img => img.decode()")
                 source = Path(urlsplit(await img.evaluate("img => img.currentSrc")).path).name
