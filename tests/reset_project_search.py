@@ -96,6 +96,14 @@ async def main():
                 await expect(page.get_by_role("heading", name="No matches in this category.")).to_be_focused()
                 await page.keyboard.press("Tab")
                 await expect(across).to_be_focused()
+                suggestions = page.get_by_role("group", name="Suggested project searches")
+                await expect(suggestions.get_by_role("button")).to_have_count(4)
+                boxes = await suggestions.get_by_role("button").evaluate_all(
+                    "buttons => buttons.map(b => b.getBoundingClientRect().toJSON())")
+                assert all(box["height"] >= 44 and abs(box["width"] - boxes[0]["width"]) < 1
+                           for box in boxes), (engine.name, width, boxes)
+                assert boxes[0]["y"] == boxes[1]["y"]
+                assert (boxes[2]["y"] > boxes[0]["y"]) == (width == 390)
                 if engine.name == "chromium" and width == 390:
                     await page.locator("#project-no-results").screenshot(
                         path=output / "gallery-shared-category-recovery-before-390.png", animations="disabled")
@@ -119,6 +127,21 @@ async def main():
                 assert parse_qs(urlsplit(page.url).query) == {"from": ["sample"]}
                 await page.close()
                 print(f"{engine.name} {width}px: reset, broaden shared searches, focus and reload")
+            narrow = await browser.new_page(viewport={"width": 320, "height": 844}, reduced_motion="reduce")
+            await narrow.route("https://**/*", lambda route: route.abort())
+            await narrow.goto(URL + "?work=ai-automation&find=Phone+Sales#projects")
+            await narrow.add_style_tag(content="html { font-size: 200% !important; }")
+            suggestions = narrow.get_by_role("group", name="Suggested project searches")
+            await expect(suggestions).to_be_visible()
+            boxes = await suggestions.get_by_role("button").evaluate_all(
+                "buttons => buttons.map(b => b.getBoundingClientRect().toJSON())")
+            assert all(a["bottom"] <= b["top"] and abs(a["width"] - b["width"]) < 1
+                       for a, b in zip(boxes, boxes[1:])), (engine.name, boxes)
+            assert await narrow.evaluate("document.documentElement.scrollWidth === innerWidth")
+            if engine.name == "chromium":
+                await suggestions.screenshot(path=output / "gallery-recovery-suggestions-320-200pct.png",
+                                             animations="disabled")
+            await narrow.close()
             await browser.close()
 
 

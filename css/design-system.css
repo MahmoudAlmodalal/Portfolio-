@@ -739,7 +739,19 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   line-height: 1.15;
 }
 .project-no-results p:not(.project-recovery-kicker) { margin: 0 0 .8rem; color: var(--muted); }
-.project-recovery-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.project-recovery-actions { display: grid; gap: .6rem; }
+.project-recovery-primary { display: flex; flex-wrap: wrap; gap: .4rem; }
+.project-recovery-examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .4rem;
+}
+@media (min-width: 800px) {
+  .project-recovery-examples { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 380px) {
+  .project-recovery-examples { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+}
 .project-recovery-actions button {
   min-height: 46px;
   padding: .45rem .7rem;
@@ -750,9 +762,10 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   font: 600 .85rem/1.15 var(--sans);
   cursor: pointer;
 }
+.project-recovery-actions button { min-width: 0; overflow-wrap: anywhere; }
 .project-recovery-actions button[hidden] { display: none; }
-.project-recovery-actions button:first-child:not([hidden]),
-.project-recovery-actions button:first-child[hidden] + button { background: var(--bg-deep); color: var(--cream); }
+.project-recovery-primary button:first-child:not([hidden]),
+.project-recovery-primary button:first-child[hidden] + button { background: var(--bg-deep); color: var(--cream); }
 .project-recovery-actions button:hover { box-shadow: var(--shadow-1); }
 /* Give visitors an alternative when the gallery doesn't have their example. */
 .project-recovery-contact {

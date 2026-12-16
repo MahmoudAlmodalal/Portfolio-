@@ -477,7 +477,8 @@ async def main():
             await expect(page.locator(".project-card:visible .project-title")).to_have_text(["EduTracker"])
             await expect(page.get_by_role("button", name="All", exact=True)).to_have_attribute("aria-pressed", "true")
             await search.fill("no-matching-example")
-            await recovery.get_by_role("button", name="Show all projects").click()
+            await page.get_by_role("group", name="Change search scope").get_by_role(
+                "button", name="Show all projects").click()
             await expect(search).to_have_value("")
             await expect(recovery).not_to_be_visible()
             await search.fill("not-a-portfolio-project")
