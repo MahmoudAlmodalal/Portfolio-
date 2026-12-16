@@ -118,6 +118,26 @@ async def main():
                     assert await update.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     if engine.name == "chromium" and width == 390 and lang == "ar":
                         await update.screenshot(path=output / "arabic-policy-update-example-390.png", animations="disabled")
+                    if lang == "en":
+                        link = card.get_by_role("link", name="المثال بالعربي", exact=True)
+                        await expect(link.locator(".case-language-code")).to_have_text("AR")
+                        await expect(link).to_have_attribute("hreflang", "ar")
+                        assert await link.get_attribute("target") is None
+                        await link.focus()
+                        await expect(link).to_be_focused()
+                        assert await link.evaluate("""a => {
+                            const b = a.getBoundingClientRect();
+                            return b.left >= 0 && b.right <= innerWidth + 1 && b.height >= 44 &&
+                                a.scrollWidth <= a.clientWidth + 1;
+                        }""")
+                        if engine.name == "chromium" and width == 390:
+                            await card.locator(".case-secondary-actions").screenshot(
+                                path=output / "clientmore-arabic-link-390.png", animations="disabled")
+                        await page.keyboard.press("Enter")
+                        await expect(page).to_have_url((ROOT / "ar.html").as_uri() + "#example-clientmore-ar")
+                        arabic_case = page.get_by_role("article", name="clientMORE", exact=True)
+                        await expect(arabic_case).to_be_focused()
+                        await expect(arabic_case.get_by_role("heading", name="clientMORE")).to_be_in_viewport()
                 await page.close()
                 print(f"{engine.name} {width}px scripts={js} text={scale}%: bilingual answer boundaries", flush=True)
             await browser.close()
