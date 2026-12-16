@@ -116,7 +116,8 @@ async def main():
                 await search.press("Escape")
                 await expect(search).to_have_value("")
                 await expect(jump).to_be_hidden()
-                await expect(jump.locator("bdi")).to_have_text("")
+                # A role locator excludes the button after it is hidden.
+                await expect(page.locator("#project-result-name")).to_have_text("")
                 await expect(section_head.get_by_role("heading", name="More work to explore.", exact=True)).to_be_visible()
                 await expect(section_head.locator("p[data-gallery-query-copy]")).to_be_hidden()
                 await page.close()
