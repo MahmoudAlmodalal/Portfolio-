@@ -26,12 +26,19 @@ async def main():
                 await expect(case.get_by_text("Tasks stay in this browser.", exact=False)).to_be_visible()
                 flow = case.get_by_role("list", name="Try one task from start to finish:")
                 steps = flow.get_by_role("listitem")
-                await expect(steps.locator("strong")).to_have_text(["1. Add a task", "2. Mark it done"])
+                await expect(steps.locator("strong")).to_have_text(
+                    ["1. Add a task", "2. Mark it done", "3. Refresh and check"])
+                await expect(steps.last).to_contain_text("Reload the demo in the same browser")
+                await expect(steps.last.locator("b")).to_have_text("Completed")
+                assert await flow.evaluate("""el => {
+                    const last = el.lastElementChild.getBoundingClientRect();
+                    return Math.abs(last.width - el.getBoundingClientRect().width) <= 1;
+                }"""), (engine.name, scripts)
                 await expect(steps.first).to_contain_text("Review a proposal")
                 await expect(steps.first.locator("b")).to_have_text("Today")
                 await expect(steps.nth(1).locator("b")).to_have_text("Completed")
                 assert await flow.evaluate("el => el.scrollWidth <= el.clientWidth")
-                print(f"{engine.name} scripts={scripts}: both task steps are readable", flush=True)
+                print(f"{engine.name} scripts={scripts}: all three task steps are readable", flush=True)
                 if not scripts:
                     # The stylesheet helper can hang while script execution is
                     # disabled. Change this single test preference directly.

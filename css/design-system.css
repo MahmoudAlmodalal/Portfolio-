@@ -1265,8 +1265,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   background: var(--paper-strong);
 }
 :is(.taskflow-walkthrough, .momentum-walkthrough) li:last-child { border-inline-start: 3px solid var(--accent-dark); }
-/* The weekly review closes the two setup cards, rather than leaving an empty slot. */
-.momentum-walkthrough li:last-child { grid-column: 1 / -1; }
+/* The final check closes the two setup cards instead of leaving an empty slot. */
+:is(.taskflow-walkthrough, .momentum-walkthrough) li:last-child { grid-column: 1 / -1; }
 :is(.taskflow-walkthrough, .momentum-walkthrough) strong { color: var(--accent-dark); }
 .comparison-example .marketplace-owner-note {
   padding-block-start: .5em;
