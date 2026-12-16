@@ -69,6 +69,12 @@ async def main():
                     await steps.screenshot(path=output / "arabic-doc-sorter-filenames-320.png",
                                            animations="disabled")
                 await expect(steps).to_contain_text("بدون ما ترفع ملفاتك أو تغيّرها")
+                review = steps.locator(".archive-review-note")
+                await expect(review).to_contain_text("الفرع والشهر")
+                await expect(review).to_contain_text("مش كيف نكتشف التكرار")
+                assert await review.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await review.screenshot(path=output / "doc-sorter-review-ar-390.png", animations="disabled")
                 await expect(card.get_by_role("link", name="افتح صفحة التجربة")).to_have_attribute(
                     "href", "https://mahmoudalmodalal.github.io/docu-sort/")
                 await expect(card.get_by_role("link", name="كبّر لقطة التجربة")).to_have_attribute(

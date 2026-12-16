@@ -392,6 +392,11 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   font-weight: 700;
 }
 .file-route-folder > span { display: inline-block; color: var(--brick); margin-inline-end: .15em; }
+.archive-review-note {
+  padding-inline-start: .6em;
+  border-inline-start: 2px solid var(--brick);
+  overflow-wrap: anywhere;
+}
 @media (max-width: 380px) {
   .event-journey .file-route-list > li { grid-template-columns: minmax(0, 1fr); }
   .file-route-folder > span { transform: rotate(-90deg); }

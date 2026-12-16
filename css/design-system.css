@@ -1442,6 +1442,11 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .archive-example { min-inline-size: 0; overflow-wrap: anywhere; }
 .archive-example p { margin: 0; }
 .archive-example p + p { margin-block-start: .35rem; }
+.archive-review-note {
+  padding-inline-start: .6em;
+  border-inline-start: 2px solid var(--accent-dark);
+  overflow-wrap: anywhere;
+}
 .archive-example dl { margin: .55rem 0; }
 .archive-example dl > div {
   display: flex;

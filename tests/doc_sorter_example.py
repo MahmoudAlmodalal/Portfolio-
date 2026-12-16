@@ -30,6 +30,12 @@ async def main():
                     await expect(row.locator("dd")).to_have_text(folder)
                 await expect(example).to_contain_text("without uploading or changing files")
                 await expect(example).to_contain_text("leaves the originals in place")
+                review = example.locator(".archive-review-note")
+                await expect(review).to_contain_text("by branch and month")
+                await expect(review).to_contain_text("not duplicate detection")
+                assert await review.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await review.screenshot(path=output / "doc-sorter-review-en-390.png", animations="disabled")
                 demo = case.get_by_role("link", name="Open demo page", exact=True)
                 setup = case.get_by_role("link", name="Read setup instructions", exact=False)
                 await expect(demo).to_have_attribute("href", "https://mahmoudalmodalal.github.io/docu-sort/")
