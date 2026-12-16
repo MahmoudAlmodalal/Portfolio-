@@ -30,7 +30,21 @@ async def main():
                 await expect(example).to_have_attribute("lang", "ar")
                 await search.fill(await example.inner_text())
                 await expect(page.locator("#case-2wash")).to_be_visible()
-                assert await example.locator("..").evaluate("el => el.scrollWidth <= el.clientWidth")
+                # A non-replaced inline span has no client width. Compare
+                # the actual line boxes against the block that wraps them.
+                hint_layout = await example.evaluate("""example => {
+                    const hint = example.closest('#project-search-hint');
+                    const note = hint.closest('.projects-heading-note');
+                    const {left, right} = note.getBoundingClientRect();
+                    const lines = [...hint.getClientRects(), ...example.getClientRects()]
+                        .filter(rect => rect.width > 0)
+                        .map(({left, right}) => ({left, right}));
+                    return {left, right, lines};
+                }""")
+                assert hint_layout["lines"] and all(
+                    line["left"] >= hint_layout["left"] - 1 and line["right"] <= hint_layout["right"] + 1
+                    for line in hint_layout["lines"]
+                ), (engine.name, width, zoom, hint_layout)
                 await expect(clear).to_be_enabled()
                 # Read the three boxes in one frame: filling the field can
                 # scroll while fonts and images earlier in the page settle.
