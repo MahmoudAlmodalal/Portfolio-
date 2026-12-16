@@ -1,15 +1,27 @@
 """Visitors can find the housing concept and discuss it without confusing it for inventory."""
 import asyncio
 from pathlib import Path
+from xml.etree import ElementTree
 
 from playwright.async_api import async_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = (ROOT / "index.html").as_uri()
 CASE = "#case-real-estate-landing-page"
+ART = ROOT / "images/illustrations/real-estate.svg"
+SVG = "{http://www.w3.org/2000/svg}"
+
+
+def check_art_labels():
+    root = ElementTree.parse(ART).getroot()
+    labels = {node.text for node in root.iter(SVG + "text")}
+    assert {"DESIGN CONCEPT", "Sample listings", "Sample districts", "Example saves"} <= labels
+    assert "not a working property search" in root.findtext(SVG + "desc", "")
+
 
 
 async def main():
+    check_art_labels()
     output = ROOT / "qa-artifacts"
     output.mkdir(exist_ok=True)
     async with async_playwright() as p:
