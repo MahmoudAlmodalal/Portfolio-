@@ -651,6 +651,7 @@ const searchField = document.getElementById('project-search');
 const searchClear = document.getElementById('project-search-clear');
 const searchUI = document.getElementById('project-search-ui');
 const projectNoResults = document.getElementById('project-no-results');
+const projectRecoveryHeading = projectNoResults?.querySelector('h3');
 const projectRecoveryPrompt = document.getElementById('project-recovery-prompt');
 const projectRecoveryAllCategories = document.getElementById('project-recovery-all-categories');
 const moreExamplesHead = document.querySelector('.additional-projects-head');
@@ -777,13 +778,16 @@ function updateVisibleProjectCount() {
   const matches = cards.filter(projectMatches);
   const visible = matches.filter(card => card.style.display !== 'none').length;
   const noun = matches.length === 1 ? 'project' : 'projects';
-  status.textContent = matches.length ? `Showing ${visible} of ${matches.length} ${noun}` : 'No matching projects';
+  const otherMatches = !matches.length && activeCategory !== 'all' && projectSearchTerms.length > 0
+    ? cards.filter(projectMatchesQuery).length : 0;
+  status.textContent = matches.length ? `Showing ${visible} of ${matches.length} ${noun}`
+    : otherMatches ? `No matches in this category; ${otherMatches} across all categories.` : 'No matching projects';
   if (projectNoResults) projectNoResults.hidden = matches.length !== 0;
-  const hasOtherMatches = !matches.length && activeCategory !== 'all'
-    && projectSearchTerms.length > 0 && cards.some(projectMatchesQuery);
-  if (projectRecoveryAllCategories) projectRecoveryAllCategories.hidden = !hasOtherMatches;
-  if (projectRecoveryPrompt) projectRecoveryPrompt.textContent = hasOtherMatches
-    ? 'There’s a match in another category. Keep your search and look across all categories.'
+  if (projectRecoveryHeading) projectRecoveryHeading.textContent = otherMatches
+    ? 'No matches in this category.' : 'No projects match this search.';
+  if (projectRecoveryAllCategories) projectRecoveryAllCategories.hidden = !otherMatches;
+  if (projectRecoveryPrompt) projectRecoveryPrompt.textContent = otherMatches
+    ? 'Search all categories to see the matching projects without changing what you typed.'
     : 'Start over or try one of these examples.';
   const hasCategory = activeCategory !== 'all';
   const hasSearch = projectSearchTerms.length > 0;

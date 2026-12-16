@@ -55,6 +55,9 @@ async def main():
                 await expect(reset).to_be_hidden()
                 await search.fill("no portfolio match 7x9z")
                 await expect(page.locator("#project-no-results")).to_be_visible()
+                await expect(page.get_by_role("heading", name="No projects match this search.")).to_be_visible()
+                await expect(page.locator("#project-count")).to_have_text("No matching projects")
+                await expect(page.get_by_role("button", name="Search all categories")).to_be_hidden()
                 await expect(reset).to_be_visible()
                 await reset.click()
                 await expect(page.locator("#project-no-results")).to_be_hidden()
@@ -87,6 +90,12 @@ async def main():
                 await page.goto(shared)
                 across = page.get_by_role("button", name="Search all categories")
                 await expect(across).to_be_visible()
+                await expect(page.locator("#project-count")).to_have_text(
+                    "No matches in this category; 1 across all categories.")
+                await search.press("Enter")
+                await expect(page.get_by_role("heading", name="No matches in this category.")).to_be_focused()
+                await page.keyboard.press("Tab")
+                await expect(across).to_be_focused()
                 if engine.name == "chromium" and width == 390:
                     await page.locator("#project-no-results").screenshot(
                         path=output / "gallery-shared-category-recovery-before-390.png", animations="disabled")
