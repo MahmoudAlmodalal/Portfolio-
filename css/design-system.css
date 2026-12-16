@@ -531,7 +531,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .browser-demo-choices {
   display: block;
   max-width: 44rem;
-  margin-block: .55rem .2rem;
+  margin-block: clamp(.9rem, 3vw, 2rem) .2rem;
   padding: .7rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-2);
@@ -2954,6 +2954,7 @@ body.lightbox-open { touch-action: auto; }
   max-inline-size: 100%;
   overflow-wrap: anywhere;
 }
+.timeline-entries .tl-offline-link { gap: .35em; }
 @media (max-width: 767px) {
   .tl-date {
     display: flex;

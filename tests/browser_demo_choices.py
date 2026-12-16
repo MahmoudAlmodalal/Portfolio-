@@ -115,6 +115,24 @@ async def main():
                         await demo.screenshot(path=output / "taskflow-demo-new-tab-390.png", animations="disabled")
                     await page.go_back()
                     await expect(page).to_have_url(URL + "#browser-demo-title")
+                if scripts:
+                    await page.goto(URL + "#projects")
+                    search = page.get_by_role("searchbox", name="Find a project")
+                    await search.fill("Summit Creative Studio")
+                    result = page.get_by_role("article", name="Summit Creative Studio", exact=True)
+                    await expect(result).to_be_visible()
+                    assert await result.evaluate("""card => Boolean(card.compareDocumentPosition(
+                        document.querySelector('.browser-demo-choices')) & Node.DOCUMENT_POSITION_FOLLOWING)""")
+                    await expect(navigation).to_contain_text("These demos are separate from search results.")
+                    if not await shortcut.is_visible():
+                        await page.get_by_text("Jump to an example", exact=True).press("Enter")
+                    await shortcut.press("Enter")
+                    await expect(page).to_have_url(URL + "#browser-demo-title")
+                    await expect(search).to_have_value("Summit Creative Studio")
+                    await expect(navigation.get_by_role("heading")).to_be_focused()
+                    if engine.name == "chromium" and width == 1440:
+                        await navigation.screenshot(path=output / "separate-demo-gallery-1440.png",
+                                                    animations="disabled")
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts}: three demo cards and no external launch")
