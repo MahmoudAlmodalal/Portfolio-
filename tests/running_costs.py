@@ -90,9 +90,20 @@ async def main():
                         "نموذج جاهز" if other_lang == "ar" else "ready-made form")
                     await expect(simple_panel.locator("dd").nth(1)).to_contain_text(
                         "مين براجع كل طلب" if other_lang == "ar" else "who handles each request")
+                    next_step = simple_panel.locator(".start-simple-next")
+                    await expect(next_step).to_be_visible()
+                    await expect(next_step).to_contain_text(
+                        "قائمة وحدة" if other_lang == "ar" else "one shared list")
+                    await expect(next_step).to_contain_text(
+                        "أكّدوا نفس الطلب" if other_lang == "ar" else "confirm the same request")
+                    assert await next_step.evaluate("el => el.scrollWidth <= el.clientWidth")
                     assert await simple_panel.evaluate("el => el.scrollWidth <= el.clientWidth")
-                    if engine.name == "chromium" and width == 390 and other_lang == "ar":
-                        await simple_panel.screenshot(path=output / "arabic-start-simple-booking-390.png", animations="disabled")
+                    if engine.name == "chromium" and width == 390:
+                        await next_step.screenshot(
+                            path=output / f"start-simple-switch-{other_lang}-390.png", animations="disabled")
+                        if other_lang == "ar":
+                            await simple_panel.screenshot(
+                                path=output / "arabic-start-simple-booking-390.png", animations="disabled")
                     same_topic = simple_panel.get_by_role("link")
                     assert (await same_topic.bounding_box())["height"] >= 44
                     await same_topic.press("Enter")
