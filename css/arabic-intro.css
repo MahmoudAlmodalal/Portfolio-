@@ -321,6 +321,25 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border-block-start: 1px solid var(--line);
   color: var(--ink);
 }
+.event-language-check > p { margin: 0 0 .35em; }
+.event-share-decisions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10em), 1fr));
+  gap: .35em;
+  margin: 0;
+  font-size: .92em;
+}
+.event-share-decisions > div {
+  min-inline-size: 0;
+  padding: .3em .5em;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid #3d583e;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.event-share-decisions > div:last-child { border-inline-start-color: #9f3600; }
+.event-share-decisions dt { font-weight: 700; }
+.event-share-decisions dd { margin: .1em 0 0; }
 .event-journey :is(ol, ul) { list-style: none; margin: 0; padding: 0; }
 .event-journey li { display: grid; gap: .12em; padding-block: .35rem; border-block-start: 1px solid var(--line); }
 /* Keep the hypothetical policy-update check compact and optional. */

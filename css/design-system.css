@@ -1285,6 +1285,25 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   border-block-start: 1px solid var(--border);
   color: var(--text);
 }
+.event-language-check > p { margin: 0 0 .35em; }
+.event-share-decisions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10em), 1fr));
+  gap: .35em;
+  margin: 0;
+  font-size: .92em;
+}
+.event-share-decisions > div {
+  min-inline-size: 0;
+  padding: .3em .5em;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid #3d583e;
+  background: var(--paper-strong);
+  overflow-wrap: anywhere;
+}
+.event-share-decisions > div:last-child { border-inline-start-color: #9f3600; }
+.event-share-decisions dt { font-weight: 700; }
+.event-share-decisions dd { margin: .1em 0 0; }
 .comparison-example .comparison-price-note {
   margin-top: .35rem;
   color: var(--muted);
