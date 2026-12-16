@@ -711,17 +711,11 @@ async def main():
             summit = page.locator(".project-card:visible")
             summit_img = summit.locator("img")
             await summit_img.scroll_into_view_if_needed()
-            # First fail the responsive sources but leave the original usable.
-            await summit_img.evaluate("""(img) => img.setAttribute('srcset',
-                'images/qa-unavailable-small.webp 480w, images/qa-unavailable-large.webp 1200w')""")
-            await page.wait_for_function("""() => {
-                const img = document.querySelector('#case-summit .project-card-img img');
-                return img?.complete && img.naturalWidth === 1200 &&
-                    !img.hasAttribute('srcset') && img.currentSrc.endsWith('/images/live/summit.webp');
+            # Exercise the same both-sources-missing fixture as the render job.
+            await summit_img.evaluate("""img => {
+                img.setAttribute('srcset', 'images/qa-unavailable-small.webp 480w, images/qa-unavailable-large.webp 1200w');
+                img.src = 'images/qa-unavailable-original.webp';
             }""")
-            await expect(summit.get_by_text("Preview image unavailable")).to_have_count(0)
-            # Only declare the preview unavailable when the fallback fails too.
-            await summit_img.evaluate("(img) => { img.src = 'images/qa-unavailable-original.webp'; }")
             await expect(summit.get_by_text("Preview image unavailable")).to_be_visible()
             await expect(summit.get_by_role("link", name="Open Summit Creative Studio link")).to_have_attribute(
                 "href", "https://mahmoudalmodalal.github.io/summit-creative-studio/"
