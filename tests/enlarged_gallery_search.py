@@ -14,7 +14,7 @@ async def main():
     async with async_playwright() as p:
         for engine in (p.chromium, p.firefox, p.webkit):
             browser = await engine.launch()
-            for width, zoom in ((320, 100), (320, 200), (390, 200), (1440, 100)):
+            for width, zoom in ((320, 100), (320, 200), (390, 100), (390, 200), (1440, 100)):
                 page = await browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
                 await page.goto(URL)
@@ -52,7 +52,7 @@ async def main():
                     row.querySelector('input'), row.querySelector('button'), row
                 ].map(node => node.getBoundingClientRect().toJSON())""")
                 assert control["height"] >= 44, (engine.name, width, zoom, control)
-                if width <= 400:
+                if width <= 320 or (width == 390 and zoom == 200):
                     assert control["y"] >= field["y"] + field["height"], (engine.name, width, group)
                     assert abs(field["width"] - group["width"]) < 1, (engine.name, width, zoom, field, group)
                 else:
@@ -60,9 +60,10 @@ async def main():
                     assert abs(control["y"] + control["height"] / 2 - field["y"] - field["height"] / 2) <= 3, (
                         engine.name, width, field, control)
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
-                if engine.name == "chromium" and width == 320:
+                if engine.name == "chromium" and width in (320, 390):
                     await page.locator("#project-search-ui").screenshot(
-                        path=output / f"gallery-search-320-{zoom}pct.png", animations="disabled")
+                        path=output / f"gallery-search-{width}-{zoom}pct.png", animations="disabled")
+                if engine.name == "chromium" and width == 320:
                     await page.locator(".projects-heading").screenshot(
                         path=output / f"gallery-search-language-hint-320-{zoom}pct.png", animations="disabled")
                 await clear.press("Enter")

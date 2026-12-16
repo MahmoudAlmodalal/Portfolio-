@@ -719,9 +719,14 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   gap: .4rem;
 }
 @media (max-width: 400px) {
+  .project-search-ui { container: gallery-search / inline-size; }
   .project-search-row { grid-template-columns: minmax(0, 1fr); }
   #project-search-clear { justify-self: start; }
   #project-search-clear:disabled { display: none; }
+  /* Put Clear beside the field only when room remains at the visitor's text size. */
+  @container gallery-search (min-width: 20rem) {
+    .project-search-row { grid-template-columns: minmax(0, 1fr) auto; }
+  }
 }
 #project-search,
 #project-search-clear {
