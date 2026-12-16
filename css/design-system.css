@@ -1756,6 +1756,12 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .team-followup-outcomes dt { font-weight: 700; }
 .team-followup-outcomes dd { margin: 0; font-weight: 650; color: var(--accent-dark); }
 .team-followup-preview .team-followup-note { color: var(--muted); font-size: .88rem; }
+.team-followup-preview .team-followup-unclear {
+  margin-block: .65em;
+  padding-inline-start: .6em;
+  border-inline-start: 2px solid var(--accent-dark);
+  overflow-wrap: anywhere;
+}
 .team-followup-preview a {
   display: inline-flex;
   align-items: center;

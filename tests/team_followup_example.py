@@ -35,6 +35,12 @@ async def main():
                 await expect(outcome.locator("dt")).to_have_text(["Attendance report", "Slide deck"])
                 await expect(outcome.locator("dd")).to_have_text(["Complete", "Still waiting"])
                 assert await outcome.evaluate("el => el.scrollWidth <= el.clientWidth")
+                unclear = disclosure.locator(".team-followup-unclear")
+                await expect(unclear).to_contain_text("Keep both tasks open")
+                await expect(unclear).to_contain_text("Don’t stop either reminder")
+                assert await unclear.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await unclear.screenshot(path=output / "team-followup-unclear-390.png", animations="disabled")
                 await expect(disclosure.locator(".team-followup-note")).to_contain_text("not a live Telegram or OneDrive")
                 await page.keyboard.press("Tab")
                 notes = disclosure.get_by_role("link", name="Read the demo notes (Arabic)")
