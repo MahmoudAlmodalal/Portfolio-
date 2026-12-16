@@ -2954,7 +2954,7 @@ body.lightbox-open { touch-action: auto; }
   max-inline-size: 100%;
   overflow-wrap: anywhere;
 }
-.timeline-entries .tl-offline-link { gap: .35em; }
+.timeline-entries .tl-case-link { gap: .35em; }
 @media (max-width: 767px) {
   .tl-date {
     display: flex;

@@ -107,6 +107,21 @@ async def main():
                 case = page.get_by_role("article", name="EduTracker", exact=True)
                 await expect(case.locator(".project-outcome")).to_have_text(
                     "Take attendance even when the internet drops.")
+                await expect(first.locator(".tl-desc")).to_have_text(
+                    "Help decide what the product team builds next and coordinate how changes are delivered.")
+                booking = first.get_by_role("link", name="See the car-care booking example")
+                await expect(booking).to_have_attribute("href", "#case-2wash")
+                assert await booking.evaluate("""link => {
+                    const b = link.getBoundingClientRect();
+                    return b.height >= 44 && b.left >= -1 && b.right <= innerWidth + 1;
+                }"""), (engine.name, width, scale)
+                if engine.name == "chromium" and scale == 100:
+                    await first.locator(".tl-content").screenshot(
+                        path=output / f"career-washer-booking-{width}.png", animations="disabled")
+                await booking.press("Enter")
+                await expect(page).to_have_url((ROOT / "index.html").as_uri() + "#case-2wash")
+                await expect(page.get_by_role("article", name="2Wash", exact=True).locator(".project-outcome")).to_have_text(
+                    "Book car care without calling around.")
                 await page.close()
                 print(f"{engine.name} {width}px text={scale}%: career entry and local sample link")
             await browser.close()
