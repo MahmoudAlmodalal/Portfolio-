@@ -13,6 +13,7 @@ CASES = (
     ("Phone Sales", "“Phone—Sales”", "case-phone-sales"),
     ("ترتيب الملفات", "«تَرْتِيبُ المَلَفَّات؟»", "case-doc-sorter"),
     ("فرز الفواتير", "«فَرْز، الفَواتير؟»", "case-doc-sorter"),
+    ("مهام مكتملة", "«مَهامٌ مُكْتَمِلَة؟»", "case-taskflow-workspace"),
 )
 
 
@@ -45,6 +46,15 @@ async def main():
                     if engine.name == "chromium" and normal == "فرز الفواتير":
                         await page.locator(".project-discovery").screenshot(
                             path=output / "arabic-invoice-search-390.png", animations="disabled")
+                if expected == "case-taskflow-workspace":
+                    assert baseline == ["case-taskflow-workspace"], (normal, baseline)
+                    if engine.name == "chromium":
+                        await page.locator(".project-discovery").screenshot(
+                            path=output / "arabic-completed-tasks-search-390.png", animations="disabled")
+                    await search.press("Enter")
+                    heading = page.locator("#title-case-taskflow-workspace")
+                    await expect(heading).to_be_focused()
+                    await expect(heading).to_be_in_viewport()
                 if engine.name == "chromium" and expected == "case-2wash":
                     await page.locator(".project-discovery").screenshot(
                         path=output / "arabic-pasted-search-390.png", animations="disabled")
@@ -123,7 +133,7 @@ async def main():
             await expect(page).to_have_url(shared)
             await expect(search).to_have_value(query)
             await expect(empty).to_be_visible()
-            print(f"{engine.name}: 5 pasted phrases and keyboard recovery paths")
+            print(f"{engine.name}: {len(CASES)} pasted phrases and keyboard recovery paths")
             await browser.close()
 
 
