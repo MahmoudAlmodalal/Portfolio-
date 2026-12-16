@@ -92,13 +92,19 @@ async def main():
                 if engine.name == "webkit" and scale == 200:
                     await page.screenshot(path=output / "document-answer-jump-webkit-200.png", animations="disabled")
                 actions = support.locator(".case-main-actions").get_by_role("link")
-                first, second = [await actions.nth(i).bounding_box() for i in range(2)]
-                assert first and second and min(first["height"], second["height"]) >= 44
+                # Read both rectangles together, after the same layout pass.
+                first, second = await actions.evaluate_all('''links => links.map(link => {
+                    const {x, y, width, height} = link.getBoundingClientRect();
+                    return {x, y, width, height};
+                })''')
+                for box in (first, second):
+                    assert box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
                 if scale == 200:
                     assert second["y"] >= first["y"] + first["height"] - 1, (engine.name, first, second)
-                    if engine.name == "webkit":
+                    assert abs(first["width"] - second["width"]) <= 1
+                    if engine.name in ("firefox", "webkit"):
                         await support.locator(".case-main-actions").screenshot(
-                            path=output / "clientmore-actions-webkit-200.png", animations="disabled")
+                            path=output / f"clientmore-actions-{engine.name}-200.png", animations="disabled")
                 else:
                     assert abs(first["y"] - second["y"]) <= 1, (engine.name, first, second)
                 await support.get_by_text("About clientMORE", exact=True).press("Enter")
