@@ -63,6 +63,17 @@ async def main():
                 await expect(steps.get_by_role("listitem").last).to_contain_text("العدد صحيح بس الصورة ما فتحت")
                 await expect(example.locator(".handover-recheck")).to_contain_text("مش دليل إن كل المنتجات رجعت")
                 assert await steps.evaluate("el => [el, ...el.children].every(row => row.scrollWidth <= row.clientWidth + 1)")
+                layout = await steps.get_by_role("listitem").evaluate_all("""rows => rows.map(row => {
+                    const box = row.getBoundingClientRect();
+                    return {x: box.x, top: box.top, bottom: box.bottom, right: box.right};
+                })""")
+                assert all(x["x"] >= -1 and x["right"] <= width + 1 for x in layout), layout
+                if width == 1440:
+                    assert len({round(x["top"]) for x in layout}) == 1, layout
+                    assert layout[0]["x"] > layout[1]["x"] > layout[2]["x"], layout
+                else:
+                    assert layout[0]["bottom"] <= layout[1]["top"]
+                    assert layout[1]["bottom"] <= layout[2]["top"]
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 if engine.name == "chromium" and width in (390, 1440):
                     await restore.screenshot(path=output / f"arabic-restore-check-{width}.png", animations="disabled")
