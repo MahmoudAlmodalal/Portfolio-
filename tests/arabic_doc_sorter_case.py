@@ -42,6 +42,20 @@ async def main():
                 await expect(card).to_be_focused()
                 steps = card.locator(".event-journey")
                 await expect(steps.locator("code")).to_have_text(["invoice.pdf", "expenses.xlsx"])
+                folders = steps.locator(".file-route-folder")
+                await expect(folders.locator("bdi")).to_have_text(["PDF", "XLSX"])
+                pairs = await steps.locator("li").evaluate_all("""rows => rows.map(row => [
+                    row.querySelector('strong').getBoundingClientRect().toJSON(),
+                    row.querySelector('.file-route-folder').getBoundingClientRect().toJSON(),
+                ])""")
+                for source_box, folder_box in pairs:
+                    if width == 320:
+                        assert source_box["bottom"] <= folder_box["top"] + 1, (engine.name, pairs)
+                    else:
+                        assert folder_box["right"] <= source_box["left"] + 1, (engine.name, pairs)
+                if engine.name == "chromium" and width == 390:
+                    await steps.screenshot(path=output / "arabic-doc-sorter-folder-paths-390.png",
+                                           animations="disabled")
                 for name in await steps.locator(".sample-file-name code").all():
                     geometry = await name.evaluate("""el => {
                         const range = document.createRange();

@@ -356,6 +356,26 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 }
 .answer-source strong { color: var(--brick); }
 .event-journey li strong { color: var(--brick); }
+.event-journey .file-route-list > li {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .2rem .5rem;
+  align-items: center;
+}
+.file-route-folder {
+  justify-self: start;
+  padding: .12em .42em;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: .9em;
+  font-weight: 700;
+}
+.file-route-folder > span { display: inline-block; color: var(--brick); margin-inline-end: .15em; }
+@media (max-width: 380px) {
+  .event-journey .file-route-list > li { grid-template-columns: minmax(0, 1fr); }
+  .file-route-folder > span { transform: rotate(-90deg); }
+}
 .event-journey > p { margin: .35rem 0 0; color: var(--quiet); font-size: .9em; }
 .event-journey .marketplace-owner-note {
   padding-block-start: .5em;
