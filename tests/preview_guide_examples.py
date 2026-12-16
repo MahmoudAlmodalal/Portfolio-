@@ -11,6 +11,7 @@ EXAMPLES = (
     ("See the Noor Al-Huda sign-in preview", "case-noor-al-huda", "Sign-in screen"),
     ("Find the Doc-sorter demo link", "case-doc-sorter", "Demo page screenshot"),
     ("See the property page concept", "case-real-estate-landing-page", "Concept illustration"),
+    ("See the BookHaven bookstore mockup", "case-bookhaven", "Presentation mockup"),
 )
 
 
@@ -56,6 +57,13 @@ async def main():
                             "href", "https://mahmoudalmodalal.github.io/docu-sort/")
                         await expect(case.get_by_text("Previews the folders without uploading or changing files.",
                                                       exact=False)).to_be_visible()
+                    if case_id == "case-bookhaven":
+                        await expect(case.locator(".case-access-note")).to_contain_text(
+                            "no public storefront or checkout link")
+                        await expect(page.get_by_role("dialog")).to_have_count(0)
+                        if engine.name == "chromium" and not scripts:
+                            await case.locator(".case-access-note").screenshot(
+                                path=output / "bookhaven-mockup-boundary-390.png", animations="disabled")
                     await page.go_back()
                     await expect(page).to_have_url(HOME + "#projects")
                     await expect(guide).to_have_attribute("open", "")
