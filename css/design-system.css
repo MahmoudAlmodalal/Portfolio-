@@ -2635,6 +2635,13 @@ button:focus-visible {
 }
 .start-simple-choices dt { font-weight: 700; color: var(--accent-on-dark); }
 .start-simple-choices dd { margin: .15em 0 0; }
+#start-simple .start-simple-next {
+  border-inline-start: 3px solid var(--accent-on-dark);
+  background: rgba(255, 248, 237, .055);
+  margin-block: .65em .55em;
+  padding: .55em .65em;
+  overflow-wrap: anywhere;
+}
 #estimate-question { scroll-margin-block-start: 5.75rem; }
 #estimate-question:target { outline: 2px solid currentColor; outline-offset: -3px; }
 .process-estimate-link.estimate-language-link {

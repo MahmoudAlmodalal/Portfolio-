@@ -1087,6 +1087,13 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 }
 .start-simple-choices dt { font-weight: 700; color: var(--brick); }
 .start-simple-choices dd { margin: .15em 0 0; }
+#start-simple-ar .start-simple-next {
+  border-inline-start: 3px solid var(--brick);
+  background: var(--paper);
+  margin-block: .65em .55em;
+  padding: .55em .65em;
+  overflow-wrap: anywhere;
+}
 .plan-access summary:focus-visible { outline-offset: -3px; }
 .plan-repair .repair-language-route { margin-block: .15rem .55rem; }
 .plan-access p { margin: .15rem 0 .75rem; }

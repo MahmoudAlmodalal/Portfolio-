@@ -96,6 +96,10 @@ async def main():
                         "قائمة وحدة" if other_lang == "ar" else "one shared list")
                     await expect(next_step).to_contain_text(
                         "أكّدوا نفس الطلب" if other_lang == "ar" else "confirm the same request")
+                    await expect(next_step).to_have_css(
+                        "border-right-width" if other_lang == "ar" else "border-left-width", "3px")
+                    await expect(next_step).to_have_css(
+                        "border-left-width" if other_lang == "ar" else "border-right-width", "0px")
                     assert await next_step.evaluate("el => el.scrollWidth <= el.clientWidth")
                     assert await simple_panel.evaluate("el => el.scrollWidth <= el.clientWidth")
                     if engine.name == "chromium" and width == 390:
