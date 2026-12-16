@@ -29,6 +29,10 @@ async def main():
                 await submit.click()
                 draft = page.locator("#brief-draft")
                 await expect(draft).to_be_focused()
+                assert "موعد أو رابط مثال:" not in await draft.input_value()
+                if engine.name == "chromium" and width == 390:
+                    await page.locator("#brief-preview").screenshot(
+                        path=output / "arabic-brief-without-optional-line-390.png", animations="disabled")
                 actions = page.locator(".brief-draft-actions")
                 email = actions.get_by_role("link", name="افتح المسودة في بريدك")
                 copy = actions.get_by_role("button", name="انسخ نص المسودة")

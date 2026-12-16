@@ -42,9 +42,14 @@ async def main():
                     await expect(zoom_note).to_contain_text("معاينة داخل الصفحة")
                     await expect(zoom_note).to_contain_text("الرابط بيفتح الصورة مباشرة")
                     assert await zoom_note.evaluate("el => el.scrollWidth <= el.clientWidth")
-                    for control in await guide.get_by_role("link").all():
-                        b = await control.bounding_box()
-                        assert b and b["height"] >= 44 and b["x"] >= 0 and b["x"] + b["width"] <= width + 1
+                    boxes = await guide.get_by_role("link").evaluate_all("""links => links.map(link => {
+                        const rect = link.getBoundingClientRect();
+                        return {label: link.innerText, height: rect.height, left: rect.left, right: rect.right};
+                    })""")
+                    assert len(boxes) == 4 and all(
+                        box["height"] >= 44 and box["left"] >= 0 and box["right"] <= width + 1
+                        for box in boxes
+                    ), (engine.name, width, scale, name, boxes)
                     if engine.name == "chromium" and width == 390 and name == "EduTracker":
                         await guide.screenshot(path=output / "arabic-gallery-preview-guide-390.png", animations="disabled")
                     if name == "EduTracker":

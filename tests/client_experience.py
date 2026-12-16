@@ -1205,14 +1205,15 @@ async def main():
             submit = page.get_by_role("button", name="جهّز مسودة الرسالة")
             await submit.click()
             draft = page.locator("#brief-draft")
-            assert "الموعد أو مثال (اختياري):\n" in await draft.input_value()
+            assert "موعد أو رابط مثال:" not in await draft.input_value()
+            assert (await draft.input_value()).endswith("حجز الدورات من الموقع\n\nشكراً!")
             concrete = "قبل ٢٠ يناير، مثال: https://example.org/?page=booking&lang=ar"
             await extra.fill("  " + concrete + "  ")
             assert "example.org" not in await draft.input_value()
             await submit.click()
             mailto = await page.locator("#brief-email").get_attribute("href")
             assert parse_qs(urlsplit(mailto).query)["body"][0] == (await draft.input_value()).replace("\n", "\r\n")
-            assert concrete in await draft.input_value()
+            assert f"موعد أو رابط مثال: {concrete}" in await draft.input_value()
             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
             if width == 390:
                 Path("qa-artifacts").mkdir(exist_ok=True)
@@ -1220,6 +1221,9 @@ async def main():
             await extra.fill("   ")
             await submit.click()
             assert "example.org" not in await draft.input_value()
+            assert "موعد أو رابط مثال:" not in await draft.input_value()
+            assert "موعد أو رابط مثال:" not in parse_qs(urlsplit(
+                await page.locator("#brief-email").get_attribute("href")).query)["body"][0]
             print(f"{width}px: Arabic optional date/link drafting and mailto encoding passed")
             await page.close()
         for width, ratio, expected in (

@@ -206,14 +206,13 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   overflow-wrap: anywhere;
   align-items: center;
   column-gap: .25em;
-  min-block-size: 44px;
+  min-block-size: 46px;
   inline-size: fit-content;
   max-inline-size: 100%;
   color: var(--brick);
   font-weight: 700;
   text-underline-offset: .18em;
 }
-.sample-preview-guide .preview-signin-image { min-block-size: 46px; }
 .sample-preview-guide > p {
   margin: 0;
   padding: .5rem .7rem;

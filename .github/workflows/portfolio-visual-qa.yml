@@ -742,6 +742,9 @@ jobs:
                       await arabic.screenshot(path=f"qa-artifacts/{label}-arabic-share.png", animations="disabled")
                       await arabic.get_by_role("link", name="شوف أمثلة").click()
                       samples = arabic.locator("#samples")
+                      if label == "mobile":
+                          await samples.locator("#sample-chooser").screenshot(
+                              path="qa-artifacts/mobile-arabic-chooser.png", animations="disabled")
                       for picture in await samples.locator("img").all():
                           # The lower gallery images are lazy. Bring each into view
                           # before decoding instead of waiting for an offscreen file.

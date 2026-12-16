@@ -93,12 +93,13 @@ if (brief && audience && need && draft && preview && mail && directMail) {
   }
 
   function generateDraft() {
+    const optionalDetail = extra?.value.trim();
     draft.value = [
       'مرحباً محمود،', '',
       ...(selectedExample ? ['شفت مثال ' + selectedExample + ' وبدي أحكي عن مشروع مشابه.', ''] : []),
       'مين رح يستخدم المشروع؟ ' + audience.value.trim(),
       'شو المهمة اللي بدنا نسهّلها؟ ' + need.value.trim(), '',
-      'الموعد أو مثال (اختياري):' + (extra?.value.trim() ? ' ' + extra.value.trim() : ''), '',
+      ...(optionalDetail ? ['موعد أو رابط مثال: ' + optionalDetail, ''] : []),
       'شكراً!'
     ].join('\n');
     generatedText = draft.value;
