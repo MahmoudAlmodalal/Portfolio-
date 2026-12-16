@@ -1044,6 +1044,13 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 
 .project-contribution p { margin: 0 0 .45rem; }
+.project-contribution .itqan-library-example {
+  padding: .5em .65em;
+  border-inline-start: 2px solid var(--accent-dark);
+  background: var(--surface-quiet);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
 .project-contribution .project-contribution-label {
   color: var(--text);
   font-weight: 700;

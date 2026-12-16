@@ -23,6 +23,10 @@ async def main():
                     await page.add_style_tag(content="html {font-size: 200% !important}")
                     await expect(page.locator("html")).to_have_css("font-size", "32px")
                 card = page.get_by_role("article", name="Itqan Quranic CMS", exact=True)
+                use_case = card.locator(".itqan-library-example")
+                await expect(use_case).to_contain_text("One app displays a verse; another plays its recitation")
+                await expect(use_case).to_contain_text("same library")
+                assert await use_case.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 proof = card.get_by_role("complementary", name="In my own words")
                 link = proof.get_by_role("link", name="اقرأ شرحي في مجتمع إتقان", exact=True)
                 await expect(proof).to_contain_text("leaves for future work")
@@ -44,6 +48,13 @@ async def main():
                 if engine.name == "chromium" and width == 390:
                     await card.locator(".project-contribution").screenshot(
                         path=output / "itqan-community-writeup-390.png", animations="disabled")
+                if js:
+                    await page.goto(EN + "#projects")
+                    search = page.get_by_role("searchbox", name="Find a project")
+                    for query in ("مكتبة إتقان", "shared Quran library"):
+                        await search.fill(query)
+                        await expect(page.locator(".project-card:visible .project-title")).to_have_text(
+                            ["Itqan Quranic CMS"])
                 await page.close()
                 print(f"{engine.name} {width}px scripts={js}: community article and two distinct merged links", flush=True)
             await browser.close()
