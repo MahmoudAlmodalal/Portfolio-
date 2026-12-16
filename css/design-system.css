@@ -3279,6 +3279,25 @@ body.lightbox-open { touch-action: auto; }
   cursor: pointer;
 }
 .attendance-sync-check p { margin: .1em 0 .55em; color: var(--muted); }
+.attendance-sync-check .attendance-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr));
+  gap: .45em;
+  margin: .2em 0 .55em;
+}
+.attendance-sync-check .attendance-counts > div {
+  padding: .35em .55em;
+  min-inline-size: 0;
+  border: 1px solid var(--border);
+  border-radius: .35em;
+}
+.attendance-sync-check .attendance-counts dt { font-weight: 650; }
+.attendance-sync-check .attendance-counts dd {
+  margin: 0;
+  font-size: 1.25em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
 
 /* Pair each bill with the condition that triggers it. */
 #running-costs .running-bills {
@@ -3324,7 +3343,14 @@ body.lightbox-open { touch-action: auto; }
 #estimate-en .process-handover .estimate-deadline {
   margin-block: .7em .25em;
   padding-inline-start: .65em;
+  overflow-wrap: anywhere;
   border-inline-start: 2px solid var(--accent-on-dark);
+}
+@media (max-width: 420px) {
+  #estimate-en .process-handover {
+    margin-inline: min(.85rem, 2vw);
+    padding-inline: min(.8rem, 2vw);
+  }
 }
 
 /* Treat first-version needs and add-ons as two separate scope choices. */

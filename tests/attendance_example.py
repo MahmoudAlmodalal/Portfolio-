@@ -32,6 +32,12 @@ async def main():
                 await english_check.locator("summary").press("Enter")
                 await expect(english_check.locator("p")).to_contain_text("the school register still shows 17")
                 await expect(english_check.locator("p")).to_contain_text("the last entry hasn’t reached it yet")
+                counts_en = english_check.locator(".attendance-counts")
+                await expect(counts_en.locator("dt")).to_have_text(["Teacher’s device", "School register"])
+                await expect(counts_en.locator("dd")).to_have_text(["18", "17"])
+                assert await counts_en.evaluate("el => [el, ...el.children].every(n => n.scrollWidth <= n.clientWidth + 1)")
+                if engine.name == "chromium" and width == 1440:
+                    await counts_en.screenshot(path=output / "attendance-counts-en-1440.png", animations="disabled")
                 assert await block.evaluate("(node) => node.scrollWidth === node.clientWidth")
                 if engine.name == "chromium" and width == 390:
                     await block.screenshot(path=output / "attendance-en-390.png", animations="disabled")
@@ -59,6 +65,12 @@ async def main():
                 await expect(arabic_check.locator("p")).to_contain_text("سجّل حضور ١٨ طالب")
                 await expect(arabic_check.locator("p")).to_contain_text("سجل المدرسة لسه بيعرض ١٧")
                 await expect(arabic_check.locator("p")).to_contain_text("مثال افتراضي")
+                counts_ar = arabic_check.locator(".attendance-counts")
+                await expect(counts_ar.locator("dt")).to_have_text(["عند المعلم", "بسجل المدرسة"])
+                await expect(counts_ar.locator("dd")).to_have_text(["١٨", "١٧"])
+                assert await counts_ar.evaluate("el => [el, ...el.children].every(n => n.scrollWidth <= n.clientWidth + 1)")
+                if engine.name == "chromium" and width == 390:
+                    await counts_ar.screenshot(path=output / "attendance-counts-ar-390.png", animations="disabled")
                 await expect(ar_card.locator("figcaption")).to_contain_text("مش من سجلّ الطلاب")
                 assert await rtl.evaluate("(node) => node.scrollWidth === node.clientWidth")
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
