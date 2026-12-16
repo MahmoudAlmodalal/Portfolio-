@@ -29,6 +29,13 @@ async def main():
                 await expect(steps.get_by_role("listitem").nth(1)).to_contain_text("on Thursday")
                 await expect(steps.get_by_role("listitem").last).to_contain_text("next week’s plan")
                 assert await steps.evaluate("el => [el, ...el.children].every(row => row.scrollWidth <= row.clientWidth + 1)")
+                assert await steps.evaluate("""el => {
+                    const list = el.getBoundingClientRect();
+                    const review = el.lastElementChild.getBoundingClientRect();
+                    const preceding = el.children[1].getBoundingClientRect();
+                    return Math.abs(review.left - list.left) <= 1 &&
+                        Math.abs(review.right - list.right) <= 1 && review.top >= preceding.bottom;
+                }""")
                 if engine.name == "chromium" and not scripts and width in (390, 1440):
                     await steps.screenshot(path=output / f"momentum-week-plan-{width}.png", animations="disabled")
                 await expect(example).to_contain_text("not a signed-in workspace")
