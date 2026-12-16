@@ -133,9 +133,14 @@ async def main():
                     gap: el.getBoundingClientRect().top - el.previousElementSibling.getBoundingClientRect().bottom
                 })""")
                 assert sizes["scroll"] <= sizes["client"] and sizes["gap"] > 0, (engine.name, width, scale, sizes)
+                email = answer.get_by_role("link", name="Draft an email about the issue")
                 if width == 320 and scale == 200:
                     assert sizes["client"] >= width * .65, (engine.name, width, scale, sizes)
                 if engine.name == "chromium" and width == 320 and source == "hero":
+                    # Move past the summary as a keyboard reader would. Its
+                    # navigation alignment must not pull the screenshot back.
+                    await page.keyboard.press("Tab")
+                    await expect(email).to_be_focused()
                     await saved.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
                     await expect(saved).to_be_in_viewport(ratio=1)
                     await saved.screenshot(path=output / "repair-saved-link-en-320-text200.png", animations="disabled")
@@ -144,7 +149,6 @@ async def main():
                 statuses = answer.get_by_role("link", name="Compare request received and booking confirmed")
                 await expect(statuses).to_have_attribute("href", "#booking-status-question")
                 assert (await statuses.bounding_box())["height"] >= 44
-                email = answer.get_by_role("link", name="Draft an email about the issue")
                 target = urlsplit(await email.get_attribute("href"))
                 assert target.scheme == "mailto"
                 assert parse_qs(target.query)["subject"] == ["Improve an existing site or tool"]

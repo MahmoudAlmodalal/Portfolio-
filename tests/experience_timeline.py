@@ -89,6 +89,24 @@ async def main():
                 demo = page.locator(".team-followup-preview")
                 await expect(demo.locator(".team-followup-outcomes dd")).to_have_text(["Complete", "Still waiting"])
                 await expect(demo.locator(".team-followup-note")).to_contain_text("not a live Telegram or OneDrive")
+                edutracker = entries.filter(has=page.get_by_role("link", name="EduTracker", exact=True))
+                await expect(edutracker.locator(".tl-desc")).to_have_text(
+                    "Co-founded a school platform for attendance, tuition and family messages. "
+                    "Teachers can keep marking attendance when the internet drops.")
+                sample = edutracker.get_by_role("link", name="See how teachers take attendance offline")
+                await expect(sample).to_have_attribute("href", "#case-edutracker")
+                assert await sample.evaluate("""link => {
+                    const b = link.getBoundingClientRect();
+                    return b.height >= 44 && b.left >= -1 && b.right <= innerWidth + 1;
+                }"""), (engine.name, width, scale)
+                if engine.name == "chromium" and scale == 100:
+                    await edutracker.locator(".tl-content").screenshot(
+                        path=output / f"career-edutracker-offline-{width}.png", animations="disabled")
+                await sample.press("Enter")
+                await expect(page).to_have_url((ROOT / "index.html").as_uri() + "#case-edutracker")
+                case = page.get_by_role("article", name="EduTracker", exact=True)
+                await expect(case.locator(".project-outcome")).to_have_text(
+                    "Take attendance even when the internet drops.")
                 await page.close()
                 print(f"{engine.name} {width}px text={scale}%: career entry and local sample link")
             await browser.close()
