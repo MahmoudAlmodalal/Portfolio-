@@ -1559,7 +1559,10 @@ if (exampleNote && exampleName && exampleClear && projectEmail) {
   }
 
   document.querySelectorAll('[data-contact-example]').forEach(link => {
-    link.addEventListener('click', () => {
+    link.addEventListener('click', event => {
+      // Modifier clicks keep their native tab/window behavior and must not change this draft.
+      if (event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
       const card = link.closest('.project-card');
       const title = card?.querySelector('.project-title')?.textContent.trim();
       if (title) selectContactExample(title, card.id);

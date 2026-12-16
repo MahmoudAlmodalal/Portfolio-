@@ -77,6 +77,26 @@ async def main():
                         await expect(note.locator("#contact-example-name")).to_have_text(title)
                         assert f"I saw {title} in your portfolio" in body
                         await expect(note.get_by_role("link", name="Review this example")).to_have_attribute("href", "#" + slug)
+                        if width == 390 and slug == "case-bookflow-lms":
+                            other = page.locator("#case-doc-sorter [data-contact-example]")
+                            await other.evaluate('''link => {
+                                // Verify that modified activations do not edit this tab.
+                                // Suppress OS/tab actions after site handlers have run.
+                                for (const option of ["ctrlKey", "metaKey", "shiftKey", "altKey"]) {
+                                    const suppressDefault = event => event.preventDefault();
+                                    document.addEventListener("click", suppressDefault, {once: true});
+                                    link.dispatchEvent(new MouseEvent("click", {
+                                        bubbles: true, cancelable: true, [option]: true,
+                                    }));
+                                    document.removeEventListener("click", suppressDefault);
+                                }
+                            }''')
+                            await expect(page).to_have_url(URL + "#contact")
+                            await expect(note.locator("#contact-example-name")).to_have_text(title)
+                            assert parse_qs(urlsplit(await email.get_attribute("href")).query)["body"][0] == body
+                            if engine.name == "chromium":
+                                await note.screenshot(path=output / "enquiry-unchanged-after-modified-click-390.png",
+                                                      animations="disabled")
                         if engine.name == "chromium" and width == 390 and slug == "case-doc-sorter":
                             await note.screenshot(path=output / "demo-enquiry-reference-390.png", animations="disabled")
                         await note.get_by_role("button", name="Remove reference").press("Enter")
