@@ -910,10 +910,24 @@ if (exampleShortcuts) {
     const active = document.activeElement;
     // Preserve a focused index control even when it sits outside the list.
     const focusInside = active !== exampleShortcuts.querySelector('summary') && exampleShortcuts.contains(active);
-    exampleShortcuts.open = !compactShortcuts.matches || focusInside;
+    exampleShortcuts.open = !compactShortcuts.matches || focusInside ||
+      location.hash === '#project-shortcuts';
+  };
+  const openShortcutDestination = () => {
+    if (location.hash === '#project-shortcuts') exampleShortcuts.open = true;
   };
   adaptShortcuts();
   compactShortcuts.addEventListener('change', adaptShortcuts);
+  window.addEventListener('hashchange', openShortcutDestination);
+  document.querySelectorAll('.case-choose-again').forEach(link => {
+    // Keep the native fragment and history behavior; reopen even when the
+    // current fragment already matches and no hashchange will fire.
+    link.addEventListener('click', event => {
+      if (!event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey && event.button === 0) {
+        exampleShortcuts.open = true;
+      }
+    });
+  });
 }
 
 // A scheduled case jump must not take focus back from a visitor who moved on.

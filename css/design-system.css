@@ -580,6 +580,21 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .browser-demo-choices p { margin: 0; color: var(--text-muted); font-size: .82rem; line-height: 1.45; }
 .browser-demo-choices > p { margin-top: .45rem; }
 
+#project-shortcuts { scroll-margin-block-start: 5.5rem; }
+#project-shortcuts:target { outline: 2px solid var(--accent-dark); outline-offset: 4px; }
+.case-choose-again {
+  display: flex;
+  align-items: center;
+  gap: .35em;
+  min-block-size: 46px;
+  width: fit-content;
+  max-width: 100%;
+  color: var(--accent-dark);
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.case-choose-again span { flex: none; }
 .case-index-panel > summary { display: none; }
 @media (max-width: 600px) {
   .case-index-panel { margin-bottom: .65rem; }

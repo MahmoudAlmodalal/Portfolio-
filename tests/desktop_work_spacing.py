@@ -6,10 +6,14 @@ from playwright.async_api import async_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = (ROOT / "index.html").as_uri() + "#projects"
-OLD_LAYOUT = """#projects .projects-heading { margin-bottom: 1rem; }
-.case-index { display: block; margin: 0 0 .8rem; }
-.case-index-title { margin: 0 0 .55rem; }
-.project-discovery { margin-bottom: 1.65rem; }
+# Keep today's six links in both views, but recreate the earlier stacked
+# three-column layout. The current container queries must not style the baseline.
+OLD_LAYOUT = """#projects .projects-heading { margin-block-end: 1rem !important; }
+.case-index { display: block !important; container-type: normal !important;
+  margin-block-end: .8rem !important; }
+.case-index ul { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.case-index-title { margin-block-end: .55rem !important; }
+.project-discovery { margin-block-end: 1.65rem !important; }
 .project-share-status:empty:not([hidden]) { display: block; }
 """
 
@@ -61,6 +65,7 @@ async def main():
                 return [before[0], after[0], {before: before.slice(1), after: after.slice(1)}];
             }""", OLD_LAYOUT)
             assert before - after >= 20, (engine.name, before, after, parts)
+            assert after <= 365, (engine.name, "desktop heading-to-first-case budget", after, parts)
             if engine.name == "chromium":
                 old = await page.add_style_tag(content=OLD_LAYOUT)
                 await snapshot("before")
