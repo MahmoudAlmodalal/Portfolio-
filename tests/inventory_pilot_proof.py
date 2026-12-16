@@ -66,6 +66,20 @@ async def main():
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 if engine.name == "chromium" and width in (390, 1440):
                     await restore.screenshot(path=output / f"arabic-restore-check-{width}.png", animations="disabled")
+                language_link = restore.get_by_role("link", name="Restore check in English")
+                await expect(language_link).to_have_attribute("hreflang", "en")
+                assert (await language_link.bounding_box())["height"] >= 44
+                await language_link.press("Enter")
+                await expect(page).to_have_url((ROOT / "index.html").as_uri() + "#restore-check-en")
+                question = page.locator("#restore-check-en")
+                details = question.locator("..")
+                await expect(details.locator("p").last).to_be_hidden()
+                await question.press("Enter")
+                await expect(details.locator("p").last).to_contain_text("repeat the check before moving over")
+                await expect(details.locator("p").last).to_be_visible()
+                assert await details.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width in (390, 1440):
+                    await details.screenshot(path=output / f"restore-photo-check-en-{width}.png", animations="disabled")
                 await page.close()
                 print(f"{engine.name} {width}px: English pilot and Arabic restore example usable without JavaScript")
             await browser.close()

@@ -1763,6 +1763,16 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   overflow-wrap: anywhere;
 }
 .pilot-restore-check p { margin: 0; }
+.pilot-restore-details { margin-top: .35em; }
+.pilot-restore-details summary {
+  min-block-size: 44px;
+  padding-block: .55em;
+  color: var(--accent-dark);
+  font-weight: 700;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.pilot-restore-details p + p { margin-top: .5em; }
 .pilot-proof .pilot-proof-actions { display: flex; flex: 0 1 auto; flex-wrap: wrap; gap: .25rem .7rem; }
 .pilot-proof-actions a { max-inline-size: 100%; overflow-wrap: anywhere; }
 
