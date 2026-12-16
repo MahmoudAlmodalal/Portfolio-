@@ -504,12 +504,26 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   list-style: none;
 }
 .plan-steps .plan-check-sample {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .35em;
+  margin: .55em 0;
+  color: var(--ink);
+  font-size: .9em;
+}
+.plan-check-sample > div {
+  min-width: 0;
   padding: .3em .55em;
   border-inline-start: 2px solid var(--brick);
   background: var(--paper);
-  color: var(--ink);
+  overflow-wrap: anywhere;
 }
-.plan-steps .plan-check-sample strong { color: var(--brick); }
+.plan-check-sample > [data-plan-booking="confirmed"] {
+  border-inline-start-color: #3d583e;
+  background: #e4ecdd;
+}
+.plan-check-sample dt { color: var(--ink); font-weight: 700; }
+.plan-check-sample dd { margin: .15em 0 0; }
 .plan-steps li {
   min-width: 0;
   display: grid;

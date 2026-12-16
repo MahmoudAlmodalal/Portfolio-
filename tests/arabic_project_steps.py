@@ -27,8 +27,16 @@ async def main():
                 preview = steps.get_by_role("listitem").nth(1)
                 await expect(preview).to_contain_text("قبل موافقة الفريق")
                 message = preview.locator(".plan-check-sample")
-                await expect(message).to_have_text("الرسالة المتوقّعة: «طلبك وصل. بنأكّد الموعد بعد المراجعة.»")
-                assert await message.evaluate("el => el.scrollWidth <= el.clientWidth")
+                await expect(message).to_have_attribute("aria-label", "مثال على رسائل الحجز")
+                await expect(message.locator("dt")).to_have_text(["قبل موافقة الفريق", "بعد موافقة الفريق"])
+                await expect(message.locator("dd")).to_have_text(
+                    ["طلبك وصل. بنأكّد الموعد بعد المراجعة.", "تم تأكيد موعدك."])
+                assert await message.evaluate("""root => [root, ...root.children].every(el =>
+                    el.scrollWidth <= el.clientWidth + 1)""")
+                if scale == 200:
+                    before, after = await message.locator("div").evaluate_all(
+                        "cards => cards.map(c => c.getBoundingClientRect().toJSON())")
+                    assert before["bottom"] <= after["top"], (engine.name, before, after)
                 if engine.name == "chromium" and width == 390:
                     await preview.screenshot(path=output / "arabic-try-project-before-launch-390.png", animations="disabled")
                 await expect(receipts).to_have_text([
