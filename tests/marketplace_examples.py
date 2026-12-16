@@ -74,6 +74,28 @@ async def main():
                     await page.get_by_role("searchbox", name="Find a project").fill("متجر متعدد البائعين")
                     await expect(market).to_be_visible()
                     await expect(catalogue).to_be_hidden()
+                for anchor, label, project in (
+                    ("case-phone-sales", "Plan a product catalogue", "Phone Sales"),
+                    ("case-souqi-marketplace", "Plan a multi-seller marketplace", "Souqi — Marketplace"),
+                ):
+                    await page.goto(URL + "#" + anchor)
+                    route = page.locator("#" + anchor).get_by_role("link", name=label)
+                    assert (await route.bounding_box())["height"] >= 44
+                    if scripts and engine.name == "chromium":
+                        await route.locator("..").screenshot(
+                            path=output / f"{anchor}-enquiry-choice-390.png", animations="disabled")
+                    await route.press("Enter")
+                    await expect(page).to_have_url(URL + "#contact")
+                    contact = page.locator("#contact")
+                    example = contact.locator("#contact-example")
+                    email = contact.get_by_role("link", name="Start a project email")
+                    await expect(email).to_have_attribute("href", re.compile(r"^mailto:"))
+                    if scripts:
+                        await expect(example.locator("strong")).to_have_text(project)
+                        await expect(example.get_by_role("link", name="Review this example")).to_have_attribute("href", "#" + anchor)
+                        await expect(email).to_have_attribute("href", re.compile(r"I%20saw"))
+                    else:
+                        await expect(example).to_be_hidden()
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.close()
                 print(f"{engine.name} scripts={scripts}: reciprocal catalogue links and native browser history")
