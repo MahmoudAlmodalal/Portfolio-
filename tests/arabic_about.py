@@ -73,15 +73,31 @@ async def main():
                 await action.press("Enter")
                 await expect(outcome).to_be_hidden()
                 contact = card.get_by_role("link", name="احكِ لي عن شغلك")
-                cv = card.get_by_role("link", name="السيرة الذاتية بالإنجليزي")
-                await expect(cv).to_have_attribute("hreflang", "en")
-                for link in (contact, cv):
-                    assert (await link.bounding_box())["height"] >= 44
-                await cv.press("Enter")
-                await expect(page).to_have_url((ROOT / "professional-cv.html").as_uri())
-                await expect(page.locator("html")).to_have_attribute("lang", "en")
-                await page.go_back()
-                await expect(page).to_have_url(URL + "#about-ar")
+                versions = card.get_by_role("group", name="السيرة الذاتية بالإنجليزي")
+                portrait = versions.get_by_role("link", name="نسخة مع صورة", exact=True)
+                text_cv = versions.get_by_role("link", name="نسخة نصية بدون صورة", exact=True)
+                assert (await contact.bounding_box())["height"] >= 44
+                if engine.name == "chromium" and width == 390:
+                    await versions.screenshot(path=output / "arabic-about-cv-options-390.png", animations="disabled")
+                for link, filename, layout in (
+                    (portrait, "professional-cv.html", "CV with portrait"),
+                    (text_cv, "resume.html", "Text-only CV"),
+                ):
+                    await expect(link).to_have_attribute("hreflang", "en")
+                    assert await link.evaluate("""a => {
+                        const b = a.getBoundingClientRect();
+                        return b.left >= 0 && b.right <= innerWidth + 1 && b.height >= 44 &&
+                            a.scrollWidth <= a.clientWidth + 1;
+                    }""")
+                    await link.focus()
+                    await expect(link).to_be_focused()
+                    await page.keyboard.press("Enter")
+                    await expect(page).to_have_url((ROOT / filename).as_uri())
+                    await page.wait_for_load_state("domcontentloaded")
+                    await expect(page.locator("html")).to_have_attribute("lang", "en")
+                    await expect(page.locator(".cv-current-view")).to_contain_text(layout)
+                    await page.go_back()
+                    await expect(page).to_have_url(URL + "#about-ar")
                 await contact.press("Enter")
                 await expect(page).to_have_url(URL + "#contact")
                 await expect(page.locator("#contact-heading")).to_be_in_viewport()
