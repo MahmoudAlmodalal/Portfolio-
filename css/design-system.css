@@ -3321,6 +3321,12 @@ body.lightbox-open { touch-action: auto; }
   #booking-status .booking-status-grid li { padding-inline: min(.5rem, 2vw); }
 }
 
+#estimate-en .process-handover .estimate-deadline {
+  margin-block: .7em .25em;
+  padding-inline-start: .65em;
+  border-inline-start: 2px solid var(--accent-on-dark);
+}
+
 /* Treat first-version needs and add-ons as two separate scope choices. */
 #estimate-en .estimate-choices {
   display: grid;

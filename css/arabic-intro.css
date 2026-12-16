@@ -1431,6 +1431,12 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   #booking-status-ar .booking-status-grid li { padding-inline: min(.5rem, 2vw); }
 }
 
+#estimate-ar .estimate-deadline {
+  margin-block: .7em .25em;
+  padding-inline-start: .65em;
+  border-inline-start: 2px solid var(--brick);
+}
+
 /* Treat first-version needs and add-ons as two separate scope choices. */
 #estimate-ar .estimate-choices {
   display: grid;

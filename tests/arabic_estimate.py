@@ -67,6 +67,12 @@ async def main():
                         assert abs(blocks[0]["y"] - blocks[1]["y"]) <= 1, blocks
 
                 await verify_choices(card)
+                decision = card.locator(".estimate-deadline")
+                await expect(decision).to_contain_text("موعد الإعلان ثابت")
+                await expect(decision).to_contain_text("يراجعها يدويًا")
+                assert await decision.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await decision.screenshot(path=output / "fixed-date-estimate-ar-390.png", animations="disabled")
                 if engine.name == "chromium" and width in (390, 1440):
                     await card.screenshot(path=output / f"arabic-estimate-{width}.png", animations="disabled")
                 await page.keyboard.press("Tab")
@@ -98,6 +104,12 @@ async def main():
                 await expect(estimate.locator("li").first).to_contain_text("request a time")
                 await expect(estimate.locator("li").nth(1)).to_contain_text("Estimate separately")
                 await verify_choices(estimate)
+                decision_en = estimate.locator(".estimate-deadline")
+                await expect(decision_en).to_contain_text("if your team can review them manually")
+                await expect(decision_en).to_contain_text("Estimate online payments separately")
+                assert await decision_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 1440:
+                    await decision_en.screenshot(path=output / "fixed-date-estimate-en-1440.png", animations="disabled")
                 back = estimate.get_by_role("link", name="شو يلزم لتقدير التكلفة؟ بالعربي")
                 await expect(back).to_have_attribute("hreflang", "ar")
                 assert (await back.bounding_box())["height"] >= 44
