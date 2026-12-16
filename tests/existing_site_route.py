@@ -126,7 +126,15 @@ async def main():
                 saved = answer.locator(".repair-saved-link")
                 await expect(saved).to_contain_text("open the old booking address as a visitor")
                 await expect(saved).to_contain_text("not an error page or the home page")
-                assert await saved.evaluate("el => el.scrollWidth <= el.clientWidth")
+                await expect(saved).to_have_css("overflow-wrap", "anywhere")
+                sizes = await saved.evaluate("""el => ({
+                    scroll: el.scrollWidth,
+                    client: el.clientWidth,
+                    gap: el.getBoundingClientRect().top - el.previousElementSibling.getBoundingClientRect().bottom
+                })""")
+                assert sizes["scroll"] <= sizes["client"] and sizes["gap"] > 0, (engine.name, width, scale, sizes)
+                if engine.name == "chromium" and width == 320 and source == "hero":
+                    await saved.screenshot(path=output / "repair-saved-link-en-320-text200.png", animations="disabled")
                 if engine.name == "chromium" and width == 1440 and source == "hero":
                     await saved.screenshot(path=output / "repair-saved-link-en-1440.png", animations="disabled")
                 statuses = answer.get_by_role("link", name="Compare request received and booking confirmed")

@@ -52,7 +52,13 @@ async def main():
                 saved = card.locator(".repair-saved-link")
                 await expect(saved).to_contain_text("افتح عنوان الحجز القديم كزائر")
                 await expect(saved).to_contain_text("مش لصفحة خطأ أو للصفحة الرئيسية")
-                assert await saved.evaluate("el => el.scrollWidth <= el.clientWidth")
+                await expect(saved).to_have_css("overflow-wrap", "anywhere")
+                sizes = await saved.evaluate("""el => ({
+                    scroll: el.scrollWidth,
+                    client: el.clientWidth,
+                    gap: el.getBoundingClientRect().top - el.previousElementSibling.getBoundingClientRect().bottom
+                })""")
+                assert sizes["scroll"] <= sizes["client"] and sizes["gap"] > 0, (name, width, sizes)
                 if name == "chromium" and width == 390:
                     await saved.screenshot(path=output / "repair-saved-link-ar-390.png", animations="disabled")
                 await title.press("Tab")
@@ -73,9 +79,13 @@ async def main():
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 # Inspect the native link without launching any mail client or sending anything.
                 if name == "chromium" and width in (390, 1440):
-                    await card.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
-                    await expect(card).to_be_in_viewport(ratio=1)
-                    await card.screenshot(path=output / f"arabic-existing-site-{width}.png", animations="disabled")
+                    # The expanded FAQ can be taller than a phone. Keep the evidence
+                    # focused on the example on mobile, not the entire scrollable FAQ.
+                    capture = card.locator(".repair-scenario") if width == 390 else card
+                    await capture.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
+                    await expect(capture).to_be_in_viewport(ratio=1)
+                    await capture.screenshot(path=output / f"arabic-existing-site-{width}.png",
+                                             animations="disabled")
                 english_link = card.get_by_role("link", name="Website improvements in English")
                 await expect(english_link).to_have_attribute("hreflang", "en")
                 assert (await english_link.bounding_box())["height"] >= 44

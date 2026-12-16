@@ -380,6 +380,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   cursor: pointer;
 }
 .project-share-btn:hover { border-color: var(--accent); }
+.project-result-jump { border-color: currentColor; text-decoration: underline; text-underline-offset: .18em; }
 .project-share-scope,
 .project-share-status,
 .project-share-fallback {
@@ -2652,6 +2653,13 @@ button:focus-visible {
 .process-questions-list .process-repair-example p {
   padding: 0;
   opacity: 1;
+  overflow-wrap: anywhere;
+}
+
+.process-questions-list .process-repair-example > p + p { margin-block-start: .55em; }
+.process-questions-list .process-repair-example .repair-saved-link {
+  border-block-start: 1px solid var(--line-strong);
+  padding-block-start: .55em;
 }
 
 .process-repair-example strong {

@@ -24,12 +24,26 @@ async def main():
                 page = await browser.new_page(viewport={"width": width, "height": 950}, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
                 await page.goto(HOME + "#projects")
-                await page.get_by_role("searchbox", name="Find a project").fill(case)
+                search = page.get_by_role("searchbox", name="Find a project")
+                jump = page.get_by_role("button", name="Jump to result")
+                await expect(jump).to_be_hidden()
+                await search.fill(case)
                 await expect(page.locator(".project-card:visible .project-title")).to_have_text([case])
                 card = page.get_by_role("article", name=case, exact=True)
                 if scale == 200:
                     await page.add_style_tag(content="html { font-size: 200% !important; }")
                     await page.wait_for_function("parseFloat(getComputedStyle(document.documentElement).fontSize) === 32")
+                await expect(jump).to_be_visible()
+                assert (await jump.bounding_box())["height"] >= 44, (engine.name, width, scale)
+                if engine.name == "chromium" and scale == 100 and width in (390, 1440):
+                    await page.locator(".project-filter-summary").screenshot(
+                        path=output / f"gallery-jump-to-result-{width}.png", animations="disabled")
+                await jump.press("Enter")
+                title = card.get_by_role("heading", name=case, exact=True)
+                await expect(title).to_be_focused()
+                await expect(title).to_be_in_viewport()
+                await expect(search).to_have_value(case)
+                await expect(page).to_have_url(HOME + "#projects")
                 if engine.name == "chromium" and scale == 100 and width in (390, 1440):
                     image = card.locator("img")
                     await image.scroll_into_view_if_needed()

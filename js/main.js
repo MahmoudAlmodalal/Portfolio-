@@ -688,6 +688,7 @@ const projectShareCategory = document.getElementById('project-share-category');
 const projectShareCategoryNote = document.getElementById('project-share-category-note');
 const projectResetBtn = document.getElementById('project-reset-btn');
 const projectResultsToggle = document.getElementById('project-results-toggle');
+const projectResultJump = document.getElementById('project-result-jump');
 const projectShareStatus = document.getElementById('project-share-status');
 const projectShareFallback = document.getElementById('project-share-fallback');
 const projectShareUrl = document.getElementById('project-share-url');
@@ -821,6 +822,7 @@ function updateVisibleProjectCount() {
     : 'Start over or try one of these examples.';
   const hasCategory = activeCategory !== 'all';
   const hasSearch = projectSearchTerms.length > 0;
+  if (projectResultJump) projectResultJump.hidden = !hasSearch || matches.length !== 1;
   const canShare = matches.length > 0 && (hasCategory || hasSearch);
   if (projectShareBtn) projectShareBtn.hidden = !canShare;
   const shareCategoryOnly = canShare && hasCategory && hasSearch;
@@ -916,6 +918,12 @@ function revealProjectHeading(heading, container = heading) {
   heading.focus({ preventScroll: true });
   container.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'start' });
 }
+
+projectResultJump?.addEventListener('click', () => {
+  if (projectResultJump.hidden) return;
+  const target = [...featuredCards, ...additionalCards].find(card => card.style.display !== 'none');
+  if (target) revealProjectHeading(target.querySelector('.project-title'), target);
+});
 
 projectResultsToggle?.addEventListener('click', () => {
   isProjectsExpanded = !isProjectsExpanded;

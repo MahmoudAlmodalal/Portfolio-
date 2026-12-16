@@ -1131,8 +1131,9 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   background: var(--paper);
   margin-block: .35rem .65rem;
 }
-.plan-repair .repair-scenario p { margin: 0; }
-.plan-repair .repair-scenario .repair-verification {
+.plan-repair .repair-scenario p { margin: 0; overflow-wrap: anywhere; }
+.plan-repair .repair-scenario p + p { margin-block-start: .45em; }
+.plan-repair .repair-scenario :is(.repair-verification, .repair-saved-link) {
   margin-top: .45rem;
   padding-top: .45rem;
   border-block-start: 1px solid var(--line);
