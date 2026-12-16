@@ -33,6 +33,24 @@ async def main():
                     assert await panel.evaluate("(node) => node.open")
                     await expect(panel.get_by_role("listitem")).to_have_count(3)
                     await expect(panel.get_by_text(optional, exact=True)).to_be_visible()
+                    bills = panel.get_by_role("list", name=("٣ فواتير تراجعها قبل الإطلاق" if lang == "ar"
+                                                             else "Three bills to check before launch"))
+                    await expect(bills.locator(".bill-trigger")).to_have_text(
+                        ["وقت التجديد", "طول ما الموقع شغّال", "إذا فعّلتها"] if lang == "ar"
+                        else ["At renewal", "While the site is online", "If you enable them"])
+                    await expect(bills.get_by_role("listitem").first).to_contain_text(
+                        "مين بيوصله التنبيه" if lang == "ar" else "receives the notice")
+                    await expect(bills.get_by_role("listitem").last).to_contain_text(
+                        "أو الاثنين" if lang == "ar" else "or both")
+                    geometry = await bills.locator("li").evaluate_all("""items => items.map(item => {
+                        const box = item.getBoundingClientRect();
+                        return {y: box.top, left: box.left, right: box.right, fits: item.scrollWidth <= item.clientWidth + 1};
+                    })""")
+                    assert all(r["fits"] and r["left"] >= -1 and r["right"] <= width + 1 for r in geometry), geometry
+                    assert len({round(r["y"]) for r in geometry}) == (1 if width == 1440 else 3), geometry
+                    if engine.name == "chromium" and width in (390, 1440):
+                        await bills.screenshot(path=output / f"running-bill-triggers-{lang}-{width}.png",
+                                               animations="disabled")
                     support = panel.locator(".running-support-note")
                     await expect(support).to_be_visible()
                     for phrase in (("إذا تعطّل الحجز", "إلها تكلفة منفصلة") if lang == "ar"

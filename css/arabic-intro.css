@@ -1376,6 +1376,31 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 }
 .attendance-sync-check p { margin: .1em 0 .55em; color: var(--quiet); }
 
+/* Keep the billing condition with the corresponding cost in RTL. */
+#running-costs-ar .running-bills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.75rem), 1fr));
+  gap: .5em;
+  list-style: none;
+  padding: 0;
+}
+#running-costs-ar .running-bills li {
+  min-inline-size: 0;
+  margin: 0;
+  padding: .55em .65em;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+@media (max-width: 440px) {
+  #running-costs-ar .running-bills { grid-template-columns: minmax(0, 1fr); }
+}
+.running-bills li > span { display: block; }
+#running-costs-ar .bill-trigger {
+  color: var(--brick);
+  font-weight: 700;
+  margin-block: .2em;
+}
+
 /* Keep the support agreement distinct from recurring third-party bills. */
 .running-support-note {
   margin-block: .7rem .4rem;

@@ -3269,6 +3269,31 @@ body.lightbox-open { touch-action: auto; }
 }
 .attendance-sync-check p { margin: .1em 0 .55em; color: var(--muted); }
 
+/* Pair each bill with the condition that triggers it. */
+#running-costs .running-bills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.75rem), 1fr));
+  gap: .5em;
+  list-style: none;
+  padding: 0;
+}
+#running-costs .running-bills li {
+  min-inline-size: 0;
+  margin: 0;
+  padding: .55em .65em;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+}
+@media (max-width: 440px) {
+  #running-costs .running-bills { grid-template-columns: minmax(0, 1fr); }
+}
+.running-bills li > span { display: block; }
+#running-costs .bill-trigger {
+  color: var(--accent-on-dark);
+  font-weight: 700;
+  margin-block: .2em;
+}
+
 /* Keep the support agreement distinct from recurring third-party bills. */
 .running-support-note {
   margin-block: .7rem .4rem;
