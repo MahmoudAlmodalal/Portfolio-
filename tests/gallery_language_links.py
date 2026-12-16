@@ -61,6 +61,11 @@ async def main():
                             link = card.get_by_role("link", name="Choose another example", exact=True)
                             panel = case_page.locator("#project-shortcuts")
                             if scripts and width == 390:
+                                # A same-page visit can retain the open chooser from the
+                                # preceding case. Close it the way a visitor can, then
+                                # check that each return link reopens a closed chooser.
+                                if await panel.get_attribute("open") is not None:
+                                    await panel.locator("summary").press("Enter")
                                 await expect(panel).not_to_have_attribute("open", "")
                             assert await link.evaluate("a => a.getBoundingClientRect().height >= 44")
                             await link.focus()
