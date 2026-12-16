@@ -40,6 +40,25 @@ async def main():
                 popup = await opened.value
                 await expect(popup).to_have_url(IMAGE)
                 await expect(popup.locator("svg title")).to_have_text("Car-care partner workflow")
+                steps = popup.locator("[data-workflow-step]")
+                assert await steps.count() == 3
+                await expect(steps.locator("text:nth-of-type(2)")).to_have_text(
+                    ["Upcoming", "In service", "Done"])
+                # Stages need written labels as well as colour, and the larger
+                # letters must stay inside each card in each browser's font.
+                for step in await steps.all():
+                    assert await step.evaluate("""el => {
+                        const tile = el.querySelector('rect').getBBox();
+                        return [...el.querySelectorAll('text')].every(text => {
+                            const box = text.getBBox();
+                            return box.x >= tile.x + 12 && box.y >= tile.y + 12 &&
+                                box.x + box.width <= tile.x + tile.width - 12 &&
+                                box.y + box.height <= tile.y + tile.height - 12;
+                        });
+                    }"""), (engine.name, width, await step.text_content())
+                fills = await steps.locator("rect").evaluate_all("tiles => tiles.map(t => t.getAttribute('fill'))")
+                assert len(set(fills)) == 3
+                await expect(popup.locator("svg")).to_contain_text("Not a live dashboard")
                 await expect(page).to_have_url(CASE)
                 await expect(page.get_by_role("dialog")).to_have_count(0)
                 await popup.close()

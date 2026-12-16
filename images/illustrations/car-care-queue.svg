@@ -6,20 +6,27 @@
   <g font-family="Arial, sans-serif" fill="#2b1d14">
     <text x="104" y="132" fill="#9f3600" font-weight="700" font-size="23" letter-spacing="3">ILLUSTRATED WORKFLOW</text>
     <text x="104" y="209" font-weight="700" font-size="59" letter-spacing="-2">One queue, from booking to done.</text>
-    <text x="104" y="259" fill="#6f625a" font-size="29">What a car-care partner needs to know throughout the day.</text>
-    <rect x="104" y="330" width="302" height="244" rx="15" fill="#f4efe6"/>
-    <rect x="449" y="330" width="302" height="244" rx="15" fill="#f4efe6"/>
-    <rect x="794" y="330" width="302" height="244" rx="15" fill="#f4efe6"/>
-    <g fill="#9f3600" font-size="25" font-weight="700">
-      <text x="130" y="384">01</text><text x="475" y="384">02</text><text x="820" y="384">03</text>
+    <text x="104" y="259" fill="#6f625a" font-size="29">How the center follows a visit through three stages.</text>
+    <g data-workflow-step="1" transform="translate(104 330)">
+      <rect width="302" height="244" rx="15" fill="#f4e7d2"/>
+      <text x="26" y="54" fill="#874112" font-size="30" font-weight="700">01</text>
+      <text x="26" y="118" font-size="42" font-weight="700">Upcoming</text>
+      <text x="26" y="164" fill="#544539" font-size="30">See the next</text>
+      <text x="26" y="202" fill="#544539" font-size="30">booked visit.</text>
     </g>
-    <g font-size="33" font-weight="700">
-      <text x="130" y="447">Upcoming</text><text x="475" y="447">In service</text><text x="820" y="447">Done</text>
+    <g data-workflow-step="2" transform="translate(449 330)">
+      <rect width="302" height="244" rx="15" fill="#e6edf3"/>
+      <text x="26" y="54" fill="#2e5066" font-size="30" font-weight="700">02</text>
+      <text x="26" y="118" font-size="42" font-weight="700">In service</text>
+      <text x="26" y="164" fill="#544539" font-size="30">See what’s</text>
+      <text x="26" y="202" fill="#544539" font-size="30">being done now.</text>
     </g>
-    <g fill="#6f625a" font-size="23">
-      <text x="130" y="491">See what’s booked</text><text x="130" y="524">and what’s next.</text>
-      <text x="475" y="491">Follow the jobs</text><text x="475" y="524">being handled now.</text>
-      <text x="820" y="491">Wrap up a job and</text><text x="820" y="524">move to the next.</text>
+    <g data-workflow-step="3" transform="translate(794 330)">
+      <rect width="302" height="244" rx="15" fill="#e4ecdd"/>
+      <text x="26" y="54" fill="#3d583e" font-size="30" font-weight="700">03</text>
+      <text x="26" y="118" font-size="42" font-weight="700">Done</text>
+      <text x="26" y="164" fill="#544539" font-size="30">Close the visit</text>
+      <text x="26" y="202" fill="#544539" font-size="30">and move on.</text>
     </g>
     <text x="104" y="640" fill="#6f625a" font-size="24">Portfolio illustration · Not a live dashboard</text>
   </g>
