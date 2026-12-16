@@ -43,6 +43,14 @@ async def main():
                     if width == 320:
                         await expect(page.locator("html")).to_have_css("font-size", "32px")
                     card = page.locator(f"#case-{source}")
+                    if source == "summit":
+                        journey = card.get_by_role("list", name="From browsing to getting in touch")
+                        await expect(journey.locator("b")).to_have_text(["Services", "Selected work", "Start a project"])
+                        assert await journey.evaluate("""el => [el, ...el.children].every(row =>
+                            row.scrollWidth <= row.clientWidth + 1)"""), (engine.name, width)
+                        if engine.name == "chromium" and width == 390:
+                            await card.locator(".studio-journey").screenshot(
+                                path=evidence / "summit-visit-steps-390.png", animations="disabled")
                     callout = card.locator(".website-example-choice")
                     link = callout.get_by_role("link", name=label, exact=True)
                     await expect(link).to_have_accessible_description(purpose)

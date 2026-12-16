@@ -1246,8 +1246,15 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   line-height: 1.5;
 }
 .studio-journey p { margin: 0; font-weight: 700; }
-.studio-journey ol { padding-inline-start: 1.3em; margin: .3rem 0 0; }
-.studio-journey li + li { margin-block-start: .2rem; }
+.studio-journey ol { padding-inline-start: 1.65em; margin: .3rem 0 0; }
+.studio-journey li {
+  padding: .25em .35em;
+  overflow-wrap: anywhere;
+}
+.studio-journey li + li { border-block-start: 1px solid var(--border); }
+.studio-journey li::marker { color: var(--accent-dark); font-weight: 700; }
+.studio-journey li > :is(strong, span) { display: block; }
+.studio-journey li b { color: var(--accent-dark); }
 
 .event-journey {
   margin-block: .6rem .75rem;
