@@ -65,6 +65,13 @@ async def main():
                 visitor = rows.nth(1).locator(".handover-visitor-check")
                 await expect(visitor).to_contain_text("بنافذة خاصة، بدون تسجيل دخول")
                 await expect(visitor).to_have_css("display", "block")
+                recovery = rows.nth(1).locator(".handover-publish-check")
+                await expect(recovery).to_contain_text("التعديل منشور، مش محفوظ كمسوّدة")
+                await expect(recovery).to_contain_text("صفحة الدورة العامة")
+                await expect(recovery).to_have_css("display", "block")
+                if engine.name == "chromium" and width == 390:
+                    await rows.nth(1).screenshot(path=output / "handover-publish-check-ar-390.png",
+                                                  animations="disabled")
                 await expect(checklist).to_have_class("handover-checklist")
                 assert await checklist.evaluate("el => el.tagName") == "OL"
                 await expect(rows.last).to_contain_text("يدخل بحسابه")
@@ -109,6 +116,13 @@ async def main():
                 en_visitor = english.locator(".handover-visitor-check")
                 await expect(en_visitor).to_contain_text("in a private window without signing in")
                 await expect(en_visitor).to_contain_text("should show 6 p.m.")
+                en_recovery = english.locator(".handover-publish-check")
+                await expect(en_recovery).to_contain_text("published, not saved as a draft")
+                await expect(en_recovery).to_contain_text("Reopen the public course page")
+                await expect(en_recovery).to_have_css("display", "block")
+                if engine.name == "chromium" and width == 1440:
+                    await en_recovery.locator("..").screenshot(
+                        path=output / "handover-publish-check-en-1440.png", animations="disabled")
                 back = english.get_by_role("link", name="قائمة فحص التسليم بالعربي")
                 await expect(back).to_have_attribute("hreflang", "ar")
                 target = await back.bounding_box()
