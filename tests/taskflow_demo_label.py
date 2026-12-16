@@ -25,6 +25,14 @@ async def main():
                 case = page.get_by_role("article", name="TaskFlow Workspace", exact=True)
                 await expect(case.get_by_text("Tasks stay in this browser.", exact=False)).to_be_visible()
                 flow = case.get_by_role("list", name="Try one task from start to finish:")
+                warning = case.locator(".taskflow-sample-note")
+                await expect(warning).to_be_visible()
+                await expect(flow).to_have_accessible_description("Use a sample task, not client information.")
+                assert await flow.evaluate("""el => {
+                    const warning = el.previousElementSibling;
+                    return warning.id === 'taskflow-sample-note' &&
+                        warning.getBoundingClientRect().bottom <= el.getBoundingClientRect().top + 1;
+                }"""), (engine.name, scripts)
                 steps = flow.get_by_role("listitem")
                 await expect(steps.locator("strong")).to_have_text(
                     ["1. Add a task", "2. Mark it done", "3. Refresh and check"])
