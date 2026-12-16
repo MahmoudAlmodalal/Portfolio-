@@ -40,7 +40,17 @@ async def main():
                 # the destination and rendered gallery state are the contract.
                 await expect(page).to_have_url(re.compile(r"#case-souqi-marketplace$"))
                 example = page.locator("#case-souqi-marketplace")
-                await expect(example.get_by_role("heading", name="Souqi — Marketplace")).to_be_in_viewport()
+                title = example.get_by_role("heading", name="Souqi — Marketplace")
+                await expect(title).to_be_in_viewport()
+                if scripts:
+                    await expect(example).to_be_focused()
+                    await page.wait_for_function("""() => {
+                        const title = document.querySelector('#title-case-souqi-marketplace').getBoundingClientRect();
+                        const header = document.querySelector('#site-nav')?.getBoundingClientRect();
+                        const dock = document.querySelector('#mobile-dock')?.getBoundingClientRect();
+                        return title.top >= Math.max(0, header?.bottom ?? 0) &&
+                               title.bottom <= (dock?.height ? Math.min(innerHeight, dock.top) : innerHeight);
+                    }""")
                 await expect(example.locator(".comparison-price-note")).to_contain_text("not show a completed order or payment")
                 if scripts:
                     await expect(page.get_by_role("searchbox", name="Find a project")).to_have_value("")
