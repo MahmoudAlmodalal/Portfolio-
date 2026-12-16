@@ -12,6 +12,8 @@ CASES = (
     ("case-edutracker", "edutracker"),
     ("case-clientmore", "clientmore"),
     ("case-phone-sales", "phone-sales"),
+    ("case-summit", "summit"),
+    ("case-ok-fbi", "okfbi"),
 )
 
 
@@ -52,11 +54,11 @@ async def main():
                     await card.locator(".project-card-img").screenshot(
                         path=output / "responsive-booking-thumbnail-390.png", animations="disabled"
                     )
-                if use_small and name == "phone-sales":
+                if use_small and name in {"phone-sales", "summit", "okfbi"}:
                     assert (ROOT / "images" / "live" / source).stat().st_size * 2 < (
-                        ROOT / "images" / "live" / "phone-sales.webp").stat().st_size
+                        ROOT / "images" / "live" / f"{name}.webp").stat().st_size
                     await card.locator(".project-card-img").screenshot(
-                        path=output / "responsive-phone-sales-390.png", animations="disabled"
+                        path=output / f"responsive-{name}-390.png", animations="disabled"
                     )
                 if width == 1440 and name == "phone-sales":
                     await card.locator(".project-card-img").screenshot(
@@ -64,14 +66,19 @@ async def main():
                     )
             if use_small:
                 assert used_bytes < original_bytes * .6
-                await page.locator("#case-phone-sales .project-card-img").press("Enter")
-                phone_preview = page.get_by_role("dialog", name="Phone Sales")
-                phone_full = phone_preview.locator("#lightbox-img")
-                await phone_full.evaluate("img => img.decode()")
-                assert await phone_full.evaluate("img => img.naturalWidth") == 1200
-                assert (await phone_preview.get_by_role("link", name="Open original image").get_attribute(
-                    "href")).endswith("/images/live/phone-sales.webp")
-                await page.keyboard.press("Escape")
+                for case_id, title, basename in (
+                    ("case-phone-sales", "Phone Sales", "phone-sales"),
+                    ("case-summit", "Summit Creative Studio", "summit"),
+                    ("case-ok-fbi", "OK FBI", "okfbi"),
+                ):
+                    await page.locator(f"#{case_id} .project-card-img").press("Enter")
+                    preview = page.get_by_role("dialog", name=title)
+                    original = preview.locator("#lightbox-img")
+                    await original.evaluate("img => img.decode()")
+                    assert await original.evaluate("img => img.naturalWidth") == 1200
+                    assert (await preview.get_by_role("link", name="Open original image").get_attribute(
+                        "href")).endswith(f"/images/live/{basename}.webp")
+                    await page.keyboard.press("Escape")
                 await page.locator("#case-2wash .project-card-img").press("Enter")
                 viewer = page.get_by_role("dialog", name="2Wash")
                 full = viewer.locator("#lightbox-img")
