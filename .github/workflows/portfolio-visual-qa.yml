@@ -439,7 +439,18 @@ jobs:
                       await shopping_example.locator("img").evaluate("(img) => img.decode()")
                       await shopping_example.screenshot(path=f"qa-artifacts/{label}-compare-phones-example.png", animations="disabled")
                       await search.fill("EduTracker")
-                      await search.evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 98, behavior:'instant'})")
+                      search_box = page.locator("#project-search-ui")
+                      await search_box.evaluate("""el => {
+                        const nav = document.getElementById('site-nav')?.getBoundingClientRect();
+                        const top = Math.max(24, (nav?.bottom ?? 0) + 12);
+                        window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - top, behavior: 'instant'});
+                      }""")
+                      await page.wait_for_function("""() => {
+                        const label = document.querySelector('label[for="project-search"]')?.getBoundingClientRect();
+                        const nav = document.getElementById('site-nav')?.getBoundingClientRect();
+                        return label?.height > 0 && label.top >= Math.max(0, nav?.bottom ?? 0)
+                            && label.bottom < innerHeight;
+                      }""")
                       await page.screenshot(path=f"qa-artifacts/{label}-search.png", animations="disabled")
                       await page.get_by_role("button", name="Web & design").click()
                       mismatch = page.locator("#project-no-results")
