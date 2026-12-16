@@ -99,6 +99,27 @@ async def main():
                     await summary.press("Enter")
                 await page.close()
                 print(f"{engine.name} {width}px text={scale}%: all three deliverables stay in reading order")
+            tablet = await browser.new_page(viewport={"width": 850, "height": 850},
+                                            java_script_enabled=False, reduced_motion="reduce")
+            await tablet.route("https://**/*", lambda route: route.abort())
+            await tablet.goto(URL)
+            quick = tablet.get_by_role("navigation", name="جواب سريع حسب مرحلتك")
+            cards = quick.get_by_role("link")
+            await expect(cards).to_have_count(4)
+            boxes = await cards.evaluate_all("""items => items.map(el => {
+                const b = el.getBoundingClientRect();
+                return {top: b.top, right: b.right, left: b.left, height: b.height};
+            })""")
+            assert all(b["height"] >= 44 and 0 <= b["left"] < b["right"] <= 850 for b in boxes), boxes
+            assert boxes[0]["top"] == boxes[1]["top"] < boxes[2]["top"] == boxes[3]["top"], boxes
+            assert boxes[0]["left"] > boxes[1]["left"] and boxes[2]["left"] > boxes[3]["left"], boxes
+            if engine.name == "chromium":
+                await quick.screenshot(path=output / "arabic-quick-project-answers-850.png", animations="disabled")
+            await cards.last.press("Enter")
+            await expect(tablet).to_have_url(URL.split("#")[0] + "#team-followup-ar-question")
+            await tablet.locator("#team-followup-ar-question").press("Enter")
+            await expect(tablet.locator("#team-followup-ar")).to_have_attribute("open", "")
+            await tablet.close()
             await browser.close()
 
 

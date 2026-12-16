@@ -1104,6 +1104,10 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   margin: 0;
   list-style: none;
 }
+/* Four shortcuts stay balanced when three columns would orphan one. */
+@media (min-width: 620px) and (max-width: 980px) {
+  .plan-quick-answers ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .plan-quick-answers a {
   display: flex;
   align-items: center;
