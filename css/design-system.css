@@ -2954,7 +2954,15 @@ body.lightbox-open { touch-action: auto; }
   max-inline-size: 100%;
   overflow-wrap: anywhere;
 }
-.timeline-entries .tl-case-link { gap: .35em; }
+/* A portfolio example is a next step, not a small evidence footnote. */
+.timeline-entries .tl-case-link {
+  gap: .35em;
+  border-bottom: 0;
+  font: 650 .92rem/1.4 var(--sans);
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.timeline-entries .tl-case-link > span { flex: none; }
 @media (max-width: 767px) {
   .tl-date {
     display: flex;

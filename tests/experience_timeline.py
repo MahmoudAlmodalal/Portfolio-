@@ -111,6 +111,14 @@ async def main():
                     "Help decide what the product team builds next and coordinate how changes are delivered.")
                 booking = first.get_by_role("link", name="See the car-care booking example")
                 await expect(booking).to_have_attribute("href", "#case-2wash")
+                for case_link in (booking, sample):
+                    name = await case_link.inner_text()
+                    await expect(case_link).to_have_css("text-decoration-line", "underline")
+                    assert await case_link.evaluate("""el => {
+                        const size = parseFloat(getComputedStyle(el).fontSize);
+                        const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+                        return size >= rootSize * .9 && el.scrollWidth <= el.clientWidth + 1;
+                    }"""), (engine.name, width, scale, name)
                 assert await booking.evaluate("""link => {
                     const b = link.getBoundingClientRect();
                     return b.height >= 44 && b.left >= -1 && b.right <= innerWidth + 1;
