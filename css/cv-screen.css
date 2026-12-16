@@ -19,6 +19,28 @@
   text-underline-offset: .25em;
 }
 
+.cv-view-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .2rem .65rem;
+  min-width: 0;
+}
+.cv-current-view {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .12rem .4rem;
+  padding: .3em .5em;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: .3rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.cv-current-view small { color: var(--muted); font-size: .85em; font-weight: 500; }
+
 .cv-print {
   min-height: 44px;
   padding: .35rem .65rem;

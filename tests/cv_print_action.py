@@ -23,6 +23,16 @@ async def main():
                     await page.goto((ROOT / filename).as_uri())
                     toolbar = page.get_by_role("navigation", name="CV navigation")
                     button = toolbar.get_by_role("button", name="Print or save as PDF")
+                    versions = toolbar.get_by_role("group", name="CV versions")
+                    label, alternate = (("CV with portrait", "Text-only CV") if filename == "professional-cv.html"
+                                        else ("Text-only CV", "CV with portrait"))
+                    current = versions.locator("[aria-current=page]")
+                    await expect(current).to_have_text(f"{label} Current view")
+                    await expect(versions.get_by_role("link", name=alternate, exact=True)).to_be_visible()
+                    assert await versions.evaluate("""el => [...el.children].every(child => {
+                        const b = child.getBoundingClientRect();
+                        return b.left >= 0 && b.right <= innerWidth + 1;
+                    })""")
                     if scripts:
                         assert await page.evaluate("window.printCalls") == 0
                         await expect(button).to_have_accessible_description(
@@ -38,6 +48,8 @@ async def main():
                     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                     if engine.name == "chromium" and filename == "professional-cv.html" and width != 1440:
                         await toolbar.screenshot(path=output / f"cv-print-controls-{width}.png", animations="disabled")
+                    if engine.name == "chromium" and filename == "resume.html" and width == 390:
+                        await versions.screenshot(path=output / "cv-current-text-view-390.png", animations="disabled")
                     await page.emulate_media(media="print")
                     await expect(toolbar).to_be_hidden()
                     await page.close()

@@ -57,7 +57,10 @@ a{color:#0c5b82;text-decoration:none;border-bottom:.6px solid #98b8c9}
 </head><body>
 <nav class="cv-site-nav" aria-label="CV navigation">
   <a href="index.html">← Back to portfolio</a>
-  <a href="resume.html">Text-only CV</a>
+  <div class="cv-view-options" role="group" aria-label="CV versions">
+    <span class="cv-current-view" aria-current="page">CV with portrait <small>Current view</small></span>
+    <a href="resume.html">Text-only CV</a>
+  </div>
   <button type="button" class="cv-print" data-print-cv aria-describedby="cv-print-note" hidden>Print or save as PDF</button>
   <span class="cv-print-note" id="cv-print-note">Use your browser’s Print menu to print or save a PDF.</span>
 </nav>
