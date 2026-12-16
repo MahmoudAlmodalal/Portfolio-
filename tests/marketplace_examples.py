@@ -22,6 +22,17 @@ async def main():
                 await page.goto(URL + "?work=web-design&find=Phone+Sales#case-phone-sales")
                 catalogue = page.get_by_role("article", name="Phone Sales", exact=True)
                 market = page.get_by_role("article", name="Souqi — Marketplace")
+                journey = catalogue.get_by_role("list", name="Choosing between two phones?")
+                await expect(journey.get_by_role("listitem")).to_have_text([
+                    "Find: Search by brand or model.",
+                    "Compare: Pick two phones and compare them side by side.",
+                    "Decide: Check the highlighted price drops before choosing.",
+                ])
+                await expect(catalogue.locator(".comparison-price-note")).to_contain_text("aren’t current offers")
+                assert await journey.evaluate("el => el.scrollWidth <= el.clientWidth")
+                if engine.name == "chromium" and scripts:
+                    await catalogue.locator(".comparison-example").screenshot(
+                        path=output / "phone-sales-comparison-steps-390.png", animations="disabled")
                 if scripts:
                     await expect(market).to_be_hidden()
                 await catalogue.get_by_role("link", name="Need several sellers? See Souqi").press("Enter")
