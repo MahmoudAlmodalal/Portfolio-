@@ -75,7 +75,16 @@ async def main():
                     assert period["right"] <= location["left"]
                 elif width == 1440:
                     assert period["bottom"] <= location["top"] + 1
-                evidence = entries.nth(1).get_by_role("link", name="MET training recognition")
+                operations = entries.filter(has=page.get_by_role("heading", name="Training Operations Manager", level=4))
+                ops_description = operations.locator(".tl-desc")
+                await expect(ops_description).to_have_text(
+                    "Coordinate instructors and keep course schedules on track. For each class, I follow up "
+                    "on what’s ready, what’s still missing and who needs to handle it.")
+                assert await ops_description.evaluate("""el => {
+                    const box = el.getBoundingClientRect();
+                    return box.left >= -1 && box.right <= innerWidth + 1 && el.scrollWidth <= el.clientWidth + 1;
+                }"""), (engine.name, width, scale)
+                evidence = operations.get_by_role("link", name="MET training recognition")
                 await evidence.focus()
                 await expect(evidence).to_be_focused()
                 await expect(evidence).to_have_attribute("target", "_blank")
