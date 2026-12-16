@@ -78,6 +78,20 @@ async def main():
                     await rtl.screenshot(path=output / "attendance-ar-390.png", animations="disabled")
                 await ar_card.get_by_role("link", name="التفاصيل بالإنجليزي").press("Enter")
                 await expect(page).to_have_url(EN)
+                await page.goto(EN.replace("#case-edutracker", "#case-noor-al-huda"))
+                noor = page.get_by_role("article", name="Noor Al-Huda", exact=True)
+                await noor.get_by_text("About Noor Al-Huda", exact=True).press("Enter")
+                route = noor.get_by_role("link", name="See the attendance example")
+                await expect(route).to_have_accessible_description(
+                    "Saving on the device and reaching the school register are different checks. "
+                    "EduTracker is a separate example of what to check after reconnecting.")
+                assert (await route.bounding_box())["height"] >= 44
+                if engine.name == "chromium" and width == 390:
+                    await noor.locator(".website-example-choice").screenshot(
+                        path=output / "noor-to-attendance-390.png", animations="disabled")
+                await route.press("Enter")
+                await expect(page).to_have_url(EN)
+                await expect(page.get_by_role("heading", name="EduTracker", exact=True)).to_be_in_viewport()
                 await page.close()
                 print(f"{engine.name} {width}px: both attendance examples, language links and narrow layout")
             await browser.close()
