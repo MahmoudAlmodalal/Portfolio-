@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = (ROOT / "ar.html").as_uri()
 CASES = (
     ("شوف مثال EduTracker", "example-edutracker-ar", "EduTracker", "مش من سجلّ الطلاب"),
-    ("شوف مثال الحجز", "example-booking-ar", "2Wash", "لقطة محفوظة"),
+    ("روح لشرح رحلة الحجز", "booking-journey-ar-title", "2Wash", "لقطة محفوظة"),
     ("شوف مثال تجربة ترتيب الملفات", "example-doc-sorter-ar", "Doc-sorter", "لقطة"),
 )
 
@@ -66,8 +66,26 @@ async def main():
                     await page.keyboard.press("Enter")
                     await expect(page).to_have_url(BASE + "#" + fragment)
                     card = page.get_by_role("article", name=name, exact=True)
-                    await expect(card).to_have_attribute("id", fragment)
-                    await expect(card).to_be_in_viewport()
+                    if name == "2Wash":
+                        title = card.get_by_role("heading", name="نفس الموعد من جهتين")
+                        await expect(title).to_have_attribute("id", fragment)
+                        await expect(title).to_be_in_viewport()
+                        await expect(title).to_be_focused()
+                        await expect(title).to_have_css("outline-style", "solid")
+                        illustration = card.get_by_role("link", name="شوف رسم الرحلة بالعربي", exact=True)
+                        await page.keyboard.press("Tab")
+                        await expect(illustration).to_be_focused()
+                        await expect(illustration).to_have_accessible_description(
+                            "بيفتح بتبويب جديد. رسم توضيحي، مش لقطة من لوحة حجوزات حيّة.")
+                        if engine.name == "chromium" and width == 390:
+                            await card.locator(".booking-journey-ar").screenshot(
+                                path=output / "arabic-guide-booking-destination-390.png", animations="disabled")
+                        await page.go_back()
+                        await expect(page).to_have_url(BASE)
+                        await expect(guide).to_have_attribute("open", "")
+                    else:
+                        await expect(card).to_have_attribute("id", fragment)
+                        await expect(card).to_be_in_viewport()
                     await expect(card.locator("figcaption")).to_contain_text(caption)
                     if name == "Doc-sorter":
                         demo = card.get_by_role("link", name="افتح صفحة التجربة", exact=True)
@@ -123,7 +141,7 @@ async def main():
                             await expect(page).to_have_url(BASE + "#" + fragment)
                     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.close()
-                print(f"{engine.name} {width}px text {scale}% scripts={scripts}: both local examples")
+                print(f"{engine.name} {width}px text {scale}% scripts={scripts}: guide examples and direct illustration route")
             await browser.close()
 
 

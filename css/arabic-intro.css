@@ -293,6 +293,11 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   font-size: .88rem;
 }
 .event-journey h4 { margin: 0 0 .35rem; font-size: 1em; }
+#booking-journey-ar-title { scroll-margin-block-start: 1.25rem; }
+#booking-journey-ar-title:target {
+  outline: 2px solid var(--brick);
+  outline-offset: 3px;
+}
 .event-date-change {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5em), 1fr));
@@ -1075,7 +1080,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   }
   .outline, .sample-grid article, .brief-form { border-color: CanvasText; }
   .sample-shortcuts a { border-color: LinkText; }
-  .sample-shortcuts:target, .sample-grid article:target {
+  .sample-shortcuts:target, .sample-grid article:target, #booking-journey-ar-title:target {
     outline: 2px solid Highlight;
     outline-offset: 3px;
   }
