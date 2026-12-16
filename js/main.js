@@ -985,8 +985,12 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
       clearOldTeamTargetPaint();
       target.focus({ preventScroll: true });
       target.scrollIntoView({ behavior: 'instant', block: 'start' });
-      if (summaryJump || link.hasAttribute('data-marketplace-jump')) {
-        keepFocusedJumpVisible(target, summaryJump ? target : target.querySelector('.project-title'), link.hash);
+      const websiteChoice = link.hasAttribute('data-website-choice-jump');
+      if (summaryJump || websiteChoice || link.hasAttribute('data-marketplace-jump')) {
+        keepFocusedJumpVisible(
+          target, summaryJump ? target : target.querySelector('.project-title'), link.hash,
+          { trackLateScroll: websiteChoice, from: link }
+        );
       }
       return;
     }

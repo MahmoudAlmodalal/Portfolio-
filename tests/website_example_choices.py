@@ -65,7 +65,22 @@ async def main():
                                                  animations="disabled")
                     await link.press("Enter")
                     await expect(page).to_have_url(HOME + f"#case-{dest}")
-                    await expect(page.get_by_role("article", name=title, exact=True)).to_be_in_viewport()
+                    destination = page.get_by_role("article", name=title, exact=True)
+                    await expect(destination).to_be_in_viewport()
+                    heading = destination.get_by_role("heading", name=title, exact=True)
+                    await expect(heading).to_be_in_viewport()
+                    if scripts:
+                        await expect(destination).to_be_focused()
+                        await page.wait_for_function("""id => {
+                            const title = document.querySelector('#case-' + id + ' .project-title').getBoundingClientRect();
+                            const nav = document.querySelector('#site-nav').getBoundingClientRect();
+                            const dock = document.querySelector('#mobile-dock').getBoundingClientRect();
+                            return title.top >= Math.max(0, nav.bottom) &&
+                                title.bottom <= (dock.height ? Math.min(innerHeight, dock.top) : innerHeight);
+                        }""", arg=dest, timeout=5000)
+                    if engine.name == "webkit" and width == 320 and dest == "andalusia":
+                        await page.screenshot(path=evidence / "website-choice-andalusia-arrival-320-webkit.png",
+                                              animations="disabled")
                     await page.go_back()
                     await expect(page).to_have_url(HOME + f"#case-{source}")
                 await page.close()
