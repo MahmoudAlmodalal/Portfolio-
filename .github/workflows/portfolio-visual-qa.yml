@@ -604,12 +604,19 @@ jobs:
                       await page.screenshot(path=f"qa-artifacts/{label}-copy-message-draft.png", animations="disabled")
                       await page.evaluate("() => delete navigator.clipboard")
                       await page.get_by_role("link", name="View 2Wash previews").click()
-                      await page.get_by_text("Customers can browse local car care and start a booking.", exact=True).wait_for()
+                      await page.get_by_text(
+                          "Saved website screenshot: customers can find a nearby car care center and start a booking.",
+                          exact=True,
+                      ).wait_for()
                       await page.locator('#lightbox-img[src$="/2wash.webp"]').evaluate("(img) => img.decode()")
                       await page.wait_for_timeout(240)
                       await page.screenshot(path=f"qa-artifacts/{label}-booking-gallery-caption.png", animations="disabled")
                       print(f"{label}: validating the next image in the saved booking gallery")
-                      await page.get_by_role("button", name="Next screenshot").click()
+                      await page.get_by_role("button", name="Next preview").click()
+                      await page.get_by_text(
+                          "Illustration, not a live dashboard: it shows how a center follows upcoming visits and the service queue.",
+                          exact=True,
+                      ).wait_for()
                       next_image = page.locator('#lightbox-img[src$="/car-care-queue.svg"]:visible')
                       await next_image.wait_for(timeout=10000)
                       await asyncio.wait_for(next_image.evaluate("(img) => img.decode()"), timeout=10)
@@ -776,7 +783,7 @@ jobs:
                       await compact.get_by_role("link", name="View 2Wash previews").click()
                       await compact.locator("#lightbox-img").wait_for(state="visible")
                       await compact.locator("#lightbox-img").evaluate("(img) => img.decode()")
-                      await compact.get_by_role("button", name="Next screenshot").click()
+                      await compact.get_by_role("button", name="Next preview").click()
                       await compact.get_by_text("Preview 2 of 2: Partner workflow illustration").wait_for()
                       await compact.locator('#lightbox-img[src$="car-care-queue.svg"]').wait_for(state="visible")
                       await compact.locator("#lightbox-img").evaluate("(img) => img.decode()")
