@@ -27,6 +27,19 @@ async def main():
                 await expect(entries).to_have_count(8)
                 await expect(entries.first.get_by_role("heading", name="Technical Manager", level=4)).to_be_visible()
                 await expect(timeline.get_by_role("heading", level=4)).to_have_count(8)
+                teaching = entries.filter(has=page.get_by_role("heading", name="Teaching Assistant", level=4))
+                await expect(teaching.locator(".tl-company")).to_have_text("Islamic University of Gaza")
+                practice = teaching.locator(".tl-desc")
+                await expect(practice).to_have_text(
+                    "Help students practise programming in lab. In project discussions, "
+                    "I ask them to explain their code, try a small change and test what happens.")
+                assert await practice.evaluate("""el => {
+                    const box = el.getBoundingClientRect();
+                    return box.left >= -1 && box.right <= innerWidth + 1 && el.scrollWidth <= el.clientWidth + 1;
+                }"""), (engine.name, width, scale)
+                if engine.name == "chromium" and scale == 100:
+                    await teaching.locator(".tl-content").screenshot(
+                        path=output / f"career-iug-project-discussion-{width}.png", animations="disabled")
                 first = entries.first
                 date = first.locator(".tl-date")
                 await expect(date.locator(".tl-period")).to_have_text("Jul 2026 – Present")
