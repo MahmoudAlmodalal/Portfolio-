@@ -1113,6 +1113,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 .featured-card-heading .project-title {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 .project-media-type {
   display: inline-flex;
