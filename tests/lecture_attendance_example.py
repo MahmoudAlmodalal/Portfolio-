@@ -59,6 +59,25 @@ async def main():
                     await page.wait_for_function("img => img.complete && img.naturalWidth > 0",
                                                  arg=await img.element_handle())
                     await card.screenshot(path=output / "lecture-attendance-card-390.png", animations="disabled")
+                choice = card.get_by_role("link", name="See the offline attendance example")
+                await expect(choice).to_have_accessible_description(
+                    "One lecture or ongoing roll call? This tool exports a sheet for one lecture. "
+                    "If teachers need to keep taking attendance when the internet drops, compare the school example.")
+                assert await choice.evaluate("""a => {
+                    const b = a.getBoundingClientRect();
+                    return b.height >= 44 && b.left >= -1 && b.right <= innerWidth + 1;
+                }"""), (engine.name, width, scale)
+                if engine.name == "chromium" and width in (390, 1440):
+                    await card.locator(".lecture-attendance-choice").screenshot(
+                        path=output / f"lecture-attendance-choice-{width}.png", animations="disabled")
+                await choice.press("Enter")
+                await expect(page).to_have_url(EN + "#case-edutracker")
+                school = page.get_by_role("article", name="EduTracker", exact=True)
+                await expect(school.get_by_role("heading", name="EduTracker")).to_be_in_viewport()
+                await expect(school.locator(".project-outcome")).to_have_text(
+                    "Take attendance even when the internet drops.")
+                await page.go_back()
+                await expect(page).to_have_url(EN + CASE)
                 action = card.get_by_role("link", name="Plan a similar attendance tool")
                 assert (await action.bounding_box())["height"] >= 44
                 await action.press("Enter")
