@@ -25,6 +25,15 @@ async def main():
                 await expect(note).to_be_visible()
                 await expect(note).to_contain_text("غطّي أسماء العملاء وأرقامهم")
                 await expect(note).to_contain_text("ما تبعث كلمات مرور أو بيانات عملاء.")
+                await expect(note.locator("strong")).to_have_text(["شو تبعث؟", "ما تبعث"])
+                assert await note.locator("p").evaluate_all("""items => items.every(el => {
+                    const rect = el.getBoundingClientRect();
+                    return rect.left >= 0 && rect.right <= innerWidth + 1 &&
+                        el.scrollWidth <= el.clientWidth + 1;
+                })""")
+                if width <= 390:
+                    boxes = await note.locator("p").evaluate_all("items => items.map(el => el.getBoundingClientRect().toJSON())")
+                    assert boxes[0]["bottom"] <= boxes[1]["top"], (engine.name, width, boxes)
                 entry = page.locator("#brief-extra" if scripts else "#brief-fallback a")
                 await expect(entry).to_have_accessible_description(re.compile("رابط عام أو وصف قصير"))
                 await expect(entry).to_be_visible()

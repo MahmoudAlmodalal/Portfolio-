@@ -700,12 +700,22 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .contact .kicker { color: #ffc0a4; }
 .contact .primary { background: var(--surface); color: var(--ink); }
 .contact-share-note {
+  display: grid;
+  gap: .4em .8em;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   max-inline-size: 42rem;
   margin-block: .65rem 1rem;
-  padding: .5rem .75rem;
-  border-inline-start: 3px solid #ffc0a4;
   color: #ead5c8;
   font-size: .9rem;
+}
+.contact-share-note p {
+  min-inline-size: 0;
+  margin: 0;
+  padding: .5em .7em;
+  border: 1px solid #785b49;
+  border-inline-start: 3px solid #ffc0a4;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
 }
 .contact-share-note strong { color: #ffc0a4; }
 .brief-fallback { margin-block: .85rem 1.1rem; }
