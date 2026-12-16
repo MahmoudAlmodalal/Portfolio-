@@ -49,6 +49,12 @@ async def main():
                         path=output / "repair-same-phone-ar-390.png", animations="disabled")
                 await expect(check).to_contain_text("إذا فيه نسخة تجريبية")
                 await expect(check).to_contain_text("مين يوافق قبل ما ننشر التعديل")
+                saved = card.locator(".repair-saved-link")
+                await expect(saved).to_contain_text("افتح عنوان الحجز القديم كزائر")
+                await expect(saved).to_contain_text("مش لصفحة خطأ أو للصفحة الرئيسية")
+                assert await saved.evaluate("el => el.scrollWidth <= el.clientWidth")
+                if name == "chromium" and width == 390:
+                    await saved.screenshot(path=output / "repair-saved-link-ar-390.png", animations="disabled")
                 await title.press("Tab")
                 await expect(email).to_be_focused()
                 height = (await email.bounding_box())["height"]
