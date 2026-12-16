@@ -91,6 +91,16 @@ async def main():
                 assert bounds and bounds["x"] >= -1 and bounds["x"] + bounds["width"] <= width + 1
                 if engine.name == "webkit" and scale == 200:
                     await page.screenshot(path=output / "document-answer-jump-webkit-200.png", animations="disabled")
+                actions = support.locator(".case-main-actions").get_by_role("link")
+                first, second = [await actions.nth(i).bounding_box() for i in range(2)]
+                assert first and second and min(first["height"], second["height"]) >= 44
+                if scale == 200:
+                    assert second["y"] >= first["y"] + first["height"] - 1, (engine.name, first, second)
+                    if engine.name == "webkit":
+                        await support.locator(".case-main-actions").screenshot(
+                            path=output / "clientmore-actions-webkit-200.png", animations="disabled")
+                else:
+                    assert abs(first["y"] - second["y"]) <= 1, (engine.name, first, second)
                 await support.get_by_text("About clientMORE", exact=True).press("Enter")
                 await expect(support.locator(".support-example")).to_contain_text("No answer in the policy")
                 back = support.get_by_role("link", name="See the file sorting example")
