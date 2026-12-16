@@ -447,9 +447,11 @@ jobs:
                       }""")
                       await page.wait_for_function("""() => {
                         const label = document.querySelector('label[for="project-search"]')?.getBoundingClientRect();
+                        const categories = document.querySelector('.project-filter-tools .filter-bar')?.getBoundingClientRect();
                         const nav = document.getElementById('site-nav')?.getBoundingClientRect();
-                        return label?.height > 0 && label.top >= Math.max(0, nav?.bottom ?? 0)
-                            && label.bottom < innerHeight;
+                        const safeTop = Math.max(0, nav?.bottom ?? 0);
+                        return label?.height > 0 && label.top >= safeTop && label.bottom < innerHeight
+                            && categories?.height > 0 && categories.top >= safeTop && categories.bottom < innerHeight;
                       }""")
                       await page.screenshot(path=f"qa-artifacts/{label}-search.png", animations="disabled")
                       await page.get_by_role("button", name="Web & design").click()

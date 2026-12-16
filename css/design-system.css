@@ -463,7 +463,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 @media (min-width: 1000px) {
   .project-discovery {
     grid-template-columns: minmax(13.5rem, .8fr) minmax(0, 1.8fr);
-    align-items: end;
+    /* Result actions can wrap without moving the search box down. */
+    align-items: start;
     gap: .8rem 1rem;
   }
   .project-discovery .project-filter-tools { min-height: 50px; }
