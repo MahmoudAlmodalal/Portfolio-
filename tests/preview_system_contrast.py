@@ -27,7 +27,7 @@ async def main():
             await expect(close).to_have_css("outline-width", "3px")
             await expect(panel).to_have_css("border-top-width", "2px")
             await expect(panel).to_have_css("border-top-style", "solid")
-            previous = dialog.get_by_role("button", name="Previous screenshot")
+            previous = dialog.get_by_role("button", name="Previous preview")
             await page.keyboard.press("Tab")
             await expect(previous).to_be_focused()
             await expect(previous).to_have_css("outline-width", "3px")

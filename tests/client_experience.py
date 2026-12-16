@@ -612,7 +612,7 @@ async def main():
             await expect(noor_preview.get_by_role("link", name="Open sign-in page")).to_have_attribute(
                 "href", "https://nooralhodaa.vercel.app/login"
             )
-            await expect(noor_preview.get_by_role("button", name="Next screenshot")).to_have_count(0)
+            await expect(noor_preview.get_by_role("button", name="Next preview")).to_have_count(0)
             await noor_preview.get_by_role("button", name="Close visual preview").click()
             preview = page.get_by_role("link", name="View 2Wash previews")
             await preview.focus()
@@ -630,17 +630,17 @@ async def main():
             await expect(page.locator("#lightbox-img")).to_have_attribute("src", "images/live/2wash.webp")
             gallery_description = page.locator("#lightbox-view-description")
             await expect(gallery_description).to_be_visible()
-            await expect(gallery_description).to_have_text("Customers can browse local car care and start a booking.")
+            await expect(gallery_description).to_have_text("Saved website screenshot: customers can find a nearby car care center and start a booking.")
             assert await page.locator("#lightbox-img").evaluate("async (img) => { await img.decode(); return img.naturalWidth > 0; }")
             image_box = await page.locator("#lightbox-img").bounding_box()
-            nav_box = await page.get_by_role("group", name="Screenshot navigation").bounding_box()
+            nav_box = await page.get_by_role("group", name="Preview navigation").bounding_box()
             assert image_box and nav_box and image_box["y"] + image_box["height"] <= nav_box["y"] + 1
             await page.keyboard.press("ArrowRight")
             await expect(page.locator("#lightbox-counter")).to_have_text("2 / 2")
-            await expect(gallery_description).to_have_text("Partners can see the current queue and upcoming bookings.")
+            await expect(gallery_description).to_have_text("Illustration, not a live dashboard: it shows how a center follows upcoming visits and the service queue.")
             await expect(page.locator("#lightbox-img")).to_have_attribute("src", "images/illustrations/car-care-queue.svg")
             await expect(page.locator("#lightbox-view-label")).to_have_text("Preview 2 of 2: Partner workflow illustration")
-            await page.get_by_role("button", name="Previous screenshot").click()
+            await page.get_by_role("button", name="Previous preview").click()
             await expect(page.locator("#lightbox-view-label")).to_have_text("Preview 1 of 2: Customer booking screen")
             await expect(page.locator("#lightbox-img")).to_have_attribute("alt", "2Wash: Customer booking screen")
             await page.keyboard.press("Escape")
@@ -657,7 +657,7 @@ async def main():
             await expect(page.locator("#lightbox-original")).to_be_hidden()
             assert await page.locator("#lightbox-original").get_attribute("href") is None
             await expect(page.get_by_role("link", name="Visit project website")).to_be_visible()
-            await page.get_by_role("button", name="Next screenshot").click()
+            await page.get_by_role("button", name="Next preview").click()
             await expect(page.locator("#lightbox-img")).to_be_visible()
             await expect(unavailable).not_to_be_visible()
             await expect(page.locator("#lightbox-original")).to_have_attribute("href", re.compile(r"/2wash\.webp$"))
@@ -806,14 +806,14 @@ async def main():
             await expect(close).to_be_focused()
             image = dialog.locator("#lightbox-img")
             await image.evaluate("(img) => img.decode()")
-            nav = dialog.get_by_role("group", name="Screenshot navigation")
+            nav = dialog.get_by_role("group", name="Preview navigation")
             image_box, nav_box = await image.bounding_box(), await nav.bounding_box()
             assert image_box and nav_box
             if width >= 580:
                 assert image_box["x"] + image_box["width"] <= nav_box["x"] + 1
             else:
                 assert image_box["y"] + image_box["height"] <= nav_box["y"] + 1
-            await nav.get_by_role("button", name="Next screenshot").click()
+            await nav.get_by_role("button", name="Next preview").click()
             await expect(dialog.locator("#lightbox-counter")).to_have_text("2 / 2")
             await dialog.get_by_role("link", name="Visit project website").focus()
             close_box = await close.bounding_box()
@@ -2076,7 +2076,7 @@ async def main():
                 await dialog.locator("img").evaluate("img => img.decode()")
                 await field.scroll_into_view_if_needed()
                 await page.screenshot(path="qa-artifacts/gallery-copy-caret-390.png", animations="disabled")
-            await dialog.get_by_role("button", name="Next screenshot").focus()
+            await dialog.get_by_role("button", name="Next preview").focus()
             await page.keyboard.press("ArrowRight")
             await expect(label).to_have_text("Preview 2 of 2: Partner workflow illustration")
             await page.keyboard.press("Escape")

@@ -31,7 +31,11 @@ async def main():
             await page.get_by_role("link", name="View 2Wash previews").click()
             overlay = page.get_by_role("dialog", name="2Wash")
             await expect(overlay).to_be_visible()
-            await overlay.get_by_role("button", name="Next screenshot").click()
+            caption = overlay.locator("#lightbox-view-description")
+            await expect(caption).to_contain_text("Saved website screenshot:")
+            controls = overlay.get_by_role("group", name="Preview navigation")
+            await controls.get_by_role("button", name="Next preview").click()
+            await expect(caption).to_contain_text("Illustration, not a live dashboard:")
             await expect(overlay.locator("#lightbox-view-label")).to_have_text("Preview 2 of 2: Partner workflow illustration")
             picture = overlay.locator('#lightbox-img[src$="car-care-queue.svg"]')
             await expect(picture).to_be_visible()
@@ -39,6 +43,10 @@ async def main():
             await page.wait_for_timeout(220)
             if name == "desktop":
                 await page.screenshot(path=ARTIFACTS / "webkit-desktop-portfolio-gallery.png", animations="disabled")
+            else:
+                await overlay.locator(".lightbox-caption").screenshot(
+                    path=ARTIFACTS / "webkit-mobile-workflow-illustration-caption.png", animations="disabled"
+                )
             await overlay.get_by_role("button", name="Close visual preview").click()
             await expect(overlay).to_be_hidden()
             await page.get_by_role("link", name="نبذة بالعربي").click()
