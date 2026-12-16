@@ -279,10 +279,20 @@ document.querySelectorAll('[data-sample-image]').forEach(img => {
   if (!label) return;
 
   function showImageFallback() {
+    const focusWasOnImageLink = original && document.activeElement === original;
     img.hidden = true;
-    label.textContent = 'الصورة مش متاحة الآن. بتقدر تقرأ تفاصيل المشروع تحت.';
+    label.textContent = 'الصورة مش متاحة الآن. تفاصيل المشروع وروابطه موجودة تحت.';
     caption.classList.add('sample-image-unavailable');
     if (original) original.hidden = true;
+    if (focusWasOnImageLink) {
+      // Recover keyboard focus only if the disappearing image link held it.
+      // Keep going through the card, without visiting any external site.
+      const links = img.closest('article')?.querySelectorAll(
+        '.sample-site[href], .sample-language-link[href], .sample-enquiry[href]'
+      );
+      const next = [...(links || [])].find(link => link.getClientRects().length);
+      next?.focus();
+    }
   }
 
   function recoverImage() {

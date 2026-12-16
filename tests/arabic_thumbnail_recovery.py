@@ -54,6 +54,28 @@ async def check(origin):
             await case.screenshot(path=output / f"arabic-thumbnail-{mode}-390.png", animations="disabled")
             await page.close()
             print(f"{mode}: exactly one original-image fallback, card still readable")
+        page = await browser.new_page(viewport={"width": 390, "height": 900}, reduced_motion="reduce")
+        await page.route("https://**/*", lambda route: route.abort())
+        await page.goto(origin + "/ar.html#example-edutracker-ar")
+        case = page.locator("#example-edutracker-ar")
+        image = case.locator("img")
+        await image.evaluate("img => img.decode()")
+        original = case.get_by_role("link", name="كبّر لقطة EduTracker")
+        await original.focus()
+        await expect(original).to_be_focused()
+        await image.evaluate("""img => {
+            img.removeAttribute('srcset');
+            img.removeAttribute('sizes');
+            img.src = 'images/qa-missing-arabic-thumbnail.webp';
+        }""")
+        await expect(original).to_be_hidden()
+        await expect(case.locator(".sample-image-unavailable")).to_contain_text("تفاصيل المشروع وروابطه موجودة تحت")
+        next_link = case.get_by_role("link", name="افتح موقع EduTracker")
+        await expect(next_link).to_be_focused()
+        await expect(next_link).to_have_attribute("href", "https://edutracker.site/")
+        await expect(page).to_have_url(origin + "/ar.html#example-edutracker-ar")
+        await case.screenshot(path=output / "arabic-missing-image-keyboard-390.png", animations="disabled")
+        await page.close()
         await browser.close()
 
 
