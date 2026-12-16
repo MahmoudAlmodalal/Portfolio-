@@ -684,6 +684,8 @@ const moreExamplesHead = document.querySelector('.additional-projects-head');
 const galleryBrowseCopy = moreExamplesHead?.querySelectorAll('[data-gallery-browse-copy]');
 const galleryQueryCopy = moreExamplesHead?.querySelectorAll('[data-gallery-query-copy]');
 const featuredGrid = document.querySelector('.featured-projects');
+const galleryPrintPanel = document.getElementById('gallery-print-summary');
+const galleryExpandArea = document.querySelector('.projects-expand-wrapper');
 const projectShareBtn = document.getElementById('project-share-btn');
 const projectShareScope = document.getElementById('project-share-scope');
 const projectShareCategory = document.getElementById('project-share-category');
@@ -866,6 +868,12 @@ function renderProjectsState() {
   const showQueryCopy = projectSearchTerms.length > 0;
   galleryBrowseCopy?.forEach(node => { node.hidden = showQueryCopy; });
   galleryQueryCopy?.forEach(node => { node.hidden = !showQueryCopy; });
+  // The print summary is always the same four examples. Keep it available,
+  // but let filtered results come first in both reading and keyboard order.
+  const beforePrintPanel = showQueryCopy ? galleryExpandArea : featuredGrid;
+  if (galleryPrintPanel && beforePrintPanel && beforePrintPanel.nextElementSibling !== galleryPrintPanel) {
+    beforePrintPanel.after(galleryPrintPanel);
+  }
   if (additionalGrid) {
     additionalGrid.hidden = matchingAdditional.length === 0;
     additionalGrid.classList.toggle('is-single-result', !hasFeaturedMatches && matchingAdditional.length === 1);
@@ -1028,7 +1036,8 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
     // Align immediately for paired examples and disclosure headings. In
     // WebKit a native fragment can leave the heading offscreen at large text.
     const summaryJump = link.hasAttribute('data-summary-jump');
-    const immediateJump = link.hasAttribute('data-paired-example') || summaryJump;
+    const stableHeadingJump = link.hasAttribute('data-stable-heading-jump');
+    const immediateJump = link.hasAttribute('data-paired-example') || summaryJump || stableHeadingJump;
     if (immediateJump && target?.getClientRects().length) {
       event.preventDefault();
       if (location.hash !== link.hash) {
@@ -1039,10 +1048,10 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
       target.focus({ preventScroll: true });
       target.scrollIntoView({ behavior: 'instant', block: 'start' });
       const websiteChoice = link.hasAttribute('data-website-choice-jump');
-      if (summaryJump || websiteChoice || link.hasAttribute('data-marketplace-jump')) {
+      if (summaryJump || stableHeadingJump || websiteChoice || link.hasAttribute('data-marketplace-jump')) {
         keepFocusedJumpVisible(
-          target, summaryJump ? target : target.querySelector('.project-title'), link.hash,
-          { trackLateScroll: websiteChoice, from: link }
+          target, summaryJump || stableHeadingJump ? target : target.querySelector('.project-title'), link.hash,
+          { trackLateScroll: websiteChoice || stableHeadingJump, from: link }
         );
       }
       return;

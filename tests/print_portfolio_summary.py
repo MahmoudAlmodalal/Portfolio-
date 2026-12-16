@@ -33,11 +33,20 @@ async def main():
                     await expect(button).to_have_accessible_description("Print or save a one-page summary of the four featured examples.")
                     assert (await button.bounding_box())["height"] >= 44
                     await expect(action).to_contain_text("The summary stays the same when you search.")
+                    assert await action.evaluate("""panel => Boolean(document.querySelector('#case-doc-sorter')
+                        .compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING)""")
                     assert await action.evaluate("el => el.scrollWidth <= el.clientWidth")
                     if engine.name == "chromium" and width == 390:
                         await action.screenshot(path=output / "english-gallery-print-action-390.png", animations="disabled")
                     await button.press("Enter")
                     await expect(button).to_be_focused()
+                    assert await page.evaluate("printCalls") == 1
+                    search = page.get_by_role("searchbox", name="Find a project")
+                    await search.press("Escape")
+                    await expect(search).to_have_value("")
+                    assert await action.evaluate("panel => panel.previousElementSibling.matches('.featured-projects')")
+                    await search.fill("Doc-sorter")
+                    await expect(page.locator(".featured-projects")).to_be_hidden()
                     assert await page.evaluate("printCalls") == 1
                 else:
                     await expect(action).to_be_hidden()
