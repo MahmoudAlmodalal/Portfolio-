@@ -52,9 +52,22 @@ async def main():
                     await expect(title).to_be_in_viewport(ratio=1)
                     await expect(search).to_have_value(case)
                     await expect(page).to_have_url(HOME + "#projects")
+                    # Validate again after the 850ms scroll-correction window.
+                    # A pass at the first frame does not rule out a late jump.
+                    await page.wait_for_timeout(925)
+                    await expect(title).to_be_focused()
+                    aligned = await title.evaluate("""title => {
+                        const box = title.getBoundingClientRect();
+                        const dock = document.getElementById('mobile-dock')?.getBoundingClientRect();
+                        const masthead = document.getElementById('site-nav')?.getBoundingClientRect();
+                        return box.top >= Math.max(0, masthead?.bottom ?? 0)
+                            && box.bottom <= (dock?.height ? Math.min(innerHeight, dock.top) : innerHeight);
+                    }""")
+                    assert aligned, (engine.name, width, 'Enter result is clipped after scroll has settled')
                     if engine.name == "webkit":
-                        await page.screenshot(path=output / "gallery-search-enter-webkit-800.png",
-                                              animations="disabled")
+                        await page.screenshot(path=output / "gallery-search-enter-settled-webkit-800.png")
+                        await expect(title).to_be_focused()
+                        await expect(title).to_be_in_viewport(ratio=1)
                 await jump.press("Enter")
                 await expect(title).to_be_focused()
                 await expect(title).to_be_in_viewport()
