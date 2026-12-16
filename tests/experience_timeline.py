@@ -33,10 +33,17 @@ async def main():
                 await expect(practice).to_have_text(
                     "Help students practise programming in lab. In project discussions, "
                     "I ask them to explain their code, try a small change and test what happens.")
-                assert await practice.evaluate("""el => {
+                fit = await practice.evaluate("""el => {
                     const box = el.getBoundingClientRect();
-                    return box.left >= -1 && box.right <= innerWidth + 1 && el.scrollWidth <= el.clientWidth + 1;
-                }"""), (engine.name, width, scale)
+                    return {left: box.left, right: box.right, viewport: innerWidth,
+                            scroll: el.scrollWidth, client: el.clientWidth};
+                }""")
+                assert fit["left"] >= -1 and fit["right"] <= fit["viewport"] + 1 \
+                    and fit["scroll"] <= fit["client"] + 1, (engine.name, width, scale, fit)
+                if engine.name == "firefox" and scale == 200:
+                    await teaching.locator(".tl-content").screenshot(
+                        path=output / "career-iug-project-discussion-firefox-320-200pct.png",
+                        animations="disabled")
                 if engine.name == "chromium" and scale == 100:
                     await teaching.locator(".tl-content").screenshot(
                         path=output / f"career-iug-project-discussion-{width}.png", animations="disabled")

@@ -1426,6 +1426,7 @@ h2 em,
 
   .tl-content {
     grid-column: 2;
+    min-inline-size: 0;
   }
 }
 
@@ -1473,6 +1474,13 @@ h2 em,
   color: var(--ink-soft);
   font-size: .8rem;
   line-height: 1.78;
+}
+
+@media (max-width: 767px) {
+  .tl-desc {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
 }
 
 
