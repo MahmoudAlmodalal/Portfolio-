@@ -53,6 +53,14 @@ async def main():
                 await expect(rows).to_have_count(3)
                 for i, step in enumerate(("طلب حجز تجريبي", "الموعد الجديد", "حسابات الإدارة")):
                     await expect(rows.nth(i)).to_contain_text(step)
+                await expect(rows.first).to_contain_text("حجز تجريبي ٠١")
+                delivery = rows.first.locator(".handover-booking-check")
+                await expect(delivery).to_have_css("display", "block")
+                await expect(delivery).to_contain_text("بصندوق الاستلام المتفق عليه")
+                await expect(delivery).to_contain_text("مش دليل إنه وصل للفريق")
+                if engine.name == "chromium" and width == 390:
+                    await rows.first.screenshot(path=output / "handover-matching-booking-ar-390.png",
+                                                animations="disabled")
                 await expect(rows.nth(1)).to_contain_text("من ٥ لـ٦ المسا")
                 visitor = rows.nth(1).locator(".handover-visitor-check")
                 await expect(visitor).to_contain_text("بنافذة خاصة، بدون تسجيل دخول")
@@ -92,6 +100,12 @@ async def main():
                 english = english_title.locator("..")
                 await expect(english.locator(".handover-checklist")).to_contain_text("Send a test booking request from a phone")
                 await expect(english.locator(".handover-checklist")).to_contain_text("from 5 to 6 p.m.")
+                en_delivery = english.locator(".handover-booking-check")
+                await expect(en_delivery).to_contain_text("find that exact request in the agreed inbox")
+                await expect(en_delivery).to_contain_text("isn’t proof the team received it")
+                if engine.name == "chromium" and width == 1440:
+                    await english.locator(".handover-checklist li").first.screenshot(
+                        path=output / "handover-matching-booking-en-1440.png", animations="disabled")
                 en_visitor = english.locator(".handover-visitor-check")
                 await expect(en_visitor).to_contain_text("in a private window without signing in")
                 await expect(en_visitor).to_contain_text("should show 6 p.m.")

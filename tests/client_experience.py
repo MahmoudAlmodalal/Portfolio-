@@ -229,7 +229,7 @@ async def main():
             checklist = handover.locator("..").locator(".process-handover")
             await expect(checklist).to_be_visible()
             await expect(checklist.locator("li")).to_have_text([
-                "Try it: Send a test booking request from a phone and check where it arrives.",
+                "Try it: Send a test booking request from a phone and label it “Test booking 01”. Ask the booking lead to find that exact request in the agreed inbox. A “Request sent” message on the site isn’t proof the team received it.",
                 "Update it: Ask someone on your team to change a sample class time from 5 to 6 p.m. Open the class page in a private window without signing in. It should show 6 p.m.",
                 "Keep access: Confirm who manages the domain and website accounts, and check that they can sign in on their own.",
             ])

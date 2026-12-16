@@ -2538,7 +2538,8 @@ button:focus-visible {
 }
 .handover-checklist li::marker { color: var(--accent-on-dark); font-weight: 700; }
 .handover-checklist strong { display: block; color: var(--accent-on-dark); }
-.handover-visitor-check { display: block; margin-block-start: .25em; }
+.handover-visitor-check,
+.handover-booking-check { display: block; margin-block-start: .25em; }
 .process-questions-list .process-handover .handover-recheck {
   margin-block: .7rem 0;
   padding-block-start: .6rem;
