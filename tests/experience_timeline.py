@@ -40,10 +40,24 @@ async def main():
                 }""")
                 assert fit["left"] >= -1 and fit["right"] <= fit["viewport"] + 1 \
                     and fit["scroll"] <= fit["client"] + 1, (engine.name, width, scale, fit)
-                if engine.name == "firefox" and scale == 200:
-                    await teaching.locator(".tl-content").screenshot(
-                        path=output / "career-iug-project-discussion-firefox-320-200pct.png",
-                        animations="disabled")
+                if scale == 200:
+                    assert fit["right"] - fit["left"] >= 235, (engine.name, width, scale, fit)
+                    role = teaching.get_by_role("heading", name="Teaching Assistant", level=4)
+                    for word_box, word in ((role, "Assistant"), (practice, "programming")):
+                        lines = await word_box.evaluate("""(el, word) => {
+                            const text = el.firstChild;
+                            const offset = text.data.indexOf(word);
+                            if (offset < 0) return 0;
+                            const range = document.createRange();
+                            range.setStart(text, offset);
+                            range.setEnd(text, offset + word.length);
+                            return [...range.getClientRects()].filter(r => r.width > 0 && r.height > 0).length;
+                        }""", word)
+                        assert lines == 1, (engine.name, width, scale, word, lines)
+                    if engine.name == "firefox":
+                        await teaching.locator(".tl-content").screenshot(
+                            path=output / "career-iug-project-discussion-wide-firefox-320-200pct.png",
+                            animations="disabled")
                 if engine.name == "chromium" and scale == 100:
                     await teaching.locator(".tl-content").screenshot(
                         path=output / f"career-iug-project-discussion-{width}.png", animations="disabled")

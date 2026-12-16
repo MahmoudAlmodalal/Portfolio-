@@ -2983,6 +2983,11 @@ body.lightbox-open { touch-action: auto; }
     padding-inline: .35em;
   }
 }
+@media (max-width: 360px) {
+  /* Leave more horizontal room for the role and copy at enlarged text sizes. */
+  #experience > .container { padding-inline: min(1.5rem, 5vw); }
+  #experience .timeline { --tl-gap: min(var(--space-4), 4vw); }
+}
 
 .tl-dot {
   border: 2px solid var(--accent);
