@@ -66,6 +66,16 @@ async def main():
                 await expect(heading).to_be_focused()
                 await expect(heading).to_be_in_viewport()
                 await expect(navigation.get_by_role("link")).to_have_count(3)
+                markers = navigation.locator(".browser-demo-scope")
+                await expect(markers).to_have_text(["Sample records", "No file uploads", "This browser only"])
+                assert await markers.evaluate_all("""items => items.every(el => {
+                    const r = el.getBoundingClientRect();
+                    return r.left >= 0 && r.right <= innerWidth + 1 &&
+                        el.scrollWidth <= el.clientWidth + 1;
+                })"""), (engine.name, width)
+                if engine.name == "chromium" and width == 320:
+                    await navigation.screenshot(path=output / "browser-demo-scope-320-text200.png",
+                                                animations="disabled")
                 for name, slug, title, action, href in CASES:
                     link = navigation.get_by_role("link", name=name, exact=True)
                     if slug == "case-taskflow-workspace":

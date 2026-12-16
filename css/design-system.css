@@ -578,6 +578,19 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   font-weight: 700;
 }
 .browser-demo-choices p { margin: 0; color: var(--text-muted); font-size: .82rem; line-height: 1.45; }
+.browser-demo-choices .browser-demo-scope {
+  width: fit-content;
+  max-inline-size: 100%;
+  margin-block: .1rem .3rem;
+  padding: .1em .45em;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--paper-strong);
+  color: var(--ink);
+  font-size: .75em;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
 .browser-demo-choices > p { margin-top: .45rem; }
 
 #project-shortcuts { scroll-margin-block-start: 5.5rem; }
