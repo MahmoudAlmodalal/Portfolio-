@@ -83,6 +83,9 @@ async def main():
                 await expect(page).to_have_url(URL.split("#")[0] + "#case-clientmore")
                 support = page.get_by_role("article", name="clientMORE", exact=True)
                 await expect(support).to_be_in_viewport()
+                await expect(support.get_by_role("heading", name="clientMORE", exact=True)).to_be_in_viewport()
+                if engine.name == "webkit" and scale == 200:
+                    await page.screenshot(path=output / "document-answer-jump-webkit-200.png", animations="disabled")
                 await support.get_by_text("About clientMORE", exact=True).press("Enter")
                 await expect(support.locator(".support-example")).to_contain_text("No answer in the policy")
                 back = support.get_by_role("link", name="See the file sorting example")

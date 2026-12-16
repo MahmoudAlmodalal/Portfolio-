@@ -1079,10 +1079,11 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
       target.focus({ preventScroll: true });
       target.scrollIntoView({ behavior: 'instant', block: 'start' });
       const websiteChoice = link.hasAttribute('data-website-choice-jump');
-      if (summaryJump || stableHeadingJump || websiteChoice || commerceJump) {
+      const documentChoice = link.hasAttribute('data-document-example-jump');
+      if (summaryJump || stableHeadingJump || websiteChoice || commerceJump || documentChoice) {
         keepFocusedJumpVisible(
           target, summaryJump || stableHeadingJump ? target : target.querySelector('.project-title'), link.hash,
-          { trackLateScroll: websiteChoice || stableHeadingJump || commerceJump, from: link }
+          { trackLateScroll: websiteChoice || stableHeadingJump || commerceJump || documentChoice, from: link }
         );
       }
       return;
