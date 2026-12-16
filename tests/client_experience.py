@@ -1614,11 +1614,16 @@ async def main():
             if width == 1440:
                 card = page.locator(".project-card:visible")
                 await card.screenshot(path="qa-artifacts/bookhaven-keyboard-card.png", animations="disabled")
+                await preview.focus()
+                await expect(preview).to_be_focused()
                 await preview.locator("img").evaluate("img => img.src = 'images/qa-mockup-unavailable.webp'")
                 await expect(card.get_by_text("Preview image unavailable")).to_be_visible()
                 await expect(card.locator(".project-card-img")).not_to_have_attribute("href", re.compile(".+"))
                 fallback = card.locator(".card-image-fallback")
                 await expect(fallback.locator(".card-image-fallback-next")).to_have_text("Read the project details below")
+                title = card.get_by_role("heading", name="BookHaven", exact=True)
+                await expect(title).to_be_focused()
+                await expect(title).to_be_in_viewport()
                 await fallback.screenshot(path="qa-artifacts/card-image-fallback-mockup-1440.png",
                                           animations="disabled")
             await page.close()

@@ -533,6 +533,7 @@ if (lightbox) {
         return;
       }
       if (frame.classList.contains('preview-unavailable')) return;
+      const focusWasOnPreview = document.activeElement === frame;
       frame.classList.add('preview-unavailable');
       frame.removeAttribute('aria-haspopup');
       if (frame.hasAttribute('data-local-preview')) {
@@ -556,6 +557,15 @@ if (lightbox) {
       }
       fallback.append(name, note, next);
       frame.append(fallback);
+      if (focusWasOnPreview && !frame.matches('a[href]')) {
+        // A missing local illustration has no remaining link. Let keyboard
+        // readers continue at the project title rather than losing their place.
+        const heading = card.querySelector('.project-title');
+        if (heading) {
+          heading.setAttribute('tabindex', '-1');
+          heading.focus();
+        }
+      }
     }
     img.addEventListener('error', showThumbnailFallback);
     if (img.complete && img.getAttribute('src') && img.naturalWidth === 0) showThumbnailFallback();
