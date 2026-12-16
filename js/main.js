@@ -419,7 +419,10 @@ function openLightbox(gallery, initialIndex = 0, meta = {}) {
 
   const closeBtn = lightbox.querySelector('.lightbox-close');
   if (closeBtn) requestAnimationFrame(() => {
-    if (lightbox.classList.contains('active')) closeBtn.focus({ preventScroll: true });
+    // Don't pull focus back from a control the visitor already reached.
+    if (lightbox.classList.contains('active') && !lightbox.contains(document.activeElement)) {
+      closeBtn.focus({ preventScroll: true });
+    }
   });
 }
 
@@ -439,7 +442,13 @@ function closeLightbox() {
 
 if (lightbox) {
   lightboxArabic?.addEventListener('click', event => {
-    if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) closeLightbox();
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    const destination = lightboxArabic.href;
+    // Closing hides the link. Navigate explicitly so WebKit doesn't lose
+    // the default activation; other click types retain native link behavior.
+    event.preventDefault();
+    closeLightbox();
+    window.location.assign(destination);
   });
   lightboxRetry?.addEventListener('click', () => {
     if (lightboxRetry.getAttribute('aria-disabled') !== 'true') updateLightboxImage(true);

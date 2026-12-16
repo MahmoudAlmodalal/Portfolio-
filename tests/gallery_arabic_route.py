@@ -40,10 +40,18 @@ async def main():
                         await dialog.locator(".lightbox-footer").screenshot(
                             path=output / "gallery-arabic-switch-390.png", animations="disabled"
                         )
+                    await expect(arabic).to_be_focused()
+                    if engine.name == "webkit" and slug == "andalusia" and width == 1440:
+                        await dialog.locator(".lightbox-footer").screenshot(
+                            path=output / "andalusia-preview-arabic-link-webkit-1440.png", animations="disabled"
+                        )
                     await arabic.press("Enter")
                     await expect(page).to_have_url(f"{AR}#example-{target}-ar")
                     await expect(page.locator("html")).to_have_attribute("dir", "rtl")
                     await expect(page.locator(f"#example-{target}-ar h3")).to_be_in_viewport()
+                    if engine.name == "webkit" and slug == "andalusia" and width == 1440:
+                        await page.screenshot(path=output / "andalusia-arabic-arrival-webkit-1440.png",
+                                              animations="disabled")
                     await page.go_back()
                     await expect(page).to_have_url(origin)
                     await expect(page.get_by_role("dialog")).to_have_count(0)

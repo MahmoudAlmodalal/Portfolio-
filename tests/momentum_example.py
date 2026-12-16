@@ -23,6 +23,14 @@ async def main():
                 case = page.get_by_role("article", name="Momentum Productivity Suite")
                 example = case.locator(".comparison-example")
                 await expect(example).to_contain_text("proposal deadline on the calendar")
+                steps = example.get_by_role("list", name="Example: get a proposal out this week")
+                await expect(steps.get_by_role("listitem").locator("strong")).to_have_text([
+                    "1. Pick the deadline", "2. Reserve the work", "3. Review the week"])
+                await expect(steps.get_by_role("listitem").nth(1)).to_contain_text("on Thursday")
+                await expect(steps.get_by_role("listitem").last).to_contain_text("next week’s plan")
+                assert await steps.evaluate("el => [el, ...el.children].every(row => row.scrollWidth <= row.clientWidth + 1)")
+                if engine.name == "chromium" and not scripts and width in (390, 1440):
+                    await steps.screenshot(path=output / f"momentum-week-plan-{width}.png", animations="disabled")
                 await expect(example).to_contain_text("not a signed-in workspace")
                 if scripts:
                     frame = case.get_by_role("link", name="Enlarge preview of Momentum Productivity Suite")

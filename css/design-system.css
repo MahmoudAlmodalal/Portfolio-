@@ -1216,7 +1216,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   font-weight: 400;
   overflow-wrap: anywhere;
 }
-.taskflow-walkthrough {
+:is(.taskflow-walkthrough, .momentum-walkthrough) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr));
   gap: .4rem;
@@ -1224,7 +1224,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   padding: 0;
   list-style: none;
 }
-.taskflow-walkthrough li {
+:is(.taskflow-walkthrough, .momentum-walkthrough) li {
   display: grid;
   gap: .2em;
   align-content: start;
@@ -1233,8 +1233,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   border: 1px solid var(--border);
   background: var(--paper-strong);
 }
-.taskflow-walkthrough li:last-child { border-inline-start: 3px solid var(--accent-dark); }
-.taskflow-walkthrough strong { color: var(--accent-dark); }
+:is(.taskflow-walkthrough, .momentum-walkthrough) li:last-child { border-inline-start: 3px solid var(--accent-dark); }
+:is(.taskflow-walkthrough, .momentum-walkthrough) strong { color: var(--accent-dark); }
 .comparison-example .marketplace-owner-note {
   padding-block-start: .5em;
   border-block-start: 1px dashed var(--border);
