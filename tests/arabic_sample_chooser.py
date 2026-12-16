@@ -47,7 +47,12 @@ async def main():
                     switch = card.get_by_role("link", name="اختَر مثال ثاني", exact=True)
                     await switch.focus()
                     await expect(switch).to_be_focused()
-                    assert (await switch.bounding_box())["height"] >= 44
+                    target = await switch.evaluate("""link => {
+                        const {height, left, right} = link.getBoundingClientRect();
+                        return {height, left, right};
+                    }""")
+                    assert target["height"] >= 44 and target["left"] >= 0 and target["right"] <= width + 1, (
+                        engine.name, name, width, scale, target)
                     capture = width == 390 and engine.name == "chromium" and name == "example-andalusia-ar"
                     if capture:
                         await card.locator(".sample-copy").screenshot(

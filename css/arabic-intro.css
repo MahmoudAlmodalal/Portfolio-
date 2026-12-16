@@ -132,7 +132,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   align-items: center;
   justify-content: space-between;
   gap: .4em;
-  min-block-size: 44px;
+  min-block-size: 46px;
   block-size: 100%;
   padding: .3rem .55rem;
   background: var(--surface);
@@ -155,6 +155,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .sample-shortcuts { scroll-margin-block-start: 1rem; }
 .sample-copy .sample-choose-again {
   align-self: flex-start;
+  min-block-size: 46px;
   gap: .35em;
   padding-inline: .2em;
   color: var(--quiet);
