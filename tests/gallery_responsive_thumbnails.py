@@ -31,9 +31,21 @@ async def main():
                 card = page.locator("#" + case)
                 img = card.locator(".project-card-img img")
                 await img.scroll_into_view_if_needed()
+                expected = f"{name}{'-480' if use_small else ''}.webp"
+                print(f"{width}px @{scale}x {case}: waiting for {expected}", flush=True)
+                # A lazy image can enter the viewport before its selected
+                # resource is loaded. Check the chosen source once ready.
+                await page.wait_for_function(
+                    """({case, expected}) => {
+                        const img = document.querySelector('#' + case + ' .project-card-img img');
+                        return img?.complete && img.naturalWidth > 0 &&
+                            new URL(img.currentSrc).pathname.endsWith('/' + expected);
+                    }""",
+                    arg={"case": case, "expected": expected},
+                )
                 await img.evaluate("img => img.decode()")
                 source = Path(urlsplit(await img.evaluate("img => img.currentSrc")).path).name
-                assert source == f"{name}{'-480' if use_small else ''}.webp", (case, width, scale, source)
+                assert source == expected, (case, width, scale, source)
                 used_bytes += (ROOT / "images" / "live" / source).stat().st_size
                 original_bytes += (ROOT / "images" / "live" / f"{name}.webp").stat().st_size
                 if use_small and name == "2wash":
@@ -45,6 +57,10 @@ async def main():
                         ROOT / "images" / "live" / "phone-sales.webp").stat().st_size
                     await card.locator(".project-card-img").screenshot(
                         path=output / "responsive-phone-sales-390.png", animations="disabled"
+                    )
+                if width == 1440 and name == "phone-sales":
+                    await card.locator(".project-card-img").screenshot(
+                        path=output / "responsive-phone-sales-1440.png", animations="disabled"
                     )
             if use_small:
                 assert used_bytes < original_bytes * .6
