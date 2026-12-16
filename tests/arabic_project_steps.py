@@ -64,13 +64,14 @@ async def main():
                 if engine.name == "chromium" and scale == 100:
                     await steps.screenshot(path=output / f"arabic-client-deliverables-{width}.png", animations="disabled")
                 quick = page.get_by_role("navigation", name="جواب سريع حسب مرحلتك")
-                await expect(quick.get_by_role("link")).to_have_count(3)
+                await expect(quick.get_by_role("link")).to_have_count(4)
                 if engine.name == "chromium" and width == 390:
                     await quick.screenshot(path=output / "arabic-quick-project-answers-390.png", animations="disabled")
                 for target, phrase in (
                     ("estimate-question-ar", "إضافات بنقدّرها لحالها"),
                     ("handover-question-ar", "حدّد مين بفريقك بيدير عنوان الموقع"),
                     ("running-costs-ar-question", "٣ فواتير تراجعها قبل الإطلاق"),
+                    ("team-followup-ar-question", "خلّي المهمتين مفتوحتين"),
                 ):
                     link = quick.locator(f'a[href="#{target}"]')
                     assert (await link.bounding_box())["height"] >= 44
@@ -90,6 +91,11 @@ async def main():
                         if engine.name == "chromium" and width == 390:
                             await bills.screenshot(path=output / "arabic-quick-answer-running-costs-390.png",
                                                    animations="disabled")
+                    if target == "team-followup-ar-question":
+                        await expect(answer.get_by_role("listitem").last).to_contain_text("مهمة الشرائح بتضلّ مفتوحة")
+                        if engine.name == "chromium" and width == 390:
+                            await answer.screenshot(path=output / "arabic-quick-answer-team-followup-390.png",
+                                                    animations="disabled")
                     await summary.press("Enter")
                 await page.close()
                 print(f"{engine.name} {width}px text={scale}%: all three deliverables stay in reading order")
