@@ -632,31 +632,27 @@ if (lightbox) {
 // ---------------------------------------------------------------------------
 // 5. Desktop 3D Tilt Micro-Interaction for Featured Case Studies
 // ---------------------------------------------------------------------------
-if (!reducedMotion.matches && window.matchMedia('(pointer: fine)').matches && window.innerWidth >= 768) {
-  const tiltCards = document.querySelectorAll('[data-tilt="true"]');
-  tiltCards.forEach((card) => {
-    const tiltTarget = card.querySelector('.project-card-img');
-    if (!tiltTarget) return;
+const tiltPreference = window.matchMedia('(prefers-reduced-motion: no-preference) and (pointer: fine) and (min-width: 768px)');
+const tiltFrames = [];
+document.querySelectorAll('[data-tilt="true"]').forEach((card) => {
+  const frame = card.querySelector('.project-card-img');
+  if (!frame) return;
+  tiltFrames.push(frame);
 
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const xPct = (x / rect.width - 0.5) * 2;
-      const yPct = (y / rect.height - 0.5) * 2;
-
-      // Restrained clamp (max 3 degrees)
-      const rotX = -yPct * 3;
-      const rotY = xPct * 3;
-
-      tiltTarget.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.01, 1.01, 1.01)`;
-    });
-
-    card.addEventListener('mouseleave', () => {
-      tiltTarget.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-    });
+  card.addEventListener('mousemove', (event) => {
+    if (!tiltPreference.matches) return;
+    const rect = card.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const ratio = (offset, span) => Math.max(-1, Math.min(1, (offset / span - .5) * 2));
+    const rotX = -ratio(event.clientY - rect.top, rect.height) * 3;
+    const rotY = ratio(event.clientX - rect.left, rect.width) * 3;
+    frame.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.01, 1.01, 1.01)`;
   });
-}
+  card.addEventListener('mouseleave', () => frame.style.removeProperty('transform'));
+});
+tiltPreference.addEventListener('change', ({ matches }) => {
+  if (!matches) tiltFrames.forEach(frame => frame.style.removeProperty('transform'));
+});
 
 // ---------------------------------------------------------------------------
 // 6. Project Filter Controls & Expand/Collapse Pagination

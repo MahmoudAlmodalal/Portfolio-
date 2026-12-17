@@ -2679,6 +2679,8 @@ body.lightbox-open {
   .lightbox-panel,
   .lightbox-image,
   .featured-project,
+  .featured-project[data-tilt="true"] .project-card-img,
+  .featured-project[data-tilt="true"] .project-card-img img,
   .additional-projects-grid .project-card {
     transition: none !important;
     transform: none !important;
