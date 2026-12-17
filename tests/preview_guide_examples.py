@@ -54,9 +54,16 @@ async def main():
                                 path=output / "noor-sign-in-label-390.png", animations="disabled")
                     if case_id == "case-doc-sorter":
                         heading = case.get_by_role("heading", name="Doc-sorter", exact=True)
-                        await expect(heading).to_be_in_viewport()
                         if scripts:
-                            await expect(case).to_be_focused()
+                            await expect(case).to_have_css("content-visibility", "visible")
+                        try:
+                            await expect(heading).to_be_in_viewport()
+                            if scripts:
+                                await expect(case).to_be_focused()
+                        except AssertionError:
+                            print(await heading.evaluate('el => ({rect: el.getBoundingClientRect().toJSON(), viewport: innerHeight, scrollY, focus: document.activeElement?.id})'))
+                            await page.screenshot(path=output / f"guide-doc-sorter-failure-{engine.name}-{width}.png", animations="disabled")
+                            raise
                         if engine.name == "webkit" and width == 1440:
                             await page.screenshot(path=output / "guide-doc-sorter-webkit-desktop.png", animations="disabled")
                         await expect(case.get_by_role("link", name="Open demo page", exact=True)).to_have_attribute(

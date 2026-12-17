@@ -69,6 +69,17 @@ jobs:
           path: qa-artifacts/clientmore-actions-*.png
           if-no-files-found: error
           retention-days: 2
+      - name: Verify preview guide example links
+        if: matrix.check == 'focused-journeys'
+        run: python tests/preview_guide_examples.py
+      - name: Save the preview guide jump proof
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-preview-guide-proof
+          path: qa-artifacts/guide-doc-sorter-webkit-desktop.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify lightweight marketplace and event thumbnails
         if: matrix.check == 'focused-journeys'
         run: python tests/marketplace_thumbnail_bytes.py
@@ -180,9 +191,6 @@ jobs:
       - name: Check Arabic project deliverables at each step
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_project_steps.py
-      - name: Verify preview guide example links
-        if: matrix.check == 'focused-journeys'
-        run: python tests/preview_guide_examples.py
       - name: Verify reciprocal language links for services
         if: matrix.check == 'focused'
         run: python tests/service_language_routes.py

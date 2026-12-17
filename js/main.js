@@ -1076,6 +1076,11 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
         history.pushState(state, '', link.hash);
       }
       clearOldTeamTargetPaint();
+      if (link.classList.contains('preview-guide-example')) {
+        // History API updates do not always apply :target; materialize the lazy
+        // card before computing the guide destination rather than its placeholder.
+        holdTeamTargetPaint(target);
+      }
       target.focus({ preventScroll: true });
       target.scrollIntoView({ behavior: 'instant', block: 'start' });
       const websiteChoice = link.hasAttribute('data-website-choice-jump');
