@@ -86,7 +86,20 @@ async def check_gallery(browser, width):
         assert kind in LABELS, title
         if kind == "mockup":
             assert dimensions["fit"] == "contain", (title, dimensions)
-            assert (dimensions["declaredWidth"], dimensions["declaredHeight"]) == (dimensions["width"], dimensions["height"]), (title, dimensions)
+            if await image.get_attribute("srcset"):
+                # Width descriptors make naturalWidth density-corrected for the
+                # selected thumbnail. Verify both its shape and the original size.
+                original = await image.evaluate("""async img => {
+                    const original = new Image();
+                    original.src = img.src;
+                    await original.decode();
+                    return [original.naturalWidth, original.naturalHeight];
+                }""")
+                expected_height = dimensions["width"] * original[1] / original[0]
+                assert abs(dimensions["height"] - expected_height) <= 1, (title, dimensions, original)
+            else:
+                original = [dimensions["width"], dimensions["height"]]
+            assert [dimensions["declaredWidth"], dimensions["declaredHeight"]] == original, (title, dimensions, original)
         checked.append(title)
     assert len(set(checked)) == 24
     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
