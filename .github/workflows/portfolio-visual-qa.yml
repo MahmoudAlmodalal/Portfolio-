@@ -824,7 +824,7 @@ jobs:
                       await first_case.locator("img").evaluate("(img) => img.decode().catch(() => {})")
                       await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
                       await page.screenshot(path=f"qa-artifacts/{label}-featured.png", animations="disabled")
-                      await page.get_by_role("link", name="School attendance EduTracker").click()
+                      await page.locator("#skills").get_by_role("link", name="School attendance EduTracker", exact=True).click()
                       share_case = page.locator("#case-edutracker").get_by_role("button", name="Copy case link")
                       await share_case.evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 520, behavior:'instant'})")
                       await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
