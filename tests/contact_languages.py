@@ -26,8 +26,9 @@ async def check_focus_spacing(link):
 async def check_arabic_examples(page, output, engine):
     form = page.locator("#brief-form")
     await expect(form).to_be_visible()
-    inputs = form.locator("input[placeholder]")
-    await expect(inputs).to_have_count(3)
+    fields = form.locator(":is(input, textarea)[placeholder]")
+    await expect(fields).to_have_count(3)
+    await expect(form.locator("textarea#brief-need[placeholder]")).to_have_count(1)
     contrast = """input => {
         const canvas = Object.assign(document.createElement('canvas'), {width: 1, height: 1});
         const ctx = canvas.getContext('2d', {willReadFrequently: true});
@@ -53,12 +54,12 @@ async def check_arabic_examples(page, output, engine):
     if engine == "webkit":
         # WebKit can report the host text color rather than the pseudo-element color.
         await form.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
-        old = await page.add_style_tag(content=".brief-form input::placeholder {color: revert; opacity: revert;}")
+        old = await page.add_style_tag(content=".brief-form :is(input, textarea)::placeholder {color: revert; opacity: revert;}")
         await page.screenshot(path=output / "webkit-arabic-examples-default-390.png", animations="disabled")
         await old.evaluate("el => el.remove()")
         await page.screenshot(path=output / "webkit-arabic-examples-readable-390.png", animations="disabled")
         return
-    ratios = [await field.evaluate(contrast) for field in await inputs.all()]
+    ratios = [await field.evaluate(contrast) for field in await fields.all()]
     assert min(ratios) >= 4.5, (engine, ratios)
     print(f"{engine}: all 3 Arabic placeholders at 390px: minimum {min(ratios):.2f}:1")
 
