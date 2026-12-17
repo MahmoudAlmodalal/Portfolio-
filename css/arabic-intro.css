@@ -928,8 +928,8 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 }
 .brief-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-bottom: .85rem; }
 .brief-fields label, .brief-extra, .brief-preview label { display: block; font-weight: 700; }
-.brief-form input::placeholder { color: var(--quiet); opacity: 1; }
-.brief-fields input, .brief-extra input, .brief-preview textarea {
+.brief-form :is(input, textarea)::placeholder { color: var(--quiet); opacity: 1; }
+.brief-fields :is(input, textarea), .brief-extra input, .brief-preview textarea {
   display: block;
   width: 100%;
   min-height: 44px;
@@ -942,6 +942,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   font: inherit;
   font-weight: 400;
 }
+.brief-fields textarea { resize: vertical; line-height: 1.45; overflow-wrap: anywhere; }
 .brief-extra { margin-bottom: .85rem; }
 .brief-extra span, .brief-required {
   display: inline-block;
@@ -1282,7 +1283,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
     outline: 2px solid Highlight;
     outline-offset: 3px;
   }
-  .primary, .sample-site, .sample-actions .sample-enquiry, .brief-fields input, .brief-extra input, .brief-preview textarea {
+  .primary, .sample-site, .sample-actions .sample-enquiry, .brief-fields :is(input, textarea), .brief-extra input, .brief-preview textarea {
     border-color: ButtonText;
   }
   .outline, .sample-grid article, .brief-form { border-color: CanvasText; }

@@ -39,6 +39,8 @@ async def main():
                 await expect(audience).to_have_value("زبائن محل الصيانة والموظفين")
                 await expect(need).to_have_value("متابعة حالة الجهاز بدون اتصال، والموظف بحدّثها من مكان واحد")
                 await expect(audience).to_be_focused()
+                assert await need.evaluate("""el => el.tagName === 'TEXTAREA' &&
+                    el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth + 1""")
                 await expect(extra).to_have_value("")
                 await expect(preview).to_be_hidden()
                 assert len(page.context.pages) == 1
@@ -56,8 +58,14 @@ async def main():
                 await expect(extra).to_have_value("رابط عام لاحقاً")
                 await expect(page.locator("#brief-demo-example-status")).to_contain_text("خلّينا محتوى النموذج مثل ما هو")
                 await need.fill("متابعة الصفوف")
+                await need.evaluate("el => el.setSelectionRange(el.value.length, el.value.length)")
+                await need.press("Enter")
+                await expect(need).to_have_value("متابعة الصفوف\n")
+                await expect(preview).to_be_hidden()
+                await need.fill("متابعة الصفوف\nوتحديث الحالة")
                 await page.get_by_role("button", name="جهّز مسودة الرسالة", exact=True).press("Enter")
                 await expect(preview).to_be_visible()
+                assert "متابعة الصفوف\nوتحديث الحالة" in await draft.input_value()
                 await draft.fill("هذه مسودة كتبتها بنفسي.")
                 await control.press("Enter")
                 await expect(draft).to_have_value("هذه مسودة كتبتها بنفسي.")
