@@ -472,6 +472,11 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   text-decoration: none;
   font-weight: 700;
 }
+#doc-sorter-ar-demo-link { scroll-margin-block-start: 1.25rem; }
+#doc-sorter-ar-demo-link:target {
+  outline: 2px solid var(--brick);
+  outline-offset: -3px;
+}
 .sample-site:hover { border-color: var(--brick); }
 .sample-site-arrow { flex: none; line-height: 1; }
 .sample-site-tab {

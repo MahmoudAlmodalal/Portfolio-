@@ -9,7 +9,7 @@ BASE = (ROOT / "ar.html").as_uri()
 CASES = (
     ("شوف مثال EduTracker", "example-edutracker-ar", "EduTracker", "مش من سجلّ الطلاب"),
     ("روح لشرح رحلة الحجز", "booking-journey-ar-title", "2Wash", "لقطة محفوظة"),
-    ("شوف مثال تجربة ترتيب الملفات", "example-doc-sorter-ar", "Doc-sorter", "لقطة"),
+    ("روح لرابط تجربة ترتيب الملفات", "doc-sorter-ar-demo-link", "Doc-sorter", "لقطة"),
 )
 
 
@@ -88,12 +88,17 @@ async def main():
                         await page.go_back()
                         await expect(page).to_have_url(BASE)
                         await expect(guide).to_have_attribute("open", "")
-                    else:
+                    elif name != "Doc-sorter":
                         await expect(card).to_have_attribute("id", fragment)
                         await expect(card).to_be_in_viewport()
                     await expect(card.locator("figcaption")).to_contain_text(caption)
                     if name == "Doc-sorter":
                         demo = card.get_by_role("link", name="افتح صفحة التجربة", exact=True)
+                        await expect(demo).to_have_attribute("id", fragment)
+                        await expect(demo).to_be_in_viewport(ratio=1)
+                        await expect(demo).to_be_focused()
+                        await expect(demo).to_have_css("outline-style", "solid")
+                        assert len(page.context.pages) == 1, "Shortcut must not open the external demo"
                         await expect(demo).to_have_accessible_description("بتبويب جديد")
                         await expect(demo).to_have_attribute("href", "https://mahmoudalmodalal.github.io/docu-sort/")
                         await expect(demo).to_have_attribute("target", "_blank")
@@ -101,6 +106,9 @@ async def main():
                         if engine.name == "chromium" and width == 390:
                             await card.locator(".sample-actions").screenshot(
                                 path=output / "arabic-doc-sorter-demo-route-390.png", animations="disabled")
+                        await page.go_back()
+                        await expect(page).to_have_url(BASE)
+                        await expect(guide).to_have_attribute("open", "")
                     if name == "EduTracker":
                         actions = card.locator(".sample-actions")
                         current_gap, former_gap, font_size = await actions.evaluate("""el => {
