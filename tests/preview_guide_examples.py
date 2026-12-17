@@ -26,6 +26,25 @@ async def main():
                 page = await browser.new_page(viewport={"width": width, "height": 900},
                                               java_script_enabled=scripts, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
+                await page.goto(HOME + "#project-shortcuts")
+                if width == 320:
+                    await page.add_style_tag(content="html { font-size: 200% !important; }")
+                chooser = page.locator("#project-shortcuts")
+                noor_link = chooser.get_by_role("link", name="See a memorization tracking example", exact=True)
+                await expect(noor_link).to_have_attribute("href", "#case-noor-al-huda")
+                await expect(noor_link).not_to_have_attribute("target", "_blank")
+                bounds = await noor_link.bounding_box()
+                assert bounds and bounds["height"] >= 44 and bounds["x"] >= 0
+                assert bounds["x"] + bounds["width"] <= width + 1
+                if engine.name == "chromium" and width == 390:
+                    await chooser.screenshot(path=output / "noor-gallery-shortcut-390.png", animations="disabled")
+                await noor_link.press("Enter")
+                await expect(page).to_have_url(HOME + "#case-noor-al-huda")
+                noor_case = page.locator("#case-noor-al-huda")
+                await expect(noor_case.locator(".project-media-type")).to_have_text("Sign-in screen")
+                await expect(noor_case.get_by_role("heading", level=3)).to_be_in_viewport()
+                await expect(page.get_by_role("dialog")).to_have_count(0)
+                assert len(page.context.pages) == 1
                 await page.goto(HOME + "#projects")
                 if width == 320:
                     await page.add_style_tag(content="html { font-size: 200% !important; }")
