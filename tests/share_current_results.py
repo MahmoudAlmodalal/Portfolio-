@@ -60,7 +60,8 @@ async def main():
             assert parse_qs(urlsplit(current).query) == {"find": ["حضور"]}
             await page.evaluate("window.shareAttempts[1].resolve()")
             await expect(fallback).to_be_visible()
-            await expect(status).to_have_text("Copy the link below.")
+            await expect(status).to_have_text("Copy the results link below.")
+            await expect(field).to_have_accessible_name("Results link to copy")
             await expect(field).to_have_value(current)
             if engine.name == "chromium":
                 finder = page.locator(".project-discovery")
@@ -73,7 +74,8 @@ async def main():
             await category_share.press("Enter")
             await page.wait_for_function("window.shareAttempts.length === 4")
             await page.evaluate("window.shareAttempts[3].deny()")
-            await expect(status).to_have_text("Copy the category link below.")
+            await expect(status).to_have_text("Copy the category link below. It leaves out search text.")
+            await expect(field).to_have_accessible_name("Category-only link to copy")
             await expect(field).to_be_focused()
             assert parse_qs(urlsplit(await field.input_value()).query) == {"work": ["business"]}
             await expect(search).to_have_value("حضور")
@@ -92,7 +94,21 @@ async def main():
             await button.press("Enter")
             await page.wait_for_function("window.shareAttempts.length === 5")
             assert parse_qs(urlsplit(await page.evaluate("window.shareAttempts[4].value")).query) == {"work": ["business"]}
-            await page.evaluate("window.shareAttempts[4].resolve()")
+            await page.evaluate("window.shareAttempts[4].deny()")
+            await expect(field).to_have_accessible_name("Category-only link to copy")
+            await expect(status).to_have_text("Copy the category link below. It leaves out search text.")
+            if engine.name == "chromium":
+                await page.set_viewport_size({"width": 390, "height": 844})
+                await page.locator(".project-discovery").screenshot(
+                    path=output / "share-category-scope-390.png", animations="disabled")
+                await page.set_viewport_size({"width": 1440, "height": 900})
+                await page.locator(".project-discovery").screenshot(
+                    path=output / "share-category-scope-1440.png", animations="disabled")
+            await button.press("Enter")
+            await page.wait_for_function("window.shareAttempts.length === 6")
+            await page.evaluate("window.shareAttempts[5].resolve()")
+            await expect(status).to_have_text("Category link copied without search text.")
+            await expect(fallback).to_be_hidden()
             await page.get_by_role("button", name="All", exact=True).click()
             await expect(scope).to_be_hidden()
             # With the Arabic example link adjacent to Copy results link, describe
@@ -131,7 +147,8 @@ async def main():
             await page.evaluate("window.denyLateCopy()")
             await expect(fallback).to_be_visible()
             await expect(arabic).to_be_focused()
-            await expect(status).to_have_text("Copy the link below.")
+            await expect(status).to_have_text("Copy the results link below.")
+            await expect(field).to_have_accessible_name("Results link to copy")
             assert parse_qs(urlsplit(await field.input_value()).query) == {"find": ["موقع بلغتين"]}
             if engine.name == "chromium":
                 finder = page.locator(".project-discovery")

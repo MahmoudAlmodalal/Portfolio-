@@ -510,7 +510,7 @@ async def main():
                 value: {writeText: async () => { throw new Error('clipboard denied'); }}
             })""")
             await share.click()
-            fallback = page.get_by_label("Copy this link")
+            fallback = page.get_by_label("Results link to copy", exact=True)
             await expect(fallback).to_be_focused()
             await expect(fallback).to_have_value(copied)
             shared_page = await browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")

@@ -720,6 +720,7 @@ const projectResultArabic = document.getElementById('project-result-arabic');
 const projectShareStatus = document.getElementById('project-share-status');
 const projectShareFallback = document.getElementById('project-share-fallback');
 const projectShareUrl = document.getElementById('project-share-url');
+const projectShareUrlLabel = document.getElementById('project-share-url-label');
 let projectShareVersion = 0;
 const projectCategorySlugs = new Map([
   ['backend', 'business'], ['frontend', 'web-design'], ['ai', 'ai-automation']
@@ -775,14 +776,20 @@ if (projectShareBtn && projectShareStatus && projectShareFallback && projectShar
     const version = ++projectShareVersion;
     const startingFocus = document.activeElement;
     const url = currentProjectShareUrl(includeSearch);
+    const hasSearchText = new URL(url).searchParams.has('find');
     try {
       await navigator.clipboard.writeText(url);
       if (version !== projectShareVersion) return;
       projectShareFallback.hidden = true;
-      projectShareStatus.textContent = includeSearch ? 'Results link copied.' : 'Category link copied without your search text.';
+      projectShareStatus.textContent = hasSearchText ? 'Results link copied.' : 'Category link copied without search text.';
     } catch {
       if (version !== projectShareVersion) return;
-      projectShareStatus.textContent = includeSearch ? 'Copy the link below.' : 'Copy the category link below.';
+      projectShareStatus.textContent = hasSearchText
+        ? 'Copy the results link below.'
+        : 'Copy the category link below. It leaves out search text.';
+      if (projectShareUrlLabel) {
+        projectShareUrlLabel.textContent = hasSearchText ? 'Results link to copy' : 'Category-only link to copy';
+      }
       projectShareUrl.value = url;
       projectShareFallback.hidden = false;
       if (document.activeElement === startingFocus) {
