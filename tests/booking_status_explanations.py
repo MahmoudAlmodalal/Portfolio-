@@ -1,4 +1,4 @@
-"""In a booking preview, a request, a confirmed place and a full slot differ."""
+"""In a booking preview, request, confirmation, availability and cancellation differ."""
 import asyncio
 from pathlib import Path
 
@@ -38,9 +38,9 @@ async def main():
                     })()""")
                 await page.goto(en)
                 for url, panel_id, states, link_name, other in (
-                    (en, "booking-status", ["Request received:", "Booking confirmed:", "Time slot full:"],
+                    (en, "booking-status", ["Request received:", "Booking confirmed:", "Time slot full:", "Booking cancelled:"],
                      "مثال حالة الحجز بالعربي", ar),
-                    (ar, "booking-status-ar", ["طلبك وصل:", "حجزك تأكّد:", "الموعد ممتلئ:"],
+                    (ar, "booking-status-ar", ["طلبك وصل:", "حجزك تأكّد:", "الموعد ممتلئ:", "حجزك انلغى:"],
                      "Booking status example in English", en),
                 ):
                     if width == 320:
@@ -54,8 +54,18 @@ async def main():
                     await expect(panel).to_have_attribute("open", "")
                     await expect(panel.locator("li strong")).to_have_text(states)
                     cards = panel.get_by_role("list").get_by_role("listitem")
-                    await expect(cards).to_have_count(3)
-                    full = cards.last
+                    await expect(cards).to_have_count(4)
+                    full = panel.locator('[data-booking-state="full"]')
+                    cancelled = cards.last
+                    await expect(cancelled).to_have_attribute("data-booking-state", "cancelled")
+                    for phrase in (("المكان ما عاد محجوز إلك", "اختار موعد ثاني متاح") if url == ar
+                                   else ("Your place is no longer reserved", "choose another available time")):
+                        await expect(cancelled).to_contain_text(phrase)
+                    await expect(cancelled.get_by_role("button")).to_have_count(0)
+                    await expect(cancelled.get_by_role("link")).to_have_count(0)
+                    if engine.name == "chromium" and width == 390:
+                        lang = "ar" if url == ar else "en"
+                        await cancelled.screenshot(path=output / f"booking-cancelled-{lang}-390.png", animations="disabled")
                     await expect(full).to_have_attribute("data-booking-state", "full")
                     for phrase in (("موعد ٥ المسا ممتلئ", "اعرض ٦ كخيار بديل", "ما بنسجّل حجز على موعد ٥")
                                    if url == ar else ("5 p.m. is full", "offer 6 p.m. as an alternative",

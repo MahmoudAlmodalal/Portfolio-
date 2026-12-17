@@ -1365,6 +1365,8 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 #booking-status-ar [data-booking-state="confirmed"] strong { color: #305e49; }
 #booking-status-ar [data-booking-state="full"] { border-block-start-color: #893833; }
 #booking-status-ar [data-booking-state="full"] strong { color: #893833; }
+#booking-status-ar [data-booking-state="cancelled"] { grid-column: 1 / -1; border-block-start-color: #5e467e; }
+#booking-status-ar [data-booking-state="cancelled"] strong { color: #5e467e; }
 
 .sample-zoom-dialog {
   box-sizing: border-box;

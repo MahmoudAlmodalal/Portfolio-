@@ -3389,6 +3389,8 @@ body.lightbox-open { touch-action: auto; }
 #booking-status [data-booking-state="confirmed"] strong { color: #adeacc; }
 #booking-status [data-booking-state="full"] { border-block-start-color: #ffc1b0; }
 #booking-status [data-booking-state="full"] strong { color: #ffc1b0; }
+#booking-status [data-booking-state="cancelled"] { grid-column: 1 / -1; border-block-start-color: #dbccfa; }
+#booking-status [data-booking-state="cancelled"] strong { color: #dbccfa; }
 
 /* Optional check: attendance entered on a device versus the shared register. */
 .attendance-sync-check { border-block-start: 1px solid var(--border); }

@@ -82,6 +82,17 @@ jobs:
             qa-artifacts/guide-myshell-entry-390.png
           if-no-files-found: error
           retention-days: 2
+      - name: Verify the illustrated booking states in Arabic and English
+        if: matrix.check == 'focused-journeys'
+        run: python tests/booking_status_explanations.py
+      - name: Save both booking cancellation examples
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-booking-cancellation-proof
+          path: qa-artifacts/booking-cancelled-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify responsive thumbnails and their original previews
         if: matrix.check == 'focused-journeys'
         run: python tests/marketplace_thumbnail_bytes.py
@@ -107,9 +118,6 @@ jobs:
       - name: Verify confirmation before clearing an unsent Arabic enquiry
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_draft_reset.py
-      - name: Verify the illustrated booking states in Arabic and English
-        if: matrix.check == 'focused-journeys'
-        run: python tests/booking_status_explanations.py
       - name: Verify website examples for enquiries and bilingual updates
         if: matrix.check == 'focused-journeys'
         run: python tests/website_example_choices.py
