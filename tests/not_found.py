@@ -231,7 +231,10 @@ async def main():
                             await expect(field).to_be_hidden()
                             await expect(search.get_by_role("button", name="Find project")).to_have_count(0)
                             await expect(page.locator(".recovery-search-ar")).to_be_hidden()
-                            await expect(page.get_by_text("إذا البحث مش شغّال، افتح «اختَر مثال مباشرة» من هون.")).to_be_visible()
+                            # The text engine skips noscript subtrees. Inspect the rendered node directly.
+                            arabic_hint = page.locator(".recovery-ar-search-fallback")
+                            await expect(arabic_hint).to_be_visible()
+                            assert "اختَر مثال مباشرة" in (await arabic_hint.text_content() or "")
                             await expect(search.locator(".recovery-search-fallback")).to_contain_text(
                                 "Search is off.")
                             assert (await fallback.bounding_box())["height"] >= 44
