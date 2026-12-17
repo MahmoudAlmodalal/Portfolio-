@@ -1627,8 +1627,12 @@ async def main():
             original_height = (await frame.bounding_box())["height"]
             await preview.focus()
             await expect(preview).to_be_focused()
-            await preview.locator("img").evaluate("img => img.src = 'images/qa-mockup-unavailable.webp'")
+            await preview.locator("img").evaluate("""img => {
+                img.srcset = 'images/qa-mockup-unavailable-small.webp 480w, images/qa-mockup-unavailable-large.webp 1050w';
+                img.src = 'images/qa-mockup-unavailable-original.webp';
+            }""")
             await expect(card.get_by_text("Preview image unavailable")).to_be_visible()
+            assert await preview.locator("img").get_attribute("srcset") is None
             await expect(frame).not_to_have_attribute("href", re.compile(".+"))
             fallback = card.locator(".card-image-fallback")
             await expect(fallback.locator(".card-image-fallback-next")).to_have_text("Read the project details below")
