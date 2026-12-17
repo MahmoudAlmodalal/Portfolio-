@@ -105,6 +105,14 @@ jobs:
       - name: Verify recurring site costs in both languages
         if: matrix.check == 'focused'
         run: python tests/running_costs.py
+      - name: Save the bilingual support routes
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-running-costs-support-proof
+          path: qa-artifacts/running-costs-support-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Save the offline task checklist examples
         if: matrix.check == 'focused'
         uses: actions/upload-artifact@v4

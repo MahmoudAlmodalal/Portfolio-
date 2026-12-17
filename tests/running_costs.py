@@ -79,7 +79,25 @@ async def main():
                     await expect(other_summary).to_have_text(other_question)
                     await expect(other_summary).to_be_focused()
                     await other_summary.press("Enter")
-                    await expect(page.locator(other_panel).get_by_text(other_optional, exact=True)).to_be_visible()
+                    other_costs = page.locator(other_panel)
+                    await expect(other_costs.get_by_text(other_optional, exact=True)).to_be_visible()
+                    support = other_costs.locator(".running-support-route")
+                    repair_link = support.get_by_role("link", name=(
+                        "شوف كيف توصف مشكلة بالحجز" if other_lang == "ar" else "See how to report a booking issue"))
+                    repair_hash = "#repair-question-ar" if other_lang == "ar" else "#existing-site-repair"
+                    await expect(repair_link).to_have_attribute("href", repair_hash)
+                    assert (await repair_link.bounding_box())["height"] >= 44
+                    await repair_link.focus()
+                    await expect(repair_link).to_be_focused()
+                    if engine.name == "chromium" and width == 390:
+                        await support.screenshot(path=output / f"running-costs-support-{other_lang}-390.png",
+                                                 animations="disabled")
+                    await page.keyboard.press("Enter")
+                    await expect(page).to_have_url((ROOT / other_file).as_uri() + repair_hash)
+                    repair = page.locator(repair_hash)
+                    await expect(repair).to_be_focused()
+                    await page.keyboard.press("Enter")
+                    await expect(repair.locator("..").locator(".repair-reproduce")).to_be_visible()
                     simple_id = "#start-simple-question-ar" if other_lang == "ar" else "#start-simple-question"
                     simple = page.locator(simple_id)
                     simple_panel = simple.locator("..")
