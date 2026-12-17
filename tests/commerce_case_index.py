@@ -36,19 +36,27 @@ async def main():
                             await panel.press("Enter")
                         await expect(panel).to_be_focused()
                         await expect(shortcuts).to_be_hidden()
-                        border, closed_arrow = await panel.evaluate("""el => [
-                            el.getBoundingClientRect().height,
-                            getComputedStyle(el, '::after').transform,
-                        ]""")
-                        assert border >= 44 and closed_arrow != "none", (engine.name, width, border, closed_arrow)
+                        # Native disclosure layout and pseudo-element styles can settle
+                        # on different frames, notably in WebKit with scripting off.
+                        async def expect_arrow(expanded):
+                            await page.wait_for_function("""expanded => {
+                                const summary = document.querySelector('#project-shortcuts > summary');
+                                if (summary.parentElement.open !== expanded) return false;
+                                const transform = getComputedStyle(summary, '::after').transform;
+                                return transform !== 'none' &&
+                                    (expanded ? new DOMMatrix(transform).a < 0 : new DOMMatrix(transform).a > 0);
+                            }""", arg=expanded)
+
+                        await expect_arrow(False)
+                        height = await panel.evaluate("el => el.getBoundingClientRect().height")
+                        assert height >= 44, (engine.name, width, height)
                         if engine.name == "chromium":
                             await panel.screenshot(path=output / f"gallery-chooser-closed-{width}.png",
                                                    animations="disabled")
                         await panel.press("Enter")
                         await expect(shortcuts).to_be_visible()
                         await expect(panel).to_be_focused()
-                        open_arrow = await panel.evaluate("el => getComputedStyle(el, '::after').transform")
-                        assert open_arrow not in ("none", closed_arrow), (engine.name, width, closed_arrow, open_arrow)
+                        await expect_arrow(True)
                         assert await panel.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                         if engine.name == "chromium":
                             await panel.locator("xpath=..").screenshot(
