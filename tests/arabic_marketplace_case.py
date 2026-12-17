@@ -22,7 +22,9 @@ async def main():
                 page.set_default_timeout(10_000)
                 await page.route("https://**/*", lambda route: route.abort())
                 await page.goto(AR + "#sample-chooser")
-                await page.get_by_role("link", name="سوق لعدّة بائعين").press("Enter")
+                shortcut = page.locator("#sample-chooser").get_by_role(
+                    "link", name="سوق لعدّة بائعين", exact=True)
+                await shortcut.press("Enter")
                 await expect(page).to_have_url(AR + "#example-souqi-ar")
                 card = page.get_by_role("article", name="سوقي", exact=True)
                 await expect(card).to_be_focused()
