@@ -30,6 +30,29 @@ async def main():
                         await page.add_style_tag(content="html { font-size: 200% !important; }")
                     panel = page.get_by_text("Jump to an example", exact=True)
                     shortcuts = page.get_by_role("navigation", name="Start by project need")
+                    if width < 600 and name == CASES[0][0]:
+                        await panel.focus()
+                        if await shortcuts.is_visible():
+                            await panel.press("Enter")
+                        await expect(panel).to_be_focused()
+                        await expect(shortcuts).to_be_hidden()
+                        border, closed_arrow = await panel.evaluate("""el => [
+                            el.getBoundingClientRect().height,
+                            getComputedStyle(el, '::after').transform,
+                        ]""")
+                        assert border >= 44 and closed_arrow != "none", (engine.name, width, border, closed_arrow)
+                        if engine.name == "chromium":
+                            await panel.screenshot(path=output / f"gallery-chooser-closed-{width}.png",
+                                                   animations="disabled")
+                        await panel.press("Enter")
+                        await expect(shortcuts).to_be_visible()
+                        await expect(panel).to_be_focused()
+                        open_arrow = await panel.evaluate("el => getComputedStyle(el, '::after').transform")
+                        assert open_arrow not in ("none", closed_arrow), (engine.name, width, closed_arrow, open_arrow)
+                        assert await panel.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                        if engine.name == "chromium":
+                            await panel.locator("xpath=..").screenshot(
+                                path=output / f"gallery-chooser-open-{width}.png", animations="disabled")
                     if not await shortcuts.is_visible():
                         await panel.press("Enter")
                     links = shortcuts.get_by_role("link")
