@@ -89,6 +89,25 @@ async def main():
                 await page.goto(URL + "?" + urlencode({"find": pasted}) + "#projects")
                 await expect(search).to_have_value(pasted)
                 assert await cards.evaluate_all("items => items.map(item => item.id)") == baseline
+            noor_raw = "«مُتابَعَةُ الحِفْظ؟»"
+            await page.goto(URL + "?" + urlencode({"find": noor_raw}) + "#projects")
+            noor_ar = page.get_by_role("link", name="النتيجة بالعربي", exact=True)
+            await expect(noor_ar).to_have_attribute("href", "ar.html#example-noor-ar")
+            await expect(noor_ar).to_have_attribute("referrerpolicy", "no-referrer")
+            await noor_ar.press("Enter")
+            await expect(page).to_have_url((ROOT / "ar.html").as_uri() + "#example-noor-ar")
+            story = page.get_by_role("article", name="نور الهدى", exact=True)
+            await expect(story.get_by_role("heading", name="نور الهدى")).to_be_in_viewport()
+            await expect(story).to_contain_text("مش من سجلّ طالب")
+            await expect(story.get_by_role("link", name="التفاصيل بالإنجليزي")).to_have_attribute(
+                "href", "index.html#case-noor-al-huda"
+            )
+            assert await story.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+            if engine.name == "chromium":
+                await story.screenshot(path=output / "arabic-education-search-story-390.png", animations="disabled")
+            await page.go_back()
+            await expect(search).to_have_value(noor_raw)
+            await expect(noor_ar).to_be_visible()
             raw = "«مَوْقِع، بِلُغَتَيْن؟»"
             shared_ar = URL + "?" + urlencode({"find": raw}) + "#projects"
             await page.goto(shared_ar)
