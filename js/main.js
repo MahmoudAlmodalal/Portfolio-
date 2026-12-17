@@ -1622,21 +1622,31 @@ document.querySelectorAll('.featured-project[id] .case-share-btn').forEach(butto
   const field = card.querySelector('.case-share-field');
   if (!feedback || !field) return;
   button.hidden = false;
+  let revision = 0;
   button.addEventListener('click', async () => {
-    const url = new URL(window.location.href);
+    const current = ++revision;
+    const origin = window.location.href;
+    const startingFocus = document.activeElement;
+    const url = new URL(origin);
     url.search = '';
     url.hash = card.id;
     field.hidden = true;
     feedback.textContent = '';
     try {
       await navigator.clipboard.writeText(url.href);
+      if (current !== revision || window.location.href !== origin) return;
       feedback.textContent = 'Case link copied.';
     } catch {
-      feedback.textContent = 'Copy the selected link manually.';
+      if (current !== revision || window.location.href !== origin) return;
       field.value = url.href;
       field.hidden = false;
-      field.focus();
-      field.select();
+      if (document.activeElement === startingFocus) {
+        field.focus();
+        field.select();
+        feedback.textContent = 'Copy the selected link manually.';
+      } else {
+        feedback.textContent = 'Automatic copy is unavailable. Copy the link from the field.';
+      }
     }
   });
 });

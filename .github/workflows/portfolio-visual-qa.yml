@@ -531,6 +531,17 @@ jobs:
       - name: Verify current portfolio search sharing
         if: matrix.check == 'focused-journeys'
         run: python tests/share_current_results.py
+      - name: Verify delayed featured project copy keeps focus
+        if: matrix.check == 'focused'
+        run: python tests/featured_case_share.py
+      - name: Save the case link fallback evidence
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-featured-case-copy-proof
+          path: qa-artifacts/featured-case-copy-fallback-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify team tool examples
         if: matrix.check == 'interactions'
         run: python tests/team_tool_examples.py
