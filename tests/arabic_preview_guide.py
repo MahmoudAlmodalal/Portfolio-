@@ -111,20 +111,26 @@ async def main():
                         await expect(guide).to_have_attribute("open", "")
                     if name == "EduTracker":
                         actions = card.locator(".sample-actions")
-                        current_gap, former_gap, font_size = await actions.evaluate("""el => {
+                        current_gap, matched_gap, former_gap, font_size = await actions.evaluate("""el => {
                             const example = el.previousElementSibling;
                             const firstLink = el.querySelector('a');
                             const gap = () => firstLink.getBoundingClientRect().top -
                                 example.getBoundingClientRect().bottom;
                             const current = gap();
+                            // Re-create the same old card for both historical measurements.
+                            // The newer related example can fill the spare flex space.
+                            const related = el.nextElementSibling;
+                            if (related?.classList.contains('attendance-related-example')) related.hidden = true;
+                            const compact = gap();
                             el.style.marginBlockStart = 'auto';
                             const former = gap();
                             el.style.removeProperty('margin-block-start');
-                            return [current, former, parseFloat(getComputedStyle(document.documentElement).fontSize)];
+                            if (related?.classList.contains('attendance-related-example')) related.hidden = false;
+                            return [current, compact, former, parseFloat(getComputedStyle(document.documentElement).fontSize)];
                         }""")
                         assert 0 <= current_gap <= font_size * 2, (engine.name, width, current_gap, font_size)
                         if width == 1440:
-                            assert former_gap - current_gap >= 2 * font_size, (engine.name, width, current_gap, former_gap)
+                            assert former_gap - matched_gap >= 2 * font_size, (engine.name, width, matched_gap, former_gap)
                         if engine.name == "chromium" and width == 1440:
                             await card.locator(".sample-copy").screenshot(
                                 path=output / "arabic-edutracker-actions-near-example.png", animations="disabled")
