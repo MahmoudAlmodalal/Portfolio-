@@ -81,6 +81,13 @@ async def main():
                 await page.goto(EN.replace("#case-edutracker", "#case-noor-al-huda"))
                 noor = page.get_by_role("article", name="Noor Al-Huda", exact=True)
                 await noor.get_by_text("About Noor Al-Huda", exact=True).press("Enter")
+                note = noor.get_by_role("figure", name="A sample lesson note, not a student record")
+                await expect(note.locator("dt")).to_have_text(["At the end of the lesson", "At the next lesson"])
+                await expect(note.locator("dd").first).to_contain_text("Needs one more review")
+                await expect(note.locator("dd").last).to_contain_text("before choosing a new passage")
+                assert await note.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await note.screenshot(path=output / "noor-sample-lesson-note-390.png", animations="disabled")
                 route = noor.get_by_role("link", name="See the attendance example")
                 await expect(route).to_have_accessible_description(
                     "Saving on the device and reaching the school register are different checks. "

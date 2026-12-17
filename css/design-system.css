@@ -3407,6 +3407,24 @@ body.lightbox-open { touch-action: auto; }
   text-underline-offset: .2em;
 }
 
+.noor-study-note {
+  margin: .75rem 0;
+  padding: .7rem .85rem;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--accent-dark);
+  background: var(--paper-strong);
+  overflow-wrap: anywhere;
+}
+.noor-study-note figcaption { color: var(--accent-dark); font-weight: 750; }
+.noor-study-note dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+  gap: .5rem .9rem;
+  margin: .55rem 0 0;
+}
+.noor-study-note dl > div { min-inline-size: 0; border-block-start: 1px solid var(--border); padding-block-start: .4rem; }
+.noor-study-note dt { font-weight: 700; }
+.noor-study-note dd { margin: .18rem 0 0; color: var(--text); }
 .offline-save-states {
   margin: .4rem 0 .7rem;
   padding: 0;
