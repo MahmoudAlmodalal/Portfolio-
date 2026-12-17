@@ -492,7 +492,11 @@ async def main():
             await expect(page.locator("#project-no-results")).not_to_be_visible()
             await expect(page.get_by_role("button", name="Copy results link")).not_to_be_visible()
             await page.get_by_role("button", name="Web & design").click()
+            category_link = page.get_by_role("button", name="Copy category link", exact=True)
+            await expect(category_link).to_be_visible()
             await search.fill("Summit Creative Studio")
+            await expect(category_link).to_be_hidden()
+            await expect(page.get_by_role("button", name="Copy category only", exact=True)).to_be_visible()
             # Verify both writing the generated link and the fallback when denied.
             await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
                 configurable: true,

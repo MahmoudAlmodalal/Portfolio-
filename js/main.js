@@ -880,7 +880,11 @@ function updateVisibleProjectCount() {
     else projectResultArabic.removeAttribute('href');
   }
   const canShare = matches.length > 0 && (hasCategory || hasSearch);
-  if (projectShareBtn) projectShareBtn.hidden = !canShare;
+  if (projectShareBtn) {
+    projectShareBtn.hidden = !canShare;
+    const copyLabel = !hasSearch && hasCategory ? 'Copy category link' : 'Copy results link';
+    if (projectShareBtn.textContent !== copyLabel) projectShareBtn.textContent = copyLabel;
+  }
   const shareCategoryOnly = canShare && hasCategory && hasSearch;
   if (projectShareCategory) projectShareCategory.hidden = !shareCategoryOnly;
   if (projectShareCategoryNote) projectShareCategoryNote.hidden = !shareCategoryOnly;
@@ -888,7 +892,7 @@ function updateVisibleProjectCount() {
     projectShareScope.hidden = !canShare;
     projectShareScope.textContent = !canShare ? '' : hasSearch
       ? (hasCategory ? 'Copying the results link includes your search text and selected category.' : 'Copying the results link includes your search text.')
-      : 'Copying the results link includes only the selected category.';
+      : 'This link opens the selected category without search text.';
   }
   if (projectResetBtn) projectResetBtn.hidden = activeCategory === 'all' || !projectSearchTerms.length;
   // A clipboard permission prompt may settle after the visitor changes the results.

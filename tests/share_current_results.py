@@ -90,8 +90,12 @@ async def main():
                     path=output / "share-category-only-1440.png", animations="disabled")
             await search.fill("« ، ؟ »")
             await expect(category_share).to_be_hidden()
-            await expect(button).to_have_accessible_description("Copying the results link includes only the selected category.")
-            await button.press("Enter")
+            category_link = page.get_by_role("button", name="Copy category link", exact=True)
+            await expect(button).to_be_hidden()
+            await expect(category_link).to_be_visible()
+            await expect(category_link).to_have_accessible_description(
+                "This link opens the selected category without search text.")
+            await category_link.press("Enter")
             await page.wait_for_function("window.shareAttempts.length === 5")
             assert parse_qs(urlsplit(await page.evaluate("window.shareAttempts[4].value")).query) == {"work": ["business"]}
             await page.evaluate("window.shareAttempts[4].deny()")
@@ -104,7 +108,7 @@ async def main():
                 await page.set_viewport_size({"width": 1440, "height": 900})
                 await page.locator(".project-discovery").screenshot(
                     path=output / "share-category-scope-1440.png", animations="disabled")
-            await button.press("Enter")
+            await category_link.press("Enter")
             await page.wait_for_function("window.shareAttempts.length === 6")
             await page.evaluate("window.shareAttempts[5].resolve()")
             await expect(status).to_have_text("Category link copied without search text.")
