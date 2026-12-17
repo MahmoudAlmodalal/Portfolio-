@@ -36,18 +36,10 @@ async def main():
                             await panel.press("Enter")
                         await expect(panel).to_be_focused()
                         await expect(shortcuts).to_be_hidden()
-                        # Native disclosure layout and pseudo-element styles can settle
-                        # on different frames, notably in WebKit with scripting off.
-                        async def expect_arrow(expanded):
-                            await page.wait_for_function("""expanded => {
-                                const summary = document.querySelector('#project-shortcuts > summary');
-                                if (summary.parentElement.open !== expanded) return false;
-                                const transform = getComputedStyle(summary, '::after').transform;
-                                return transform !== 'none' &&
-                                    (expanded ? new DOMMatrix(transform).a < 0 : new DOMMatrix(transform).a > 0);
-                            }""", arg=expanded)
-
-                        await expect_arrow(False)
+                        closed_arrow = panel.locator(".case-index-chevron-closed")
+                        open_arrow = panel.locator(".case-index-chevron-open")
+                        await expect(closed_arrow).to_be_visible()
+                        await expect(open_arrow).to_be_hidden()
                         height = await panel.evaluate("el => el.getBoundingClientRect().height")
                         assert height >= 44, (engine.name, width, height)
                         if engine.name == "chromium":
@@ -56,7 +48,8 @@ async def main():
                         await panel.press("Enter")
                         await expect(shortcuts).to_be_visible()
                         await expect(panel).to_be_focused()
-                        await expect_arrow(True)
+                        await expect(open_arrow).to_be_visible()
+                        await expect(closed_arrow).to_be_hidden()
                         assert await panel.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                         if engine.name == "chromium":
                             await panel.locator("xpath=..").screenshot(

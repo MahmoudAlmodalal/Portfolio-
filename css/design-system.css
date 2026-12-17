@@ -677,19 +677,18 @@ html.projects-enhanced [data-project-fallback] { display: none; }
     cursor: pointer;
   }
   .case-index-panel > summary::-webkit-details-marker { display: none; }
-  .case-index-panel > summary::after {
-    content: "";
-    inline-size: .55em;
-    block-size: .55em;
-    margin-inline-end: .18em;
-    border: solid currentColor;
-    border-width: 0 2px 2px 0;
-    transform: translateY(-.13em) rotate(45deg);
+  .case-index-chevron {
+    inline-size: .95em;
+    block-size: .95em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .case-index-panel[open] > summary { border-color: currentColor; }
-  .case-index-panel[open] > summary::after {
-    transform: translateY(.13em) rotate(225deg);
-  }
+  .case-index-panel:not([open]) .case-index-chevron-open,
+  .case-index-panel[open] .case-index-chevron-closed { display: none; }
   .case-index-panel > summary:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
   .case-index-panel .case-index-title { display: none; }
   .case-index-panel .case-index { margin: .4rem 0 0; }
