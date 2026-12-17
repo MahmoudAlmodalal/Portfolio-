@@ -58,6 +58,17 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP" --hosted-ubuntu
+      - name: Verify the shortcut to preview links
+        if: matrix.check == 'focused'
+        run: python tests/preview_link_shortcut.py
+      - name: Save the mobile preview links shortcut
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-preview-link-shortcut-proof
+          path: qa-artifacts/preview-links-jump-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify motion preference changes without a reload
         if: matrix.check == 'focused'
         run: python tests/dynamic_reduced_motion.py

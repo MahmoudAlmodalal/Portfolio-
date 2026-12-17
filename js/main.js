@@ -441,6 +441,18 @@ function closeLightbox() {
 }
 
 if (lightbox) {
+  lightbox.querySelector('#lightbox-jump-links')?.addEventListener('click', () => {
+    const panel = lightbox.querySelector('.lightbox-panel');
+    const header = panel?.querySelector('.lightbox-header');
+    const controls = panel?.querySelectorAll('.lightbox-actions a[href], .lightbox-actions button') ?? [];
+    const target = Array.from(controls).find(control =>
+      control.getClientRects().length && !control.disabled && control.getAttribute('aria-disabled') !== 'true'
+    );
+    if (!panel || !header || !target) return;
+    const offset = target.getBoundingClientRect().top - header.getBoundingClientRect().bottom - 12;
+    panel.scrollTo({ top: panel.scrollTop + offset, behavior: 'instant' });
+    target.focus({ preventScroll: true });
+  });
   lightboxArabic?.addEventListener('click', event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     const destination = lightboxArabic.href;

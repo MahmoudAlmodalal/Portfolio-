@@ -2878,6 +2878,9 @@ body.lightbox-open { touch-action: auto; }
   top: 0;
   z-index: 1;
 }
+.lightbox-header-actions { display: flex; align-items: center; flex: none; gap: .35rem; }
+.lightbox-info { min-inline-size: 0; overflow-wrap: anywhere; }
+#lightbox-jump-links { gap: .25rem; background: var(--paper-strong); font-family: inherit; cursor: pointer; }
 @media (max-height: 530px) {
   .project-lightbox { padding: .55rem; }
   .lightbox-panel { max-height: calc(100dvh - 1.1rem); }
