@@ -40,9 +40,10 @@ async def main():
                     box = await link.bounding_box()
                     assert box and box["height"] >= 44 and box["x"] >= 0
                     assert box["x"] + box["width"] <= width + 1
-                    await expect(link).to_have_attribute("href", f"#{case_id}")
+                    destination = "doc-sorter-demo-link" if case_id == "case-doc-sorter" else case_id
+                    await expect(link).to_have_attribute("href", f"#{destination}")
                     await link.press("Enter")
-                    await expect(page).to_have_url(f"{HOME}#{case_id}")
+                    await expect(page).to_have_url(f"{HOME}#{destination}")
                     case = page.locator(f"#{case_id}")
                     await expect(case.locator(".project-media-type")).to_have_text(media_type)
                     await expect(case).to_be_in_viewport()
@@ -53,23 +54,20 @@ async def main():
                             await case.locator(".featured-card-heading").screenshot(
                                 path=output / "noor-sign-in-label-390.png", animations="disabled")
                     if case_id == "case-doc-sorter":
-                        heading = case.get_by_role("heading", name="Doc-sorter", exact=True)
-                        if scripts:
-                            await expect(case).to_have_css("content-visibility", "visible")
+                        demo = case.get_by_role("link", name="Open demo page", exact=True)
                         try:
-                            await expect(heading).to_be_in_viewport()
+                            await expect(demo).to_be_in_viewport()
                             if scripts:
-                                await expect(case).to_be_focused()
+                                await expect(demo).to_be_focused()
                         except AssertionError:
-                            print(await heading.evaluate('el => ({rect: el.getBoundingClientRect().toJSON(), viewport: innerHeight, scrollY, focus: document.activeElement?.id})'))
+                            print(await demo.evaluate('el => ({rect: el.getBoundingClientRect().toJSON(), viewport: innerHeight, scrollY, focus: document.activeElement?.id})'))
                             await page.screenshot(path=output / f"guide-doc-sorter-failure-{engine.name}-{width}.png", animations="disabled")
                             raise
-                        if engine.name == "webkit" and width == 1440:
-                            await page.screenshot(path=output / "guide-doc-sorter-webkit-desktop.png", animations="disabled")
-                        await expect(case.get_by_role("link", name="Open demo page", exact=True)).to_have_attribute(
-                            "href", "https://mahmoudalmodalal.github.io/docu-sort/")
+                        await expect(demo).to_have_attribute("href", "https://mahmoudalmodalal.github.io/docu-sort/")
                         await expect(case.get_by_text("Previews the folders without uploading or changing files.",
                                                       exact=False)).to_be_visible()
+                        if engine.name == "webkit" and width == 1440:
+                            await page.screenshot(path=output / "guide-doc-sorter-webkit-desktop.png", animations="disabled")
                     if case_id == "case-bookhaven":
                         await expect(case.locator(".case-access-note")).to_contain_text(
                             "no public storefront or checkout link")

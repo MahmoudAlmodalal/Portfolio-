@@ -1048,12 +1048,13 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button > 0) return;
     const target = document.getElementById(link.hash.slice(1));
     const previousFocus = document.activeElement;
-    if (target?.style.display === 'none') {
+    const destinationCard = target?.closest('.project-card') ?? target;
+    if (destinationCard?.style.display === 'none') {
       if (searchField && searchField.value) {
         searchField.value = '';
         searchField.dispatchEvent(new Event('input'));
       }
-      if (target.style.display === 'none') {
+      if (destinationCard.style.display === 'none') {
         filterBar?.querySelector('[data-filter="all"]')?.click();
       }
     }
@@ -1076,11 +1077,6 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
         history.pushState(state, '', link.hash);
       }
       clearOldTeamTargetPaint();
-      if (link.classList.contains('preview-guide-example')) {
-        // History API updates do not always apply :target; materialize the lazy
-        // card before computing the guide destination rather than its placeholder.
-        holdTeamTargetPaint(target);
-      }
       target.focus({ preventScroll: true });
       target.scrollIntoView({ behavior: 'instant', block: 'start' });
       const websiteChoice = link.hasAttribute('data-website-choice-jump');
