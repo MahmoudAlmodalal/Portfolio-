@@ -49,7 +49,7 @@ async def main():
                 await arabic.press("Enter")
                 await expect(page).to_have_url((ROOT / "ar.html").as_uri() + "#restore-check-ar")
                 restore = page.locator("#restore-check-ar")
-                summary = restore.locator("summary")
+                summary = restore.locator("#restore-check-ar-question")
                 await expect(summary).to_be_in_viewport()
                 example = restore.locator(".handover-scope")
                 await expect(example).to_be_hidden()
