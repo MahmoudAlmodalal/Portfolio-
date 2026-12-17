@@ -45,17 +45,26 @@ async def main():
                         await page.goto(f"{HOME}?find={quote(case_title)}#projects")
                         result = page.locator(f".is-single-result > #case-{source}")
                         await expect(result).to_be_visible()
-                        image = await result.locator(".project-card-img").bounding_box()
-                        details = await result.locator(".project-desc").bounding_box()
-                        choice = await result.locator(".website-example-choice").bounding_box()
-                        actions = await result.locator(".website-example-actions").bounding_box()
+                        await result.locator("img").scroll_into_view_if_needed()
+                        await result.locator("img").evaluate("img => img.decode()")
+                        await page.evaluate("""async () => {
+                            await document.fonts.ready;
+                            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                        }""")
+                        image, details, choice, actions = await result.evaluate("""card => [
+                            '.project-card-img', '.project-desc', '.website-example-choice', '.website-example-actions'
+                        ].map(selector => {
+                            const {x, y, width, height} = card.querySelector(selector).getBoundingClientRect();
+                            return {x, y, width, height};
+                        })""")
+                        if engine.name == "webkit":
+                            await result.screenshot(path=evidence / f"website-choice-{source}-single-result-1440-webkit.png",
+                                                    animations="disabled")
                         assert choice["x"] >= image["x"] + image["width"] - 1, (engine.name, source, image, choice)
                         assert abs(choice["x"] - details["x"]) <= 24, (engine.name, source, details, choice)
                         assert details["y"] + details["height"] <= choice["y"] + 1, (engine.name, source, details, choice)
                         assert choice["y"] + choice["height"] <= actions["y"] + 1, (engine.name, source, choice, actions)
                         if engine.name == "chromium":
-                            await result.locator("img").scroll_into_view_if_needed()
-                            await result.locator("img").evaluate("img => img.decode()")
                             await result.screenshot(path=evidence / f"website-choice-{source}-single-result-1440.png",
                                                     animations="disabled")
                     await page.goto(HOME + f"#case-{source}")
