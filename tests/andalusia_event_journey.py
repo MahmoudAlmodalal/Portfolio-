@@ -27,6 +27,14 @@ async def main():
                 await expect(shortcuts.get_by_role("link", name="Try a sample in your browser")).to_be_visible()
                 await bilingual.focus()
                 await expect(bilingual).to_be_focused()
+                await expect(bilingual).to_have_css("border-top-style", "solid")
+                await expect(bilingual).to_have_css("outline-offset", "-3px")
+                actions = shortcuts.locator(".case-index-extras")
+                grid = shortcuts.get_by_role("navigation", name="Start by project need")
+                action_box, grid_box = await actions.bounding_box(), await grid.bounding_box()
+                assert action_box and grid_box
+                assert action_box["y"] >= grid_box["y"] + grid_box["height"] + 3
+
                 bounds = await bilingual.bounding_box()
                 assert bounds and bounds["height"] >= 44 and bounds["x"] + bounds["width"] <= width + 1
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")

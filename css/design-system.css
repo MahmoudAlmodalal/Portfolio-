@@ -556,8 +556,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .case-index-extras {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 clamp(.6rem, 2vw, 1.2rem);
-  margin-block-end: .5rem;
+  gap: .35rem .55rem;
+  margin-block: .35rem .5rem;
 }
 .case-index-extra-link {
   display: inline-flex;
@@ -565,12 +565,22 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   gap: .4rem;
   min-block-size: 46px;
   max-inline-size: 100%;
+  padding: .25rem .65rem;
   color: var(--accent-dark);
+  background: var(--paper-strong);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2);
   font-size: .85rem;
   font-weight: 650;
   overflow-wrap: anywhere;
   text-decoration: underline;
   text-underline-offset: .2em;
+}
+.case-index-extra-link > span { flex: none; }
+.case-index-extra-link:hover { border-color: var(--accent-dark); }
+.case-index-extra-link:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: -3px;
 }
 
 .browser-demo-choices ul {
