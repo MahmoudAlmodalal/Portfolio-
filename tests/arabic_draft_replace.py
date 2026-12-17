@@ -50,6 +50,22 @@ async def main():
                                for item in (first, second)), (engine.name, width, panel, first, second)
                     if engine.name == "chromium" and width == 390:
                         await actions.screenshot(path=output / "arabic-draft-actions-390.png", animations="disabled")
+                space = page.locator("#brief-draft-space")
+                await expect(space).to_be_visible()
+                assert await draft.evaluate("el => el.maxLength") == 750
+                await draft.fill("أ" * 749)
+                await expect(space).to_have_text("المساحة المتبقية: ١")
+                await draft.press("End")
+                await draft.press("x")
+                await expect(space).to_have_text("وصلت للحد الأقصى. احذف من النص إذا بدك تضيف.")
+                assert len(await draft.input_value()) == 750
+                await draft.press("x")
+                assert len(await draft.input_value()) == 750
+                assert await space.evaluate("el => el.scrollWidth <= el.clientWidth")
+                if engine.name == "chromium" and width in (390, 320):
+                    await space.screenshot(path=output / f"arabic-draft-character-limit-{width}.png", animations="disabled")
+                await draft.press("Backspace")
+                await expect(space).to_have_text("المساحة المتبقية: ١")
                 await draft.fill(MANUAL_DRAFT)
                 await audience.fill("فريق التدريب")
                 await submit.click()

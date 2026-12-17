@@ -6,6 +6,7 @@ const extra = document.getElementById('brief-extra');
 const draft = document.getElementById('brief-draft');
 const preview = document.getElementById('brief-preview');
 const draftUpdateNote = document.getElementById('brief-update-note');
+const draftSpace = document.getElementById('brief-draft-space');
 const replaceConfirmation = document.getElementById('brief-replace-confirmation');
 const keepDraft = document.getElementById('brief-keep-draft');
 const replaceDraft = document.getElementById('brief-replace-draft');
@@ -78,6 +79,14 @@ if (brief && audience && need && draft && preview && mail && directMail) {
     briefCopyRevision += 1;
     if (briefCopyStatus) briefCopyStatus.textContent = '';
     if (briefCopy) briefCopy.disabled = !draft.value.trim();
+    if (draftSpace) {
+      const remaining = Math.max(0, draft.maxLength - draft.value.length);
+      const arabicDigits = String(remaining).replace(/[0-9]/g, digit => '٠١٢٣٤٥٦٧٨٩'[Number(digit)]);
+      draftSpace.textContent = remaining === 0
+        ? 'وصلت للحد الأقصى. احذف من النص إذا بدك تضيف.'
+        : 'المساحة المتبقية: ' + arabicDigits;
+      draftSpace.classList.toggle('is-full', remaining === 0);
+    }
     const body = draft.value.replace(/\r?\n/g, '\r\n');
     mail.href = base + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }

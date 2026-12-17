@@ -312,6 +312,14 @@ jobs:
       - name: Verify the Arabic draft retains edits until explicitly replaced
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_draft_replace.py
+      - name: Save the Arabic draft length hint
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-arabic-draft-length-proof
+          path: qa-artifacts/arabic-draft-character-limit-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the catalogue and marketplace gallery shortcuts
         if: matrix.check == 'interactions'
         run: python tests/commerce_case_index.py
