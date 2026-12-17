@@ -886,14 +886,14 @@ html.projects-enhanced [data-project-fallback] { display: none; }
     gap: .4rem;
   }
   .case-main-actions .project-link {
-    flex: 1 1 7rem;
+    /* Fit both labels on one row only if their actual text widths allow it.
+       A single button can still wrap its own text in a narrow column. */
+    flex: 1 1 max-content;
     min-inline-size: 0;
+    max-inline-size: 100%;
     white-space: normal;
     text-align: center;
   }
-  /* Leave more room for the longer enquiry label while both links fit.
-     The text-relative bases naturally put the links on separate rows when enlarged. */
-  .case-main-actions .project-link + .project-link { flex-basis: 9.5rem; }
 }
 .case-share-btn {
   min-height: 44px;

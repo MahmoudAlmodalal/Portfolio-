@@ -112,10 +112,10 @@ async def main():
                         range.selectNodeContents(link);
                         return new Set(Array.from(range.getClientRects(), rect => Math.round(rect.y))).size;
                     }''')
-                    assert label_lines == 1 and second["width"] > first["width"], (engine.name, first, second, label_lines)
                     if engine.name == "firefox":
                         await support.locator(".case-main-actions").screenshot(
                             path=output / "clientmore-actions-firefox-390.png", animations="disabled")
+                    assert label_lines == 1 and second["width"] > first["width"], (engine.name, first, second, label_lines)
                 await support.get_by_text("About clientMORE", exact=True).press("Enter")
                 await expect(support.locator(".support-example")).to_contain_text("No answer in the policy")
                 back = support.get_by_role("link", name="See the file sorting example")
