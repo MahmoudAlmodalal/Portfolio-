@@ -2585,7 +2585,7 @@ button:focus-visible {
   font-size: .9rem;
   line-height: 1.45;
 }
-.process-steps .handover-jump {
+.process-steps :is(.handover-jump, .booking-preview-jump) {
   display: inline-flex;
   align-items: center;
   gap: .4em;

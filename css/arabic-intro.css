@@ -581,7 +581,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   color: var(--ink);
 }
 .plan-step-copy > p:not(.plan-deliverable) { margin-block-end: .65rem; }
-.plan-steps .handover-jump {
+.plan-steps :is(.handover-jump, .booking-preview-jump) {
   display: inline-flex;
   align-items: center;
   gap: .4em;

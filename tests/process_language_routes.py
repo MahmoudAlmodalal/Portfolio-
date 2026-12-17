@@ -80,6 +80,29 @@ async def main():
                 await page.keyboard.press("Enter")
                 await expect(page).to_have_url(EN)
                 await expect(english.get_by_role("heading", level=2)).to_be_in_viewport()
+                for home, section, target, language in (
+                    (EN, ".process-steps", "#booking-status-question", "en"),
+                    (AR, ".plan-steps", "#booking-status-ar-question", "ar"),
+                ):
+                    await page.goto(home)
+                    step = page.locator(section).get_by_role("listitem").nth(1)
+                    compare = step.locator(".booking-preview-jump")
+                    await expect(compare).to_have_attribute("href", target)
+                    box = await compare.bounding_box()
+                    assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
+                    await compare.focus()
+                    await expect(compare).to_be_focused()
+                    if engine.name == "chromium" and width == 390:
+                        await step.screenshot(path=output / f"process-booking-more-{language}-390.png", animations="disabled")
+                    await page.keyboard.press("Enter")
+                    await expect(page).to_have_url(home.split("#")[0] + target)
+                    question = page.locator(target)
+                    await expect(question).to_be_focused()
+                    await question.press("Enter")
+                    for state in ("full", "cancelled"):
+                        await expect(question.locator("..").locator(f'[data-booking-state="{state}"]')).to_be_visible()
+                    await page.go_back()
+                    await expect(page).to_have_url(home)
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts} text={scale}%: both process routes")
