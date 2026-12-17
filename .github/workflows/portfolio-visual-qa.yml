@@ -61,12 +61,12 @@ jobs:
       - name: Verify the file archiving example and demo boundaries
         if: matrix.check == 'focused-journeys'
         run: python tests/doc_sorter_example.py
-      - name: Save enlarged case buttons from Firefox and WebKit
+      - name: Save standard and enlarged case buttons
         if: matrix.check == 'focused-journeys'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-featured-buttons-proof
-          path: qa-artifacts/clientmore-actions-*-200.png
+          path: qa-artifacts/clientmore-actions-*.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify lightweight marketplace and event thumbnails

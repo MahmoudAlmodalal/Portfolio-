@@ -882,13 +882,18 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .case-main-actions .project-link:first-child:hover { background: var(--accent-dark); }
 @media (max-width: 520px) {
   .case-main-actions {
-    display: grid;
-    /* Keep enough reading room per button, even as the visitor enlarges text. */
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
     align-items: stretch;
     gap: .4rem;
   }
-  .case-main-actions .project-link { white-space: normal; text-align: center; }
+  .case-main-actions .project-link {
+    flex: 1 1 7rem;
+    min-inline-size: 0;
+    white-space: normal;
+    text-align: center;
+  }
+  /* Leave more room for the longer enquiry label while both links fit.
+     The text-relative bases naturally put the links on separate rows when enlarged. */
+  .case-main-actions .project-link + .project-link { flex-basis: 9.5rem; }
 }
 .case-share-btn {
   min-height: 44px;
