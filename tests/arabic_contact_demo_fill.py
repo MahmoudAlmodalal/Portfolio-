@@ -43,14 +43,18 @@ async def main():
                     el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth + 1""")
                 await expect(extra).to_have_value("")
                 await expect(preview).to_be_hidden()
+                await expect(need).to_have_css("direction", "rtl")
                 assert len(page.context.pages) == 1
                 note = page.locator("#brief-demo-form-status")
                 await expect(note).to_contain_text("ما جهّزنا مسودة ولا أرسلنا إشي")
                 if engine.name == "chromium":
                     await page.locator("#brief-form").screenshot(
                         path=output / "arabic-enquiry-demo-390.png", animations="disabled")
+                await need.fill("Track device repairs")
+                await expect(need).to_have_css("direction", "ltr")
                 await audience.fill("طاقم المدرسة")
                 await need.fill("")
+                await expect(need).to_have_css("direction", "rtl")
                 await extra.fill("رابط عام لاحقاً")
                 await control.press("Enter")
                 await expect(audience).to_have_value("طاقم المدرسة")

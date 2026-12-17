@@ -943,6 +943,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   font-weight: 400;
 }
 .brief-fields textarea { resize: vertical; line-height: 1.45; overflow-wrap: anywhere; }
+.brief-fields textarea:placeholder-shown { direction: rtl; text-align: start; }
 .brief-extra { margin-bottom: .85rem; }
 .brief-extra span, .brief-required {
   display: inline-block;

@@ -28,7 +28,10 @@ async def check_arabic_examples(page, output, engine):
     await expect(form).to_be_visible()
     fields = form.locator(":is(input, textarea)[placeholder]")
     await expect(fields).to_have_count(3)
-    await expect(form.locator("textarea#brief-need[placeholder]")).to_have_count(1)
+    description = form.locator("textarea#brief-need[placeholder]")
+    await expect(description).to_have_count(1)
+    await expect(description).to_have_value("")
+    await expect(description).to_have_css("direction", "rtl")
     contrast = """input => {
         const canvas = Object.assign(document.createElement('canvas'), {width: 1, height: 1});
         const ctx = canvas.getContext('2d', {willReadFrequently: true});
