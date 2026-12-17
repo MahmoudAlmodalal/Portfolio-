@@ -1,0 +1,63 @@
+"""Phone and desktop visitors can compare shop scope in English and Arabic."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+LOCALES = (
+    ("en", "index.html", "shop-scope", "What should your shop do first?",
+     ["1. Show products", "2. Take orders online", "3. Bring in several sellers"],
+     "#case-phone-sales", "#case-souqi-marketplace", "ar.html#shop-scope-ar"),
+    ("ar", "ar.html", "shop-scope-ar", "شو لازم يعمل متجرك بأول نسخة؟",
+     ["١. عرض المنتجات", "٢. استلام الطلبات من الموقع", "٣. سوق لعدّة بائعين"],
+     "index.html#case-phone-sales", "#example-souqi-ar", "index.html#shop-scope"),
+)
+
+
+async def main():
+    out = ROOT / "qa-artifacts"
+    out.mkdir(exist_ok=True)
+    async with async_playwright() as playwright:
+        for engine in (playwright.chromium, playwright.firefox, playwright.webkit):
+            browser = await engine.launch()
+            for width, scripts in ((390, False), (1440, True)):
+                page = await browser.new_page(viewport={"width": width, "height": 900},
+                                              java_script_enabled=scripts, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                for language, filename, target, title, labels, catalogue, marketplace, other in LOCALES:
+                    section_url = (ROOT / filename).as_uri() + "#" + target
+                    await page.goto(section_url)
+                    section = page.locator("#" + target)
+                    await expect(section.get_by_role("heading", name=title, exact=True)).to_be_visible()
+                    await expect(section.locator("dt")).to_have_text(labels)
+                    await expect(section.locator("dd").nth(1)).to_contain_text("قبل الدفع" if language == "ar" else "before payment")
+                    await expect(section.locator("dd").nth(2)).to_contain_text("إرجاع" if language == "ar" else "return")
+                    for link_target in (catalogue, marketplace, other):
+                        box = await section.locator(f'a[href="{link_target}"]').bounding_box()
+                        assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
+                    assert await section.evaluate("""el => [el, ...el.querySelectorAll('dd, a')].every(part =>
+                        part.scrollWidth <= part.clientWidth + 1)"""), (engine.name, language, width)
+                    positions = await section.locator("dt").evaluate_all("terms => terms.map(term => Math.round(term.getBoundingClientRect().top))")
+                    if width == 390:
+                        assert positions[0] < positions[1] < positions[2], (engine.name, language, positions)
+                    else:
+                        assert max(positions) - min(positions) <= 2, (engine.name, language, positions)
+                    if engine.name == "chromium":
+                        await section.screenshot(path=out / f"shop-first-scope-{language}-{width}.png",
+                                                 animations="disabled")
+                    await section.locator(f'a[href="{other}"]').press("Enter")
+                    other_path, other_target = other.split("#")
+                    await expect(page).to_have_url((ROOT / other_path).as_uri() + "#" + other_target)
+                    await expect(page.locator("#" + other_target)).to_be_visible()
+                    await page.goto(section_url)
+                    await section.locator(f'a[href="{marketplace}"]').press("Enter")
+                    await expect(page).to_have_url((ROOT / filename).as_uri() + marketplace)
+                    await expect(page.locator(marketplace)).to_be_visible()
+                await page.close()
+            print(f"{engine.name}: shop scope compares three options with bilingual and example links")
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

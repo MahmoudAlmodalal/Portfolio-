@@ -2761,6 +2761,20 @@ button:focus-visible {
 }
 .start-simple-choices dt { font-weight: 700; color: var(--accent-on-dark); }
 .start-simple-choices dd { margin: .15em 0 0; }
+
+.commerce-first-scope {
+  min-inline-size: 0;
+  scroll-margin-block-start: 5.75rem;
+  margin-block: .75rem 1rem;
+  padding: clamp(.6rem, 2vw, 1rem);
+  overflow-wrap: anywhere;
+}
+.commerce-first-scope h3 { margin-block: .1em .55em; }
+.commerce-scope-grid { margin-block: .35rem .25rem; }
+.commerce-scope-actions { display: flex; flex-wrap: wrap; gap: .15rem 1rem; }
+.commerce-scope-actions a { min-block-size: 44px; min-inline-size: 0; max-inline-size: 100%; }
+.commerce-first-scope { border-inline-start: 3px solid var(--accent-on-dark); background: rgba(255, 248, 237, .055); }
+.process-questions > .commerce-first-scope { grid-column: 1 / -1; margin: 0; }
 #start-simple .start-simple-next {
   border-inline-start: 3px solid var(--accent-on-dark);
   background: rgba(255, 248, 237, .055);

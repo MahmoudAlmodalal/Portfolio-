@@ -233,6 +233,17 @@ jobs:
       - name: Verify confirmation before clearing an unsent Arabic enquiry
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_draft_reset.py
+      - name: Verify the bilingual shop scope comparison
+        if: matrix.check == 'focused-journeys'
+        run: python tests/shop_first_scope.py
+      - name: Save the bilingual comparison screenshots
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-shop-first-scope-proof
+          path: qa-artifacts/shop-first-scope-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify website examples for enquiries and bilingual updates
         if: matrix.check == 'focused-journeys'
         run: python tests/website_example_choices.py
