@@ -79,6 +79,18 @@ async def main():
                     if engine.name == "chromium":
                         await section.screenshot(path=out / f"shop-first-scope-{language}-{width}.png",
                                                  animations="disabled")
+                    contact_name = "Tell me what shoppers should do first" if language == "en" else "احكِ لي شو بدّك الزبون يعمل أول شي"
+                    contact = section.get_by_role("link", name=contact_name, exact=True)
+                    await expect(contact).to_have_attribute("href", "#contact")
+                    bounds = await contact.bounding_box()
+                    assert bounds and bounds["height"] >= 44 and bounds["x"] >= -1
+                    assert bounds["x"] + bounds["width"] <= width + 1
+                    await contact.press("Enter")
+                    await expect(page).to_have_url((ROOT / filename).as_uri() + "#contact")
+                    contact_section = page.locator("#contact")
+                    await expect(contact_section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    await expect(contact_section).to_be_focused()
+                    await page.goto(section_url)
                     await section.locator(f'a[href="{other}"]').press("Enter")
                     other_path, other_target = other.split("#")
                     await expect(page).to_have_url((ROOT / other_path).as_uri() + "#" + other_target)
