@@ -557,7 +557,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   display: flex;
   flex-wrap: wrap;
   gap: .35rem .55rem;
-  margin-block: .35rem .5rem;
+  padding-block-start: .4rem;
+  margin-block-end: .5rem;
 }
 .case-index-extra-link {
   display: inline-flex;
