@@ -2754,7 +2754,7 @@ button:focus-visible {
 }
 
 .process-questions-list .process-repair-example > p + p { margin-block-start: .55em; }
-.process-questions-list .process-repair-example .repair-saved-link {
+.process-questions-list .process-repair-example :is(.repair-repeat-submit, .repair-saved-link) {
   border-block-start: 1px solid var(--line-strong);
   padding-block-start: .55em;
 }
