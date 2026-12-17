@@ -1027,6 +1027,20 @@ html.projects-enhanced [data-project-fallback] { display: none; }
       "image actions";
     grid-template-rows: auto auto auto 1fr;
   }
+  /* Keep the related example with the reading column, before the main links. */
+  .additional-projects-grid.is-single-result .project-card:has(> .website-example-choice) {
+    grid-template-areas:
+      "image meta"
+      "image title"
+      "image desc"
+      "image compare"
+      "image actions";
+    grid-template-rows: auto auto auto auto 1fr;
+  }
+  .additional-projects-grid.is-single-result .project-card > .website-example-choice {
+    grid-area: compare;
+    margin-inline: .95rem;
+  }
   .additional-projects-grid.is-single-result .project-card > .project-card-img {
     align-self: start;
     min-height: 0;

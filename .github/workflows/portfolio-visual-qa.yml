@@ -208,6 +208,14 @@ jobs:
       - name: Verify website examples for enquiries and bilingual updates
         if: matrix.check == 'focused-journeys'
         run: python tests/website_example_choices.py
+      - name: Save the desktop website comparison cards
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-website-comparison-layout-proof
+          path: qa-artifacts/website-choice-*-single-result-1440.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the Arabic file sorting example and English counterpart
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_doc_sorter_case.py

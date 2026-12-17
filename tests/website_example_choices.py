@@ -1,6 +1,7 @@
 """Compare a simple enquiry site with a bilingual site a team can update."""
 import asyncio
 from pathlib import Path
+from urllib.parse import quote
 
 from playwright.async_api import async_playwright, expect
 
@@ -39,6 +40,24 @@ async def main():
                         }
                     })()""")
                 for source, dest, title, label, purpose in PAIRS:
+                    if width == 1440:
+                        case_title = "Summit Creative Studio" if source == "summit" else "Andalusia CMS"
+                        await page.goto(f"{HOME}?find={quote(case_title)}#projects")
+                        result = page.locator(f".is-single-result > #case-{source}")
+                        await expect(result).to_be_visible()
+                        image = await result.locator(".project-card-img").bounding_box()
+                        details = await result.locator(".project-desc").bounding_box()
+                        choice = await result.locator(".website-example-choice").bounding_box()
+                        actions = await result.locator(".website-example-actions").bounding_box()
+                        assert choice["x"] >= image["x"] + image["width"] - 1, (engine.name, source, image, choice)
+                        assert abs(choice["x"] - details["x"]) <= 24, (engine.name, source, details, choice)
+                        assert details["y"] + details["height"] <= choice["y"] + 1, (engine.name, source, details, choice)
+                        assert choice["y"] + choice["height"] <= actions["y"] + 1, (engine.name, source, choice, actions)
+                        if engine.name == "chromium":
+                            await result.locator("img").scroll_into_view_if_needed()
+                            await result.locator("img").evaluate("img => img.decode()")
+                            await result.screenshot(path=evidence / f"website-choice-{source}-single-result-1440.png",
+                                                    animations="disabled")
                     await page.goto(HOME + f"#case-{source}")
                     if width == 320:
                         await expect(page.locator("html")).to_have_css("font-size", "32px")
