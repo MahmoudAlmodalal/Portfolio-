@@ -92,6 +92,12 @@ async def main():
                     assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
                     await compare.focus()
                     await expect(compare).to_be_focused()
+                    await expect(compare).to_have_css("outline-offset", "-3px")
+                    outline = await compare.evaluate("""el => ({
+                        width: parseFloat(getComputedStyle(el).outlineWidth),
+                        style: getComputedStyle(el).outlineStyle,
+                    })""")
+                    assert outline["width"] >= 2 and outline["style"] != "none", (engine.name, width, outline)
                     if engine.name == "chromium" and width == 390:
                         await step.screenshot(path=output / f"process-booking-more-{language}-390.png", animations="disabled")
                     await page.keyboard.press("Enter")

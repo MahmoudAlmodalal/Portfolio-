@@ -2597,6 +2597,8 @@ button:focus-visible {
   overflow-wrap: anywhere;
   text-underline-offset: .2em;
 }
+.process-steps .booking-preview-jump { padding-inline: .3rem; }
+.process-steps .booking-preview-jump:focus-visible { outline-offset: -3px; }
 .process-deliverable strong {
   color: var(--accent-on-dark);
 }
