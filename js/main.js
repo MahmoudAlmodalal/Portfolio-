@@ -874,8 +874,8 @@ function updateVisibleProjectCount() {
   if (projectShareScope) {
     projectShareScope.hidden = !canShare;
     projectShareScope.textContent = !canShare ? '' : hasSearch
-      ? (hasCategory ? 'The link includes your search text and selected category.' : 'The link includes your search text.')
-      : 'The link includes the selected category only.';
+      ? (hasCategory ? 'Copying the results link includes your search text and selected category.' : 'Copying the results link includes your search text.')
+      : 'Copying the results link includes only the selected category.';
   }
   if (projectResetBtn) projectResetBtn.hidden = activeCategory === 'all' || !projectSearchTerms.length;
   // A clipboard permission prompt may settle after the visitor changes the results.

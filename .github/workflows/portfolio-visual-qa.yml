@@ -563,6 +563,14 @@ jobs:
       - name: Verify current portfolio search sharing
         if: matrix.check == 'focused-journeys'
         run: python tests/share_current_results.py
+      - name: Save the results-copy disclosure next to the Arabic route
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-search-copy-disclosure-proof
+          path: qa-artifacts/search-copy-disclosure-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify delayed featured project copy keeps focus
         if: matrix.check == 'focused'
         run: python tests/featured_case_share.py

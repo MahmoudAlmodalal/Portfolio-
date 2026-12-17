@@ -1,7 +1,7 @@
 """An old clipboard response must not announce or show a stale results link."""
 import asyncio
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 from playwright.async_api import async_playwright, expect
 
@@ -35,7 +35,7 @@ async def main():
             scope = page.locator("#project-share-scope")
             await expect(scope).to_be_visible()
             await expect(category_share).to_be_hidden()
-            await expect(button).to_have_accessible_description("The link includes your search text.")
+            await expect(button).to_have_accessible_description("Copying the results link includes your search text.")
             await button.click()
             await page.wait_for_function("window.shareAttempts.length === 1")
             await search.fill("حضور")
@@ -67,7 +67,7 @@ async def main():
                 await finder.scroll_into_view_if_needed()
                 await finder.screenshot(path=output / "share-current-results-390.png", animations="disabled")
             await page.get_by_role("button", name="Business tools", exact=True).click()
-            await expect(button).to_have_accessible_description("The link includes your search text and selected category.")
+            await expect(button).to_have_accessible_description("Copying the results link includes your search text and selected category.")
             await expect(category_share).to_have_accessible_description(
                 "Category-only links leave out what you typed.")
             await category_share.press("Enter")
@@ -88,13 +88,32 @@ async def main():
                     path=output / "share-category-only-1440.png", animations="disabled")
             await search.fill("« ، ؟ »")
             await expect(category_share).to_be_hidden()
-            await expect(button).to_have_accessible_description("The link includes the selected category only.")
+            await expect(button).to_have_accessible_description("Copying the results link includes only the selected category.")
             await button.press("Enter")
             await page.wait_for_function("window.shareAttempts.length === 5")
             assert parse_qs(urlsplit(await page.evaluate("window.shareAttempts[4].value")).query) == {"work": ["business"]}
             await page.evaluate("window.shareAttempts[4].resolve()")
             await page.get_by_role("button", name="All", exact=True).click()
             await expect(scope).to_be_hidden()
+            # With the Arabic example link adjacent to Copy results link, describe
+            # search disclosure only on the copy action, never on the local case.
+            await page.set_viewport_size({"width": 390, "height": 844})
+            params = urlencode({"find": "موقع بلغتين"})
+            await page.goto((ROOT / "index.html").as_uri() + "?" + params + "#projects")
+            arabic = page.get_by_role("link", name="النتيجة بالعربي", exact=True)
+            await expect(arabic).to_have_attribute("href", "ar.html#example-andalusia-ar")
+            await expect(arabic).to_have_attribute("referrerpolicy", "no-referrer")
+            await expect(arabic).to_have_accessible_description("")
+            await expect(button).to_have_accessible_description("Copying the results link includes your search text.")
+            await expect(scope).to_have_text("Copying the results link includes your search text.")
+            assert (await arabic.bounding_box())["height"] >= 44
+            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            if engine.name == "chromium":
+                finder = page.locator(".project-discovery")
+                for width in (390, 1440):
+                    await page.set_viewport_size({"width": width, "height": 900})
+                    await finder.screenshot(path=output / f"search-copy-disclosure-{width}.png",
+                                            animations="disabled")
             print(f"{engine.name}: ignores stale copy replies and describes exactly what the link includes")
             await browser.close()
 
