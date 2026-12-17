@@ -70,7 +70,11 @@ async def main():
                     assert target and target["height"] >= 44, (engine.name, width, name, target)
                 last_business = cards.nth(0).get_by_role("link", name="Multi-seller marketplace Souqi")
                 first_team = cards.nth(1).get_by_role("link", name="School attendance EduTracker")
+                compare = cards.nth(0).get_by_role("link", name="Compare ways to start selling online", exact=True)
                 await last_business.focus()
+                await page.keyboard.press("Tab")
+                await expect(compare).to_be_focused()
+                await expect(compare).to_have_attribute("href", "#shop-scope")
                 await page.keyboard.press("Tab")
                 await expect(first_team).to_be_focused()
                 if engine.name == "firefox" and width == 1099:
