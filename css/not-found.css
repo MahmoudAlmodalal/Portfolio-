@@ -125,8 +125,12 @@ nav a { border: 1px solid #d7c8b8; border-radius: 3px; }
 .recovery-ar h2 { margin: 0; font-size: 1.08rem; scroll-margin-block-start: .4rem; }
 .recovery-ar p { margin: .25rem 0 .55rem; color: #53473f; font-size: .9rem; }
 .recovery-ar a { background: #fffdf8; font-size: .85rem; }
-.recovery-search-ar { background: #fffdf8; }
-.recovery-search-ar .recovery-search-controls input { text-align: start; background: #f9f7f0; }
+.recovery-search-ar { background: #fffdf8; padding-inline: min(.75rem, 2vw); }
+.recovery-search-ar .recovery-search-controls input {
+  text-align: start;
+  background: #f9f7f0;
+  padding-inline: min(.6rem, 2vw);
+}
 .recovery-ar-examples {
   margin-block-start: .6rem;
   border-block-start: 1px solid #d7c8b8;

@@ -213,7 +213,7 @@ async def main():
                         if width == 320:
                             await expect(page.locator("html")).to_have_css("font-size", "32px")
                         arabic_search = scripts and query.startswith("م")
-                        search_label = "ابحث عن مشروع بالاسم" if arabic_search else "Find a project by name"
+                        search_label = "ابحث عن مشروع" if arabic_search else "Find a project by name"
                         search = page.get_by_role("search", name=search_label)
                         field = search.get_by_role("searchbox", name=search_label)
                         submit_label = "ابحث" if arabic_search else "Find project"
@@ -273,6 +273,20 @@ async def main():
                             assert bounds and bounds["height"] >= 44 and bounds["x"] >= -1
                             assert bounds["x"] + bounds["width"] <= width + 1
                         assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                        if arabic_search and width == 320:
+                            # Measure text with the input's font, allowing room for its native clear icon.
+                            fit = await field.evaluate("""field => {
+                                const css = getComputedStyle(field);
+                                const ctx = document.createElement('canvas').getContext('2d');
+                                ctx.font = css.fontWeight + ' ' + css.fontSize + ' ' + css.fontFamily;
+                                const value = ctx.measureText(field.value).width;
+                                const padding = parseFloat(css.paddingLeft) + parseFloat(css.paddingRight);
+                                return {
+                                    available: field.clientWidth - padding,
+                                    needed: value + parseFloat(css.fontSize),
+                                };
+                            }""")
+                            assert fit["available"] >= fit["needed"], (engine.name, fit)
                         if engine.name == "chromium" and arabic_search:
                             await search.screenshot(path=output / f"not-found-ar-search-{width}.png", animations="disabled")
                         if engine.name == "chromium" and scripts and query == "EduTracker":
