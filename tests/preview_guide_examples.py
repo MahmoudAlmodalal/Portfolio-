@@ -33,7 +33,22 @@ async def main():
                 summary = guide.locator("summary")
                 await summary.press("Enter")
                 await expect(guide).to_have_attribute("open", "")
+                image_note = guide.locator(".preview-guide-original")
+                original = image_note.get_by_role("link", name="Open the original 2Wash screenshot")
+                await expect(original).to_have_accessible_description(
+                    "Need to read the small print? Open the saved image at its original size. It opens in a new tab, not on the live website.")
+                await expect(original).to_have_attribute("target", "_blank")
+                assert (await original.bounding_box())["height"] >= 44
+                async with page.expect_popup() as opened:
+                    await original.press("Enter")
+                popup = await opened.value
+                await popup.wait_for_url((ROOT / "images/live/2wash.webp").as_uri())
+                assert await popup.locator("img").evaluate("async img => { await img.decode(); return img.naturalWidth === 1200; }")
+                await popup.close()
+                await expect(page).to_have_url(HOME + "#projects")
+                await expect(guide).to_have_attribute("open", "")
                 if engine.name == "chromium" and not scripts:
+                    await image_note.screenshot(path=output / "preview-guide-original-390.png", animations="disabled")
                     await guide.screenshot(path=output / "preview-guide-examples-390.png", animations="disabled")
                     row = guide.locator("li").filter(has_text="Project guide screenshot")
                     await row.screenshot(path=output / "guide-myshell-entry-390.png", animations="disabled")

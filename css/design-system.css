@@ -511,6 +511,12 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .preview-guide dd { margin: .2rem 0 0; line-height: 1.45; }
 .preview-guide-captures { grid-column: 1 / -1; }
 .preview-guide-captures p { margin: 0; }
+.preview-guide-original {
+  margin-block: .65rem;
+  padding: .5rem .65rem .15rem;
+  border-inline-start: 2px solid var(--accent-dark);
+  background: var(--surface-quiet);
+}
 .preview-label-variants {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
