@@ -1130,6 +1130,8 @@ jobs:
                           await samples.locator("#example-souqi-ar .sample-copy").screenshot(path="qa-artifacts/mobile-arabic-souqi.png", animations="disabled")
                           await samples.locator(".attendance-related-example").screenshot(
                               path="qa-artifacts/mobile-arabic-attendance-or-memorization.png", animations="disabled")
+                          await samples.locator("#example-noor-ar").screenshot(
+                              path="qa-artifacts/mobile-noor-ar-return.png", animations="disabled")
                       else:
                           await samples.screenshot(path="qa-artifacts/desktop-arabic-samples.png", animations="disabled")
                           await samples.locator("#example-souqi-ar").screenshot(path="qa-artifacts/desktop-arabic-souqi.png", animations="disabled")

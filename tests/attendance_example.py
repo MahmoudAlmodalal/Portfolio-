@@ -97,7 +97,8 @@ async def main():
                 await expect(noor_ar).to_be_focused()
                 return_to_attendance = noor_ar.get_by_role("link", name="شوف مثال حضور الطلاب")
                 await expect(return_to_attendance).to_have_attribute("href", "#example-edutracker-ar")
-                assert (await return_to_attendance.bounding_box())["height"] >= 43.99
+                return_bounds = await return_to_attendance.bounding_box()
+                assert return_bounds and return_bounds["height"] >= 44, (engine.name, width, return_bounds)
                 await return_to_attendance.press("Enter")
                 await expect(page).to_have_url(AR)
                 await expect(ar_card).to_be_focused()
