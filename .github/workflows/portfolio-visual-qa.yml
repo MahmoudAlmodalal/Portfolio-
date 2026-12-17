@@ -429,6 +429,14 @@ jobs:
       - name: Verify the bilingual event update example
         if: matrix.check == 'focused'
         run: python tests/andalusia_event_journey.py
+      - name: Save the bilingual website gallery shortcut
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-andalusia-gallery-shortcut-proof
+          path: qa-artifacts/andalusia-gallery-shortcut-en-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the mobile hero and wordmark with enlarged text
         if: matrix.check == 'focused'
         run: python tests/enlarged_mobile_hero.py

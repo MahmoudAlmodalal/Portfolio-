@@ -19,8 +19,25 @@ async def main():
                 page = await browser.new_page(viewport={"width": width, "height": 844},
                                               java_script_enabled=scripts, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
-                await page.goto(EN)
+                await page.goto((ROOT / "index.html").as_uri() + "#project-shortcuts")
+                shortcuts = page.locator("#project-shortcuts")
+                await expect(shortcuts).to_have_attribute("open", "")
+                bilingual = shortcuts.get_by_role("link", name="See an Arabic and English website")
+                await expect(bilingual).to_have_attribute("href", "#case-andalusia")
+                await expect(shortcuts.get_by_role("link", name="Try a sample in your browser")).to_be_visible()
+                await bilingual.focus()
+                await expect(bilingual).to_be_focused()
+                bounds = await bilingual.bounding_box()
+                assert bounds and bounds["height"] >= 44 and bounds["x"] + bounds["width"] <= width + 1
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                if engine.name == "chromium" and width in (390, 1440):
+                    await shortcuts.screenshot(path=output / f"andalusia-gallery-shortcut-en-{width}.png",
+                                               animations="disabled")
+                await bilingual.press("Enter")
+                await expect(page).to_have_url(EN)
                 card = page.locator("#case-andalusia")
+                if scripts:
+                    await expect(card).to_be_focused()
                 block = card.locator(".event-journey")
                 await expect(block.get_by_role("listitem").locator("strong")).to_have_text(["Content team", "Visitor"])
                 await expect(block).to_contain_text("not the editing screen")

@@ -553,13 +553,18 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 .browser-demo-choices h4 { margin: 0 0 .35rem; font-size: 1rem; }
 #browser-demo-title { scroll-margin-block-start: 5.5rem; }
-.case-index-demo-link {
+.case-index-extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(.6rem, 2vw, 1.2rem);
+  margin-block-end: .5rem;
+}
+.case-index-extra-link {
   display: inline-flex;
   align-items: center;
   gap: .4rem;
   min-block-size: 46px;
   max-inline-size: 100%;
-  margin-block: 0 .5rem;
   color: var(--accent-dark);
   font-size: .85rem;
   font-weight: 650;
