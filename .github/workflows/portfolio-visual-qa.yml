@@ -103,6 +103,14 @@ jobs:
           path: qa-artifacts/handover-publish-check-*.png
           if-no-files-found: error
           retention-days: 2
+      - name: Save the bilingual account roles example
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-handover-account-roles-proof
+          path: qa-artifacts/handover-account-roles-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Save the handover backup example links
         if: matrix.check == 'focused'
         uses: actions/upload-artifact@v4

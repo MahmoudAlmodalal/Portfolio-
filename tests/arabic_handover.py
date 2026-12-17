@@ -79,6 +79,16 @@ async def main():
                 await expect(checklist).to_have_class("handover-checklist")
                 assert await checklist.evaluate("el => el.tagName") == "OL"
                 await expect(rows.last).to_contain_text("يدخل بحسابه")
+                access = rows.last.locator(".handover-access-check")
+                await expect(access.locator("strong")).to_have_text("جرّب بحسابين:")
+                await expect(access).to_contain_text("يراجع حجز تجريبي من حسابه")
+                await expect(access).to_contain_text("ما بقدر يغيّر إعدادات الفوترة")
+                await expect(access).to_contain_text("صاحب الموقع عنده الصلاحيتين")
+                await expect(access).to_have_css("border-right-width", "2px")
+                assert await access.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await rows.last.screenshot(path=output / "handover-account-roles-ar-390.png", animations="disabled")
+
                 note = faq.locator(".handover-recheck")
                 await expect(note).to_be_visible()
                 await expect(note).to_contain_text("بنعيد التجربة قبل ما نفتح النموذج للزبائن")
@@ -137,6 +147,16 @@ async def main():
                 if engine.name == "chromium" and width == 1440:
                     await en_recovery.locator("..").screenshot(
                         path=output / "handover-publish-check-en-1440.png", animations="disabled")
+                en_access = english.locator(".handover-access-check")
+                await expect(en_access.locator("strong")).to_have_text("Try two accounts:")
+                await expect(en_access).to_contain_text("review a test booking from their own account")
+                await expect(en_access).to_contain_text("shouldn’t be able to change billing")
+                await expect(en_access).to_contain_text("The owner can manage both")
+                await expect(en_access).to_have_css("border-left-width", "2px")
+                assert await en_access.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 1440:
+                    await en_access.locator("..").screenshot(
+                        path=output / "handover-account-roles-en-1440.png", animations="disabled")
                 en_restore_tip = english.locator(".handover-restore-tip")
                 await expect(en_restore_tip).to_contain_text("a backup restored to a separate test site")
                 en_restore = en_restore_tip.get_by_role("link", name="See a backup restore example")
