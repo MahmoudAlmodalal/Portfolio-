@@ -92,6 +92,20 @@ async def main():
                         if engine.name == "chromium" and not scripts:
                             await case.locator(".case-access-note").screenshot(
                                 path=output / "bookhaven-mockup-boundary-390.png", animations="disabled")
+                    if case_id in ("case-doc-sorter", "case-mysellproject-shell"):
+                        back_to_guide = case.get_by_role("link", name="Back to preview guide", exact=True)
+                        await expect(back_to_guide).to_have_attribute("href", "#preview-guide-title")
+                        assert (await back_to_guide.bounding_box())["height"] >= 44
+                        if width == 390:
+                            if engine.name == "chromium" and case_id == "case-doc-sorter":
+                                await back_to_guide.screenshot(
+                                    path=output / "back-to-preview-guide-390.png", animations="disabled")
+                            await back_to_guide.press("Enter")
+                            await expect(page).to_have_url(HOME + "#preview-guide-title")
+                            await expect(summary).to_be_in_viewport()
+                            await expect(guide).to_have_attribute("open", "")
+                            await page.go_back()
+                            await expect(page).to_have_url(f"{HOME}#{destination}")
                     await page.go_back()
                     await expect(page).to_have_url(HOME + "#projects")
                     await expect(guide).to_have_attribute("open", "")
@@ -105,6 +119,8 @@ async def main():
                         await expect(action).to_be_in_viewport()
                         await expect(action).to_be_focused()
                         await direct.close()
+                    await page.goto(HOME + "#case-doc-sorter")
+                    await expect(page.get_by_role("link", name="Back to preview guide", exact=True)).to_have_count(0)
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts}: labelled screenshot, demo, and concept, same-page keyboard and Back")
             await browser.close()

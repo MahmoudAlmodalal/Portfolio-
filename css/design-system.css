@@ -854,7 +854,14 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .additional-projects-grid > .project-card:has([data-gallery-deep-link]:target) {
   content-visibility: visible;
 }
-[data-gallery-deep-link] { scroll-margin-block-start: max(92px, 6rem); }
+[data-gallery-deep-link],
+#preview-guide-title { scroll-margin-block-start: max(92px, 6rem); }
+/* Keep the extra route out of ordinary card browsing. A guide deep link
+   deliberately leaves a way back, even without scripts. */
+.additional-projects-grid .preview-guide-return { display: none; }
+.additional-projects-grid > .project-card:has([data-gallery-deep-link]:target) .preview-guide-return {
+  display: inline-flex;
+}
 /* A shared case is independent of the portfolio's current filters. */
 :is(.featured-project, .additional-projects-grid > .project-card):is(:target, :focus) { outline: 2px solid var(--accent); outline-offset: 3px; }
 #case-summit, #case-andalusia, #case-phone-sales { scroll-margin-top: 92px; }
