@@ -48,8 +48,12 @@ async def main():
                     draft_note = "بتراجع المسودة وبتعدّلها قبل ما تفتحها بالبريد. الموقع ما ببعت أو بحفظ إجاباتك."
                     await expect(form).to_have_accessible_description(draft_note)
                     await expect(intro.locator(".brief-note")).to_have_text(draft_note)
-                    assert await intro.evaluate("""el => el.getBoundingClientRect().bottom <=
-                        el.nextElementSibling.nextElementSibling.getBoundingClientRect().top""")
+                    fields = form.locator(".brief-fields")
+                    await expect(fields).to_be_visible()
+                    assert await intro.evaluate("""(el, fields) =>
+                        Boolean(el.compareDocumentPosition(fields) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+                        el.getBoundingClientRect().bottom <= fields.getBoundingClientRect().top""",
+                                                await fields.element_handle())
                     audience = form.get_by_role("textbox", name="مين رح يستخدمه؟", exact=True)
                     need = form.get_by_role("textbox", name="شو المهمة اللي بدك تسهّلها؟", exact=True)
                     extra = form.locator("#brief-extra")
