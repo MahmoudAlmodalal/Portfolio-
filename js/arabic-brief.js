@@ -20,6 +20,9 @@ const cancelReset = document.getElementById('brief-cancel-reset');
 const confirmReset = document.getElementById('brief-confirm-reset');
 const resetStatus = document.getElementById('brief-reset-status');
 let briefCopyRevision = 0;
+const demoFill = document.getElementById('brief-demo-fill');
+const demoFormStatus = document.getElementById('brief-demo-form-status');
+const demoExampleStatus = document.getElementById('brief-demo-example-status');
 const briefExample = document.getElementById('brief-example');
 const briefExampleTitle = document.getElementById('brief-example-title');
 const briefExampleClear = document.getElementById('brief-example-clear');
@@ -73,6 +76,25 @@ if (brief && audience && need && draft && preview && mail && directMail) {
 
   fields.forEach(field => field.addEventListener('input', updateDraftNote));
   brief.addEventListener('brief-example-change', updateDraftNote);
+
+  if (demoFill && demoFormStatus && demoExampleStatus) {
+    demoFill.hidden = false;
+    demoFill.addEventListener('click', () => {
+      demoExampleStatus.textContent = '';
+      if (selectedExample || !preview.hidden || fields.some(field => field.value.length)) {
+        demoExampleStatus.textContent = 'خلّينا محتوى النموذج مثل ما هو. المثال بعبّي الحقول بس إذا كانت فاضية.';
+        return;
+      }
+      audience.value = 'زبائن محل الصيانة والموظفين';
+      need.value = 'متابعة حالة الجهاز بدون اتصال، والموظف بحدّثها من مكان واحد';
+      demoFormStatus.textContent = 'هاي بيانات مثال. عدّلها براحتك؛ ما جهّزنا مسودة ولا أرسلنا إشي.';
+      audience.focus();
+    });
+    fields.forEach(field => field.addEventListener('input', () => {
+      demoFormStatus.textContent = '';
+      demoExampleStatus.textContent = '';
+    }));
+  }
 
 
   function refreshEmailLink() {

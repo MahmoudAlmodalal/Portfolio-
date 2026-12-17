@@ -842,6 +842,9 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   text-decoration: underline;
   text-underline-offset: .17em;
 }
+.contact-example-ar .brief-demo-fill { margin-block-start: .4rem; min-block-size: 44px; }
+.contact-example-ar #brief-demo-example-status:empty,
+#brief-demo-form-status:empty { margin: 0; }
 .contact-example-ar blockquote {
   margin: .45rem 0 .55rem;
   padding: .5rem .75rem;

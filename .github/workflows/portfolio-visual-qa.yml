@@ -654,6 +654,17 @@ jobs:
       - name: Verify the client message example
         if: matrix.check == 'focused-journeys'
         run: python tests/first_message_example.py
+      - name: Verify using the Arabic enquiry example without overwriting drafts
+        if: matrix.check == 'focused-journeys'
+        run: python tests/arabic_contact_demo_fill.py
+      - name: Save the filled Arabic enquiry example
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-arabic-enquiry-demo-proof
+          path: qa-artifacts/arabic-enquiry-demo-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify training class and school management comparison
         if: matrix.check == 'interactions'
         run: python tests/education_scope_paths.py
