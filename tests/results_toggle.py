@@ -47,7 +47,7 @@ async def main():
                 await expect(count).to_have_text("Showing 10 of 24 projects")
                 await page.get_by_role("searchbox", name="Find a project").fill("Phone Sales")
                 await expect(toggle).to_be_hidden()
-                await expect(count).to_have_text("Showing 1 of 1 project")
+                await expect(count).to_have_text("1 matching project")
                 await expect(cards).to_have_count(1)
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.close()

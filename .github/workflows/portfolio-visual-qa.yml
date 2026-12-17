@@ -388,6 +388,14 @@ jobs:
       - name: Check the layout of one search result with a note
         if: matrix.check == 'focused-journeys'
         run: python tests/single_result_note_layout.py
+      - name: Save the single-project result label
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-single-match-count-proof
+          path: qa-artifacts/gallery-jump-to-result-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify VividPlay image, browser demo and desktop setup destinations
         if: matrix.check == 'focused'
         run: python tests/vividplay_demo_label.py

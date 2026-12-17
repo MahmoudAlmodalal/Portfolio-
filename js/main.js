@@ -836,10 +836,14 @@ function updateVisibleProjectCount() {
   const cards = [...featuredCards, ...additionalCards];
   const matches = cards.filter(projectMatches);
   const visible = matches.filter(card => card.style.display !== 'none').length;
+  const hasSearch = projectSearchTerms.length > 0;
+  const singleSearchMatch = hasSearch && matches.length === 1 && visible === 1;
   const noun = matches.length === 1 ? 'project' : 'projects';
-  const otherMatches = !matches.length && activeCategory !== 'all' && projectSearchTerms.length > 0
+  const otherMatches = !matches.length && activeCategory !== 'all' && hasSearch
     ? cards.filter(projectMatchesQuery).length : 0;
-  status.textContent = matches.length ? `Showing ${visible} of ${matches.length} ${noun}`
+  status.toggleAttribute('data-single-match', singleSearchMatch);
+  status.textContent = singleSearchMatch ? '1 matching project'
+    : matches.length ? `Showing ${visible} of ${matches.length} ${noun}`
     : otherMatches ? `No matches in this category; ${otherMatches} across all categories.` : 'No matching projects';
   if (projectNoResults) projectNoResults.hidden = matches.length !== 0;
   if (projectRecoveryHeading) projectRecoveryHeading.textContent = otherMatches
@@ -849,7 +853,6 @@ function updateVisibleProjectCount() {
     ? 'Search all categories to see the matching projects without changing what you typed.'
     : 'Start over or try one of these examples.';
   const hasCategory = activeCategory !== 'all';
-  const hasSearch = projectSearchTerms.length > 0;
   if (projectResultJump) {
     const singleTitle = hasSearch && matches.length === 1
       ? matches[0].querySelector('.project-title')?.textContent?.trim() || '' : '';

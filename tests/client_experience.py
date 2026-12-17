@@ -452,7 +452,7 @@ async def main():
                 assert example_box["x"] >= photo_box["x"] + photo_box["width"] - 1
             await search.fill("  EDUtracker ")
             await expect(page.locator(".project-card:visible .project-title")).to_have_text(["EduTracker"])
-            await expect(page.locator("#project-count")).to_have_text("Showing 1 of 1 project")
+            await expect(page.locator("#project-count")).to_have_text("1 matching project")
             await page.get_by_role("button", name="Web & design").click()
             await expect(page.locator("#project-no-results")).to_be_visible()
             across = page.get_by_role("button", name="Search all categories")

@@ -363,6 +363,14 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   color: var(--muted);
   font-size: .82rem;
 }
+.project-count[data-single-match] {
+  padding: .2rem .5rem;
+  color: var(--accent-dark);
+  background: var(--paper-strong);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2);
+  font-weight: 650;
+}
 .project-filter-summary {
   display: flex;
   align-items: center;

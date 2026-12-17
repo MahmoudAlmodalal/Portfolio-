@@ -26,6 +26,9 @@ async def main():
                 await page.goto(HOME + "#projects")
                 search = page.get_by_role("searchbox", name="Find a project")
                 jump = page.get_by_role("button", name="Jump to result")
+                count = page.locator("#project-count")
+                await expect(count).to_have_attribute("role", "status")
+                await expect(count).not_to_have_attribute("data-single-match", "")
                 await expect(jump).to_be_hidden()
                 await search.fill(case)
                 await expect(page.locator(".project-card:visible .project-title")).to_have_text([case])
@@ -40,6 +43,9 @@ async def main():
                 if scale == 200:
                     await page.add_style_tag(content="html { font-size: 200% !important; }")
                     await page.wait_for_function("parseFloat(getComputedStyle(document.documentElement).fontSize) === 32")
+                await expect(count).to_have_text("1 matching project")
+                await expect(count).to_have_attribute("data-single-match", "")
+                await expect(count).to_have_css("border-top-style", "solid")
                 await expect(jump).to_be_visible()
                 await expect(jump).to_have_accessible_name(f"Jump to result: {case}")
                 await expect(jump.locator("bdi")).to_have_text(case)
@@ -115,6 +121,7 @@ async def main():
                     await old.evaluate("el => el.remove()")
                 await search.press("Escape")
                 await expect(search).to_have_value("")
+                await expect(count).not_to_have_attribute("data-single-match", "")
                 await expect(jump).to_be_hidden()
                 # A role locator excludes the button after it is hidden.
                 await expect(page.locator("#project-result-name")).to_have_text("")
