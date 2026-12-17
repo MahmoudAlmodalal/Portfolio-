@@ -542,6 +542,17 @@ jobs:
           path: qa-artifacts/featured-case-copy-fallback-*.png
           if-no-files-found: error
           retention-days: 2
+      - name: Verify delayed contact copy keeps focus
+        if: matrix.check == 'focused'
+        run: python tests/contact_copy_focus.py
+      - name: Save the contact copy fallback evidence
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-contact-copy-focus-proof
+          path: qa-artifacts/contact-copy-focus-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify team tool examples
         if: matrix.check == 'interactions'
         run: python tests/team_tool_examples.py

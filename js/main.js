@@ -1507,6 +1507,7 @@ if (contactCopyBtn && contactEmailAddress && contactCopyStatus && contactCopyMan
   contactCopyBtn.addEventListener('click', async () => {
     hidePreviousDraft();
     const version = ++contactCopyVersion;
+    const startingFocus = document.activeElement;
     const address = contactEmailAddress.textContent.trim();
     try {
       await navigator.clipboard.writeText(address);
@@ -1518,8 +1519,10 @@ if (contactCopyBtn && contactEmailAddress && contactCopyStatus && contactCopyMan
       contactCopyStatus.textContent = 'Automatic copy wasn’t available.';
       contactCopyField.value = address;
       contactCopyManual.hidden = false;
-      contactCopyField.focus();
-      contactCopyField.select();
+      if (document.activeElement === startingFocus) {
+        contactCopyField.focus();
+        contactCopyField.select();
+      }
     }
   });
 }
@@ -1549,6 +1552,7 @@ if (projectEmail && draftCopyButton && draftCopyStatus && draftCopyFallback && d
   draftCopyButton.addEventListener('click', async () => {
     hidePreviousAddress();
     const version = ++draftCopyVersion;
+    const startingFocus = document.activeElement;
     const message = new URL(projectEmail.href).searchParams.get('body') || '';
     try {
       await navigator.clipboard.writeText(message);
@@ -1560,9 +1564,11 @@ if (projectEmail && draftCopyButton && draftCopyStatus && draftCopyFallback && d
       draftCopyStatus.textContent = 'Automatic copy wasn’t available.';
       draftCopyField.value = message;
       draftCopyFallback.hidden = false;
-      draftCopyField.focus();
-      draftCopyField.select();
-      draftCopyField.scrollTop = 0;
+      if (document.activeElement === startingFocus) {
+        draftCopyField.focus();
+        draftCopyField.select();
+        draftCopyField.scrollTop = 0;
+      }
     }
   });
 }
