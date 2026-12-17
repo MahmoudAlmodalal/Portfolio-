@@ -53,6 +53,12 @@ async def main():
                             await case.locator(".featured-card-heading").screenshot(
                                 path=output / "noor-sign-in-label-390.png", animations="disabled")
                     if case_id == "case-doc-sorter":
+                        heading = case.get_by_role("heading", name="Doc-sorter", exact=True)
+                        await expect(heading).to_be_in_viewport()
+                        if scripts:
+                            await expect(case).to_be_focused()
+                        if engine.name == "webkit" and width == 1440:
+                            await page.screenshot(path=output / "guide-doc-sorter-webkit-desktop.png", animations="disabled")
                         await expect(case.get_by_role("link", name="Open demo page", exact=True)).to_have_attribute(
                             "href", "https://mahmoudalmodalal.github.io/docu-sort/")
                         await expect(case.get_by_text("Previews the folders without uploading or changing files.",
