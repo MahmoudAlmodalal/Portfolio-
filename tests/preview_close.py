@@ -73,7 +73,12 @@ async def main():
                     await old.evaluate("style => style.remove()")
                     await expect(header_kicker).to_be_hidden()
                     await panel.evaluate(BOTTOM)
-                    assert await dialog.get_by_role("button", name="Copy example link").evaluate(HIT), name
+                    for action in (
+                        dialog.get_by_role("button", name="Copy example link"),
+                        dialog.get_by_role("link", name="Discuss a similar project"),
+                        dialog.get_by_role("link", name="Visit project website"),
+                    ):
+                        assert await action.evaluate(HIT), (name, await action.inner_text())
                     assert await close.evaluate(HIT)
                     if name == "chromium":
                         await page.screenshot(path=output / "preview-header-after-390.png", animations="disabled")

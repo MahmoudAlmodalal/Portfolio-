@@ -2924,6 +2924,9 @@ body.lightbox-open { touch-action: auto; }
   .lightbox-header-actions { margin-inline-start: auto; }
   .lightbox-close { flex: none; }
   .lightbox-footer-kicker { display: block; }
+  /* Avoid wasting zoomed space on gutters below the sticky header. */
+  .lightbox-footer { padding-inline: min(.65rem, 4vw); }
+  #lightbox-link { max-inline-size: 100%; padding: .4rem .6rem; }
 }
 
 /* A client-facing introduction, separate from detailed career records. */
