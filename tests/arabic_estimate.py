@@ -71,7 +71,13 @@ async def main():
                 await expect(decision).to_contain_text("موعد الإعلان ثابت")
                 await expect(decision).to_contain_text("يراجعها يدويًا")
                 assert await decision.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                gate = card.locator(".estimate-payment-gate")
+                await expect(gate).to_contain_text("ضمن تكلفة النسخة الأولى")
+                await expect(gate).to_contain_text("وإذا فشل ما يوصل تأكيد")
+                assert await gate.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
+                    await card.locator(".estimate-launch-scenarios").screenshot(
+                        path=output / "estimate-payment-decision-ar-390.png", animations="disabled")
                     await decision.screenshot(path=output / "fixed-date-estimate-ar-390.png", animations="disabled")
                 if engine.name == "chromium" and width in (390, 1440):
                     await card.screenshot(path=output / f"arabic-estimate-{width}.png", animations="disabled")
@@ -108,6 +114,13 @@ async def main():
                 await expect(decision_en).to_contain_text("if your team can review them manually")
                 await expect(decision_en).to_contain_text("Estimate online payments separately")
                 assert await decision_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                gate_en = estimate.locator(".estimate-payment-gate")
+                await expect(gate_en).to_contain_text("Include checkout in the first estimate")
+                await expect(gate_en).to_contain_text("a failed payment does not")
+                assert await gate_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await estimate.locator(".estimate-launch-scenarios").screenshot(
+                        path=output / "estimate-payment-decision-en-390.png", animations="disabled")
                 if engine.name == "chromium" and width == 1440:
                     await decision_en.screenshot(path=output / "fixed-date-estimate-en-1440.png", animations="disabled")
                 back = estimate.get_by_role("link", name="شو يلزم لتقدير التكلفة؟ بالعربي")
