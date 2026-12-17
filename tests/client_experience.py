@@ -614,7 +614,7 @@ async def main():
             await expect(detail.locator(".project-facts")).not_to_be_visible()
             await noor.get_by_text("About Noor Al-Huda", exact=True).click()
             await expect(noor.locator(".case-access-note")).to_contain_text("don’t show student records or a public demo")
-            await expect(noor.locator("dt")).to_have_text(["01 · Record", "02 · Review", "03 · Share"])
+            await expect(noor.locator(".project-facts dt")).to_have_text(["01 · Record", "02 · Review", "03 · Share"])
             await noor.get_by_role("link", name="Preview Noor Al-Huda sign-in").click()
             noor_preview = page.get_by_role("dialog", name="Noor Al-Huda")
             await expect(noor_preview.get_by_text("Sign-in screen", exact=True)).to_be_visible()
