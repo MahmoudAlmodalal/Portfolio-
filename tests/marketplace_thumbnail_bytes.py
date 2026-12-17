@@ -14,6 +14,8 @@ CASES = (
     ("case-andalusia", "andalusia-cms"),
     ("case-bookflow-lms", "bookflow"),
     ("case-doc-sorter", "docu-sort"),
+    ("case-mysellproject-shell", "myshell"),
+    ("case-momentum-productivity-suite", "momentum"),
 )
 
 
@@ -53,10 +55,16 @@ async def check(origin):
                     assert source == f"{name}{'-480' if small else ''}.webp", (context, source)
                     actual += (ROOT / "images/live" / source).stat().st_size
                     originals += (ROOT / "images/live" / original).stat().st_size
-                    if small and name in ("souqi-market", "bookflow", "docu-sort"):
+                    if small and name in ("souqi-market", "bookflow", "docu-sort", "myshell", "momentum"):
+                        if name in ("myshell", "momentum"):
+                            chosen = (ROOT / "images/live" / source).stat().st_size
+                            full_size = (ROOT / "images/live" / original).stat().st_size
+                            assert chosen < full_size * .4, (context, chosen, full_size)
+                            print(f"{engine.name} {name} mobile: {chosen} selected / {full_size} original bytes", flush=True)
                         if engine.name == "chromium":
-                            await card.screenshot(path=output / f"{name.replace('souqi-market', 'souqi')}-lightweight-thumbnail-390.png",
-                                                  animations="disabled")
+                            proof = frame if name in ("myshell", "momentum") else card
+                            await proof.screenshot(path=output / f"{name.replace('souqi-market', 'souqi')}-lightweight-thumbnail-390.png",
+                                                   animations="disabled")
                         await frame.press("Enter")
                         full = page.get_by_role("dialog").locator("#lightbox-img")
                         await expect(full).to_have_attribute("src", f"{origin}/images/live/{original}")

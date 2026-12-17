@@ -82,9 +82,19 @@ jobs:
             qa-artifacts/guide-myshell-entry-390.png
           if-no-files-found: error
           retention-days: 2
-      - name: Verify lightweight marketplace and event thumbnails
+      - name: Verify responsive thumbnails and their original previews
         if: matrix.check == 'focused-journeys'
         run: python tests/marketplace_thumbnail_bytes.py
+      - name: Save mobile guide and planner previews
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-mobile-guide-planner-proof
+          path: |
+            qa-artifacts/myshell-lightweight-thumbnail-390.png
+            qa-artifacts/momentum-lightweight-thumbnail-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify demo enquiries carry only the selected example
         if: matrix.check == 'focused-journeys'
         run: python tests/demo_enquiry_routes.py
