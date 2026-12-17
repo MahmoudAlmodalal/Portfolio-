@@ -16,6 +16,7 @@ CASES = (
     ("case-doc-sorter", "docu-sort"),
     ("case-mysellproject-shell", "myshell"),
     ("case-momentum-productivity-suite", "momentum"),
+    ("case-bookhaven", "v2-mockup-bookhaven"),
 )
 
 
@@ -51,25 +52,30 @@ async def check(origin):
                     context = (engine.name, width, density, slug)
                     await loaded(img, page, context)
                     source = Path(urlsplit(await img.evaluate("im => im.currentSrc")).path).name
+                    is_bookhaven = name == "v2-mockup-bookhaven"
+                    image_dir = "images" if is_bookhaven else "images/live"
                     original = f"{name}.webp"
                     assert source == f"{name}{'-480' if small else ''}.webp", (context, source)
-                    actual += (ROOT / "images/live" / source).stat().st_size
-                    originals += (ROOT / "images/live" / original).stat().st_size
-                    if small and name in ("souqi-market", "bookflow", "docu-sort", "myshell", "momentum"):
-                        if name in ("myshell", "momentum"):
-                            chosen = (ROOT / "images/live" / source).stat().st_size
-                            full_size = (ROOT / "images/live" / original).stat().st_size
+                    actual += (ROOT / image_dir / source).stat().st_size
+                    originals += (ROOT / image_dir / original).stat().st_size
+                    if small and name in ("souqi-market", "bookflow", "docu-sort", "myshell", "momentum", "v2-mockup-bookhaven"):
+                        if name in ("myshell", "momentum", "v2-mockup-bookhaven"):
+                            chosen = (ROOT / image_dir / source).stat().st_size
+                            full_size = (ROOT / image_dir / original).stat().st_size
                             assert chosen < full_size * .4, (context, chosen, full_size)
                             print(f"{engine.name} {name} mobile: {chosen} selected / {full_size} original bytes", flush=True)
                         if engine.name == "chromium":
-                            proof = frame if name in ("myshell", "momentum") else card
-                            await proof.screenshot(path=output / f"{name.replace('souqi-market', 'souqi')}-lightweight-thumbnail-390.png",
+                            proof = frame if name in ("myshell", "momentum", "v2-mockup-bookhaven") else card
+                            proof_name = {"souqi-market": "souqi", "v2-mockup-bookhaven": "bookhaven"}.get(name, name)
+                            await proof.screenshot(path=output / f"{proof_name}-lightweight-thumbnail-390.png",
                                                    animations="disabled")
                         await frame.press("Enter")
                         full = page.get_by_role("dialog").locator("#lightbox-img")
-                        await expect(full).to_have_attribute("src", f"{origin}/images/live/{original}")
+                        await expect(full).to_have_attribute("src", f"{origin}/{image_dir}/{original}")
                         await loaded(full, page, (*context, "full-size"))
-                        assert await full.evaluate("im => im.naturalWidth") == 1200
+                        assert await full.evaluate("im => im.naturalWidth") == (1050 if is_bookhaven else 1200)
+                        if is_bookhaven and engine.name == "chromium":
+                            await full.screenshot(path=output / "bookhaven-original-preview-390.png", animations="disabled")
                     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth"), context
                     await page.close()
                     if small:
@@ -88,7 +94,8 @@ async def check(origin):
                         # currentSrc and the network entries prove which file was decoded;
                         # naturalWidth may still reflect the density chosen before the retry.
                         ratio = await recovered.evaluate("im => im.naturalWidth / im.naturalHeight")
-                        assert abs(ratio - (4 / 3 if name == "souqi-market" else 8 / 5)) < .02, (context, ratio)
+                        expected_ratio = 3 / 2 if is_bookhaven else (4 / 3 if name == "souqi-market" else 8 / 5)
+                        assert abs(ratio - expected_ratio) < .02, (context, ratio)
                         assert requests == [source, original], (context, requests)
                         await expect(recovered_frame).to_have_attribute("aria-haspopup", "dialog")
                         await fallback.close()
