@@ -1058,6 +1058,11 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
         filterBar?.querySelector('[data-filter="all"]')?.click();
       }
     }
+    // A direct demo action can be inside a card below the initial Show more cutoff.
+    if (target?.id === 'doc-sorter-demo-link' && destinationCard.classList.contains('is-collapsed')) {
+      isProjectsExpanded = true;
+      renderProjectsState();
+    }
     // Align immediately for paired examples and disclosure headings. In
     // WebKit a native fragment can leave the heading offscreen at large text.
     const summaryJump = link.hasAttribute('data-summary-jump');
@@ -1316,9 +1321,13 @@ projectNoResults?.querySelectorAll('[data-project-recovery]').forEach(button => 
 // Initial render of projects pagination & filter
 renderProjectsState();
 function resolveDirectProject() {
-  const directProject = [...featuredCards, ...additionalCards]
-    .find(card => card.id && '#' + card.id === window.location.hash);
-  if (directProject?.style.display === 'none') {
+  const fragment = window.location.hash;
+  const directDemoLink = fragment === '#doc-sorter-demo-link'
+    ? document.getElementById('doc-sorter-demo-link') : null;
+  const directProject = directDemoLink?.closest('.project-card') ??
+    [...featuredCards, ...additionalCards].find(card => card.id && '#' + card.id === fragment);
+  if (directProject?.style.display === 'none' ||
+      (directDemoLink && directProject?.classList.contains('is-collapsed'))) {
     const previousFocus = document.activeElement;
     // A shared case is the destination; keep any filters that still let it show.
     if (searchField && !projectMatchesQuery(directProject)) {
@@ -1335,11 +1344,12 @@ function resolveDirectProject() {
       renderProjectsState();
     }
     requestAnimationFrame(() => {
-      if (window.location.hash !== '#' + directProject.id ||
-          !canFinishCaseFocus(directProject, previousFocus)) return;
-      // The browser could not focus the card while filters kept it hidden.
-      directProject.focus({ preventScroll: true });
-      directProject.scrollIntoView({ behavior: 'instant', block: 'start' });
+      const destination = directDemoLink ?? directProject;
+      if (window.location.hash !== fragment ||
+          !canFinishCaseFocus(destination, previousFocus)) return;
+      // The browser could not focus the destination while filters kept it hidden.
+      destination.focus({ preventScroll: true });
+      destination.scrollIntoView({ behavior: 'instant', block: 'start' });
     });
   }
 }

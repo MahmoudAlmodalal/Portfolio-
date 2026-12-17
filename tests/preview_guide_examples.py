@@ -46,7 +46,8 @@ async def main():
                     await expect(page).to_have_url(f"{HOME}#{destination}")
                     case = page.locator(f"#{case_id}")
                     await expect(case.locator(".project-media-type")).to_have_text(media_type)
-                    await expect(case).to_be_in_viewport()
+                    if case_id != "case-doc-sorter":
+                        await expect(case).to_be_in_viewport()
                     if case_id == "case-noor-al-huda":
                         await expect(case.locator("img")).to_have_attribute("src", "images/live/noor-al-huda.webp")
                         await expect(page.get_by_role("dialog")).to_have_count(0)
@@ -56,6 +57,7 @@ async def main():
                     if case_id == "case-doc-sorter":
                         demo = case.get_by_role("link", name="Open demo page", exact=True)
                         try:
+                            await expect(case).to_be_in_viewport()
                             await expect(demo).to_be_in_viewport()
                             if scripts:
                                 await expect(demo).to_be_focused()
@@ -79,6 +81,14 @@ async def main():
                     await expect(page).to_have_url(HOME + "#projects")
                     await expect(guide).to_have_attribute("open", "")
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                if scripts and width == 1440:
+                    direct = await browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+                    await direct.route("https://**/*", lambda route: route.abort())
+                    await direct.goto(HOME + "#doc-sorter-demo-link")
+                    demo = direct.locator("#doc-sorter-demo-link")
+                    await expect(demo).to_be_in_viewport()
+                    await expect(demo).to_be_focused()
+                    await direct.close()
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts}: labelled screenshot, demo, and concept, same-page keyboard and Back")
             await browser.close()
