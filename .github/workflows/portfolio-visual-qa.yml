@@ -133,13 +133,21 @@ jobs:
           path: qa-artifacts/clientmore-actions-*.png
           if-no-files-found: error
           retention-days: 2
-      - name: Verify preview guide example links
-        if: matrix.check == 'focused-journeys'
-        run: python tests/preview_guide_examples.py
       - name: Verify that the guide opens the original saved image
         if: matrix.check == 'focused-journeys'
         timeout-minutes: 4
         run: python -u tests/preview_guide_original.py
+      - name: Save the link to the original screenshot proof
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-preview-original-proof
+          path: qa-artifacts/preview-guide-original-390.png
+          if-no-files-found: error
+          retention-days: 2
+      - name: Verify preview guide example links
+        if: matrix.check == 'focused-journeys'
+        run: python -u tests/preview_guide_examples.py
       - name: Save the preview guide jump proof
         if: matrix.check == 'focused-journeys'
         uses: actions/upload-artifact@v4
@@ -148,7 +156,6 @@ jobs:
           path: |
             qa-artifacts/guide-doc-sorter-webkit-desktop.png
             qa-artifacts/guide-myshell-entry-390.png
-            qa-artifacts/preview-guide-original-390.png
             qa-artifacts/back-to-preview-guide-390.png
             qa-artifacts/myshell-return-options-390.png
           if-no-files-found: error

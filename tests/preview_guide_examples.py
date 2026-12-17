@@ -40,9 +40,17 @@ async def main():
                 for label, case_id, media_type in EXAMPLES:
                     link = guide.get_by_role("link", name=label)
                     await link.scroll_into_view_if_needed()
-                    box = await link.bounding_box()
-                    assert box and box["height"] >= 44 and box["x"] >= 0
-                    assert box["x"] + box["width"] <= width + 1
+                    try:
+                        await page.wait_for_function("""link => {
+                            const box = link.getBoundingClientRect();
+                            return box.height >= 44 && box.x >= 0 && box.right <= innerWidth + 1;
+                        }""", arg=await link.element_handle(), timeout=4000)
+                    except Exception:
+                        dims = await link.bounding_box()
+                        print(f"{engine.name} {width}px {label}: actual geometry {dims}", flush=True)
+                        await page.screenshot(path=output / f"preview-guide-layout-{engine.name}-{width}.png",
+                                              animations="disabled")
+                        raise
                     destination = {
                         "case-doc-sorter": "doc-sorter-demo-link",
                         "case-mysellproject-shell": "myshell-project-guide",
