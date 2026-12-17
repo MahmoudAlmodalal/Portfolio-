@@ -8,19 +8,23 @@ from playwright.async_api import async_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
 SMALL = "mahmoud-headshot-240.webp"
 DENSE = "mahmoud-headshot-mobile.webp"
-DESKTOP = "mahmoud-headshot.jpg"
+DESKTOP_1X = "mahmoud-headshot-desktop-360.webp"
+FULL = "mahmoud-headshot.jpg"
 
 
 async def main():
     output = ROOT / "qa-artifacts"
     output.mkdir(exist_ok=True)
     assert (ROOT / "images" / SMALL).stat().st_size < (ROOT / "images" / DENSE).stat().st_size / 2
+    assert (ROOT / "images" / DESKTOP_1X).stat().st_size < (ROOT / "images" / FULL).stat().st_size / 2
     async with async_playwright() as p:
         browser = await p.chromium.launch()
         for doc, selector, width, ratio, expected in (
             ("index.html", ".hero-art img", 390, 1, SMALL),
             ("index.html", ".hero-art img", 390, 3, DENSE),
-            ("index.html", ".hero-art img", 1440, 1, DESKTOP),
+            ("index.html", ".hero-art img", 1440, 1, DESKTOP_1X),
+            ("index.html", ".hero-art img", 1440, 2, FULL),
+            ("index.html", ".hero-art img", 1920, 1, DESKTOP_1X),
             ("ar.html", ".about-ar-card img", 390, 1, SMALL),
         ):
             page = await browser.new_page(viewport={"width": width, "height": 900}, device_scale_factor=ratio,
@@ -46,6 +50,9 @@ async def main():
             if width == 390 and ratio == 1:
                 card = page.locator(".hero-art" if doc == "index.html" else ".about-ar-card")
                 await card.screenshot(path=output / f"responsive-portrait-{doc[:2]}-390.png", animations="disabled")
+            if doc == "index.html" and width == 1440:
+                await page.locator(".hero-art").screenshot(
+                    path=output / f"responsive-portrait-desktop-{ratio}x.png", animations="disabled", scale="css")
             print(f"{doc} {width}px at {ratio}x: one portrait request, {selected}, {(ROOT / 'images' / selected).stat().st_size} bytes")
             await page.close()
         await browser.close()

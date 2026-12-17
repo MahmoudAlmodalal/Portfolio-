@@ -293,6 +293,14 @@ jobs:
       - name: Check responsive hero and Arabic profile portraits
         if: matrix.check == 'focused'
         run: python tests/responsive_portrait.py
+      - name: Save the desktop portrait variants
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-desktop-portrait-proof
+          path: qa-artifacts/responsive-portrait-desktop-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify reopened previews start at the image
         if: matrix.check == 'focused'
         run: python tests/reopen_preview.py
