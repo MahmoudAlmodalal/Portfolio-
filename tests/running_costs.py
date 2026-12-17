@@ -118,7 +118,26 @@ async def main():
                         if other_lang == "ar":
                             await simple_panel.screenshot(
                                 path=output / "arabic-start-simple-booking-390.png", animations="disabled")
-                    same_topic = simple_panel.get_by_role("link")
+                    offline = simple_panel.locator(".start-simple-offline")
+                    await expect(offline).to_contain_text("ببيانات افتراضية" if other_lang == "ar" else "with sample data")
+                    await expect(offline).to_contain_text("باقي الفريق بيشوف النتيجة" if other_lang == "ar" else "the rest of the team can see it")
+                    route = offline.get_by_role("link")
+                    offline_hash = "#example-edutracker-ar" if other_lang == "ar" else "#case-edutracker"
+                    await expect(route).to_have_attribute("href", offline_hash)
+                    assert (await route.bounding_box())["height"] >= 44
+                    assert await offline.evaluate("el => el.scrollWidth <= el.clientWidth")
+                    if engine.name == "chromium" and width == 390:
+                        await offline.screenshot(path=output / f"start-simple-offline-{other_lang}-390.png",
+                                                 animations="disabled")
+                    if width == 390:
+                        source_url = page.url
+                        await route.press("Enter")
+                        await expect(page).to_have_url((ROOT / other_file).as_uri() + offline_hash)
+                        await expect(page.locator(offline_hash)).to_be_in_viewport()
+                        await page.go_back()
+                        await expect(page).to_have_url(source_url)
+                    same_topic = simple_panel.get_by_role("link", name=(
+                        "Starting simple in English" if other_lang == "ar" else "كيف نبدأ بأبسط حل؟ بالعربي"))
                     assert (await same_topic.bounding_box())["height"] >= 44
                     await same_topic.press("Enter")
                     await expect(page).to_have_url((ROOT / file).as_uri() + (

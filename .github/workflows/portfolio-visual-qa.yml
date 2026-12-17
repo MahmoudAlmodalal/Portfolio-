@@ -80,6 +80,17 @@ jobs:
           path: qa-artifacts/handover-restore-tip-*-390.png
           if-no-files-found: error
           retention-days: 2
+      - name: Verify recurring site costs in both languages
+        if: matrix.check == 'focused'
+        run: python tests/running_costs.py
+      - name: Save the offline task checklist examples
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-offline-task-proof
+          path: qa-artifacts/start-simple-offline-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the file archiving example and demo boundaries
         if: matrix.check == 'focused-journeys'
         run: python tests/doc_sorter_example.py
@@ -266,9 +277,6 @@ jobs:
       - name: Verify preview controls in system high contrast
         if: matrix.check == 'focused'
         run: python tests/preview_system_contrast.py
-      - name: Verify recurring site costs in both languages
-        if: matrix.check == 'focused'
-        run: python tests/running_costs.py
       - name: Check the recommendation link labels and targets
         if: matrix.check == 'focused'
         run: python tests/recommendation_links.py
