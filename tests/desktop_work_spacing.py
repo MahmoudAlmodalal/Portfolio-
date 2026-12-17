@@ -33,6 +33,8 @@ async def main():
             search = page.get_by_role("searchbox", name="Find a project")
             categories = page.get_by_role("group", name="Project categories")
             await expect(shortcuts.get_by_role("link")).to_have_count(6)
+            attendance = shortcuts.get_by_role("link", name="School attendance EduTracker")
+            await expect(attendance).to_have_attribute("href", "#case-edutracker")
             await expect(categories.get_by_role("button")).to_have_count(4)
             await expect(search).to_be_visible()
             photo = page.locator("#case-2wash img")

@@ -66,6 +66,8 @@ async def main():
                         return {x, y, width, height, fits: link.scrollWidth <= link.clientWidth};
                     })""")
                     assert len(controls) == 6, controls
+                    attendance = chooser.get_by_role("link", name="حضور الطلاب", exact=True)
+                    await expect(attendance).to_have_attribute("href", "#example-edutracker-ar")
                     descriptions = ("2Wash", "EduTracker", "clientMORE", "أندلسيا", "سوقي", "Doc-sorter")
                     for option, description in zip(await chooser.get_by_role("link").all(), descriptions):
                         await expect(option).to_have_accessible_description(description)

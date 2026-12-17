@@ -1882,7 +1882,7 @@ async def main():
             address = (ROOT / "ar.html").as_uri()
             await page.goto(address + "#samples")
             index = page.get_by_role("navigation", name="أمثلة حسب احتياجك")
-            for label, slug in (("إدارة مدرسة", "edutracker"), ("موقع بلغتين", "andalusia"), ("حجز خدمات", "booking"), ("دعم العملاء", "clientmore"), ("سوق لعدّة بائعين", "souqi")):
+            for label, slug in (("حضور الطلاب", "edutracker"), ("موقع بلغتين", "andalusia"), ("حجز خدمات", "booking"), ("دعم العملاء", "clientmore"), ("سوق لعدّة بائعين", "souqi")):
                 link = index.get_by_role("link", name=label)
                 await link.focus()
                 assert (await link.bounding_box())["height"] >= 44
