@@ -39,6 +39,14 @@ async def main():
                     return link.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
                 }"""), (engine.name, width, height)
                 await expect(close).to_be_in_viewport()
+                if zoom == 200:
+                    title = dialog.get_by_role("heading", name="2Wash", exact=True)
+                    fragments = await title.evaluate("""el => {
+                        const range = document.createRange();
+                        range.selectNodeContents(el);
+                        return Array.from(range.getClientRects(), box => box.top);
+                    }""")
+                    assert len(set(fragments)) == 1, (engine.name, width, fragments)
                 assert await dialog.locator(".lightbox-panel").evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await dialog.screenshot(path=output / "preview-links-jump-390.png", animations="disabled")

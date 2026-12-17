@@ -2918,9 +2918,10 @@ body.lightbox-open { touch-action: auto; }
 }
 /* Give actions more space if the panel is narrow relative to the chosen text size. */
 @container preview (max-width: 12rem) {
-  .lightbox-header { gap: .4rem; padding: .3rem .55rem; }
+  .lightbox-header { flex-wrap: wrap; gap: .4rem; padding: .3rem .55rem; }
   .lightbox-header .lightbox-kicker { display: none; }
-  .lightbox-info { min-width: 0; overflow-wrap: anywhere; }
+  .lightbox-info { flex-basis: 100%; min-width: 0; overflow-wrap: anywhere; }
+  .lightbox-header-actions { margin-inline-start: auto; }
   .lightbox-close { flex: none; }
   .lightbox-footer-kicker { display: block; }
 }
