@@ -1632,7 +1632,7 @@ async def main():
                 img.src = 'images/qa-mockup-unavailable-original.webp';
             }""")
             await expect(card.get_by_text("Preview image unavailable")).to_be_visible()
-            assert await preview.locator("img").get_attribute("srcset") is None
+            assert await frame.locator("img").get_attribute("srcset") is None
             await expect(frame).not_to_have_attribute("href", re.compile(".+"))
             fallback = card.locator(".card-image-fallback")
             await expect(fallback.locator(".card-image-fallback-next")).to_have_text("Read the project details below")
