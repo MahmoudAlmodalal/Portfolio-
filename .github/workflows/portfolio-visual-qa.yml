@@ -273,6 +273,14 @@ jobs:
       - name: Verify when a document answer should not guess
         if: matrix.check == 'focused-journeys'
         run: python tests/document_answer_boundaries.py
+      - name: Save the conflicting policy examples
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-policy-conflict-proof
+          path: qa-artifacts/policy-conflict-check-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the Arabic sample preview guide
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_preview_guide.py

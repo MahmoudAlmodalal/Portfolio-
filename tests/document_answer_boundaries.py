@@ -115,7 +115,19 @@ async def main():
                     await expect(update.locator("p").nth(1)).to_contain_text(
                         "خليه للمراجعة" if lang == "ar" else "hold it for review")
                     await expect(update.locator("p").nth(1)).to_be_visible()
+                    conflict = update.locator(".policy-conflict-check")
+                    await expect(conflict).to_be_visible()
+                    for phrase in (
+                        ("١٠ أيام", "١٤", "السياسة المعتمدة", "آخر ملف انرفع") if lang == "ar"
+                        else ("10 days", "14", "which policy is approved", "uploaded last")
+                    ):
+                        await expect(conflict).to_contain_text(phrase)
+                    assert await conflict.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     assert await update.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and ((lang == "ar" and width == 390)
+                                                       or (lang == "en" and width == 1440)):
+                        await conflict.screenshot(
+                            path=output / f"policy-conflict-check-{lang}-{width}.png", animations="disabled")
                     if engine.name == "chromium" and width == 390 and lang == "ar":
                         await update.screenshot(path=output / "arabic-policy-update-example-390.png", animations="disabled")
                     if lang == "en":

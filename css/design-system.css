@@ -1281,6 +1281,11 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   cursor: pointer;
 }
 .policy-update-example p { margin-block: .2rem .55rem; }
+.policy-update-example .policy-conflict-check {
+  padding: .45em .6em;
+  border-inline-start: 2px solid var(--accent-dark);
+  overflow-wrap: anywhere;
+}
 .library-status-key {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5em), 1fr));
