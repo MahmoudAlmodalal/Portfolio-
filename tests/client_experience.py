@@ -232,7 +232,7 @@ async def main():
                 "Try it: Send a test booking request from a phone and label it “Test booking 01”. Ask the booking lead to find that exact request in the agreed inbox. A “Request sent” message on the site isn’t proof the team received it.",
                 "Update it: Ask someone on your team to change a sample class time from 5 to 6 p.m. "
                 "Open the class page in a private window without signing in. It should show 6 p.m. "
-                "Still showing 5 p.m.? Check that the edit was published, not saved as a draft. "
+                "Visitors still see 5 p.m.? Check that the edit was published, not saved as a draft. "
                 "Reopen the public course page before sending the link to students.",
                 "Keep access: Confirm who manages the domain and website accounts, and check that they can sign in on their own.",
             ])
