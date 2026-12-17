@@ -608,7 +608,7 @@ jobs:
                       await page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
                       await page.screenshot(path=f"qa-artifacts/{label}-contact-copy-fallback.png", animations="disabled")
                       await page.evaluate("() => delete navigator.clipboard")
-                      await page.locator("#case-edutracker").get_by_role("link", name="Discuss a similar project").click()
+                      await page.locator("#case-edutracker").get_by_role("link", name="Discuss a project", exact=True).click()
                       reference = page.locator("#contact-example")
                       await reference.get_by_text("EduTracker").wait_for()
                       await contact.locator(".contact-card").evaluate("(el) => window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 118, behavior:'instant'})")
