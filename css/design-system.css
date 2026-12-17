@@ -3324,6 +3324,15 @@ body.lightbox-open { touch-action: auto; }
 .offline-save-states strong { display: block; color: var(--accent-dark); }
 
 
+.vividplay-actions .project-link { flex-wrap: wrap; min-block-size: 44px; gap: .25em .5em; }
+.vividplay-action-tag {
+  padding: .1em .45em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: .8em;
+  font-weight: 600;
+}
+
 .portfolio-print-only { display: none; }
 .gallery-print-summary:not([hidden]) {
   display: flex;

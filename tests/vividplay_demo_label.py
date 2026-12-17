@@ -18,11 +18,13 @@ async def main():
     async with async_playwright() as p:
         for engine in (p.chromium, p.firefox, p.webkit):
             browser = await engine.launch()
-            for width, scripts in ((390, False), (1440, True)):
+            for width, scripts in ((390, False), (320, True), (1440, True)):
                 page = await browser.new_page(viewport={"width": width, "height": 900},
                                               java_script_enabled=scripts, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
                 await page.goto(HOME + ID)
+                if width == 320:
+                    await page.add_style_tag(content="html { font-size: 200% !important; }")
                 card = page.get_by_role("article", name="VividPlay", exact=True)
                 await expect(card.locator(".project-media-type")).to_have_text("Presentation mockup")
                 await expect(card.locator(".comparison-example")).to_contain_text("without uploading it")
@@ -32,6 +34,17 @@ async def main():
                 for control, href in ((demo, DEMO), (setup, SETUP)):
                     await expect(control).to_have_attribute("href", href)
                     await expect(control).to_have_attribute("target", "_blank")
+                    assert await control.evaluate("""el => {
+                        const r = el.getBoundingClientRect();
+                        return r.height >= 44 && r.left >= 0 && r.right <= innerWidth + 1
+                            && el.scrollWidth <= el.clientWidth + 1;
+                    }"""), (engine.name, width, href)
+                await expect(demo).to_have_accessible_description("Opens the browser demo in a new tab. No app installation.")
+                await expect(setup).to_have_accessible_description("Opens instructions on GitHub in a new tab, not an installer.")
+                await expect(card.locator(".vividplay-action-tag")).to_have_text(["New tab", "GitHub · new tab"])
+                if engine.name == "chromium":
+                    await card.locator(".vividplay-actions").screenshot(
+                        path=output / f"vividplay-action-destinations-{width}.png", animations="disabled")
                 if scripts:
                     preview = card.get_by_role("link", name="Enlarge preview of VividPlay")
                     await preview.press("Enter")

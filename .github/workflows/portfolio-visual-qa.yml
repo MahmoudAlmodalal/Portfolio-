@@ -367,6 +367,14 @@ jobs:
       - name: Verify VividPlay image, browser demo and desktop setup destinations
         if: matrix.check == 'focused'
         run: python tests/vividplay_demo_label.py
+      - name: Save the VividPlay destination labels
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-vividplay-destinations-proof
+          path: qa-artifacts/vividplay-action-destinations-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the purpose and limits of the VoltGrid example
         if: matrix.check == 'focused'
         run: python tests/voltgrid_design_label.py
