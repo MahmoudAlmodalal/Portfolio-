@@ -645,6 +645,14 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border-block-start: 1px dashed currentColor;
 }
 
+.restore-after-copy {
+  margin-block: .65rem .15rem;
+  border-block-start: 1px solid var(--line);
+  padding-inline: .35rem;
+}
+.restore-after-copy summary { min-block-size: 44px; padding-block: .45rem; color: var(--brick); cursor: pointer; }
+.restore-after-copy p { margin-block: .25rem .6rem; overflow-wrap: anywhere; }
+
 /* Compare the restore checkpoints side by side when there is room. */
 @media (min-width: 1000px) {
   #restore-check-ar .handover-checklist {

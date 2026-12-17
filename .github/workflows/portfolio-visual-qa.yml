@@ -448,6 +448,14 @@ jobs:
       - name: Verify client-facing inventory pilot evidence
         if: matrix.check == 'focused-journeys'
         run: python tests/inventory_pilot_proof.py
+      - name: Save the changes-after-backup examples
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-changes-after-backup-proof
+          path: qa-artifacts/restore-post-backup-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the gallery search with enlarged text
         if: matrix.check == 'interactions'
         run: python tests/enlarged_gallery_search.py

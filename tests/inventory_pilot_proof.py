@@ -77,6 +77,15 @@ async def main():
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 if engine.name == "chromium" and width in (390, 1440):
                     await restore.screenshot(path=output / f"arabic-restore-check-{width}.png", animations="disabled")
+                updates = restore.locator(".restore-after-copy")
+                await expect(updates.locator("p")).to_be_hidden()
+                await updates.locator("summary").press("Enter")
+                await expect(updates.locator("p")).to_be_visible()
+                await expect(updates.locator("p")).to_contain_text("البيعة مسجّلة مرة واحدة")
+                await expect(updates.locator("p")).to_contain_text("١١ قطعة مش ١٢")
+                assert await updates.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await updates.screenshot(path=output / "restore-post-backup-ar-390.png", animations="disabled")
                 language_link = restore.get_by_role("link", name="Restore check in English")
                 await expect(language_link).to_have_attribute("hreflang", "en")
                 assert (await language_link.bounding_box())["height"] >= 44
@@ -91,6 +100,15 @@ async def main():
                 assert await details.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width in (390, 1440):
                     await details.screenshot(path=output / f"restore-photo-check-en-{width}.png", animations="disabled")
+                late_sale = page.locator(".restore-after-copy")
+                await expect(late_sale.locator("p")).to_be_hidden()
+                await late_sale.locator("summary").press("Enter")
+                await expect(late_sale.locator("p")).to_be_visible()
+                await expect(late_sale.locator("p")).to_contain_text("that sale once")
+                await expect(late_sale.locator("p")).to_contain_text("11 units, not 12")
+                assert await late_sale.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 1440:
+                    await late_sale.screenshot(path=output / "restore-post-backup-en-1440.png", animations="disabled")
                 await page.close()
                 print(f"{engine.name} {width}px: English pilot and Arabic restore example usable without JavaScript")
             await browser.close()
