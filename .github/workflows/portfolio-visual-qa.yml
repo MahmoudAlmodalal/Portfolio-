@@ -77,7 +77,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-preview-guide-proof
-          path: qa-artifacts/guide-doc-sorter-webkit-desktop.png
+          path: |
+            qa-artifacts/guide-doc-sorter-webkit-desktop.png
+            qa-artifacts/guide-myshell-entry-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify lightweight marketplace and event thumbnails

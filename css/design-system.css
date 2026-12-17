@@ -851,10 +851,10 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 /* Finish layout for a directly linked gallery card so a native URL
    fragment can land on it without switching other cards out of lazy layout. */
 .additional-projects-grid > .project-card:is(:target, .is-team-jump-target),
-#case-doc-sorter:has(#doc-sorter-demo-link:target) {
+.additional-projects-grid > .project-card:has([data-gallery-deep-link]:target) {
   content-visibility: visible;
 }
-#doc-sorter-demo-link { scroll-margin-block-start: max(92px, 6rem); }
+[data-gallery-deep-link] { scroll-margin-block-start: max(92px, 6rem); }
 /* A shared case is independent of the portfolio's current filters. */
 :is(.featured-project, .additional-projects-grid > .project-card):is(:target, :focus) { outline: 2px solid var(--accent); outline-offset: 3px; }
 #case-summit, #case-andalusia, #case-phone-sales { scroll-margin-top: 92px; }

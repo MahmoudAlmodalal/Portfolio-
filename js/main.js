@@ -1059,7 +1059,7 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
       }
     }
     // A direct demo action can be inside a card below the initial Show more cutoff.
-    if (target?.id === 'doc-sorter-demo-link' && destinationCard.classList.contains('is-collapsed')) {
+    if (target?.hasAttribute('data-gallery-deep-link') && destinationCard?.classList.contains('is-collapsed')) {
       isProjectsExpanded = true;
       renderProjectsState();
     }
@@ -1322,8 +1322,8 @@ projectNoResults?.querySelectorAll('[data-project-recovery]').forEach(button => 
 renderProjectsState();
 function resolveDirectProject() {
   const fragment = window.location.hash;
-  const directDemoLink = fragment === '#doc-sorter-demo-link'
-    ? document.getElementById('doc-sorter-demo-link') : null;
+  const anchor = document.getElementById(fragment.slice(1));
+  const directDemoLink = anchor?.hasAttribute('data-gallery-deep-link') ? anchor : null;
   const directProject = directDemoLink?.closest('.project-card') ??
     [...featuredCards, ...additionalCards].find(card => card.id && '#' + card.id === fragment);
   if (directProject?.style.display === 'none' ||

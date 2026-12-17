@@ -10,6 +10,7 @@ EXAMPLES = (
     ("See EduTracker’s home page example", "case-edutracker", "Public home page"),
     ("See the Noor Al-Huda sign-in preview", "case-noor-al-huda", "Sign-in screen"),
     ("Find the Doc-sorter demo link", "case-doc-sorter", "Demo page screenshot"),
+    ("Find the MyShell project guide", "case-mysellproject-shell", "Project guide screenshot"),
     ("See the property page concept", "case-real-estate-landing-page", "Concept illustration"),
     ("See the BookHaven bookstore mockup", "case-bookhaven", "Presentation mockup"),
 )
@@ -34,13 +35,18 @@ async def main():
                 await expect(guide).to_have_attribute("open", "")
                 if engine.name == "chromium" and not scripts:
                     await guide.screenshot(path=output / "preview-guide-examples-390.png", animations="disabled")
+                    row = guide.locator("li").filter(has_text="Project guide screenshot")
+                    await row.screenshot(path=output / "guide-myshell-entry-390.png", animations="disabled")
                 for label, case_id, media_type in EXAMPLES:
                     link = guide.get_by_role("link", name=label)
                     await link.scroll_into_view_if_needed()
                     box = await link.bounding_box()
                     assert box and box["height"] >= 44 and box["x"] >= 0
                     assert box["x"] + box["width"] <= width + 1
-                    destination = "doc-sorter-demo-link" if case_id == "case-doc-sorter" else case_id
+                    destination = {
+                        "case-doc-sorter": "doc-sorter-demo-link",
+                        "case-mysellproject-shell": "myshell-project-guide",
+                    }.get(case_id, case_id)
                     await expect(link).to_have_attribute("href", f"#{destination}")
                     await link.press("Enter")
                     await expect(page).to_have_url(f"{HOME}#{destination}")
@@ -70,6 +76,15 @@ async def main():
                                                       exact=False)).to_be_visible()
                         if engine.name == "webkit" and width == 1440:
                             await page.screenshot(path=output / "guide-doc-sorter-webkit-desktop.png", animations="disabled")
+                    if case_id == "case-mysellproject-shell":
+                        guide_action = case.get_by_role("link", name="Read project guide", exact=True)
+                        await expect(guide_action).to_be_in_viewport()
+                        if scripts:
+                            await expect(guide_action).to_be_focused()
+                        await expect(guide_action).to_have_attribute("href", "https://mahmoudalmodalal.github.io/myshell-c/")
+                        await expect(guide_action).to_have_attribute("target", "_blank")
+                        await expect(case.get_by_text("A written example, not an interactive terminal.")).to_be_visible()
+                        await expect(page.get_by_role("dialog")).to_have_count(0)
                     if case_id == "case-bookhaven":
                         await expect(case.locator(".case-access-note")).to_contain_text(
                             "no public storefront or checkout link")
@@ -82,13 +97,14 @@ async def main():
                     await expect(guide).to_have_attribute("open", "")
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 if scripts and width == 1440:
-                    direct = await browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
-                    await direct.route("https://**/*", lambda route: route.abort())
-                    await direct.goto(HOME + "#doc-sorter-demo-link")
-                    demo = direct.locator("#doc-sorter-demo-link")
-                    await expect(demo).to_be_in_viewport()
-                    await expect(demo).to_be_focused()
-                    await direct.close()
+                    for action_id in ("doc-sorter-demo-link", "myshell-project-guide"):
+                        direct = await browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+                        await direct.route("https://**/*", lambda route: route.abort())
+                        await direct.goto(HOME + "#" + action_id)
+                        action = direct.locator("#" + action_id)
+                        await expect(action).to_be_in_viewport()
+                        await expect(action).to_be_focused()
+                        await direct.close()
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts}: labelled screenshot, demo, and concept, same-page keyboard and Back")
             await browser.close()
