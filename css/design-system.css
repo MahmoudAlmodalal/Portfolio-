@@ -1413,7 +1413,12 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   max-inline-size: 100%;
   min-block-size: 44px;
   overflow-wrap: anywhere;
+  color: var(--accent-dark);
+  font: 650 .875rem/1.35 var(--sans);
+  text-decoration: underline;
+  text-underline-offset: .18em;
 }
+.website-example-choice .project-link::after { display: none; }
 .case-enquiry-choice {
   margin-block: .75rem 0;
   padding: .55rem .7rem .25rem;

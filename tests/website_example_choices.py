@@ -83,6 +83,8 @@ async def main():
                     link = callout.get_by_role("link", name=label, exact=True)
                     await expect(link).to_have_accessible_description(purpose)
                     await expect(link).to_have_attribute("href", f"#case-{dest}")
+                    await expect(link).to_have_css("text-decoration-line", "underline")
+                    assert await link.evaluate("el => parseFloat(getComputedStyle(el).fontSize)") >= 14
                     await link.focus()
                     await expect(link).to_be_focused()
                     box = await link.bounding_box()
