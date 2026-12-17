@@ -58,6 +58,17 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP" --hosted-ubuntu
+      - name: Verify resetting gallery search and category
+        if: matrix.check == 'focused'
+        run: python tests/reset_project_search.py
+      - name: Save the mobile gallery search alternatives
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-search-recovery-proof
+          path: qa-artifacts/gallery-website-recovery-options-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the file archiving example and demo boundaries
         if: matrix.check == 'focused-journeys'
         run: python tests/doc_sorter_example.py
@@ -244,9 +255,6 @@ jobs:
       - name: Verify pasted Arabic and English gallery searches
         if: matrix.check == 'focused'
         run: python tests/pasted_gallery_search.py
-      - name: Verify resetting gallery search and category
-        if: matrix.check == 'focused'
-        run: python tests/reset_project_search.py
       - name: Verify preview controls in system high contrast
         if: matrix.check == 'focused'
         run: python tests/preview_system_contrast.py

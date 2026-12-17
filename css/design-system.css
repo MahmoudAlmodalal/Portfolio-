@@ -795,7 +795,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   gap: .4rem;
 }
 @media (min-width: 800px) {
-  .project-recovery-examples { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .project-recovery-examples { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 380px) {
   .project-recovery-examples { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }

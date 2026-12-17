@@ -97,14 +97,17 @@ async def main():
                 await page.keyboard.press("Tab")
                 await expect(across).to_be_focused()
                 suggestions = page.get_by_role("group", name="Suggested project searches")
-                await expect(suggestions.get_by_role("button")).to_have_count(4)
+                await expect(suggestions.get_by_role("button")).to_have_count(6)
                 boxes = await suggestions.get_by_role("button").evaluate_all(
                     "buttons => buttons.map(b => b.getBoundingClientRect().toJSON())")
                 assert all(box["height"] >= 44 and abs(box["width"] - boxes[0]["width"]) < 1
                            for box in boxes), (engine.name, width, boxes)
                 assert boxes[0]["y"] == boxes[1]["y"]
                 assert (boxes[2]["y"] > boxes[0]["y"]) == (width == 390)
+                assert boxes[4]["y"] > boxes[0]["y"]
                 if engine.name == "chromium" and width == 390:
+                    await suggestions.screenshot(path=output / "gallery-website-recovery-options-390.png",
+                                                 animations="disabled")
                     await page.locator("#project-no-results").screenshot(
                         path=output / "gallery-shared-category-recovery-before-390.png", animations="disabled")
                 await across.press("Enter")
@@ -125,6 +128,20 @@ async def main():
                 await expect(search).to_have_value("EduTracker")
                 await expect(matches.locator(".project-title")).to_have_text(["EduTracker"])
                 assert parse_qs(urlsplit(page.url).query) == {"from": ["sample"]}
+                if width == 390:
+                    for label, project in (("Business website", "Summit Creative Studio"),
+                                           ("Product catalogue", "Phone Sales")):
+                        await page.get_by_role("button", name="AI & automation", exact=True).click()
+                        await search.fill("no matching example")
+                        await search.press("Enter")
+                        panel = page.locator("#project-no-results")
+                        await expect(panel.get_by_role("heading")).to_be_focused()
+                        await panel.get_by_role("button", name=label, exact=True).press("Enter")
+                        await expect(panel).to_be_hidden()
+                        await expect(all_category).to_have_attribute("aria-pressed", "true")
+                        await expect(search).to_have_value(project)
+                        await expect(matches.locator(".project-title")).to_have_text([project])
+                        await expect(page.get_by_role("heading", name=project, exact=True)).to_be_focused()
                 await page.close()
                 print(f"{engine.name} {width}px: reset, broaden shared searches, focus and reload")
             narrow = await browser.new_page(viewport={"width": 320, "height": 844}, reduced_motion="reduce")
