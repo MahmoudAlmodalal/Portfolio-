@@ -717,9 +717,11 @@ async def main():
                 img.src = 'images/qa-unavailable-original.webp';
             }""")
             await expect(summit.get_by_text("Preview image unavailable")).to_be_visible()
-            await expect(summit.get_by_role("link", name="Open Summit Creative Studio link")).to_have_attribute(
-                "href", "https://mahmoudalmodalal.github.io/summit-creative-studio/"
-            )
+            fallback_link = summit.get_by_role("link", name="Open Summit Creative Studio link")
+            await expect(fallback_link).to_have_attribute("href", "https://mahmoudalmodalal.github.io/summit-creative-studio/")
+            await expect(fallback_link).to_have_attribute("target", "_blank")
+            await expect(fallback_link).to_have_accessible_description("Preview image unavailable Opens in a new tab")
+            await expect(summit.get_by_text("Opens in a new tab", exact=True)).to_be_visible()
             await expect(summit.get_by_role("heading", name="Summit Creative Studio")).to_be_visible()
             fallback = summit.locator(".card-image-fallback")
             await expect(fallback.locator(".card-image-fallback-next")).to_have_text("Open project link")
@@ -1636,6 +1638,7 @@ async def main():
             await expect(frame).not_to_have_attribute("href", re.compile(".+"))
             fallback = card.locator(".card-image-fallback")
             await expect(fallback.locator(".card-image-fallback-next")).to_have_text("Read the project details below")
+            await expect(fallback.locator(".card-image-fallback-destination")).to_have_count(0)
             title = card.get_by_role("heading", name="BookHaven", exact=True)
             await expect(title).to_be_focused()
             await expect(title).to_be_in_viewport()

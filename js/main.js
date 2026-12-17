@@ -562,12 +562,26 @@ if (lightbox) {
       note.textContent = 'Preview image unavailable';
       const next = document.createElement('span');
       next.className = 'card-image-fallback-next';
+      fallback.append(name, note, next);
       if (frame.matches('a[href]')) {
         next.textContent = 'Open project link';
+        if (card.id) {
+          note.id = `${card.id}-preview-unavailable`;
+          const descriptions = (frame.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+          descriptions.push(note.id);
+          if (frame.target === '_blank') {
+            const destination = document.createElement('span');
+            destination.id = `${card.id}-fallback-new-tab`;
+            destination.className = 'card-image-fallback-destination';
+            destination.textContent = 'Opens in a new tab';
+            fallback.append(destination);
+            descriptions.push(destination.id);
+          }
+          frame.setAttribute('aria-describedby', descriptions.join(' '));
+        }
       } else {
         next.textContent = 'Read the project details below';
       }
-      fallback.append(name, note, next);
       frame.append(fallback);
       if (focusWasOnPreview && !frame.matches('a[href]')) {
         // A missing local illustration has no remaining link. Let keyboard
