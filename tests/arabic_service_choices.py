@@ -11,6 +11,7 @@ CHOICES = (
     ("الحجز كله بالمكالمات", "بختار الخدمة والموعد", "#example-booking-ar", "2Wash"),
     ("الحضور موزّع على دفاتر", "حتى لو النت فصل", "#example-edutracker-ar", "EduTracker"),
     ("نفس أسئلة الزبائن كل يوم", "سياسة المحل", "#example-clientmore-ar", "clientMORE"),
+    ("بدي موقع بالعربي والإنجليزي", "بحدّث موعد فعالية باللغتين", "#example-andalusia-ar", "أندلسيا"),
 )
 
 

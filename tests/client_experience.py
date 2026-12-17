@@ -2148,6 +2148,7 @@ async def main():
                 ("الحجز كله بالمكالمات", "booking", "2Wash"),
                 ("الحضور موزّع على دفاتر", "edutracker", "EduTracker"),
                 ("نفس أسئلة الزبائن كل يوم", "clientmore", "clientMORE"),
+                ("بدي موقع بالعربي والإنجليزي", "andalusia", "أندلسيا"),
             )):
                 link = choices.get_by_role("link", name=text, exact=True)
                 box = await link.bounding_box()
@@ -2169,7 +2170,7 @@ async def main():
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.go_back()
                 await expect(page).to_have_url((ROOT / "ar.html").as_uri())
-            print(f"{width}px: three Arabic first-page needs link directly to matching examples without scripts")
+            print(f"{width}px: four Arabic first-page needs link directly to matching examples without scripts")
             await page.close()
         for width, scripts in ((390, True), (1440, False)):
             page = await browser.new_page(viewport={"width": width, "height": 844},
