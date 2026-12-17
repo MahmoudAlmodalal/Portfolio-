@@ -882,18 +882,13 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .case-main-actions .project-link:first-child:hover { background: var(--accent-dark); }
 @media (max-width: 520px) {
   .case-main-actions {
+    display: grid;
+    /* Keep enough reading room per button, even as the visitor enlarges text. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
     align-items: stretch;
     gap: .4rem;
   }
-  .case-main-actions .project-link {
-    /* Fit both labels on one row only if their actual text widths allow it.
-       A single button can still wrap its own text in a narrow column. */
-    flex: 1 1 max-content;
-    min-inline-size: 0;
-    max-inline-size: 100%;
-    white-space: normal;
-    text-align: center;
-  }
+  .case-main-actions .project-link { white-space: normal; text-align: center; }
 }
 .case-share-btn {
   min-height: 44px;

@@ -542,7 +542,7 @@ async def main():
             assert len(bounds) == 2 and all(box and box["height"] >= 44 for box in bounds)
             secondary = await case.get_by_role("button", name="Copy case link").bounding_box()
             assert secondary and secondary["y"] >= max(box["y"] + box["height"] for box in bounds) - 1
-            await case.get_by_role("link", name="Discuss a similar project").click()
+            await case.get_by_role("link", name="Discuss a project", exact=True).click()
             await expect(page).to_have_url(URL + "#contact")
             await expect(page.locator("#contact-example")).to_contain_text("2Wash")
             contextual = parse_qs(urlsplit(await email.get_attribute("href")).query)
@@ -1527,7 +1527,8 @@ async def main():
             if from_gallery:
                 await card.get_by_role("link", name="View EduTracker screenshot").click()
                 source = page.get_by_role("dialog", name="EduTracker")
-            await source.get_by_role("link", name="Discuss a similar project").click()
+            label = "Discuss a similar project" if from_gallery else "Discuss a project"
+            await source.get_by_role("link", name=label, exact=True).click()
             await expect(page).to_have_url(URL + "#contact")
             note = page.locator("#contact-example")
             review = note.get_by_role("link", name="Review this example")
