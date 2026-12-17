@@ -471,6 +471,14 @@ jobs:
           path: qa-artifacts/*-bilingual-website-search-*.png
           if-no-files-found: error
           retention-days: 2
+      - name: Save both Arabic education search examples
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-arabic-education-search-proof
+          path: qa-artifacts/arabic-education-search-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Save the Arabic search-result route
         if: matrix.check == 'focused'
         uses: actions/upload-artifact@v4

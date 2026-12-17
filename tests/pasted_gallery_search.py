@@ -16,7 +16,8 @@ CASES = (
     ("مهام مكتملة", "«مَهامٌ مُكْتَمِلَة؟»", "case-taskflow-workspace"),
     ("موقع بلغتين", "«مَوْقِع، بِلُغَتَيْن؟»", "case-andalusia"),
     ("bilingual website", "“Bilingual—website?”", "case-andalusia"),
-
+    ("متابعة الحفظ", "«مُتابَعَةُ الحِفْظ؟»", "case-noor-al-huda"),
+    ("حضور الطلاب", "«حُضورُ الطُلّاب؟»", "case-edutracker"),
 )
 
 
@@ -39,6 +40,17 @@ async def main():
                 await expect(search).to_have_value(pasted)
                 assert await cards.evaluate_all("items => items.map(item => item.id)") == baseline
                 await expect(page.locator("#project-no-results")).to_be_hidden()
+                if normal in ("متابعة الحفظ", "حضور الطلاب"):
+                    assert baseline == [expected], (normal, baseline)
+                    if engine.name == "chromium":
+                        await page.locator(".project-discovery").screenshot(
+                            path=output / f"arabic-education-search-{expected}-390.png", animations="disabled"
+                        )
+                    await search.press("Enter")
+                    heading = page.locator(f"#{expected} .project-title")
+                    await expect(heading).to_be_focused()
+                    await expect(heading).to_be_in_viewport()
+                    await expect(search).to_have_value(pasted)
                 if expected == "case-andalusia":
                     assert baseline == ["case-andalusia"], (normal, baseline)
                     if engine.name == "chromium" and normal == "موقع بلغتين":
