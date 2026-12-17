@@ -48,7 +48,19 @@ async def main():
                     await expect(next_control).to_be_focused()
                     await expect(contact.locator("#" + status_id)).to_contain_text("Automatic copy")
                     await expect(page).to_have_url(URL)
+                    # Manual copy follows the controls, before separate help links.
+                    assert await field.evaluate("""el => {
+                        const repair = el.closest('#contact').querySelector('.contact-repair-route');
+                        return Boolean(el.compareDocumentPosition(repair) & Node.DOCUMENT_POSITION_FOLLOWING);
+                    }""")
                     if engine.name == "chromium" and index == (0 if width == 390 else 1):
+                        # Frame both the active control and the newly revealed field.
+                        # This is capture-only scrolling, not site behavior.
+                        await page.locator(".contact-card-header").evaluate(
+                            "el => window.scrollBy(0, el.getBoundingClientRect().top - 115)"
+                        )
+                        await expect(next_control).to_be_focused()
+                        await expect(field).to_be_in_viewport(ratio=0.8)
                         await page.screenshot(path=output / f"contact-copy-focus-{width}.png", animations="disabled")
                     await button.focus()
                     await page.keyboard.press("Enter")
