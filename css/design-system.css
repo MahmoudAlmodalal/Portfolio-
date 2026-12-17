@@ -3350,6 +3350,17 @@ body.lightbox-open { touch-action: auto; }
   cursor: pointer;
 }
 
+.gallery-print-noscript {
+  margin: .35rem 0 .75rem;
+  padding: .6rem .75rem;
+  border-inline-start: 2px solid var(--accent-dark);
+  background: var(--surface-quiet);
+  color: var(--text-muted);
+  font-size: .88rem;
+  overflow-wrap: anywhere;
+}
+.gallery-print-noscript strong { color: var(--accent-dark); }
+
 @media print {
   @page { size: A4; margin: 15mm; }
   body.portfolio-home { background: white !important; color: #241914 !important; }

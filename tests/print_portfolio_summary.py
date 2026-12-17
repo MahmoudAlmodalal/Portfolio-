@@ -16,7 +16,7 @@ async def main():
     async with async_playwright() as p:
         for engine in (p.chromium, p.firefox, p.webkit):
             browser = await engine.launch()
-            for width, scripts in ((390, False), (390, True), (844, True)):
+            for width, scripts in ((390, False), (390, True), (844, True), (1440, False)):
                 page = await browser.new_page(viewport={"width": width, "height": 900},
                                               java_script_enabled=scripts, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
@@ -27,7 +27,9 @@ async def main():
                 button = page.locator("#projects").get_by_role("button", name="Print selected work")
                 header = page.locator(".portfolio-print-header")
                 await expect(header).to_be_hidden()
+                fallback = page.locator(".gallery-print-noscript")
                 if scripts:
+                    await expect(fallback).to_have_count(0)
                     await expect(page.locator(".featured-projects")).to_be_hidden()
                     assert await page.evaluate("printCalls") == 0
                     await expect(button).to_have_accessible_description("Print or save a one-page summary of the four featured examples.")
@@ -51,10 +53,18 @@ async def main():
                 else:
                     await expect(action).to_be_hidden()
                     await expect(button).to_have_count(0)
+                    await expect(fallback).to_be_visible()
+                    await expect(fallback).to_contain_text("choose Save as PDF")
+                    await expect(fallback).to_contain_text("four featured projects and my contact details")
+                    assert await fallback.evaluate("el => el.scrollWidth <= el.clientWidth")
+                    if engine.name == "chromium":
+                        await fallback.screenshot(path=output / f"english-gallery-print-fallback-{width}.png",
+                                                  animations="disabled")
                 qr = page.locator(".portfolio-print-contact .print-site-qr img")
                 await expect(qr).to_be_hidden()
                 await page.emulate_media(media="print")
                 await expect(action).to_be_hidden()
+                await expect(fallback).to_be_hidden()
                 await expect(qr).to_be_visible()
                 await expect(qr).to_have_attribute("src", "images/portfolio-site-qr.svg")
                 await expect(qr).to_have_attribute("loading", "eager")
@@ -73,6 +83,10 @@ async def main():
                 assert await mail.inner_text() == await page.locator("#contact-email-address").text_content()
                 if engine.name == "chromium" and scripts and width == 844:
                     pdf = await page.pdf(path=output / "selected-portfolio-print.pdf", prefer_css_page_size=True,
+                                         display_header_footer=False)
+                    assert len(re.findall(rb"/Type\s*/Page\b", pdf)) == 1
+                if engine.name == "chromium" and not scripts and width == 1440:
+                    pdf = await page.pdf(path=output / "selected-portfolio-no-script.pdf", prefer_css_page_size=True,
                                          display_header_footer=False)
                     assert len(re.findall(rb"/Type\s*/Page\b", pdf)) == 1
                 await page.close()

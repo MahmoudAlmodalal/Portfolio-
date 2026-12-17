@@ -311,6 +311,14 @@ jobs:
       - name: Verify the printable selected work summary
         if: matrix.check == 'focused-journeys'
         run: python tests/print_portfolio_summary.py
+      - name: Save the English print fallback
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-english-print-fallback-proof
+          path: qa-artifacts/english-gallery-print-fallback-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the Arabic multi-seller case and its enquiry route
         if: matrix.check == 'focused'
         run: python tests/arabic_marketplace_case.py
