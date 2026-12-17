@@ -136,6 +136,10 @@ jobs:
       - name: Verify preview guide example links
         if: matrix.check == 'focused-journeys'
         run: python tests/preview_guide_examples.py
+      - name: Verify that the guide opens the original saved image
+        if: matrix.check == 'focused-journeys'
+        timeout-minutes: 4
+        run: python -u tests/preview_guide_original.py
       - name: Save the preview guide jump proof
         if: matrix.check == 'focused-journeys'
         uses: actions/upload-artifact@v4
