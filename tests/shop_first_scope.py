@@ -27,6 +27,26 @@ async def main():
                 await page.route("https://**/*", lambda route: route.abort())
                 for language, filename, target, title, labels, catalogue, marketplace, other in LOCALES:
                     section_url = (ROOT / filename).as_uri() + "#" + target
+                    if language == "ar":
+                        await page.goto((ROOT / filename).as_uri() + "#services-ar")
+                        overview = page.locator("#services-ar")
+                        sell = overview.get_by_role("link", name="بدي أبيع أونلاين", exact=True)
+                        await expect(sell).to_have_accessible_description(
+                            "قارن بين عرض المنتجات، والطلب من الموقع، وسوق لعدّة بائعين."
+                        )
+                        bounds = await sell.bounding_box()
+                        assert bounds and bounds["height"] >= 44 and bounds["x"] >= -1
+                        assert bounds["x"] + bounds["width"] <= width + 1
+                        if engine.name == "chromium":
+                            await overview.screenshot(path=out / f"shop-first-scope-ar-overview-{width}.png",
+                                                      animations="disabled")
+                        await sell.press("Enter")
+                        await expect(page).to_have_url(section_url)
+                        destination = page.locator("#" + target)
+                        await expect(destination).to_have_css("outline-style", "solid")
+                        await expect(destination.get_by_role("heading", name=title, exact=True)).to_be_in_viewport()
+                        await page.go_back()
+                        await expect(sell).to_be_visible()
                     launch_from = "skills" if language == "en" else "example-souqi-ar"
                     name = "Compare ways to start selling online" if language == "en" else "قارن طرق البيع أونلاين"
                     await page.goto((ROOT / filename).as_uri() + "#" + launch_from)
