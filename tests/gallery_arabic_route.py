@@ -12,6 +12,7 @@ CASES = (
     ("edutracker", "EduTracker", "edutracker"),
     ("clientmore", "clientMORE", "clientmore"),
     ("andalusia", "Andalusia CMS", "andalusia"),
+    ("noor-al-huda", "Noor Al-Huda", "noor"),
 )
 
 
@@ -40,6 +41,10 @@ async def main():
                         await dialog.locator(".lightbox-footer").screenshot(
                             path=output / "gallery-arabic-switch-390.png", animations="disabled"
                         )
+                    if engine.name == "chromium" and slug == "noor-al-huda" and width == 390:
+                        await dialog.locator(".lightbox-footer").screenshot(
+                            path=output / "noor-preview-arabic-link-390.png", animations="disabled"
+                        )
                     await expect(arabic).to_be_focused()
                     if engine.name == "webkit" and slug == "andalusia" and width == 1440:
                         await dialog.locator(".lightbox-footer").screenshot(
@@ -55,11 +60,13 @@ async def main():
                     await page.go_back()
                     await expect(page).to_have_url(origin)
                     await expect(page.get_by_role("dialog")).to_have_count(0)
-                await page.goto(EN + "#case-noor-al-huda")
-                await page.locator("#case-noor-al-huda .project-card-img").press("Enter")
-                await expect(page.get_by_role("dialog").get_by_role("link", name="المثال بالعربي")).to_have_count(0)
+                await page.goto(EN + "#case-bookhaven")
+                await page.locator("#case-bookhaven .project-card-img").press("Enter")
+                untranslated = page.get_by_role("dialog", name="BookHaven", exact=True)
+                await expect(untranslated).to_be_visible()
+                await expect(untranslated.get_by_role("link", name="المثال بالعربي")).to_have_count(0)
                 await page.close()
-                print(f"{engine.name} {width}px: four exact Arabic destinations, browser Back, no stale link")
+                print(f"{engine.name} {width}px: five exact Arabic destinations, browser Back, no stale link")
             await browser.close()
 
 
