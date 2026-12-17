@@ -579,6 +579,14 @@ jobs:
           path: qa-artifacts/search-copy-disclosure-*.png
           if-no-files-found: error
           retention-days: 2
+      - name: Save the focused gallery copy fallback
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-gallery-copy-keeps-focus-proof
+          path: qa-artifacts/gallery-copy-keeps-focus-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify delayed featured project copy keeps focus
         if: matrix.check == 'focused'
         run: python tests/featured_case_share.py

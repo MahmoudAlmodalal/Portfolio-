@@ -114,6 +114,31 @@ async def main():
                     await page.set_viewport_size({"width": width, "height": 900})
                     await finder.screenshot(path=output / f"search-copy-disclosure-{width}.png",
                                             animations="disabled")
+            # A late refusal must not steal focus when the visitor already
+            # returned to the Arabic case shortcut with the keyboard.
+            await page.evaluate("""() => {
+                Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+                    writeText: value => new Promise((resolve, reject) => {
+                        window.denyLateCopy = () => reject(new Error('QA permission denied after navigation'));
+                    })
+                }});
+            }""")
+            await button.focus()
+            await page.keyboard.press("Enter")
+            await page.wait_for_function("typeof window.denyLateCopy === 'function'")
+            await page.keyboard.press("Shift+Tab")
+            await expect(arabic).to_be_focused()
+            await page.evaluate("window.denyLateCopy()")
+            await expect(fallback).to_be_visible()
+            await expect(arabic).to_be_focused()
+            await expect(status).to_have_text("Copy the link below.")
+            assert parse_qs(urlsplit(await field.input_value()).query) == {"find": ["موقع بلغتين"]}
+            if engine.name == "chromium":
+                finder = page.locator(".project-discovery")
+                for width in (390, 1440):
+                    await page.set_viewport_size({"width": width, "height": 900})
+                    await finder.screenshot(path=output / f"gallery-copy-keeps-focus-{width}.png",
+                                            animations="disabled")
             print(f"{engine.name}: ignores stale copy replies and describes exactly what the link includes")
             await browser.close()
 

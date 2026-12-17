@@ -773,6 +773,7 @@ if (projectShareBtn && projectShareStatus && projectShareFallback && projectShar
   projectShareStatus.hidden = false;
   const copyProjectLink = async (includeSearch) => {
     const version = ++projectShareVersion;
+    const startingFocus = document.activeElement;
     const url = currentProjectShareUrl(includeSearch);
     try {
       await navigator.clipboard.writeText(url);
@@ -784,8 +785,10 @@ if (projectShareBtn && projectShareStatus && projectShareFallback && projectShar
       projectShareStatus.textContent = includeSearch ? 'Copy the link below.' : 'Copy the category link below.';
       projectShareUrl.value = url;
       projectShareFallback.hidden = false;
-      projectShareUrl.focus();
-      projectShareUrl.select();
+      if (document.activeElement === startingFocus) {
+        projectShareUrl.focus();
+        projectShareUrl.select();
+      }
     }
   };
   projectShareBtn.addEventListener('click', () => copyProjectLink(true));
