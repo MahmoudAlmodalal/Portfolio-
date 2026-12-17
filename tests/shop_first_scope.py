@@ -27,8 +27,21 @@ async def main():
                 await page.route("https://**/*", lambda route: route.abort())
                 for language, filename, target, title, labels, catalogue, marketplace, other in LOCALES:
                     section_url = (ROOT / filename).as_uri() + "#" + target
-                    await page.goto(section_url)
+                    launch_from = "skills" if language == "en" else "example-souqi-ar"
+                    name = "Compare ways to start selling online" if language == "en" else "قارن طرق البيع أونلاين"
+                    await page.goto((ROOT / filename).as_uri() + "#" + launch_from)
+                    route = page.locator("#" + launch_from).get_by_role("link", name=name, exact=True)
+                    await expect(route).to_have_attribute("href", "#" + target)
+                    await expect(route).to_have_css("text-decoration-line", "underline")
+                    box = await route.bounding_box()
+                    assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
+                    if engine.name == "chromium":
+                        await route.screenshot(path=out / f"shop-first-scope-route-{language}-{width}.png",
+                                               animations="disabled")
+                    await route.press("Enter")
+                    await expect(page).to_have_url(section_url)
                     section = page.locator("#" + target)
+                    await expect(section).to_have_css("outline-style", "solid")
                     await expect(section.get_by_role("heading", name=title, exact=True)).to_be_visible()
                     await expect(section.locator("dt")).to_have_text(labels)
                     await expect(section.locator("dd").nth(1)).to_contain_text("قبل الدفع" if language == "ar" else "before payment")

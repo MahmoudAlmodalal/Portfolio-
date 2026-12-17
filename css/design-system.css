@@ -2773,6 +2773,25 @@ button:focus-visible {
 .commerce-scope-grid { margin-block: .35rem .25rem; }
 .commerce-scope-actions { display: flex; flex-wrap: wrap; gap: .15rem 1rem; }
 .commerce-scope-actions a { min-block-size: 44px; min-inline-size: 0; max-inline-size: 100%; }
+.commerce-scope-route {
+  display: flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  align-items: center;
+  gap: .35rem;
+  margin-block-start: .55rem;
+  padding: .25em .5em;
+  border: 1px solid currentColor;
+  border-radius: .35rem;
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}
+.commerce-scope-route > span { flex: none; }
+.commerce-first-scope:target { outline: 2px solid var(--accent-on-dark); outline-offset: -2px; }
 .commerce-first-scope { border-inline-start: 3px solid var(--accent-on-dark); background: rgba(255, 248, 237, .055); }
 .process-questions > .commerce-first-scope { grid-column: 1 / -1; margin: 0; }
 #start-simple .start-simple-next {
