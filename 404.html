@@ -7,7 +7,7 @@
   <title>Page not found | Mahmoud Almodalal</title>
   <link rel="icon" href="/images/site-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/not-found.css">
-  <noscript><style>.recovery-search-controls, #recovery-search-hint, .recovery-search-jump { display: none; }</style></noscript>
+  <noscript><style>.recovery-search-controls, #recovery-search-hint, .recovery-search-ar { display: none; }</style></noscript>
 </head>
 <body>
   <main class="recovery" aria-labelledby="recovery-title">
@@ -51,8 +51,16 @@
       <nav aria-label="متابعة التصفّح بالعربي">
         <a href="/ar.html#samples" hreflang="ar">شوف الأعمال بالعربي</a>
         <a href="/ar.html#contact" hreflang="ar">انتقل للتواصل بالعربي</a>
-        <a class="recovery-search-jump" href="#recovery-search-title">ابحث بالاسم في المعرض الكامل</a>
       </nav>
+      <form class="recovery-search recovery-search-ar" role="search" aria-labelledby="recovery-search-ar-title" action="/#projects" method="get">
+        <label for="recovery-query-ar" id="recovery-search-ar-title">ابحث عن مشروع بالاسم</label>
+        <p id="recovery-search-ar-hint">بتقدر تكتب بالعربي أو الإنجليزي. النتيجة بتظهر في المعرض الكامل.</p>
+        <div class="recovery-search-controls">
+          <input id="recovery-query-ar" name="find" type="search" dir="auto" maxlength="120" autocomplete="off"
+            placeholder="مثلاً: مشغل وسائط" aria-describedby="recovery-search-ar-hint" required>
+          <button type="submit">ابحث</button>
+        </div>
+      </form>
       <noscript>
         <p class="recovery-ar-search-fallback">إذا البحث مش شغّال، افتح «اختَر مثال مباشرة» من هون.</p>
       </noscript>

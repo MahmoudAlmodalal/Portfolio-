@@ -202,27 +202,36 @@ async def main():
                     for width, scripts, query, project in (
                         (390, True, "EduTracker", "EduTracker"),
                         (390, True, "مشغل وسائط", "VividPlay"),
+                        (320, True, "مشغل وسائط", "VividPlay"),
                         (320, False, "EduTracker", None),
                     ):
                         page = await browser.new_page(viewport={"width": width, "height": 844},
                                                       java_script_enabled=scripts, reduced_motion="reduce")
                         await page.route("https://**/*", lambda request: request.abort())
-                        path = "/old/work/gone" if scripts else "/test/enlarged/gone"
+                        path = "/test/enlarged/gone" if width == 320 else "/old/work/gone"
                         assert (await page.goto(origin + path)).status == 404
-                        search = page.get_by_role("search", name="Find a project by name")
-                        field = search.get_by_role("searchbox", name="Find a project by name")
-                        if scripts and query.startswith("م"):
-                            await page.get_by_role("link", name="ابحث بالاسم في المعرض الكامل").press("Enter")
-                            await expect(search.locator("label")).to_be_focused()
+                        if width == 320:
+                            await expect(page.locator("html")).to_have_css("font-size", "32px")
+                        arabic_search = scripts and query.startswith("م")
+                        search_label = "ابحث عن مشروع بالاسم" if arabic_search else "Find a project by name"
+                        search = page.get_by_role("search", name=search_label)
+                        field = search.get_by_role("searchbox", name=search_label)
+                        submit_label = "ابحث" if arabic_search else "Find project"
+                        if arabic_search:
+                            await page.get_by_role("link", name="انتقل للتواصل بالعربي").focus()
                             await page.keyboard.press("Tab")
                             await expect(field).to_be_focused()
+                            await expect(search).to_have_css("direction", "rtl")
+                            await expect(field).to_have_attribute("dir", "auto")
+                            assert await field.evaluate("el => el.validity.valueMissing")
                         fallback = search.get_by_role("link", name="All projects", exact=True)
                         if scripts:
                             await expect(fallback).to_have_count(0)
                         else:
                             await expect(field).to_be_hidden()
                             await expect(search.get_by_role("button", name="Find project")).to_have_count(0)
-                            await expect(page.get_by_role("link", name="ابحث بالاسم في المعرض الكامل")).to_have_count(0)
+                            await expect(page.locator(".recovery-search-ar")).to_be_hidden()
+                            await expect(page.get_by_text("إذا البحث مش شغّال، افتح «اختَر مثال مباشرة» من هون.")).to_be_visible()
                             await expect(search.locator(".recovery-search-fallback")).to_contain_text(
                                 "Search is off.")
                             assert (await fallback.bounding_box())["height"] >= 44
@@ -254,8 +263,15 @@ async def main():
                             print(f"{engine.name} {width}px: gallery fallback works without scripts")
                             continue
                         await field.fill(query)
-                        await expect(search.get_by_role("button", name="Find project")).to_be_visible()
+                        submit = search.get_by_role("button", name=submit_label)
+                        await expect(submit).to_be_visible()
+                        for control in (field, submit):
+                            bounds = await control.bounding_box()
+                            assert bounds and bounds["height"] >= 44 and bounds["x"] >= -1
+                            assert bounds["x"] + bounds["width"] <= width + 1
                         assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                        if engine.name == "chromium" and arabic_search:
+                            await search.screenshot(path=output / f"not-found-ar-search-{width}.png", animations="disabled")
                         if engine.name == "chromium" and scripts and query == "EduTracker":
                             await search.screenshot(path=output / "not-found-project-search-390.png", animations="disabled")
                         await field.press("Enter")
