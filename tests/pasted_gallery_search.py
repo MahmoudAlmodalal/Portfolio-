@@ -14,6 +14,9 @@ CASES = (
     ("ترتيب الملفات", "«تَرْتِيبُ المَلَفَّات؟»", "case-doc-sorter"),
     ("فرز الفواتير", "«فَرْز، الفَواتير؟»", "case-doc-sorter"),
     ("مهام مكتملة", "«مَهامٌ مُكْتَمِلَة؟»", "case-taskflow-workspace"),
+    ("موقع بلغتين", "«مَوْقِع، بِلُغَتَيْن؟»", "case-andalusia"),
+    ("bilingual website", "“Bilingual—website?”", "case-andalusia"),
+
 )
 
 
@@ -36,6 +39,14 @@ async def main():
                 await expect(search).to_have_value(pasted)
                 assert await cards.evaluate_all("items => items.map(item => item.id)") == baseline
                 await expect(page.locator("#project-no-results")).to_be_hidden()
+                if expected == "case-andalusia":
+                    assert baseline == ["case-andalusia"], (normal, baseline)
+                    if engine.name == "chromium" and normal == "موقع بلغتين":
+                        await page.locator(".project-discovery").screenshot(
+                            path=output / "arabic-bilingual-website-search-390.png", animations="disabled")
+                    await search.press("Enter")
+                    await expect(page.locator("#title-case-andalusia")).to_be_focused()
+                    await expect(page.locator("#title-case-andalusia")).to_be_in_viewport()
                 if expected == "case-phone-sales":
                     assert baseline == ["case-phone-sales"], (normal, baseline)
                     if engine.name == "chromium":
@@ -134,6 +145,16 @@ async def main():
             await expect(search).to_have_value(query)
             await expect(empty).to_be_visible()
             print(f"{engine.name}: {len(CASES)} pasted phrases and keyboard recovery paths")
+            if engine.name == "chromium":
+                desktop = await browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+                await desktop.route("https://**/*", lambda route: route.abort())
+                await desktop.goto(URL + "#projects")
+                query = desktop.get_by_role("searchbox", name="Find a project")
+                await query.fill("Bilingual website")
+                await expect(desktop.locator(".project-card:visible .project-title")).to_have_text(["Andalusia CMS"])
+                await desktop.locator(".project-discovery").screenshot(
+                    path=output / "english-bilingual-website-search-1440.png", animations="disabled")
+                await desktop.close()
             await browser.close()
 
 
