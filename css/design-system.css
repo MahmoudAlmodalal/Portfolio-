@@ -2394,6 +2394,17 @@ footer {
   font-size: .8rem;
   margin: .25rem 0 .45rem;
 }
+.contact-message-example .contact-scope-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  color: #ffc1a7;
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}
 .contact-message-example blockquote {
   margin: 0 0 .85rem;
   padding-inline-start: .65rem;

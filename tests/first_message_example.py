@@ -52,6 +52,20 @@ async def main():
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 if engine.name == "chromium" and width in (320, 1440):
                     await example.screenshot(path=output / f"first-client-message-{width}.png", animations="disabled")
+                scope = example.get_by_role("link", name="See what to include in the first version")
+                await expect(scope).to_have_attribute("href", "#estimate-question")
+                assert (await scope.bounding_box())["height"] >= 44
+                if engine.name == "chromium" and width == 390:
+                    await example.screenshot(path=output / "contact-scope-shortcut-en-390.png", animations="disabled")
+                await scope.press("Enter")
+                await expect(page).to_have_url((ROOT / "index.html").as_uri() + "#estimate-question")
+                estimate = page.locator("#estimate-question")
+                await expect(estimate).to_be_focused()
+                await estimate.press("Enter")
+                await expect(page.locator("#estimate-en .estimate-choices")).to_be_visible()
+                await page.go_back()
+                await expect(page).to_have_url((ROOT / "index.html").as_uri() + "#contact")
+                await expect(draft).to_have_attribute("href", original)
                 await summary.press("Enter")
                 await expect(example.locator("blockquote")).to_be_hidden()
                 await page.close()

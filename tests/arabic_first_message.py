@@ -85,6 +85,23 @@ async def main():
                     await expect(page.locator("#brief-need")).to_have_value("تنظيم الحجوزات")
                     await expect(page.locator("#brief-preview")).to_be_hidden()
                 await expect(page).to_have_url(AR)
+                await summary.press("Enter")
+                scope = example.get_by_role("link", name="شوف شو ممكن تشمل النسخة الأولى")
+                await expect(scope).to_have_attribute("href", "#estimate-question-ar")
+                assert (await scope.bounding_box())["height"] >= 44
+                if engine.name == "chromium" and width == 390:
+                    await example.screenshot(path=output / "contact-scope-shortcut-ar-390.png", animations="disabled")
+                await scope.press("Enter")
+                await expect(page).to_have_url((ROOT / "ar.html").as_uri() + "#estimate-question-ar")
+                estimate = page.locator("#estimate-question-ar")
+                await expect(estimate).to_be_focused()
+                await estimate.press("Enter")
+                await expect(page.locator("#estimate-ar .estimate-choices")).to_be_visible()
+                await page.go_back()
+                await expect(page).to_have_url(AR)
+                if scripts:
+                    await expect(page.locator("#brief-need")).to_have_value("تنظيم الحجوزات")
+                    await expect(page.locator("#brief-preview")).to_be_hidden()
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts}: sample is keyboard-operated; privacy note remains visible")
             await browser.close()
