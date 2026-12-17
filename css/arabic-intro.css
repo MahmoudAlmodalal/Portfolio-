@@ -1489,7 +1489,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   background: var(--paper);
   overflow-wrap: anywhere;
 }
-.attendance-related-example a { gap: .35em; max-inline-size: 100%; font-weight: 700; }
+.attendance-related-example a { gap: .35em; min-block-size: 46px; max-inline-size: 100%; font-weight: 700; }
 .attendance-related-example a > span { flex: none; }
 .attendance-sync-check { border-block-start: 1px solid var(--line); }
 .attendance-sync-check summary {

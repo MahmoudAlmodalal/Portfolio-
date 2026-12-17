@@ -84,7 +84,8 @@ async def main():
                 await expect(related).to_contain_text("الحضور بيجاوب مين حضر")
                 noor_link = related.get_by_role("link", name="شوف مثال نور الهدى بالإنجليزي")
                 await expect(noor_link).to_have_attribute("hreflang", "en")
-                assert (await noor_link.bounding_box())["height"] >= 44
+                target = await noor_link.bounding_box()
+                assert target and target["height"] >= 44, (engine.name, width, target)
                 assert await related.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await related.screenshot(path=output / "arabic-attendance-or-memorization-390.png",
