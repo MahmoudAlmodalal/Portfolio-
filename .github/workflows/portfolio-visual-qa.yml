@@ -114,6 +114,7 @@ jobs:
             qa-artifacts/guide-doc-sorter-webkit-desktop.png
             qa-artifacts/guide-myshell-entry-390.png
             qa-artifacts/back-to-preview-guide-390.png
+            qa-artifacts/myshell-return-options-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify the illustrated booking states in Arabic and English

@@ -97,9 +97,13 @@ async def main():
                         await expect(back_to_guide).to_have_attribute("href", "#preview-guide-title")
                         assert (await back_to_guide.bounding_box())["height"] >= 44
                         if width == 390:
-                            if engine.name == "chromium" and case_id == "case-doc-sorter":
-                                await back_to_guide.screenshot(
-                                    path=output / "back-to-preview-guide-390.png", animations="disabled")
+                            if engine.name == "chromium":
+                                if case_id == "case-doc-sorter":
+                                    await back_to_guide.screenshot(
+                                        path=output / "back-to-preview-guide-390.png", animations="disabled")
+                                else:
+                                    await case.locator(".project-actions").screenshot(
+                                        path=output / "myshell-return-options-390.png", animations="disabled")
                             await back_to_guide.press("Enter")
                             await expect(page).to_have_url(HOME + "#preview-guide-title")
                             await expect(summary).to_be_in_viewport()

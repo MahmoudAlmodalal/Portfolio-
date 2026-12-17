@@ -66,8 +66,13 @@ async def check_gallery(browser, width):
             assert ordered, title
             if width <= 390:
                 assert await actions.evaluate("el => parseFloat(getComputedStyle(el).rowGap)") < 6
+        contextual_return = card.locator(".preview-guide-return")
+        if await contextual_return.count():
+            assert title in ("Doc-sorter", "MySellProject (Shell)"), title
+            await expect(contextual_return).to_be_hidden()
         for action in await card.locator(
-            ".case-secondary-actions a.project-link, .project-actions:not(.case-actions) a.project-link"
+            ".case-secondary-actions a.project-link, "
+            ".project-actions:not(.case-actions) a.project-link:not(.preview-guide-return)"
         ).all():
             style = await action.evaluate("""el => {
                 const css = getComputedStyle(el);
