@@ -3630,6 +3630,19 @@ body.lightbox-open { touch-action: auto; }
   }
 }
 
+.estimate-payment-pending {
+  margin: .65em 0 .75em;
+  padding: .55em .65em;
+  border: 1px solid rgba(255, 248, 237, .35);
+  border-inline-start: 3px solid var(--accent-on-dark);
+  border-radius: .35rem;
+  background: rgba(255, 248, 237, .055);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.estimate-payment-pending figcaption { margin-block-end: .25em; font-size: .87em; }
+.estimate-payment-pending strong, .estimate-payment-pending span { display: block; }
+
 /* Treat first-version needs and add-ons as two separate scope choices. */
 #estimate-en .estimate-choices {
   display: grid;

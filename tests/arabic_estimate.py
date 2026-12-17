@@ -75,6 +75,13 @@ async def main():
                 await expect(gate).to_contain_text("ضمن تكلفة النسخة الأولى")
                 await expect(gate).to_contain_text("وإذا فشل ما يوصل تأكيد")
                 assert await gate.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                pending_ar = card.get_by_role("figure", name="مثال: تأكيد الدفع لسه ما وصل", exact=True)
+                await expect(pending_ar.locator("strong")).to_have_text("عم نتحقّق من الدفع")
+                await expect(pending_ar).to_contain_text("راجع حالة نفس الطلب قبل ما تحاول تدفع مرة ثانية.")
+                await expect(pending_ar.locator("a, button, input, form")).to_have_count(0)
+                assert await pending_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await pending_ar.screenshot(path=output / "estimate-pending-payment-ar-390.png", animations="disabled")
                 if engine.name == "chromium" and width == 390:
                     await card.locator(".estimate-launch-scenarios").screenshot(
                         path=output / "estimate-payment-decision-ar-390.png", animations="disabled")
@@ -118,6 +125,13 @@ async def main():
                 await expect(gate_en).to_contain_text("Include checkout in the first estimate")
                 await expect(gate_en).to_contain_text("a failed payment does not")
                 assert await gate_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                pending_en = estimate.get_by_role("figure", name="Example: payment hasn’t been confirmed yet", exact=True)
+                await expect(pending_en.locator("strong")).to_have_text("Checking your payment")
+                await expect(pending_en).to_contain_text("Check the status of this request before trying to pay again.")
+                await expect(pending_en.locator("a, button, input, form")).to_have_count(0)
+                assert await pending_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await pending_en.screenshot(path=output / "estimate-pending-payment-en-390.png", animations="disabled")
                 if engine.name == "chromium" and width == 390:
                     await estimate.locator(".estimate-launch-scenarios").screenshot(
                         path=output / "estimate-payment-decision-en-390.png", animations="disabled")

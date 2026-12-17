@@ -1551,6 +1551,19 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border-inline-start: 2px solid var(--brick);
 }
 
+.estimate-payment-pending {
+  margin: .65em 0 .75em;
+  padding: .55em .65em;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--brick);
+  border-radius: .35rem;
+  background: var(--surface);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.estimate-payment-pending figcaption { margin-block-end: .25em; font-size: .87em; }
+.estimate-payment-pending strong, .estimate-payment-pending span { display: block; }
+
 /* Treat first-version needs and add-ons as two separate scope choices. */
 #estimate-ar .estimate-choices {
   display: grid;

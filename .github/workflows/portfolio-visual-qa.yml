@@ -510,6 +510,14 @@ jobs:
           path: qa-artifacts/estimate-payment-decision-*-390.png
           if-no-files-found: error
           retention-days: 2
+      - name: Save the bilingual pending payment example
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-pending-payment-example-proof
+          path: qa-artifacts/estimate-pending-payment-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify exact Arabic destinations from the preview
         if: matrix.check == 'focused'
         run: python tests/gallery_arabic_route.py
