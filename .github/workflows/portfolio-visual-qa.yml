@@ -95,6 +95,14 @@ jobs:
       - name: Verify the Arabic go-live and handover checklist
         if: matrix.check == 'focused'
         run: python tests/arabic_handover.py
+      - name: Save the public schedule recovery example
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-handover-publish-proof
+          path: qa-artifacts/handover-publish-check-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Save the handover backup example links
         if: matrix.check == 'focused'
         uses: actions/upload-artifact@v4

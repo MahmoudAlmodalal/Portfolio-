@@ -69,6 +69,10 @@ async def main():
                 await expect(recovery).to_contain_text("التعديل منشور، مش محفوظ كمسوّدة")
                 await expect(recovery).to_contain_text("صفحة الدورة العامة")
                 await expect(recovery).to_have_css("display", "block")
+                await expect(recovery.locator("strong")).to_have_text("لسّه الزوّار شايفين ٥ المسا؟")
+                await expect(recovery.locator("strong")).to_have_css("display", "block")
+                await expect(recovery).to_have_css("border-right-width", "2px")
+                assert await recovery.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await rows.nth(1).screenshot(path=output / "handover-publish-check-ar-390.png",
                                                   animations="disabled")
@@ -126,6 +130,10 @@ async def main():
                 await expect(en_recovery).to_contain_text("published, not saved as a draft")
                 await expect(en_recovery).to_contain_text("Reopen the public course page")
                 await expect(en_recovery).to_have_css("display", "block")
+                await expect(en_recovery.locator("strong")).to_have_text("Visitors still see 5 p.m.?")
+                await expect(en_recovery.locator("strong")).to_have_css("display", "block")
+                await expect(en_recovery).to_have_css("border-left-width", "2px")
+                assert await en_recovery.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 1440:
                     await en_recovery.locator("..").screenshot(
                         path=output / "handover-publish-check-en-1440.png", animations="disabled")
