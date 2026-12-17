@@ -716,6 +716,7 @@ const projectResetBtn = document.getElementById('project-reset-btn');
 const projectResultsToggle = document.getElementById('project-results-toggle');
 const projectResultJump = document.getElementById('project-result-jump');
 const projectResultName = document.getElementById('project-result-name');
+const projectResultArabic = document.getElementById('project-result-arabic');
 const projectShareStatus = document.getElementById('project-share-status');
 const projectShareFallback = document.getElementById('project-share-fallback');
 const projectShareUrl = document.getElementById('project-share-url');
@@ -854,6 +855,16 @@ function updateVisibleProjectCount() {
       ? matches[0].querySelector('.project-title')?.textContent?.trim() || '' : '';
     projectResultJump.hidden = !singleTitle;
     if (projectResultName) projectResultName.textContent = singleTitle;
+  }
+  if (projectResultArabic) {
+    const arabicQuery = hasSearch && projectSearchTerms.some(term => /[\u0621-\u064A]/.test(term));
+    const arabicPath = arabicQuery && matches.length === 1
+      ? matches[0].querySelector('a.case-arabic-link[hreflang="ar"]')?.getAttribute('href') || '' : '';
+    // Use only the card's existing local case route, never the search phrase.
+    const hasArabicExample = /^ar\.html#example-[a-z0-9-]+$/i.test(arabicPath);
+    projectResultArabic.hidden = !hasArabicExample;
+    if (hasArabicExample) projectResultArabic.setAttribute('href', arabicPath);
+    else projectResultArabic.removeAttribute('href');
   }
   const canShare = matches.length > 0 && (hasCategory || hasSearch);
   if (projectShareBtn) projectShareBtn.hidden = !canShare;

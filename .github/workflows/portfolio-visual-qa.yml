@@ -451,6 +451,14 @@ jobs:
           path: qa-artifacts/*-bilingual-website-search-*.png
           if-no-files-found: error
           retention-days: 2
+      - name: Save the Arabic search-result route
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-arabic-single-result-proof
+          path: qa-artifacts/bilingual-arabic-result-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify preview controls in system high contrast
         if: matrix.check == 'focused'
         run: python tests/preview_system_contrast.py

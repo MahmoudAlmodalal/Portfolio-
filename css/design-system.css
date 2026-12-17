@@ -388,6 +388,16 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   text-decoration: underline;
   text-underline-offset: .18em;
 }
+.project-result-arabic {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.project-result-arabic > span { flex: none; }
 .project-share-scope,
 .project-share-status,
 .project-share-fallback {

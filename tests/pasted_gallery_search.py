@@ -77,6 +77,29 @@ async def main():
                 await page.goto(URL + "?" + urlencode({"find": pasted}) + "#projects")
                 await expect(search).to_have_value(pasted)
                 assert await cards.evaluate_all("items => items.map(item => item.id)") == baseline
+            raw = "«مَوْقِع، بِلُغَتَيْن؟»"
+            shared_ar = URL + "?" + urlencode({"find": raw}) + "#projects"
+            await page.goto(shared_ar)
+            shortcut = page.get_by_role("link", name="النتيجة بالعربي", exact=True)
+            await expect(shortcut).to_have_attribute("href", "ar.html#example-andalusia-ar")
+            await expect(shortcut).to_have_attribute("referrerpolicy", "no-referrer")
+            await shortcut.focus()
+            await expect(shortcut).to_be_focused()
+            bounds = await shortcut.bounding_box()
+            assert bounds and bounds["height"] >= 44 and bounds["x"] + bounds["width"] <= 391
+            if engine.name == "chromium":
+                await page.locator(".project-discovery").screenshot(
+                    path=output / "bilingual-arabic-result-390.png", animations="disabled")
+            await shortcut.press("Enter")
+            await expect(page).to_have_url((ROOT / "ar.html").as_uri() + "#example-andalusia-ar")
+            await expect(page.locator("#example-andalusia-ar")).to_be_in_viewport()
+            await page.go_back()
+            await expect(search).to_have_value(raw)
+            await expect(shortcut).to_be_visible()
+            await search.fill("bilingual website")
+            await expect(page.locator("#project-result-arabic")).to_be_hidden()
+            await search.fill("هاتف")
+            await expect(page.locator("#project-result-arabic")).to_be_hidden()
             await search.fill("sales summary")
             await expect(cards.locator(".project-title")).to_have_text(["BookHaven"])
             await search.fill("«حجز، 7x9z؟»")
