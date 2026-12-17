@@ -78,7 +78,19 @@ async def main():
                     await rtl.screenshot(path=output / "attendance-ar-390.png", animations="disabled")
                 await ar_card.get_by_role("link", name="التفاصيل بالإنجليزي").press("Enter")
                 await expect(page).to_have_url(EN)
-                await page.goto(EN.replace("#case-edutracker", "#case-noor-al-huda"))
+                await page.go_back()
+                await expect(page).to_have_url(AR)
+                related = ar_card.locator(".attendance-related-example")
+                await expect(related).to_contain_text("الحضور بيجاوب مين حضر")
+                noor_link = related.get_by_role("link", name="شوف مثال نور الهدى بالإنجليزي")
+                await expect(noor_link).to_have_attribute("hreflang", "en")
+                assert (await noor_link.bounding_box())["height"] >= 44
+                assert await related.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await related.screenshot(path=output / "arabic-attendance-or-memorization-390.png",
+                                             animations="disabled")
+                await noor_link.press("Enter")
+                await expect(page).to_have_url(EN.replace("#case-edutracker", "#case-noor-al-huda"))
                 noor = page.get_by_role("article", name="Noor Al-Huda", exact=True)
                 await noor.get_by_text("About Noor Al-Huda", exact=True).press("Enter")
                 note = noor.get_by_role("figure", name="A sample lesson note, not a student record")
