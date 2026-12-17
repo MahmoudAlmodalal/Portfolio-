@@ -234,7 +234,9 @@ async def main():
                 "Open the class page in a private window without signing in. It should show 6 p.m. "
                 "Visitors still see 5 p.m.? Check that the edit was published, not saved as a draft. "
                 "Reopen the public course page before sending the link to students.",
-                "Keep access: Confirm who manages the domain and website accounts, and check that they can sign in on their own.",
+                "Keep access: Confirm who manages the domain and website accounts, and check that they can sign in on their own. "
+                "Try two accounts: The booking coordinator should be able to review a test booking from their own account, "
+                "but shouldn’t be able to change billing. The owner can manage both.",
             ])
             await expect(checklist.get_by_role("list")).to_have_class("handover-checklist")
             note = checklist.locator(".handover-recheck")

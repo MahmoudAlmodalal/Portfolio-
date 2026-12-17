@@ -2683,14 +2683,17 @@ button:focus-visible {
 .handover-checklist strong { display: block; color: var(--accent-on-dark); }
 .handover-visitor-check,
 .handover-publish-check,
+.handover-access-check,
 .handover-booking-check { display: block; margin-block-start: .25em; }
-/* Keep the recovery step visibly separate from the expected result. */
-.handover-publish-check {
+/* Separate follow-up checks from the main handover step. */
+.handover-publish-check,
+.handover-access-check {
   margin-block-start: .55em;
   padding: .45em .6em;
   border-inline-start: 2px solid var(--accent-on-dark);
 }
-.handover-publish-check strong { display: block; }
+.handover-publish-check strong,
+.handover-access-check strong { display: block; }
 .process-questions-list .process-handover .handover-recheck {
   margin-block: .7rem 0;
   padding-block-start: .6rem;
