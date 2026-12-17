@@ -69,6 +69,17 @@ jobs:
           path: qa-artifacts/gallery-website-recovery-options-390.png
           if-no-files-found: error
           retention-days: 2
+      - name: Verify the Arabic go-live and handover checklist
+        if: matrix.check == 'focused'
+        run: python tests/arabic_handover.py
+      - name: Save the handover backup example links
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-handover-restore-proof
+          path: qa-artifacts/handover-restore-tip-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the file archiving example and demo boundaries
         if: matrix.check == 'focused-journeys'
         run: python tests/doc_sorter_example.py
@@ -246,9 +257,6 @@ jobs:
       - name: Verify the bilingual event update example
         if: matrix.check == 'focused'
         run: python tests/andalusia_event_journey.py
-      - name: Verify the Arabic go-live and handover checklist
-        if: matrix.check == 'focused'
-        run: python tests/arabic_handover.py
       - name: Verify the mobile hero and wordmark with enlarged text
         if: matrix.check == 'focused'
         run: python tests/enlarged_mobile_hero.py

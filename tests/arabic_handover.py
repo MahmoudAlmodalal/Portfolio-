@@ -79,6 +79,12 @@ async def main():
                 await expect(note).to_be_visible()
                 await expect(note).to_contain_text("بنعيد التجربة قبل ما نفتح النموذج للزبائن")
                 assert await note.evaluate("el => el.scrollWidth <= el.clientWidth")
+                ar_restore_tip = faq.locator(".handover-restore-tip")
+                await expect(ar_restore_tip).to_contain_text("ترجع النسخة الاحتياطية بمكان منفصل")
+                ar_restore = ar_restore_tip.get_by_role("link", name="شوف مثال فحص النسخة الاحتياطية")
+                await expect(ar_restore).to_have_attribute("href", "#restore-check-ar-question")
+                if engine.name == "chromium" and width == 390:
+                    await ar_restore_tip.screenshot(path=output / "handover-restore-tip-ar-390.png", animations="disabled")
                 order = await rows.evaluate_all("""items => items.map(li => {
                     const b = li.getBoundingClientRect();
                     return [b.top, b.bottom, b.left, b.right, li.scrollWidth, li.clientWidth];
@@ -123,6 +129,18 @@ async def main():
                 if engine.name == "chromium" and width == 1440:
                     await en_recovery.locator("..").screenshot(
                         path=output / "handover-publish-check-en-1440.png", animations="disabled")
+                en_restore_tip = english.locator(".handover-restore-tip")
+                await expect(en_restore_tip).to_contain_text("a backup restored to a separate test site")
+                en_restore = en_restore_tip.get_by_role("link", name="See a backup restore example")
+                await expect(en_restore).to_have_attribute("href", "#restore-check-en")
+                if engine.name == "chromium" and width == 390:
+                    await en_restore_tip.screenshot(path=output / "handover-restore-tip-en-390.png", animations="disabled")
+                assert (await en_restore.bounding_box())["height"] >= 44
+                await en_restore.press("Enter")
+                await expect(page).to_have_url((ROOT / "index.html").as_uri() + "#restore-check-en")
+                await expect(page.locator("#restore-check-en")).to_be_in_viewport()
+                await page.go_back()
+                await expect(page).to_have_url((ROOT / "index.html").as_uri() + "#handover-question")
                 back = english.get_by_role("link", name="قائمة فحص التسليم بالعربي")
                 await expect(back).to_have_attribute("hreflang", "ar")
                 target = await back.bounding_box()
@@ -136,6 +154,12 @@ async def main():
                 await back.press("Enter")
                 await expect(page).to_have_url((ROOT / "ar.html").as_uri() + "#handover-question-ar")
                 await expect(title).to_be_in_viewport()
+                if await faq.get_attribute("open") is None:
+                    await title.press("Enter")
+                assert (await ar_restore.bounding_box())["height"] >= 44
+                await ar_restore.press("Enter")
+                await expect(page).to_have_url((ROOT / "ar.html").as_uri() + "#restore-check-ar-question")
+                await expect(page.locator("#restore-check-ar-question")).to_be_in_viewport()
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts} text={scale}%: handover checks and both language routes")
             await browser.close()
