@@ -100,7 +100,10 @@ async def main():
                                    else "What’s safe to share about the issue?")
                     await expect(contact_route).to_have_accessible_name(route_label)
                     await expect(contact_route).to_have_attribute("href", "#" + privacy_id)
-                    assert (await contact_route.bounding_box())["height"] >= 44
+                    bounds = await contact_route.bounding_box()
+                    assert bounds and bounds["height"] >= 46 and bounds["x"] >= -1, (context, bounds)
+                    assert bounds["x"] + bounds["width"] <= width + 1, (context, bounds)
+                    await expect(contact_route).to_have_css("border-top-style", "solid")
                     if engine.name == "chromium" and width == 390:
                         await contact_route.screenshot(path=output / f"contact-privacy-link-{lang}-390.png",
                                                        animations="disabled")

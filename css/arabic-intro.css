@@ -768,12 +768,22 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   display: inline-flex;
   align-items: center;
   gap: .4em;
-  min-block-size: 44px;
+  box-sizing: border-box;
+  min-block-size: 48px;
+  min-inline-size: 0;
+  padding: .3em .65em;
+  border: 1px solid currentColor;
+  border-radius: .35em;
   max-inline-size: 100%;
   color: var(--accent-on-dark, #ffe2c7);
   text-decoration: underline;
   text-underline-offset: .2em;
   overflow-wrap: anywhere;
+}
+.contact-privacy-route span { flex: none; }
+.contact-privacy-route:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 .handover-access-change { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
 .handover-link-check {
