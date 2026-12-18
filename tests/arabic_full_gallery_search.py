@@ -25,6 +25,12 @@ async def main():
                 query = search.get_by_role("searchbox", name="ابحث في كل الأعمال")
                 await expect(query).to_have_accessible_description(
                     "اكتب بالعربي أو بالإنجليزي. النتائج بتظهر في المعرض الإنجليزي.")
+                fallback = page.get_by_role("link", name="تصفّح كل الأعمال بالإنجليزي", exact=True)
+                if scripts:
+                    await expect(fallback).to_have_count(0)
+                else:
+                    await expect(fallback).to_be_visible()
+                    await expect(fallback).to_have_attribute("href", "index.html#projects")
                 await query.fill(QUERY)
                 await expect(query).to_have_css("direction", "rtl")
                 assert await search.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
@@ -41,8 +47,11 @@ async def main():
                 if scripts:
                     await expect(page.get_by_role("searchbox", name="Find a project")).to_have_value(QUERY)
                     await expect(page.locator(".project-card:visible .project-title")).to_have_text(["BookFlow LMS"])
-                    await expect(page.get_by_role("link", name="النتيجة بالعربي", exact=True)).to_have_attribute(
-                        "href", "ar.html#example-library-ar")
+                    result_link = page.get_by_role("link", name="النتيجة بالعربي", exact=True)
+                    await expect(result_link).to_have_attribute("href", "ar.html#example-library-ar")
+                    if engine.name == "chromium" and width == 390:
+                        await page.locator(".project-discovery").screenshot(
+                            path=output / "arabic-gallery-search-result-390.png", animations="disabled")
                 else:
                     await expect(page.get_by_role("article", name="BookFlow LMS", exact=True)).to_be_visible()
                 await page.close()
