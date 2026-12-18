@@ -57,6 +57,24 @@ async def main():
                             path=output / "arabic-gallery-search-result-390.png", animations="disabled")
                 else:
                     await expect(page.get_by_role("article", name="BookFlow LMS", exact=True)).to_be_visible()
+                if scripts and width == 390:
+                    field = page.get_by_role("searchbox", name="Find a project")
+                    recovery = page.locator("#project-recovery-ar")
+                    await expect(recovery).to_be_hidden()
+                    await field.fill("تلسكوب فضائي تجريبي")
+                    await expect(recovery).to_be_visible()
+                    await expect(recovery).to_contain_text("جرّب كلمة أبسط")
+                    await expect(page.get_by_role("link", name="جرّب دليل الأمثلة بالعربي")).to_have_attribute(
+                        "href", "ar.html#sample-chooser")
+                    if engine.name == "chromium":
+                        await recovery.screenshot(path=output / "arabic-no-search-match-390.png",
+                                                  animations="disabled")
+                    await field.fill("حضور")
+                    await expect(page.locator("#case-edutracker")).to_be_visible()
+                    await expect(recovery).to_be_hidden()
+                    await field.fill("xyz no matches")
+                    await expect(page.locator("#project-no-results")).to_be_visible()
+                    await expect(recovery).to_be_hidden()
                 await page.close()
             await browser.close()
 

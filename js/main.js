@@ -706,6 +706,7 @@ const searchUI = document.getElementById('project-search-ui');
 const projectNoResults = document.getElementById('project-no-results');
 const projectRecoveryHeading = projectNoResults?.querySelector('h3');
 const projectRecoveryPrompt = document.getElementById('project-recovery-prompt');
+const projectRecoveryArabic = document.getElementById('project-recovery-ar');
 const projectRecoveryAllCategories = document.getElementById('project-recovery-all-categories');
 const moreExamplesHead = document.querySelector('.additional-projects-head');
 const galleryBrowseCopy = moreExamplesHead?.querySelectorAll('[data-gallery-browse-copy]');
@@ -852,6 +853,7 @@ function updateVisibleProjectCount() {
   const matches = cards.filter(projectMatches);
   const visible = matches.filter(card => card.style.display !== 'none').length;
   const hasSearch = projectSearchTerms.length > 0;
+  const arabicQuery = hasSearch && projectSearchTerms.some(term => /[\u0621-\u064A]/.test(term));
   const singleSearchMatch = hasSearch && matches.length === 1 && visible === 1;
   const noun = matches.length === 1 ? 'project' : 'projects';
   const otherMatches = !matches.length && activeCategory !== 'all' && hasSearch
@@ -867,6 +869,13 @@ function updateVisibleProjectCount() {
   if (projectRecoveryPrompt) projectRecoveryPrompt.textContent = otherMatches
     ? 'Search all categories to see the matching projects without changing what you typed.'
     : 'Start over or try one of these examples.';
+  if (projectRecoveryArabic) {
+    const showArabicRecovery = !matches.length && arabicQuery;
+    projectRecoveryArabic.hidden = !showArabicRecovery;
+    projectRecoveryArabic.textContent = !showArabicRecovery ? '' : otherMatches
+      ? 'ما في نتائج بهالتصنيف. جرّب البحث بكل التصنيفات بدون ما تغيّر الكلمات.'
+      : 'ما لقينا عمل مطابق. جرّب كلمة أبسط مثل «حجز» أو «حضور»، أو افتح دليل الأمثلة بالعربي.';
+  }
   const hasCategory = activeCategory !== 'all';
   if (projectResultJump) {
     const singleTitle = hasSearch && matches.length === 1
@@ -875,7 +884,6 @@ function updateVisibleProjectCount() {
     if (projectResultName) projectResultName.textContent = singleTitle;
   }
   if (projectResultArabic) {
-    const arabicQuery = hasSearch && projectSearchTerms.some(term => /[\u0621-\u064A]/.test(term));
     const arabicPath = arabicQuery && matches.length === 1
       ? matches[0].querySelector('a.case-arabic-link[hreflang="ar"]')?.getAttribute('href') || '' : '';
     // Use only the card's existing local case route, never the search phrase.

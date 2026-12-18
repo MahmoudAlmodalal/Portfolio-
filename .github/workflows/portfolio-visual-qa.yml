@@ -639,6 +639,7 @@ jobs:
             qa-artifacts/arabic-gallery-search-start-390.png
             qa-artifacts/arabic-gallery-search-result-390.png
             qa-artifacts/arabic-gallery-browse-fallback-390.png
+            qa-artifacts/arabic-no-search-match-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify the Arabic first-message example and privacy note
