@@ -2996,7 +2996,10 @@ button:focus-visible {
   border-color: var(--accent);
 }
 .lightbox-prefers-case #lightbox-arabic:hover { background: var(--accent-light); }
-.lightbox-prefers-case #lightbox-arabic .case-language-code { color: inherit; }
+.lightbox-prefers-case #lightbox-arabic .case-language-code {
+  color: inherit;
+  background: transparent;
+}
 .lightbox-enquiry[hidden] { display: none; }
 #lightbox-copy-example, #lightbox-retry { background: var(--paper-strong); font-family: inherit; cursor: pointer; }
 .lightbox-copy-status, .lightbox-copy-field { flex-basis: 100%; font-size: .85rem; }

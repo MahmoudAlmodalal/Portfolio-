@@ -49,6 +49,18 @@ async def main():
                         assert await arabic.evaluate("el => getComputedStyle(el).backgroundColor") != (
                             await sign_in.evaluate("el => getComputedStyle(el).backgroundColor")
                         )
+                        badge = arabic.locator(".case-language-code")
+                        await expect(badge).to_have_css("background-color", "rgba(0, 0, 0, 0)")
+                        contrast = await badge.evaluate(r"""el => {
+                            const luminance = text => text.match(/\d+(?:\.\d+)?/g).slice(0, 3)
+                                .map(Number).map(v => v / 255).map(v => v <= .04045
+                                    ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
+                                .reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+                            const fg = luminance(getComputedStyle(el).color);
+                            const bg = luminance(getComputedStyle(el.closest('a')).backgroundColor);
+                            return (Math.max(fg, bg) + .05) / (Math.min(fg, bg) + .05);
+                        }""")
+                        assert contrast >= 4.5, (engine.name, width, contrast)
                     else:
                         await expect(dialog).not_to_have_class(re.compile(r"\blightbox-prefers-case\b"))
                     assert await arabic.evaluate("el => el.offsetHeight") >= 44
