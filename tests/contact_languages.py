@@ -85,6 +85,15 @@ async def check_contact(browser, engine):
                 link = contact.get_by_role("link", name=label, exact=True)
                 await expect(link).to_have_attribute("lang", language)
                 await expect(link).to_have_attribute("hreflang", language)
+                if target == EN:
+                    await expect(link).to_have_accessible_description(
+                        "إذا كتبت مسودة، انسخها قبل ما تبدّل اللغة. النص ما بينتقل للصفحة الإنجليزية.")
+                    switch = contact.locator(".contact-language-switch")
+                    await expect(switch.locator("#contact-language-draft-ar")).to_be_visible()
+                    assert await switch.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if width == 390 and scripts and engine == "chromium":
+                        await switch.screenshot(path=output / "contact-language-copy-first-390.png",
+                                                animations="disabled")
                 await link.scroll_into_view_if_needed()
                 height = (await link.bounding_box())["height"]
                 assert height >= 44, (engine, width, scripts, label, height)

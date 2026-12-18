@@ -1309,6 +1309,14 @@ jobs:
       - name: Verify both contact language routes
         if: matrix.check == 'interactions'
         run: python tests/contact_languages.py
+      - name: Save the language-switch draft reminder
+        if: matrix.check == 'interactions'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-contact-language-draft-proof
+          path: qa-artifacts/contact-language-copy-first-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Run portfolio interaction checks
         if: matrix.check == 'interactions'
         run: |
