@@ -618,7 +618,9 @@ async def main():
             await noor.get_by_role("link", name="Preview Noor Al-Huda sign-in").click()
             noor_preview = page.get_by_role("dialog", name="Noor Al-Huda")
             await expect(noor_preview.get_by_text("Sign-in screen", exact=True)).to_be_visible()
-            await expect(noor_preview.locator("#lightbox-view-description")).to_be_hidden()
+            await expect(noor_preview.locator("#lightbox-view-description")).to_contain_text(
+                "You can read the Arabic example without signing in."
+            )
             await expect(noor_preview.get_by_role("link", name="Open sign-in page")).to_have_attribute(
                 "href", "https://nooralhodaa.vercel.app/login"
             )

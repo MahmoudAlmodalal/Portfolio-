@@ -34,6 +34,16 @@ async def main():
                     arabic = dialog.get_by_role("link", name="المثال بالعربي", exact=True)
                     await expect(arabic).to_have_attribute("hreflang", "ar")
                     await expect(arabic).to_have_attribute("href", f"ar.html#example-{target}-ar")
+                    if slug == "noor-al-huda":
+                        note = dialog.locator("#lightbox-view-description")
+                        await expect(note).to_have_text(
+                            "This saved sign-in screen doesn’t show student records. "
+                            "You can read the Arabic example without signing in."
+                        )
+                        assert await note.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                        await expect(dialog.get_by_role("link", name="Open sign-in page")).to_have_attribute(
+                            "target", "_blank"
+                        )
                     assert await arabic.evaluate("el => el.offsetHeight") >= 44
                     await arabic.focus()
                     if engine.name == "chromium" and slug == "andalusia" and width == 390:
