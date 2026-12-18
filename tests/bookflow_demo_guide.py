@@ -24,6 +24,13 @@ async def main():
                 await expect(case.get_by_text("Demo page screenshot", exact=True)).to_be_visible()
                 await expect(case.get_by_text("search by title or author", exact=False)).to_be_visible()
                 await expect(case.get_by_text("aren’t a library’s actual inventory", exact=False)).to_be_visible()
+                copy_check = case.locator(".bookflow-copy-check")
+                await expect(copy_check).to_contain_text("Planning your own library tool?")
+                await expect(copy_check).to_contain_text("one on loan, one on the shelf")
+                await expect(copy_check).to_contain_text("without changing the other copy’s loan")
+                assert await copy_check.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and not scripts:
+                    await copy_check.screenshot(path=output / "bookflow-two-copies-390.png", animations="disabled")
                 key = case.locator(".library-status-key")
                 await expect(key.locator("dt")).to_have_text(["متاح", "معار", "مباع"])
                 await expect(key.locator("dd strong")).to_have_text(["Available", "On loan", "Sold"])

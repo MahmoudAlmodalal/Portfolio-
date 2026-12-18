@@ -502,6 +502,14 @@ jobs:
       - name: Verify the library demo guide and labels
         if: matrix.check == 'focused'
         run: python tests/bookflow_demo_guide.py
+      - name: Save the separate-copy library example
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-library-copy-proof
+          path: qa-artifacts/bookflow-two-copies-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify phone navigation labels and targets
         if: matrix.check == 'interactions'
         run: python tests/mobile_dock_labels.py
