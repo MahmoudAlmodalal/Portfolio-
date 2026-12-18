@@ -582,6 +582,14 @@ jobs:
       - name: Verify choosing another Arabic example by keyboard
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_sample_chooser.py
+      - name: Save the short Arabic example shortcuts
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-arabic-short-examples-proof
+          path: qa-artifacts/arabic-short-examples-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the Arabic first-message example and privacy note
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_first_message.py

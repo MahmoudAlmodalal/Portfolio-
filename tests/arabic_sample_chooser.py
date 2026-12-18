@@ -89,6 +89,30 @@ async def main():
                     await page.go_back()
                     await expect(page).to_have_url(start)
                     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                await page.goto(URL + "#samples")
+                if scale == 200:
+                    await page.locator("html").evaluate(
+                        "el => el.style.setProperty('font-size', '200%', 'important')")
+                    await expect(page.locator("html")).to_have_css("font-size", "32px")
+                extras = page.get_by_role("navigation", name="أمثلة قصيرة بالعربي")
+                await expect(extras.get_by_role("link")).to_have_count(3)
+                if engine.name == "chromium" and width == 390:
+                    await extras.screenshot(path=output / "arabic-short-examples-390.png", animations="disabled")
+                for name, target in (
+                    ("متابعة حفظ الطلاب", "#example-noor-ar"),
+                    ("البحث عن بيت", "#example-property-ar"),
+                    ("استعارة الكتب", "#example-library-ar"),
+                ):
+                    link = extras.get_by_role("link", name=name, exact=True)
+                    await expect(link).to_have_attribute("href", target)
+                    await link.scroll_into_view_if_needed()
+                    box = await link.evaluate("el => el.getBoundingClientRect().toJSON()")
+                    assert box["height"] >= 44 and box["left"] >= 0 and box["right"] <= width + 1, box
+                    await link.press("Enter")
+                    await expect(page).to_have_url(URL + target)
+                    await expect(page.locator(target).get_by_role("heading")).to_be_in_viewport()
+                    await page.go_back()
+                    await expect(page).to_have_url(URL + "#samples")
                 await page.close()
                 print(f"{engine.name} {width}px at {scale}%: {columns} columns, 6 return links, focus and Back")
             await browser.close()
