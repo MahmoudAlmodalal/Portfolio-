@@ -231,6 +231,26 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   margin: 0;
   list-style: none;
 }
+.full-gallery-search-ar {
+  max-inline-size: 36rem;
+  margin-block: .55rem .95rem;
+  padding: .65rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--surface);
+}
+.full-gallery-search-ar label { display: block; margin-block-end: .3rem; font-weight: 700; }
+.full-gallery-search-ar > div { display: flex; flex-wrap: wrap; gap: .45rem; }
+.full-gallery-search-ar input, .full-gallery-search-ar button {
+  min-block-size: 46px;
+  padding: .35rem .55rem;
+  font: inherit;
+  border-radius: .3rem;
+}
+.full-gallery-search-ar input { flex: 1 1 12rem; min-inline-size: 0; color: var(--ink); border: 1px solid var(--brick); background: var(--paper); }
+.full-gallery-search-ar input:placeholder-shown { direction: rtl; }
+.full-gallery-search-ar button { color: var(--surface); background: var(--brick); border: 1px solid var(--brick); cursor: pointer; }
+.full-gallery-search-ar p { margin-block: .35rem 0; color: var(--quiet); font-size: .86em; }
 .supplemental-samples li { min-inline-size: 0; }
 .supplemental-samples a {
   display: flex;

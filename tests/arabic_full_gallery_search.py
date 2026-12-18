@@ -1,0 +1,53 @@
+"""Start a portfolio search in Arabic without rebuilding the gallery."""
+import asyncio
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = (ROOT / "ar.html").as_uri() + "#samples"
+QUERY = "«اسْتِعارَةُ كِتاب؟»"
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for width, scripts in ((390, True), (320, True), (390, False), (1440, True)):
+                page = await browser.new_page(viewport={"width": width, "height": 900},
+                                              java_script_enabled=scripts, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                await page.goto(SOURCE)
+                search = page.get_by_role("search", name="ابحث في كل الأعمال")
+                query = search.get_by_role("searchbox", name="ابحث في كل الأعمال")
+                await expect(query).to_have_accessible_description(
+                    "اكتب بالعربي أو بالإنجليزي. النتائج بتظهر في المعرض الإنجليزي.")
+                await query.fill(QUERY)
+                await expect(query).to_have_css("direction", "rtl")
+                assert await search.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                button = search.get_by_role("button", name="اعرض النتائج")
+                assert await button.evaluate("el => el.getBoundingClientRect().height >= 44")
+                if engine.name == "chromium" and width == 390 and scripts:
+                    await search.screenshot(path=output / "arabic-gallery-search-start-390.png",
+                                            animations="disabled")
+                await query.press("Enter")
+                await page.wait_for_url("**/index.html?*#projects")
+                destination = urlsplit(page.url)
+                assert parse_qs(destination.query) == {"find": [QUERY]}
+                assert destination.fragment == "projects"
+                if scripts:
+                    await expect(page.get_by_role("searchbox", name="Find a project")).to_have_value(QUERY)
+                    await expect(page.locator(".project-card:visible .project-title")).to_have_text(["BookFlow LMS"])
+                    await expect(page.get_by_role("link", name="النتيجة بالعربي", exact=True)).to_have_attribute(
+                        "href", "ar.html#example-library-ar")
+                else:
+                    await expect(page.get_by_role("article", name="BookFlow LMS", exact=True)).to_be_visible()
+                await page.close()
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
