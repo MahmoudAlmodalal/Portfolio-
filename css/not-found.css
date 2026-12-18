@@ -146,6 +146,16 @@ nav a { border: 1px solid #d7c8b8; border-radius: 3px; }
 .recovery-ar-examples nav { gap: .35rem; }
 nav .main-action { gap: .4rem; background: #2b1d14; color: #fff8ed; border-color: #2b1d14; text-decoration: none; }
 nav a:hover { border-color: #9f3600; }
+.recovery-link-report {
+  margin-block-start: .8rem;
+  padding: .5em min(.65rem, 3vw);
+  border: 1px solid #d7c8b8;
+  border-inline-start: 3px solid #9f3600;
+  background: #fffdf8;
+  overflow-wrap: anywhere;
+}
+.recovery-link-report p { margin: 0; color: #53473f; font-size: .9em; }
+.recovery-link-report a { padding-inline: 0; text-align: start; }
 .home { margin-top: .45rem; padding-inline: 0; }
 a:focus-visible, .recovery-search :focus-visible { outline: 2px solid #9f3600; outline-offset: 3px; }
 

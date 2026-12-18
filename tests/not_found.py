@@ -146,6 +146,28 @@ async def main():
                         page = await browser.new_page(viewport={"width": width, "height": 844},
                                                       java_script_enabled=False, reduced_motion="reduce")
                         await page.route("https://**/*", lambda request: request.abort())
+                        probe = origin + path + "?example_private=not-for-email#private-fragment"
+                        assert (await page.goto(probe)).status == 404
+                        for lang, label, note in (
+                            ("en", "Start an email about this link", "Nothing is sent automatically."),
+                            ("ar", "جهّز رسالة عن الرابط", "ما بينبعت شي تلقائيًا."),
+                        ):
+                            report = page.locator(f'.recovery-link-report[lang="{lang}"]')
+                            draft = report.get_by_role("link", name=label, exact=True)
+                            await expect(draft).to_have_accessible_description(re.compile(re.escape(note)))
+                            await draft.focus()
+                            await expect(draft).to_be_focused()
+                            box = await draft.bounding_box()
+                            assert box and box["x"] >= -1 and box["height"] >= 44
+                            assert box["x"] + box["width"] <= width + 1
+                            parsed = urlsplit(await draft.get_attribute("href"))
+                            assert parsed.scheme == "mailto" and parsed.path == "ghg17273@gmail.com"
+                            assert set(parse_qs(parsed.query)) == {"subject", "body"}
+                            assert not any(secret in parsed.query for secret in
+                                           ("example_private", "not-for-email", "private-fragment", path))
+                            if engine.name == "chromium" and width == 390:
+                                await report.screenshot(path=output / f"not-found-link-report-{lang}-390.png",
+                                                        animations="disabled")
                         for label, slug, title in (
                             ("Online booking", "2wash", "2Wash"),
                             ("School attendance", "edutracker", "EduTracker"),

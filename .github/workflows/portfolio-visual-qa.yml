@@ -1560,6 +1560,14 @@ jobs:
           python tests/not_found.py
           python tests/preview_close.py
           python tests/direct_case_routes.py
+      - name: Save the bilingual missing-link email draft entry
+        if: matrix.check == 'interactions'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-not-found-link-report-proof
+          path: qa-artifacts/not-found-link-report-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Upload this group's preview screenshots
         if: always() && !cancelled()
         uses: actions/upload-artifact@v4
