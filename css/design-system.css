@@ -3793,3 +3793,11 @@ body.lightbox-open { touch-action: auto; }
   }
 }
 .repair-speed-example dd { margin: .2rem 0 0; }
+
+.process-repair-example .repair-privacy-route {
+  box-sizing: border-box;
+  min-block-size: 46px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}

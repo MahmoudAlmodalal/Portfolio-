@@ -1765,3 +1765,11 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   }
 }
 .repair-speed-example dd { margin: .2rem 0 0; }
+
+.work-plan .repair-privacy-route {
+  box-sizing: border-box;
+  min-block-size: 46px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}

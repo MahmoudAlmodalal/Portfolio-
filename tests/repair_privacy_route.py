@@ -63,7 +63,8 @@ async def main():
                     await expect(route).to_have_attribute("href", "#" + privacy_id)
                     await route.focus()
                     box = await route.bounding_box()
-                    assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
+                    assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1, (
+                        engine.name, width, lang, box)
                     await route.press("Enter")
                     await expect(page).to_have_url(source + "#" + privacy_id)
                     privacy = page.locator("#" + privacy_id)
