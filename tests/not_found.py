@@ -264,6 +264,8 @@ async def main():
                         if arabic_search:
                             await page.get_by_role("link", name="انتقل للتواصل بالعربي").focus()
                             await page.keyboard.press("Tab")
+                            await expect(page.get_by_role("link", name="شوف الخدمات بالعربي")).to_be_focused()
+                            await page.keyboard.press("Tab")
                             await expect(field).to_be_focused()
                             await expect(search).to_have_css("direction", "rtl")
                             await expect(field).to_have_attribute("dir", "auto")
