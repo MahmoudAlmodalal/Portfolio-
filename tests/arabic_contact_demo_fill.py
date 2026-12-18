@@ -34,6 +34,21 @@ async def main():
                 extra = page.locator("#brief-extra")
                 draft = page.locator("#brief-draft")
                 preview = page.locator("#brief-preview")
+                for field in (audience, extra):
+                    await expect(field).to_have_css("direction", "rtl")
+                await audience.fill("Store staff")
+                await extra.fill("https://example.org/catalog?model=A-12")
+                for field in (audience, extra):
+                    await expect(field).to_have_css("direction", "ltr")
+                await expect(extra).to_have_value("https://example.org/catalog?model=A-12")
+                if engine.name == "chromium":
+                    await page.locator("#brief-form").screenshot(
+                        path=output / "arabic-enquiry-mixed-direction-390.png", animations="disabled")
+                await extra.fill("قبل ٢٠ يناير")
+                await expect(extra).to_have_css("direction", "rtl")
+                for field in (audience, extra):
+                    await field.fill("")
+                    await expect(field).to_have_css("direction", "rtl")
                 await control.press("Enter")
                 await expect(page).to_have_url(URL)
                 await expect(audience).to_have_value("زبائن محل الصيانة والموظفين")

@@ -681,7 +681,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-arabic-enquiry-demo-proof
-          path: qa-artifacts/arabic-enquiry-demo-390.png
+          path: |
+            qa-artifacts/arabic-enquiry-demo-390.png
+            qa-artifacts/arabic-enquiry-mixed-direction-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify training class and school management comparison
