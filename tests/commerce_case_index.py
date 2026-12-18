@@ -86,16 +86,19 @@ async def main():
                             "el => [...el.children].map(li => li.getBoundingClientRect().top)")
                         assert all(b > a for a, b in zip(positions, positions[1:])), (engine.name, positions)
                         title = shortcuts.get_by_role("link", name=CASES[1][0]).locator("strong")
-                        assert await title.evaluate("""el => {
+                        word_layout = await title.evaluate("""el => {
                             const word = 'marketplace';
                             const text = el.firstChild;
                             const offset = text.textContent.indexOf(word);
-                            if (offset < 0) return false;
+                            if (offset < 0) return {fragments: 0};
                             const range = new Range();
                             range.setStart(text, offset);
                             range.setEnd(text, offset + word.length);
-                            return range.getClientRects().length === 1;
-                        }"""), (engine.name, width, scale)
+                            return {fragments: range.getClientRects().length,
+                                    labelWidth: el.clientWidth,
+                                    panelWidth: el.closest('details').clientWidth};
+                        }""")
+                        assert word_layout["fragments"] == 1, (engine.name, width, scale, word_layout)
                     if engine.name == "chromium" and name == CASES[0][0]:
                         await shortcuts.screenshot(path=output / f"commerce-case-index-{width}.png",
                                                    animations="disabled")

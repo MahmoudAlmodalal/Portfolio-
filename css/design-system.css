@@ -777,7 +777,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 @media (max-width: 340px) {
   .case-index-panel {
     min-inline-size: 0;
-    max-inline-size: min(100%, calc(100vw - 3rem));
+    /* Keep a 16px gutter without doubling it when text is enlarged. */
+    max-inline-size: min(100%, calc(100vw - 32px));
   }
   .case-index ul { grid-template-columns: minmax(0, 1fr); }
   /* Keep the text whole when it needs the space of the decorative arrow. */
