@@ -1,4 +1,4 @@
-"""Footer links keep the work, contact, and Arabic examples reachable without JS."""
+"""English navigation uses Services consistently and remains reachable without JS."""
 import asyncio
 from pathlib import Path
 
@@ -21,10 +21,24 @@ async def main():
                 await page.route("https://**/*", lambda route: route.abort())
                 entry = HOME + "#references"
                 await page.goto(entry)
+                if width == 1440:
+                    primary = page.get_by_role("navigation", name="Primary navigation")
+                    service = primary.get_by_role("link", name="Services", exact=True)
+                    await expect(service).to_have_attribute("href", "#skills")
+                    await service.focus()
+                    await expect(service).to_be_focused()
+                    if engine.name == "chromium":
+                        await primary.screenshot(path=output / "english-header-services-1440.png",
+                                                 animations="disabled")
+                    await service.press("Enter")
+                    await expect(page).to_have_url(HOME + "#skills")
+                    await expect(page.locator("#services-title")).to_be_in_viewport()
+                    await page.goto(entry)
                 footer = page.get_by_role("contentinfo")
                 nav = footer.get_by_role("navigation", name="Footer navigation")
                 destinations = (
                     ("Explore projects", HOME + "#projects", "#projects h2"),
+                    ("Services", HOME + "#skills", "#services-title"),
                     ("Discuss a project", HOME + "#contact", ".contact-title"),
                     ("أمثلة الأعمال بالعربي", AR + "#samples", "#samples-heading"),
                     ("Back to top", HOME + "#hero-title", "#hero-title"),
@@ -49,7 +63,7 @@ async def main():
                     await expect(page).to_have_url(entry)
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.close()
-                print(f"{engine.name} {width}px no scripts: four native footer routes and keyboard focus")
+                print(f"{engine.name} {width}px no scripts: five native footer routes and keyboard focus")
             await browser.close()
 
 

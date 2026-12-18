@@ -500,6 +500,17 @@ jobs:
       - name: Check English footer navigation without JavaScript
         if: matrix.check == 'focused'
         run: python tests/english_footer.py
+      - name: Save the Services navigation in the header and footer
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-services-navigation-proof
+          path: |
+            qa-artifacts/english-header-services-1440.png
+            qa-artifacts/english-footer-routes-320.png
+            qa-artifacts/english-footer-routes-1440.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify responsive gallery thumbnails and full previews
         if: matrix.check == 'focused'
         run: python tests/gallery_responsive_thumbnails.py
