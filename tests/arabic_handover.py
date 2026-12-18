@@ -97,7 +97,9 @@ async def main():
                 await expect(change).to_have_css("border-right-width", "2px")
                 await expect(change).to_contain_text("صاحب الموقع بقدر يدخل بحسابه")
                 await expect(change).to_contain_text("شيل صلاحية الشخص اللي خلّص")
-                assert await change.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                size = await change.evaluate("el => ({scroll: el.scrollWidth, client: el.clientWidth})")
+                assert 0 < size["client"] and size["scroll"] <= size["client"] + 1, (
+                    engine.name, width, page.url, size)
                 if engine.name == "chromium" and width == 390:
                     await change.screenshot(path=output / "handover-access-change-ar-390.png",
                                             animations="disabled")
@@ -169,7 +171,9 @@ async def main():
                 await expect(change).to_have_css("border-left-width", "2px")
                 await expect(change).to_contain_text("First check that the owner can sign in")
                 await expect(change).to_contain_text("remove the departing person’s access")
-                assert await change.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                size = await change.evaluate("el => ({scroll: el.scrollWidth, client: el.clientWidth})")
+                assert 0 < size["client"] and size["scroll"] <= size["client"] + 1, (
+                    engine.name, width, page.url, size)
                 if engine.name == "chromium" and width == 390:
                     await change.screenshot(path=output / "handover-access-change-en-390.png",
                                             animations="disabled")

@@ -2759,6 +2759,7 @@ button:focus-visible {
 .handover-publish-check strong,
 .handover-access-check strong,
 .handover-access-change strong { display: block; }
+.handover-access-change { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
 .process-questions-list .process-handover .handover-recheck {
   margin-block: .7rem 0;
   padding-block-start: .6rem;
