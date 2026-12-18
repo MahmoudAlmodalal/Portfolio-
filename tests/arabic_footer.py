@@ -15,6 +15,7 @@ async def main():
         for engine in (p.chromium, p.firefox, p.webkit):
             browser = await engine.launch()
             for width in (320, 390, 1440):
+                print(f"{engine.name} {width}px: checking footer routes", flush=True)
                 for label, suffix, destination in (
                     ("ارجع لبداية الصفحة", "ar.html#hero-title", "#hero-title"),
                     ("أمثلة الأعمال بالعربي", "ar.html#samples", "#samples-heading"),
@@ -42,7 +43,8 @@ async def main():
                 page = await browser.new_page(viewport={"width": width, "height": 700},
                                               reduced_motion="reduce", java_script_enabled=False)
                 await page.route("https://**/*", lambda route: route.abort())
-                await page.goto((ROOT / "ar.html").as_uri())
+                print(f"{engine.name} {width}px: checking header", flush=True)
+                await page.goto((ROOT / "ar.html").as_uri(), wait_until="domcontentloaded")
                 header = page.get_by_role("banner")
                 top = header.get_by_role("navigation", name="التنقل الرئيسي")
                 language = header.get_by_role("link", name="English", exact=True)
@@ -65,7 +67,13 @@ async def main():
                         await header.screenshot(path=output / "arabic-compact-header-390.png",
                                                 animations="disabled")
                 if width == 320:
-                    await page.add_style_tag(content="html { font-size: 200% !important; }")
+                    # Set the inline test style through the browser protocol; do
+                    # not use the style-tag helper in a JS-disabled context.
+                    print(f"{engine.name} {width}px: enlarging text", flush=True)
+                    await page.evaluate(
+                        "() => document.documentElement.style.setProperty('font-size', '200%', 'important')"
+                    )
+                    await expect(page.locator("html")).to_have_css("font-size", "32px")
                     assert await header.evaluate("""header => [...header.querySelectorAll('a')].every(link => {
                         const r = link.getBoundingClientRect();
                         return r.left >= -1 && r.right <= innerWidth + 1 && r.height >= 44;
@@ -95,4 +103,7 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    async def bounded_main():
+        await asyncio.wait_for(main(), timeout=150)
+
+    asyncio.run(bounded_main())

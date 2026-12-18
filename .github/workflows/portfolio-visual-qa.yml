@@ -59,6 +59,21 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP" --hosted-ubuntu
+      - name: Verify Arabic footer navigation
+        if: matrix.check == 'interactions'
+        run: python -u tests/arabic_footer.py
+        timeout-minutes: 4
+      - name: Save Arabic Services navigation in the header and footer
+        if: matrix.check == 'interactions'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-arabic-services-navigation-proof
+          path: |
+            qa-artifacts/arabic-header-services-*.png
+            qa-artifacts/arabic-compact-header-*.png
+            qa-artifacts/arabic-footer-nav-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the Arabic entrance to the full work search
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_full_gallery_search.py
@@ -819,20 +834,6 @@ jobs:
       - name: Verify team tool examples
         if: matrix.check == 'interactions'
         run: python tests/team_tool_examples.py
-      - name: Verify Arabic footer navigation
-        if: matrix.check == 'interactions'
-        run: python tests/arabic_footer.py
-      - name: Save Arabic Services navigation in the header and footer
-        if: matrix.check == 'interactions'
-        uses: actions/upload-artifact@v4
-        with:
-          name: portfolio-arabic-services-navigation-proof
-          path: |
-            qa-artifacts/arabic-header-services-*.png
-            qa-artifacts/arabic-compact-header-*.png
-            qa-artifacts/arabic-footer-nav-*.png
-          if-no-files-found: error
-          retention-days: 2
       - name: Verify native thumbnail destinations
         if: matrix.check == 'interactions'
         run: python tests/native_preview_destinations.py
