@@ -3775,5 +3775,21 @@ body.lightbox-open { touch-action: auto; }
   background: rgba(255, 248, 237, .045);
   padding: .45rem .55rem;
 }
-.repair-speed-example dt { font-weight: 700; }
+.repair-speed-example dt {
+  display: inline-block;
+  max-inline-size: 100%;
+  padding: .1em .4em;
+  border: 1px solid var(--accent-on-dark);
+  color: var(--accent-on-dark);
+  background: transparent;
+  border-radius: .25em;
+  font-weight: 700;
+}
+@media (forced-colors: active) {
+  .repair-speed-example div, .repair-speed-example dt {
+    color: CanvasText;
+    background: Canvas;
+    border-color: CanvasText;
+  }
+}
 .repair-speed-example dd { margin: .2rem 0 0; }

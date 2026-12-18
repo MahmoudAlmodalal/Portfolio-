@@ -88,6 +88,7 @@ jobs:
             qa-artifacts/contact-privacy-link-*-390.png
             qa-artifacts/repair-slow-page-*-390.png
             qa-artifacts/repair-mobile-speed-comparison-*-390.png
+            qa-artifacts/repair-speed-high-contrast-*-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify the shortcut to preview links

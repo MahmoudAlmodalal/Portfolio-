@@ -1747,5 +1747,21 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   background: var(--surface);
   padding: .45rem .55rem;
 }
-.repair-speed-example dt { font-weight: 700; }
+.repair-speed-example dt {
+  display: inline-block;
+  max-inline-size: 100%;
+  padding: .1em .4em;
+  border: 1px solid var(--brick);
+  color: var(--brick);
+  background: var(--surface);
+  border-radius: .25em;
+  font-weight: 700;
+}
+@media (forced-colors: active) {
+  .repair-speed-example div, .repair-speed-example dt {
+    color: CanvasText;
+    background: Canvas;
+    border-color: CanvasText;
+  }
+}
 .repair-speed-example dd { margin: .2rem 0 0; }

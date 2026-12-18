@@ -45,6 +45,17 @@ async def main():
                         "الصور الثانية لسه عم تتحمّل" if lang == "ar" else "other images are still loading")
                     assert await example.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     if engine.name == "chromium" and width == 390:
+                        await page.emulate_media(forced_colors="active")
+                        assert await page.evaluate("matchMedia('(forced-colors: active)').matches")
+                        assert await example.evaluate("""el => {
+                            const style = getComputedStyle(el.querySelector('dt'));
+                            return style.borderTopStyle === 'solid' && style.borderTopColor === style.color &&
+                                el.scrollWidth <= el.clientWidth + 1;
+                        }""")
+                        await panel.locator(".repair-speed-figure").screenshot(
+                            path=output / f"repair-speed-high-contrast-{lang}-390.png", animations="disabled")
+                        await page.emulate_media(forced_colors="none")
+                    if engine.name == "chromium" and width == 390:
                         await panel.locator(".repair-speed-figure").screenshot(
                             path=output / f"repair-mobile-speed-comparison-{lang}-390.png",
                                                  animations="disabled")
