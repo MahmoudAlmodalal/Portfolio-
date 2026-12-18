@@ -2823,6 +2823,29 @@ button:focus-visible {
   overflow-wrap: anywhere;
 }
 .handover-access-change { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
+.handover-link-check {
+  margin: .65rem 0;
+  padding: .7em min(.75em, 3vw);
+  border: 1px solid currentColor;
+  border-inline-start: 3px solid var(--accent-dark);
+  border-radius: .4rem;
+  overflow-wrap: anywhere;
+}
+.handover-link-check figcaption { font-weight: 700; }
+.handover-link-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.6rem), 1fr));
+  gap: .35em;
+  margin-block: .35em;
+}
+.handover-link-pair > p {
+  min-inline-size: 0;
+  margin: 0;
+  padding: .3em .4em;
+  border: 1px solid currentColor;
+}
+.handover-link-pair code { display: block; text-align: start; }
+
 .process-questions-list .process-handover p.handover-access-change { padding: .45em min(.6em, 3vw); }
 .process-questions-list .process-handover .handover-recheck {
   margin-block: .7rem 0;

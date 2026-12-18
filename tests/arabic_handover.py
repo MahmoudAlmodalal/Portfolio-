@@ -109,6 +109,14 @@ async def main():
                 await expect(ar_restore).to_have_attribute("href", "#restore-check-ar-question")
                 if engine.name == "chromium" and width == 390:
                     await ar_restore_tip.screenshot(path=output / "handover-restore-tip-ar-390.png", animations="disabled")
+                old_link = faq.locator(".handover-link-check")
+                await expect(old_link).to_contain_text("مش الصفحة الرئيسية")
+                await expect(old_link.locator("code")).to_have_text(["/book", "/courses/book"])
+                await expect(old_link.locator("a, button, input, form")).to_have_count(0)
+                assert await old_link.evaluate("""el => [el, ...el.querySelectorAll('p, code')].every(
+                    part => part.scrollWidth <= part.clientWidth + 1)"""), (engine.name, width)
+                if engine.name == "chromium" and width == 390:
+                    await old_link.screenshot(path=output / "handover-link-check-ar-390.png", animations="disabled")
                 order = await rows.evaluate_all("""items => items.map(li => {
                     const b = li.getBoundingClientRect();
                     return [b.top, b.bottom, b.left, b.right, li.scrollWidth, li.clientWidth];
@@ -183,6 +191,14 @@ async def main():
                 await expect(en_restore).to_have_attribute("href", "#restore-check-en")
                 if engine.name == "chromium" and width == 390:
                     await en_restore_tip.screenshot(path=output / "handover-restore-tip-en-390.png", animations="disabled")
+                old_link = english.locator(".handover-link-check")
+                await expect(old_link).to_contain_text("not the homepage")
+                await expect(old_link.locator("code")).to_have_text(["/book", "/courses/book"])
+                await expect(old_link.locator("a, button, input, form")).to_have_count(0)
+                assert await old_link.evaluate("""el => [el, ...el.querySelectorAll('p, code')].every(
+                    part => part.scrollWidth <= part.clientWidth + 1)"""), (engine.name, width)
+                if engine.name == "chromium" and width == 390:
+                    await old_link.screenshot(path=output / "handover-link-check-en-390.png", animations="disabled")
                 assert (await en_restore.bounding_box())["height"] >= 44
                 await en_restore.press("Enter")
                 await expect(page).to_have_url((ROOT / "index.html").as_uri() + "#restore-check-en")
