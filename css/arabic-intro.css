@@ -453,7 +453,27 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   color: var(--ink);
   overflow-wrap: anywhere;
 }
-.support-review-pilot strong { display: block; margin-block-end: .2em; }
+.support-pilot-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .35rem;
+  list-style: none;
+  margin: .45rem 0 0;
+  padding: 0;
+}
+.support-review-pilot .support-pilot-steps > li {
+  display: block;
+  padding: .4rem .55rem;
+  border: 1px solid var(--line);
+  min-inline-size: 0;
+  line-height: 1.45;
+}
+.support-pilot-steps b {
+  display: block;
+  font-size: .8em;
+  color: var(--brick);
+}
+.support-review-pilot .support-pilot-steps strong { display: block; margin-block: .15em .2em; }
 .support-example-ar > .answer-source {
   margin: .35rem 0 .55rem;
   padding: .5em;

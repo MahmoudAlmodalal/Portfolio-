@@ -1595,7 +1595,27 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   color: var(--text);
   overflow-wrap: anywhere;
 }
-.support-review-pilot strong { margin-block-end: .2em; }
+.support-pilot-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .35rem;
+  list-style: none;
+  margin: .45rem 0 0;
+  padding: 0;
+}
+.support-review-pilot .support-pilot-steps > li {
+  display: block;
+  padding: .4rem .55rem;
+  border: 1px solid var(--border);
+  min-inline-size: 0;
+  line-height: 1.45;
+}
+.support-pilot-steps b {
+  display: block;
+  font-size: .8em;
+  color: var(--accent-dark);
+}
+.support-review-pilot .support-pilot-steps strong { display: block; margin-block: .15em .2em; }
 .support-example > .answer-source {
   margin: 0 0 .55rem;
   padding: .5em;

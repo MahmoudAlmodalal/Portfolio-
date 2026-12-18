@@ -406,7 +406,7 @@ async def main():
             await ai_case.get_by_text("About clientMORE", exact=True).click()
             support_example = ai_case.locator(".support-example")
             await expect(support_example.get_by_role("heading")).to_have_text("Example: a customer asks about returns")
-            await expect(support_example.get_by_role("listitem")).to_have_count(3)
+            await expect(support_example.locator("[data-answer-path]")).to_have_count(3)
             await expect(support_example.get_by_text("Let a support person handle the exception.", exact=False)).to_be_visible()
             assert await support_example.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1")
             await ai_case.get_by_text("About clientMORE", exact=True).click()

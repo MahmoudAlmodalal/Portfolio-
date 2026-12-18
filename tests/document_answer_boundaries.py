@@ -69,7 +69,7 @@ async def main():
                     await expect(source).to_be_visible()
                     await expect(source).to_contain_text("سياسة افتراضية، بند ٢" if lang == "ar" else "Made-up policy, section 2")
                     await expect(source).to_contain_text("١٤ يوم من الاستلام" if lang == "ar" else "14 days of delivery")
-                    paths = example.get_by_role("listitem")
+                    paths = example.locator("[data-answer-path]")
                     await expect(paths.locator("strong")).to_have_text(labels)
                     decisions = await paths.evaluate_all(r"""items => {
                         function luminance(color) {
@@ -111,6 +111,11 @@ async def main():
                     for phrase in (("مش بردود تلقائية", "بطلبات وهمية", "وبيقرّر شو يرسل") if lang == "ar"
                                    else ("not automatic replies", "made-up orders", "decides what to send")):
                         await expect(pilot).to_contain_text(phrase)
+                    stages = pilot.get_by_role("listitem")
+                    await expect(stages).to_have_count(3)
+                    await expect(stages.locator("strong")).to_have_text(
+                        ["جرّب كم سؤال", "راجع المسودّة", "خلّي القرار للموظف"] if lang == "ar"
+                        else ["Try a few questions", "Read the draft", "Let staff decide"])
                     assert await pilot.evaluate("""el => {
                         const box = el.getBoundingClientRect();
                         return box.width > 0 && box.left >= -1 && box.right <= innerWidth + 1 &&
