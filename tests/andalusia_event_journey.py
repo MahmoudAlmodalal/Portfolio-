@@ -62,6 +62,13 @@ async def main():
                 full_en = en_check.locator(".event-full-session")
                 await expect(full_en).to_contain_text("without their agreement")
                 assert await full_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                closed_en = en_check.locator(".event-no-alternative")
+                await expect(closed_en).to_contain_text("say registration is closed")
+                await expect(closed_en.locator("a, button, form")).to_have_count(0)
+                assert await closed_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await closed_en.screenshot(path=output / "andalusia-registration-closed-en-390.png",
+                                                 animations="disabled")
                 if engine.name == "chromium" and width == 390:
                     await full_en.screenshot(path=output / "andalusia-full-session-en-390.png", animations="disabled")
                 assert await guests_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
@@ -93,6 +100,13 @@ async def main():
                 full_ar = ar_check.locator(".event-full-session")
                 await expect(full_ar).to_contain_text("بدون موافقته")
                 assert await full_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                closed_ar = ar_check.locator(".event-no-alternative")
+                await expect(closed_ar).to_contain_text("التسجيل مسكّر")
+                await expect(closed_ar.locator("a, button, form")).to_have_count(0)
+                assert await closed_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await closed_ar.screenshot(path=output / "andalusia-registration-closed-ar-390.png",
+                                                 animations="disabled")
                 if engine.name == "chromium" and width == 390:
                     await full_ar.screenshot(path=output / "andalusia-full-session-ar-390.png", animations="disabled")
                 assert await guests_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")

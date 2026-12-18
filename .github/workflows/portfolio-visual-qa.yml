@@ -605,7 +605,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-andalusia-booked-guests-proof
-          path: qa-artifacts/andalusia-booked-guests-*-390.png
+          path: |
+            qa-artifacts/andalusia-booked-guests-*-390.png
+            qa-artifacts/andalusia-full-session-*-390.png
+            qa-artifacts/andalusia-registration-closed-*-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Save the bilingual website gallery shortcut
