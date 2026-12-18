@@ -440,6 +440,14 @@ jobs:
       - name: Check the registration case and contact shortcut
         if: matrix.check == 'focused'
         run: python tests/registration_client_case.py
+      - name: Save the same-name student example
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-registration-same-name-proof
+          path: qa-artifacts/registration-same-name-check-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the Arabic and English sharing images
         if: matrix.check == 'focused'
         run: python tests/social_share_images.py

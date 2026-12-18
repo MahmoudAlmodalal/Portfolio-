@@ -69,6 +69,14 @@ async def main():
                 list_ = card.get_by_role("list", name="Example: a new class starts next week")
                 await expect(list_.locator("strong")).to_have_text(["Sign up:", "Take attendance:", "Review:"])
                 await expect(card.locator(".case-access-note")).to_contain_text("not a live student portal")
+                sample = card.locator(".registration-same-name")
+                await expect(sample).to_contain_text("same name and different student numbers")
+                await expect(sample).to_contain_text("Mark one present and one absent")
+                await expect(sample).to_contain_text("keep their attendance separate")
+                assert await sample.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await sample.screenshot(path=output / "registration-same-name-check-390.png",
+                                            animations="disabled")
                 assert await card.evaluate("""card =>
                     card.querySelector('.studio-journey').getBoundingClientRect().bottom <=
                     card.querySelector('.project-actions').getBoundingClientRect().top
