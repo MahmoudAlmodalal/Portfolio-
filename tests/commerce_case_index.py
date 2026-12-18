@@ -58,6 +58,16 @@ async def main():
                         await panel.press("Enter")
                     links = shortcuts.get_by_role("link")
                     await expect(links).to_have_count(6)
+                    icons = shortcuts.locator("svg.case-index-icon[aria-hidden='true']")
+                    await expect(icons).to_have_count(6)
+                    assert await icons.evaluate_all("""icons => icons.every(icon => {
+                        const a = icon.closest('a');
+                        const symbol = icon.getBoundingClientRect();
+                        const label = a.querySelector('.case-index-copy').getBoundingClientRect();
+                        const arrow = a.querySelector('span[aria-hidden]').getBoundingClientRect();
+                        return symbol.width >= 16 && symbol.height >= 16 &&
+                            symbol.right <= label.left + 1 && label.right <= arrow.left + 1;
+                    })"""), (engine.name, width, scale)
                     await expect(shortcuts.get_by_role("link", name=name)).to_have_attribute("href", f"#{slug}")
                     for link in await links.all():
                         metrics = await link.evaluate("""el => {

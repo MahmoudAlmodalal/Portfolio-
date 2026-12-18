@@ -435,6 +435,14 @@ jobs:
       - name: Verify the catalogue and marketplace gallery shortcuts
         if: matrix.check == 'interactions'
         run: python tests/commerce_case_index.py
+      - name: Save English example chooser icons at three widths
+        if: matrix.check == 'interactions'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-english-example-icons-proof
+          path: qa-artifacts/commerce-case-index-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify direct links to the saved Arabic case images
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_image_zoom_links.py

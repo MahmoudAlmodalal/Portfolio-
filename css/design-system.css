@@ -727,7 +727,22 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .case-index strong, .case-index small { display: block; }
 .case-index strong { font-size: .86rem; line-height: 1.2; }
 .case-index small { color: var(--muted); font-size: .72rem; }
-.case-index a > span:last-child { color: var(--accent-dark); }
+.case-index-copy { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
+.case-index-icon {
+  flex: none;
+  inline-size: clamp(1rem, 4vw, 1.2rem);
+  block-size: auto;
+  color: var(--accent-dark);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.case-index a > span:last-child { flex: none; color: var(--accent-dark); }
+@media (forced-colors: active) {
+  .case-index-icon { color: LinkText; }
+}
 /* Promote the actual work without hiding search, filters or example shortcuts. */
 @media (min-width: 1200px) {
   #projects .projects-heading { margin-bottom: .5rem; }
@@ -746,7 +761,6 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   @container desktop-shortcuts (max-width: 42rem) {
     .case-index ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  .case-index a > span:first-child { min-width: 0; overflow-wrap: anywhere; }
   .project-discovery { margin-bottom: .5rem; }
   .project-share-status:empty { display: none; }
 }
@@ -3384,7 +3398,6 @@ body.lightbox-open { touch-action: auto; }
   #hero .hero-word-mask { max-inline-size: 100%; }
   #hero .hero-word { max-inline-size: 100%; white-space: nowrap; overflow-wrap: normal; }
   .case-index a { align-items: flex-start; min-width: 0; }
-  .case-index a > span:first-child { min-width: 0; }
   .case-index strong, .case-index small { overflow-wrap: anywhere; }
   .contact-copy { min-width: 0; }
   .contact-link { overflow-wrap: anywhere; min-width: 0; }
