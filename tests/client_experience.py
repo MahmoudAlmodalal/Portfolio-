@@ -60,7 +60,7 @@ async def main():
             example = page.get_by_role("article", name="clientMORE", exact=True)
             await expect(example).to_be_focused()
             returns = example.locator(".support-example-ar")
-            await expect(returns.get_by_role("listitem").locator("strong")).to_have_text(["الجواب مكتوب", "الجواب مش موجود", "قرار لموظف"])
+            await expect(returns.locator("[data-answer-path] strong")).to_have_text(["الجواب مكتوب", "الجواب مش موجود", "قرار لموظف"])
             await expect(returns.locator(".answer-source")).to_contain_text("سياسة افتراضية، بند ٢")
             await expect(returns.get_by_role("listitem").first).to_contain_text("١٤ يوم من الاستلام، حسب البند ٢")
             await expect(returns).to_contain_text("الموظف بيراجع الطلب")
