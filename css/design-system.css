@@ -1666,6 +1666,20 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .archive-example { min-inline-size: 0; overflow-wrap: anywhere; }
 .archive-example p { margin: 0; }
 .archive-example p + p { margin-block-start: .35rem; }
+.archive-name-example {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3em;
+  margin-block-start: .45em;
+}
+.archive-name-example bdi {
+  max-inline-size: 100%;
+  padding: .1em .45em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font: .83em/1.45 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
 .archive-review-note {
   padding-inline-start: .6em;
   border-inline-start: 2px solid var(--accent-dark);
