@@ -102,6 +102,9 @@ async def main():
                     if engine.name == "chromium" and name == CASES[0][0]:
                         await shortcuts.screenshot(path=output / f"commerce-case-index-{width}.png",
                                                    animations="disabled")
+                    if engine.name == "webkit" and scale == 200 and name == CASES[0][0]:
+                        await shortcuts.screenshot(path=output / "commerce-case-index-webkit-320.png",
+                                                   animations="disabled")
                     if scale == 200 and name == CASES[1][0]:
                         # Keep the last link partially below the dock before
                         # reaching it with Tab from the preceding shortcut.

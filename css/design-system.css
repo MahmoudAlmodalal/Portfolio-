@@ -781,6 +781,12 @@ html.projects-enhanced [data-project-fallback] { display: none; }
     max-inline-size: min(100%, calc(100vw - 32px));
   }
   .case-index ul { grid-template-columns: minmax(0, 1fr); }
+  .case-index a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    height: auto;
+    padding-inline: min(.4rem, 10px);
+  }
   /* Keep the text whole when it needs the space of the decorative arrow. */
   .case-index a > span:last-child { display: none; }
 }
