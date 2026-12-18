@@ -780,6 +780,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
     max-inline-size: min(100%, calc(100vw - 3rem));
   }
   .case-index ul { grid-template-columns: minmax(0, 1fr); }
+  /* Keep the text whole when it needs the space of the decorative arrow. */
+  .case-index a > span:last-child { display: none; }
 }
 /* Find a specific case study by name without scrolling the full gallery. */
 .project-search-ui {

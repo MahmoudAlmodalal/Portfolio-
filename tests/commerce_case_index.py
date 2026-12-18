@@ -66,7 +66,8 @@ async def main():
                         const label = a.querySelector('.case-index-copy').getBoundingClientRect();
                         const arrow = a.querySelector('span[aria-hidden]').getBoundingClientRect();
                         return symbol.width >= 16 && symbol.height >= 16 &&
-                            symbol.right <= label.left + 1 && label.right <= arrow.left + 1;
+                            symbol.right <= label.left + 1 &&
+                            (innerWidth <= 340 ? arrow.width === 0 : label.right <= arrow.left + 1);
                     })"""), (engine.name, width, scale)
                     await expect(shortcuts.get_by_role("link", name=name)).to_have_attribute("href", f"#{slug}")
                     for link in await links.all():
@@ -84,6 +85,17 @@ async def main():
                         positions = await shortcuts.locator("ul").evaluate(
                             "el => [...el.children].map(li => li.getBoundingClientRect().top)")
                         assert all(b > a for a, b in zip(positions, positions[1:])), (engine.name, positions)
+                        title = shortcuts.get_by_role("link", name=CASES[1][0]).locator("strong")
+                        assert await title.evaluate("""el => {
+                            const word = 'marketplace';
+                            const text = el.firstChild;
+                            const offset = text.textContent.indexOf(word);
+                            if (offset < 0) return false;
+                            const range = new Range();
+                            range.setStart(text, offset);
+                            range.setEnd(text, offset + word.length);
+                            return range.getClientRects().length === 1;
+                        }"""), (engine.name, width, scale)
                     if engine.name == "chromium" and name == CASES[0][0]:
                         await shortcuts.screenshot(path=output / f"commerce-case-index-{width}.png",
                                                    animations="disabled")
