@@ -1395,6 +1395,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .gallery-print-action p { margin: 0; color: var(--quiet); font-size: .87rem; }
 .gallery-print-help { min-inline-size: 0; }
 .gallery-print-help p + p { margin-block-start: .2rem; }
+.gallery-search-fallback-ar,
 .gallery-print-fallback {
   max-inline-size: 42rem;
   padding: .3rem .6rem;
@@ -1403,6 +1404,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   color: var(--quiet);
   font-size: .87rem;
 }
+.gallery-search-fallback-ar a { text-decoration: underline; text-underline-offset: .17em; }
 .print-arabic-work:not([hidden]) {
   display: block;
   min-height: 46px;

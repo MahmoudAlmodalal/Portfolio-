@@ -31,6 +31,9 @@ async def main():
                 else:
                     await expect(fallback).to_be_visible()
                     await expect(fallback).to_have_attribute("href", "index.html#projects")
+                    if engine.name == "chromium" and width == 390:
+                        await page.locator(".gallery-search-fallback-ar").screenshot(
+                            path=output / "arabic-gallery-browse-fallback-390.png", animations="disabled")
                 await query.fill(QUERY)
                 await expect(query).to_have_css("direction", "rtl")
                 assert await search.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
