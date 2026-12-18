@@ -845,6 +845,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 .project-no-results p:not(.project-recovery-kicker) { margin: 0 0 .8rem; color: var(--muted); }
 .project-recovery-actions { display: grid; gap: .6rem; }
+.project-recovery-ar-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block-end: .7rem; }
+.project-recovery-ar-actions[hidden] { display: none; }
 .project-recovery-primary { display: flex; flex-wrap: wrap; gap: .4rem; }
 .project-recovery-examples {
   display: grid;

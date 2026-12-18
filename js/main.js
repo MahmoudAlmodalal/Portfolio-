@@ -707,6 +707,7 @@ const projectNoResults = document.getElementById('project-no-results');
 const projectRecoveryHeading = projectNoResults?.querySelector('h3');
 const projectRecoveryPrompt = document.getElementById('project-recovery-prompt');
 const projectRecoveryArabic = document.getElementById('project-recovery-ar');
+const projectRecoveryArabicActions = document.getElementById('project-recovery-ar-actions');
 const projectRecoveryAllCategories = document.getElementById('project-recovery-all-categories');
 const moreExamplesHead = document.querySelector('.additional-projects-head');
 const galleryBrowseCopy = moreExamplesHead?.querySelectorAll('[data-gallery-browse-copy]');
@@ -869,8 +870,9 @@ function updateVisibleProjectCount() {
   if (projectRecoveryPrompt) projectRecoveryPrompt.textContent = otherMatches
     ? 'Search all categories to see the matching projects without changing what you typed.'
     : 'Start over or try one of these examples.';
+  const showArabicRecovery = !matches.length && arabicQuery;
+  if (projectRecoveryArabicActions) projectRecoveryArabicActions.hidden = !showArabicRecovery || !!otherMatches;
   if (projectRecoveryArabic) {
-    const showArabicRecovery = !matches.length && arabicQuery;
     projectRecoveryArabic.hidden = !showArabicRecovery;
     projectRecoveryArabic.textContent = !showArabicRecovery ? '' : otherMatches
       ? 'ما في نتائج بهالتصنيف. جرّب البحث بكل التصنيفات بدون ما تغيّر الكلمات.'

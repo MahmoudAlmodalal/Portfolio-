@@ -69,11 +69,20 @@ async def main():
                     if engine.name == "chromium":
                         await recovery.screenshot(path=output / "arabic-no-search-match-390.png",
                                                   animations="disabled")
-                    await field.fill("حضور")
+                    actions = page.get_by_role("group", name="اقتراحات بحث بالعربي")
+                    attendance = actions.get_by_role("button", name="جرّب «حضور»")
+                    await expect(attendance).to_be_visible()
+                    assert await attendance.evaluate("el => el.getBoundingClientRect().height >= 44")
+                    if engine.name == "chromium":
+                        await actions.screenshot(path=output / "arabic-search-suggestions-390.png",
+                                                 animations="disabled")
+                    await attendance.press("Enter")
+                    await expect(field).to_have_value("حضور")
                     await expect(page.locator("#case-edutracker")).to_be_visible()
                     await expect(recovery).to_be_hidden()
                     await field.fill("xyz no matches")
                     await expect(page.locator("#project-no-results")).to_be_visible()
+                    await expect(actions).to_be_hidden()
                     await expect(recovery).to_be_hidden()
                 await page.close()
             await browser.close()

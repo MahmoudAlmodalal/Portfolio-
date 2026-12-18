@@ -59,6 +59,22 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP" --hosted-ubuntu
+      - name: Verify the Arabic entrance to the full work search
+        if: matrix.check == 'focused-journeys'
+        run: python tests/arabic_full_gallery_search.py
+      - name: Save the Arabic full-gallery search
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-arabic-gallery-search-start-proof
+          path: |
+            qa-artifacts/arabic-gallery-search-start-390.png
+            qa-artifacts/arabic-gallery-search-result-390.png
+            qa-artifacts/arabic-gallery-browse-fallback-390.png
+            qa-artifacts/arabic-no-search-match-390.png
+            qa-artifacts/arabic-search-suggestions-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the shortcut to preview links
         if: matrix.check == 'focused'
         run: python tests/preview_link_shortcut.py
@@ -625,21 +641,6 @@ jobs:
         with:
           name: portfolio-short-library-share-proof
           path: qa-artifacts/arabic-short-library-share-390.png
-          if-no-files-found: error
-          retention-days: 2
-      - name: Verify the Arabic entrance to the full work search
-        if: matrix.check == 'focused-journeys'
-        run: python tests/arabic_full_gallery_search.py
-      - name: Save the Arabic full-gallery search
-        if: matrix.check == 'focused-journeys'
-        uses: actions/upload-artifact@v4
-        with:
-          name: portfolio-arabic-gallery-search-start-proof
-          path: |
-            qa-artifacts/arabic-gallery-search-start-390.png
-            qa-artifacts/arabic-gallery-search-result-390.png
-            qa-artifacts/arabic-gallery-browse-fallback-390.png
-            qa-artifacts/arabic-no-search-match-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify the Arabic first-message example and privacy note
