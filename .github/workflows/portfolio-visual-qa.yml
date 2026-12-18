@@ -595,6 +595,14 @@ jobs:
       - name: Verify Arabic example navigation in high contrast
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_gallery_contrast.py
+      - name: Save short-example high contrast proof
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-arabic-short-contrast-proof
+          path: qa-artifacts/arabic-short-contrast-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify choosing another Arabic example by keyboard
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_sample_chooser.py

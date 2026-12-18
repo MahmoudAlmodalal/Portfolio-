@@ -1594,6 +1594,19 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 }
 .attendance-report-sample > div:last-child { border-color: var(--brick); background: var(--surface); }
 
+@media (forced-colors: active) {
+  .supplemental-samples a { border-color: LinkText; }
+  .supplemental-samples:target,
+  :is(.noor-ar-story, .property-ar-story, .library-ar-story):target {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
+  :is(.supplemental-samples a, .short-examples-return):focus-visible {
+    outline: 3px double Highlight;
+    outline-offset: 2px;
+  }
+}
+
 /* Keep the billing condition with the corresponding cost in RTL. */
 #running-costs-ar .running-bills {
   display: grid;
