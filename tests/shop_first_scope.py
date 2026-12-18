@@ -74,6 +74,15 @@ async def main():
                     if engine.name == "chromium" and width == 390:
                         await delivery.screenshot(path=out / f"shop-first-scope-delivery-{language}-390.png",
                                                   animations="disabled")
+                    seller = section.locator(".commerce-seller-check")
+                    await expect(seller).to_contain_text("طلبين تجريبيين" if language == "ar" else "two sample orders")
+                    await expect(seller).to_contain_text("مش طلب البائع الثاني أو رقم زبونه" if language == "ar"
+                                                         else "not the other seller’s order or customer phone number")
+                    await expect(seller.locator("form, input, button, a")).to_have_count(0)
+                    assert await seller.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and width == 390:
+                        await seller.screenshot(path=out / f"shop-seller-order-{language}-390.png",
+                                               animations="disabled")
                     for link_target in (catalogue, marketplace, other):
                         box = await section.locator(f'a[href="{link_target}"]').bounding_box()
                         assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
