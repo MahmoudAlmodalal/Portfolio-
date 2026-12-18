@@ -80,8 +80,9 @@ async def main():
                         anchor = f"#shop-check-{kind}{suffix}"
                         await expect(jump).to_have_attribute("href", anchor)
                         box = await jump.bounding_box()
-                        assert box and box["height"] >= 44 and box["x"] >= -1
-                        assert box["x"] + box["width"] <= width + 1
+                        context = (engine.name, width, language, label, box)
+                        assert box and box["height"] >= 44 and box["x"] >= -1, context
+                        assert box["x"] + box["width"] <= width + 1, context
                         await jump.press("Enter")
                         await expect(page).to_have_url((ROOT / filename).as_uri() + anchor)
                         await expect(section.locator(anchor)).to_be_in_viewport()

@@ -2917,6 +2917,15 @@ button:focus-visible {
   overflow-wrap: anywhere;
 }
 .commerce-check-jump span { flex: none; }
+.commerce-scope-grid dd { min-inline-size: 0; }
+.commerce-scope-grid .commerce-check-jump {
+  display: block;
+  box-sizing: border-box;
+  min-block-size: 46px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding-block: .25em;
+}
 .comparison-example .commerce-check-jump { color: var(--accent-dark); }
 .commerce-first-scope :is(.commerce-catalogue-check, .commerce-delivery-check, .commerce-seller-check) {
   scroll-margin-block-start: 7rem;

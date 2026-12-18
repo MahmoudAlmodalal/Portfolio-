@@ -1314,6 +1314,15 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   overflow-wrap: anywhere;
 }
 .commerce-check-jump span { flex: none; }
+.commerce-scope-grid dd { min-inline-size: 0; }
+.commerce-scope-grid .commerce-check-jump {
+  display: block;
+  box-sizing: border-box;
+  min-block-size: 46px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding-block: .25em;
+}
 .commerce-first-scope :is(.commerce-catalogue-check, .commerce-delivery-check, .commerce-seller-check) {
   scroll-margin-block-start: 7rem;
 }
