@@ -80,8 +80,13 @@ async def main():
                 await expect(pending_ar).to_contain_text("راجع حالة نفس الطلب قبل ما تحاول تدفع مرة ثانية.")
                 await expect(pending_ar.locator("a, button, input, form")).to_have_count(0)
                 assert await pending_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                refund_ar = card.get_by_role("figure", name="مثال: حجز مدفوع وانلغى", exact=True)
+                await expect(refund_ar).to_contain_text("ما بيعني إن المبلغ رجع")
+                await expect(refund_ar.locator("a, button, input, form")).to_have_count(0)
+                assert await refund_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await pending_ar.screenshot(path=output / "estimate-pending-payment-ar-390.png", animations="disabled")
+                    await refund_ar.screenshot(path=output / "estimate-refund-ar-390.png", animations="disabled")
                 if engine.name == "chromium" and width == 390:
                     await card.locator(".estimate-launch-scenarios").screenshot(
                         path=output / "estimate-payment-decision-ar-390.png", animations="disabled")
@@ -130,8 +135,13 @@ async def main():
                 await expect(pending_en).to_contain_text("Check the status of this request before trying to pay again.")
                 await expect(pending_en.locator("a, button, input, form")).to_have_count(0)
                 assert await pending_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                refund_en = estimate.get_by_role("figure", name="Example: a paid booking was cancelled", exact=True)
+                await expect(refund_en).to_contain_text("doesn’t mean the money has been returned")
+                await expect(refund_en.locator("a, button, input, form")).to_have_count(0)
+                assert await refund_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await pending_en.screenshot(path=output / "estimate-pending-payment-en-390.png", animations="disabled")
+                    await refund_en.screenshot(path=output / "estimate-refund-en-390.png", animations="disabled")
                 if engine.name == "chromium" and width == 390:
                     await estimate.locator(".estimate-launch-scenarios").screenshot(
                         path=output / "estimate-payment-decision-en-390.png", animations="disabled")

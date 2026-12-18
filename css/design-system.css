@@ -3697,6 +3697,7 @@ body.lightbox-open { touch-action: auto; }
   }
 }
 
+.estimate-refund-example,
 .estimate-payment-pending {
   margin: .65em 0 .75em;
   padding: .55em .65em;
@@ -3707,7 +3708,8 @@ body.lightbox-open { touch-action: auto; }
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
-.estimate-payment-pending figcaption { margin-block-end: .25em; font-size: .87em; }
+.estimate-refund-example figcaption, .estimate-payment-pending figcaption { margin-block-end: .25em; font-size: .87em; }
+.estimate-refund-example strong, .estimate-refund-example span,
 .estimate-payment-pending strong, .estimate-payment-pending span { display: block; }
 
 /* Treat first-version needs and add-ons as two separate scope choices. */

@@ -589,6 +589,14 @@ jobs:
           path: qa-artifacts/estimate-payment-decision-*-390.png
           if-no-files-found: error
           retention-days: 2
+      - name: Save the bilingual refund example
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-refund-example-proof
+          path: qa-artifacts/estimate-refund-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Save the bilingual pending payment example
         if: matrix.check == 'focused'
         uses: actions/upload-artifact@v4
