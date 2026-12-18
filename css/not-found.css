@@ -175,7 +175,17 @@ nav a:hover { border-color: #9f3600; }
 }
 .recovery-link-report p { margin: 0; color: #53473f; font-size: .9em; }
 .recovery-link-report a { padding-inline: 0; text-align: start; }
-.home { margin-top: .45rem; padding-inline: 0; }
+.recovery-home { margin-block-start: .7rem; gap: .35rem; }
+.recovery-home a {
+  justify-content: flex-start;
+  max-inline-size: 100%;
+  min-block-size: 46px;
+  padding-inline: .55rem;
+  background: #fffdf8;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.recovery-home a[lang="ar"] { font-family: Tahoma, Arial, sans-serif; }
 a:focus-visible, .recovery-search :focus-visible { outline: 2px solid #9f3600; outline-offset: 3px; }
 
 @media (max-width: 22rem) {

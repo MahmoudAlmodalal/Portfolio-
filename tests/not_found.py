@@ -176,6 +176,26 @@ async def main():
                             await expect(page).to_have_url(origin + dest)
                             await expect(page.get_by_role("heading", name=title, exact=True)).to_be_visible()
 
+                        for lang, label, destination in (
+                            ("en", "Portfolio home", "/"),
+                            ("ar", "الصفحة الرئيسية بالعربي", "/ar.html"),
+                        ):
+                            assert (await page.goto(origin + path)).status == 404
+                            homes = page.get_by_role("navigation", name="Portfolio home in English or Arabic")
+                            home = homes.get_by_role("link", name=label, exact=True)
+                            await expect(home).to_have_attribute("hreflang", lang)
+                            await home.focus()
+                            await expect(home).to_be_focused()
+                            box = await home.bounding_box()
+                            assert box and box["height"] >= 44 and box["x"] >= -1, (engine.name, width, lang, box)
+                            assert box["x"] + box["width"] <= width + 1, (engine.name, width, lang, box)
+                            if engine.name == "chromium" and width == 390 and lang == "ar":
+                                await homes.screenshot(path=output / "not-found-home-languages-390.png",
+                                                       animations="disabled")
+                            await home.press("Enter")
+                            await expect(page).to_have_url(origin + destination)
+                            await expect(page.locator("html")).to_have_attribute("lang", lang)
+
                         probe = origin + path + "?example_private=not-for-email#private-fragment"
                         assert (await page.goto(probe)).status == 404
                         for lang, label, note in (
