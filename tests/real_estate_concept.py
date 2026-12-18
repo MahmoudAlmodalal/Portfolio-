@@ -44,6 +44,13 @@ async def main():
                 await expect(check).to_contain_text("let them change the area")
                 await expect(check).to_contain_text("not a working filter")
                 await expect(check.get_by_role("button")).to_have_count(0)
+                unavailable_en = check.locator(".property-unavailable-example")
+                await expect(unavailable_en).to_contain_text("same area and price range")
+                await expect(unavailable_en.locator("a, button, input")).to_have_count(0)
+                assert await unavailable_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390 and not scripts:
+                    await unavailable_en.screenshot(
+                        path=output / "property-unavailable-en-390.png", animations="disabled")
                 assert await check.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390 and not scripts:
                     await check.screenshot(path=output / "property-no-listings-example-390.png", animations="disabled")
@@ -89,6 +96,13 @@ async def main():
                 story = page.locator("#example-property-ar")
                 await expect(story.get_by_role("heading", name="البحث عن بيت حسب المنطقة")).to_be_visible()
                 await expect(story).to_contain_text("مش بحث شغّال ولا عروض عقارية حقيقية")
+                unavailable_ar = story.locator(".property-unavailable-example")
+                await expect(unavailable_ar).to_contain_text("نفس الحي ونطاق السعر")
+                await expect(unavailable_ar.locator("a, button, input")).to_have_count(0)
+                assert await unavailable_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390 and not scripts:
+                    await unavailable_ar.screenshot(
+                        path=output / "property-unavailable-ar-390.png", animations="disabled")
                 assert await story.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390 and not scripts:
                     await story.screenshot(path=output / "property-arabic-story-390.png", animations="disabled")
