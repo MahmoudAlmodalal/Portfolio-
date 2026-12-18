@@ -822,6 +822,16 @@ jobs:
       - name: Verify Arabic footer navigation
         if: matrix.check == 'interactions'
         run: python tests/arabic_footer.py
+      - name: Save Arabic Services navigation in the header and footer
+        if: matrix.check == 'interactions'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-arabic-services-navigation-proof
+          path: |
+            qa-artifacts/arabic-header-services-*.png
+            qa-artifacts/arabic-footer-nav-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify native thumbnail destinations
         if: matrix.check == 'interactions'
         run: python tests/native_preview_destinations.py
