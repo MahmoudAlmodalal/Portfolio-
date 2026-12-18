@@ -1055,6 +1055,17 @@ if (exampleShortcuts) {
   adaptShortcuts();
   compactShortcuts.addEventListener('change', adaptShortcuts);
   window.addEventListener('hashchange', openShortcutDestination);
+  exampleShortcuts.addEventListener('focusin', event => {
+    const link = event.target.closest('.case-index a');
+    const dock = document.getElementById('mobile-dock');
+    if (!link || !dock || !compactShortcuts.matches || !link.matches(':focus-visible')) return;
+    requestAnimationFrame(() => {
+      if (document.activeElement !== link || !dock.getClientRects().length) return;
+      const dockTop = dock.getBoundingClientRect().top;
+      const clearance = Math.ceil(link.getBoundingClientRect().bottom - dockTop + 8);
+      if (clearance > 0) window.scrollBy({ top: clearance, behavior: 'instant' });
+    });
+  });
   document.querySelectorAll('.case-choose-again').forEach(link => {
     // Keep the native fragment and history behavior; reopen even when the
     // current fragment already matches and no hashchange will fire.

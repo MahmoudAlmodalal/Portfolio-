@@ -87,6 +87,31 @@ async def main():
                     if engine.name == "chromium" and name == CASES[0][0]:
                         await shortcuts.screenshot(path=output / f"commerce-case-index-{width}.png",
                                                    animations="disabled")
+                    if scale == 200 and name == CASES[1][0]:
+                        # Keep the last link partially below the dock before
+                        # reaching it with Tab from the preceding shortcut.
+                        previous = shortcuts.get_by_role("link", name=CASES[0][0])
+                        last = shortcuts.get_by_role("link", name=name)
+                        await previous.focus()
+                        await expect(previous).to_be_focused()
+                        await last.evaluate("""a => {
+                            const dock = document.querySelector('#mobile-dock').getBoundingClientRect();
+                            window.scrollBy({top: a.getBoundingClientRect().bottom - dock.top - 12,
+                                             behavior: 'instant'});
+                        }""")
+                        await page.keyboard.press("Tab")
+                        await expect(last).to_be_focused()
+                        await page.wait_for_function("""() => {
+                            const active = document.activeElement;
+                            const link = active.getBoundingClientRect();
+                            const dock = document.querySelector('#mobile-dock').getBoundingClientRect();
+                            const x = link.left + link.width / 2, y = link.bottom - 5;
+                            return link.top >= 0 && link.bottom <= dock.top - 5 &&
+                                active.contains(document.elementFromPoint(x, y));
+                        }""", timeout=4500)
+                        if engine.name == "chromium":
+                            await page.screenshot(path=output / "commerce-case-index-keyboard-320.png",
+                                                  animations="disabled")
                     await shortcuts.get_by_role("link", name=name).press("Enter")
                     await expect(page).to_have_url(re.compile(f"#{slug}$"))
                     await expect(page.locator(f"#{slug}").get_by_role("heading", name=re.compile(heading))).to_be_in_viewport()
