@@ -57,6 +57,11 @@ async def main():
                 assert await en_check.evaluate("el => el.scrollWidth <= el.clientWidth")
                 await expect(en_check.locator("dt")).to_have_text(["Ready to share", "Hold the link"])
                 await expect(en_check.locator("dd").first).to_have_text("Both pages show 19 May.")
+                guests_en = en_check.locator(".event-booked-guests")
+                await expect(guests_en).to_contain_text("Tell guests with existing bookings")
+                assert await guests_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await guests_en.screenshot(path=output / "andalusia-booked-guests-en-390.png", animations="disabled")
                 dates = block.locator(".event-date-change")
                 await expect(dates).to_have_attribute("aria-label", "Illustrative dates")
                 await expect(dates.locator("dt")).to_have_text(["Before the update", "After the update"])
@@ -78,6 +83,11 @@ async def main():
                 await expect(ar_check.locator("dd").first).to_have_text("النسختين بعرضوا ١٩ أيار.")
                 if engine.name == "chromium" and width == 390:
                     await ar_check.screenshot(path=output / "andalusia-when-to-share-390.png", animations="disabled")
+                guests_ar = ar_check.locator(".event-booked-guests")
+                await expect(guests_ar).to_contain_text("بلغهم بالموعد الجديد مباشرة")
+                assert await guests_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await guests_ar.screenshot(path=output / "andalusia-booked-guests-ar-390.png", animations="disabled")
                 dates = rtl.locator(".event-date-change")
                 await expect(dates).to_have_attribute("aria-label", "مواعيد افتراضية للتوضيح")
                 await expect(dates.locator("dt")).to_have_text(["قبل التعديل", "بعد التعديل"])
