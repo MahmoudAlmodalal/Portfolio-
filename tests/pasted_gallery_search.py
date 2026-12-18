@@ -20,6 +20,9 @@ CASES = (
     ("حضور الطلاب", "«حُضورُ الطُلّاب؟»", "case-edutracker"),
     ("استعارة كتاب", "«اسْتِعارَةُ كِتاب؟»", "case-bookflow-lms"),
     ("borrow a book", "“Borrow—a book?”", "case-bookflow-lms"),
+    ("أسئلة الزباين المتكررة", "«أَسْئِلَةُ الزَّبايِن، المُتَكَرِّرَة؟»", "case-clientmore"),
+    ("أسئلة الزبائن المتكررة", "«أسئلةُ الزَّبائِن المتكرّرة؟»", "case-clientmore"),
+    ("repeated support questions", "“Repeated—support questions?”", "case-clientmore"),
 )
 
 
@@ -50,6 +53,20 @@ async def main():
                         )
                     await search.press("Enter")
                     heading = page.locator(f"#{expected} .project-title")
+                    await expect(heading).to_be_focused()
+                    await expect(heading).to_be_in_viewport()
+                    await expect(search).to_have_value(pasted)
+                if expected == "case-clientmore":
+                    assert baseline == [expected], (normal, baseline)
+                    if normal == "أسئلة الزباين المتكررة":
+                        result = page.get_by_role("link", name="النتيجة بالعربي", exact=True)
+                        await expect(result).to_have_attribute("href", "ar.html#example-clientmore-ar")
+                        await expect(result).to_have_attribute("referrerpolicy", "no-referrer")
+                        if engine.name == "chromium":
+                            await page.locator(".project-discovery").screenshot(
+                                path=output / "client-support-search-ar-390.png", animations="disabled")
+                    await search.press("Enter")
+                    heading = page.locator("#title-case-clientmore")
                     await expect(heading).to_be_focused()
                     await expect(heading).to_be_in_viewport()
                     await expect(search).to_have_value(pasted)
