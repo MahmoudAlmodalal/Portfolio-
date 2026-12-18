@@ -75,6 +75,17 @@ jobs:
             qa-artifacts/arabic-search-suggestions-390.png
           if-no-files-found: error
           retention-days: 2
+      - name: Verify the privacy advice link from existing-site repair
+        if: matrix.check == 'focused-journeys'
+        run: python tests/repair_privacy_route.py
+      - name: Save safe sharing advice in both languages
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-repair-safe-sharing-proof
+          path: qa-artifacts/repair-share-safely-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the shortcut to preview links
         if: matrix.check == 'focused'
         run: python tests/preview_link_shortcut.py

@@ -2760,6 +2760,7 @@ button:focus-visible {
 .handover-access-check strong,
 .handover-access-change strong { display: block; }
 .handover-access-change { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
+.process-questions-list .process-handover p.handover-access-change { padding: .45em min(.6em, 3vw); }
 .process-questions-list .process-handover .handover-recheck {
   margin-block: .7rem 0;
   padding-block-start: .6rem;
