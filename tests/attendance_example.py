@@ -41,6 +41,17 @@ async def main():
                 assert await block.evaluate("(node) => node.scrollWidth === node.clientWidth")
                 if engine.name == "chromium" and width == 390:
                     await block.screenshot(path=output / "attendance-en-390.png", animations="disabled")
+                unmarked_en = block.locator(".attendance-unmarked-check")
+                await expect(unmarked_en.locator("p")).to_be_hidden()
+                await unmarked_en.locator("summary").press("Enter")
+                await expect(unmarked_en.locator("p")).to_contain_text("Don’t count it as an absence")
+                rows_en = unmarked_en.locator(".attendance-report-sample")
+                await expect(rows_en.locator("dt")).to_have_text(["Present", "Absent", "Not marked"])
+                await expect(rows_en.locator("dd")).to_have_text(["18", "1", "1"])
+                assert await rows_en.evaluate("el => [el, ...el.children].every(n => n.scrollWidth <= n.clientWidth + 1)")
+                if engine.name == "chromium" and width == 390:
+                    await unmarked_en.screenshot(path=output / "english-attendance-not-marked-390.png",
+                                                animations="disabled")
                 await card.get_by_role("link", name="المثال بالعربي").press("Enter")
                 await expect(page).to_have_url(AR)
                 ar_card = page.locator("#example-edutracker-ar")

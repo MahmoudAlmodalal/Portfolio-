@@ -3604,29 +3604,29 @@ body.lightbox-open { touch-action: auto; }
 #booking-status [data-booking-state="cancelled"] strong { color: #dbccfa; }
 
 /* Optional check: attendance entered on a device versus the shared register. */
-.attendance-sync-check { border-block-start: 1px solid var(--border); }
-.attendance-sync-check summary {
+:is(.attendance-sync-check, .attendance-unmarked-check) { border-block-start: 1px solid var(--border); }
+:is(.attendance-sync-check, .attendance-unmarked-check) summary {
   min-block-size: 44px;
   padding-block: .4em;
   color: var(--accent-dark);
   font-weight: 700;
   cursor: pointer;
 }
-.attendance-sync-check p { margin: .1em 0 .55em; color: var(--muted); }
-.attendance-sync-check .attendance-counts {
+:is(.attendance-sync-check, .attendance-unmarked-check) p { margin: .1em 0 .55em; color: var(--muted); }
+:is(.attendance-sync-check, .attendance-unmarked-check) .attendance-counts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr));
   gap: .45em;
   margin: .2em 0 .55em;
 }
-.attendance-sync-check .attendance-counts > div {
+:is(.attendance-sync-check, .attendance-unmarked-check) .attendance-counts > div {
   padding: .35em .55em;
   min-inline-size: 0;
   border: 1px solid var(--border);
   border-radius: .35em;
 }
-.attendance-sync-check .attendance-counts dt { font-weight: 650; }
-.attendance-sync-check .attendance-counts dd {
+:is(.attendance-sync-check, .attendance-unmarked-check) .attendance-counts dt { font-weight: 650; }
+:is(.attendance-sync-check, .attendance-unmarked-check) .attendance-counts dd {
   margin: 0;
   font-size: 1.25em;
   font-weight: 700;
@@ -3718,3 +3718,15 @@ body.lightbox-open { touch-action: auto; }
 }
 #estimate-en .estimate-choices li:first-child { border-inline-start: 3px solid var(--accent-on-dark); }
 #estimate-en .estimate-choices strong { display: block; }
+
+
+.attendance-unmarked-check > p { margin-block-start: .5em; }
+.attendance-unmarked-check .attendance-report-sample {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.4em), 1fr));
+}
+.attendance-report-sample > div {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: .1em;
+}
+.attendance-report-sample > div:last-child { border-color: var(--accent-dark); }
