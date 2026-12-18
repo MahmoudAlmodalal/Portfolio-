@@ -8,6 +8,7 @@ from playwright.async_api import async_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
 URL = (ROOT / "index.html").as_uri()
 CASE = "#case-real-estate-landing-page"
+AR = (ROOT / "ar.html").as_uri() + "#example-property-ar"
 ART = ROOT / "images/illustrations/real-estate.svg"
 SVG = "{http://www.w3.org/2000/svg}"
 
@@ -80,6 +81,24 @@ async def main():
                 await expect(card.get_by_text("Concept illustration", exact=True)).to_be_in_viewport()
                 await page.go_back()
                 await expect(page).to_have_url(URL + "#process")
+                await page.goto(URL + CASE)
+                ar_link = card.get_by_role("link", name="المثال بالعربي")
+                await expect(ar_link).to_have_attribute("hreflang", "ar")
+                await ar_link.press("Enter")
+                await expect(page).to_have_url(AR)
+                story = page.locator("#example-property-ar")
+                await expect(story.get_by_role("heading", name="البحث عن بيت حسب المنطقة")).to_be_visible()
+                await expect(story).to_contain_text("مش بحث شغّال ولا عروض عقارية حقيقية")
+                assert await story.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390 and not scripts:
+                    await story.screenshot(path=output / "property-arabic-story-390.png", animations="disabled")
+                await expect(story.get_by_role("link", name="التصميم والتفاصيل بالإنجليزي")).to_have_attribute(
+                    "href", "index.html" + CASE)
+                await story.get_by_role("link", name="ناقش معي موقع عقارات").press("Enter")
+                await expect(page).to_have_url(AR.split("#")[0] + "#contact")
+                if scripts:
+                    await expect(page.locator("#brief-example-title")).to_have_text("موقع عقارات")
+                    await expect(page.locator("#brief-example-review")).to_have_attribute("href", "#example-property-ar")
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts}: honest labels, contact, and design-first route")
             await browser.close()
