@@ -245,7 +245,10 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   background: var(--surface);
   overflow-wrap: anywhere;
 }
-.supplemental-samples a span { flex: none; }
+.supplemental-sample-copy { display: grid; gap: .15em; min-inline-size: 0; }
+.supplemental-sample-copy small { color: var(--quiet); font-size: .875em; line-height: 1.45; }
+.supplemental-samples a > [aria-hidden="true"] { flex: none; }
+@media (max-width: 34rem) { .supplemental-samples li:last-child { grid-column: 1 / -1; } }
 .sample-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
 .sample-grid article { min-width: 0; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; background: var(--surface); }
 .sample-grid article[id] { scroll-margin-top: 1rem; }

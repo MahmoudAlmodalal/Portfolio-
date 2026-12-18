@@ -96,6 +96,21 @@ async def main():
                     await expect(page.locator("html")).to_have_css("font-size", "32px")
                 extras = page.get_by_role("navigation", name="أمثلة قصيرة بالعربي")
                 await expect(extras.get_by_role("link")).to_have_count(3)
+                for name, phrase in (
+                    ("متابعة حفظ الطلاب", "ملاحظة قصيرة للحصّة الجاية"),
+                    ("البحث عن بيت", "شو يظهر لو ما في عروض بالحي؟"),
+                    ("استعارة الكتب", "نسخة على الرف ونسخة مُعارة"),
+                ):
+                    await expect(extras.get_by_role("link", name=name, exact=True)).to_have_accessible_description(phrase)
+                boxes = await extras.get_by_role("link").evaluate_all(
+                    "els => els.map(el => el.getBoundingClientRect().toJSON())")
+                if width == 390:
+                    assert abs(boxes[0]["top"] - boxes[1]["top"]) < 1
+                    assert boxes[2]["width"] > boxes[0]["width"] + boxes[1]["width"], boxes
+                elif width == 1440:
+                    assert max(box["top"] for box in boxes) - min(box["top"] for box in boxes) < 1
+                elif scale == 200:
+                    assert all(a["bottom"] <= b["top"] for a, b in zip(boxes, boxes[1:])), boxes
                 if engine.name == "chromium" and width == 390:
                     await extras.screenshot(path=output / "arabic-short-examples-390.png", animations="disabled")
                 for name, target in (
