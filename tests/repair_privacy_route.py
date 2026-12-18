@@ -48,6 +48,26 @@ async def main():
                     if engine.name == "chromium" and width == 390:
                         await destination.screenshot(path=output / f"repair-share-safely-{lang}-390.png",
                                                      animations="disabled")
+                    await page.goto(source + "#contact")
+                    contact = page.locator("#contact")
+                    if lang == "ar" and scripts:
+                        await contact.locator("#brief-extra").fill("مثال بدون أسماء")
+                    contact_route = contact.locator(".contact-privacy-route")
+                    await expect(contact_route).to_have_attribute("href", "#" + privacy_id)
+                    assert (await contact_route.bounding_box())["height"] >= 44
+                    if engine.name == "chromium" and width == 390:
+                        await contact_route.screenshot(path=output / f"contact-privacy-link-{lang}-390.png",
+                                                       animations="disabled")
+                    await contact_route.press("Enter")
+                    await expect(page).to_have_url(source + "#" + privacy_id)
+                    await expect(privacy).to_be_in_viewport()
+                    if await destination.get_attribute("open") is None:
+                        await privacy.focus()
+                        await privacy.press("Enter")
+                    await destination.locator(".share-return").press("Enter")
+                    await expect(page).to_have_url(source + "#contact")
+                    if lang == "ar" and scripts:
+                        await expect(contact.locator("#brief-extra")).to_have_value("مثال بدون أسماء")
                 await page.close()
             await browser.close()
 

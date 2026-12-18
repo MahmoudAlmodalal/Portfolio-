@@ -2759,6 +2759,17 @@ button:focus-visible {
 .handover-publish-check strong,
 .handover-access-check strong,
 .handover-access-change strong { display: block; }
+.contact-privacy-route {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  color: var(--accent-on-dark, #ffe2c7);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
 .handover-access-change { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
 .process-questions-list .process-handover p.handover-access-change { padding: .45em min(.6em, 3vw); }
 .process-questions-list .process-handover .handover-recheck {

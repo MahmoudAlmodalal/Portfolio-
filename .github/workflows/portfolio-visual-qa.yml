@@ -83,7 +83,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-repair-safe-sharing-proof
-          path: qa-artifacts/repair-share-safely-*-390.png
+          path: |
+            qa-artifacts/repair-share-safely-*-390.png
+            qa-artifacts/contact-privacy-link-*-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify the shortcut to preview links
