@@ -129,7 +129,8 @@ async def main():
                 await expect(matches.locator(".project-title")).to_have_text(["EduTracker"])
                 assert parse_qs(urlsplit(page.url).query) == {"from": ["sample"]}
                 if width == 390:
-                    for label, project in (("Business website", "Summit Creative Studio"),
+                    for label, project in (("Customer support example", "clientMORE"),
+                                           ("Business website", "Summit Creative Studio"),
                                            ("Product catalogue", "Phone Sales")):
                         await page.get_by_role("button", name="AI & automation", exact=True).click()
                         await search.fill("no matching example")

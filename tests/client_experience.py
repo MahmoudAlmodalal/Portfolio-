@@ -396,7 +396,7 @@ async def main():
                 assert f"I saw {title} in your portfolio" in contextual_body
             await page.get_by_role("button", name="Remove reference").click()
             await page.get_by_role("button", name="Web & design").click()
-            jump = index.get_by_role("link", name="Document answers clientMORE")
+            jump = index.get_by_role("link", name="Customer support clientMORE")
             assert (await jump.bounding_box())["height"] >= 44
             await jump.focus()
             await page.keyboard.press("Enter")
@@ -2064,7 +2064,7 @@ async def main():
             await page.goto(URL)
             search = page.get_by_role("searchbox", name="Find a project")
             for label, expected in (
-                ("Document answers example", "clientMORE"),
+                ("Customer support example", "clientMORE"),
                 ("Booking example", "2Wash"),
                 ("Attendance example", "EduTracker"),
             ):
