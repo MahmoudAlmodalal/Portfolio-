@@ -143,7 +143,15 @@ nav a { border: 1px solid #d7c8b8; border-radius: 3px; }
   cursor: pointer;
 }
 .recovery-ar-examples summary:focus-visible { outline: 2px solid #9f3600; outline-offset: 2px; }
-.recovery-ar-examples nav { gap: .35rem; }
+.recovery-ar-examples nav { gap: .35rem; min-inline-size: 0; max-inline-size: 100%; }
+.recovery-ar-examples nav a {
+  display: block;
+  flex: 0 1 auto;
+  min-height: 46px;
+  max-inline-size: 100%;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
 nav .main-action { gap: .4rem; background: #2b1d14; color: #fff8ed; border-color: #2b1d14; text-decoration: none; }
 nav a:hover { border-color: #9f3600; }
 :is(nav[aria-label="Find your way back"], .recovery-ar > nav) a { gap: .38em; }

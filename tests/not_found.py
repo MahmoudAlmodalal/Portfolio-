@@ -240,8 +240,8 @@ async def main():
                             await link.focus()
                             await expect(link).to_be_focused()
                             box = await link.bounding_box()
-                            assert box and box["height"] >= 44 and box["x"] >= -1
-                            assert box["x"] + box["width"] <= width + 1
+                            assert box and box["height"] >= 44 and box["x"] >= -1, (engine.name, width, label, box)
+                            assert box["x"] + box["width"] <= width + 1, (engine.name, width, label, box)
                             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                             if engine.name == "chromium" and width == 390 and slug == "andalusia":
                                 await panel.screenshot(path=output / "not-found-arabic-examples-390.png",
