@@ -3596,6 +3596,14 @@ body.lightbox-open { touch-action: auto; }
   border-block-start: 1px dashed var(--border);
   overflow-wrap: anywhere;
 }
+#booking-status .process-handover .booking-timezone {
+  margin-block: .7rem 0;
+  padding-block: .55rem;
+  padding-inline: min(.65rem, 3vw);
+  border-inline-start: 2px solid var(--border);
+  overflow-wrap: anywhere;
+}
+#booking-status .process-handover .booking-timezone strong { display: block; margin-block-end: .2rem; }
 #booking-status [data-booking-state="received"] { border-block-start-color: #ffd1a6; }
 #booking-status [data-booking-state="received"] strong { color: #ffd1a6; }
 #booking-status [data-booking-state="confirmed"] { border-block-start-color: #adeacc; }

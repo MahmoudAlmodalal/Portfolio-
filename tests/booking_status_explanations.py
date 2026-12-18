@@ -83,6 +83,18 @@ async def main():
                     ):
                         await expect(example).to_contain_text(phrase)
                     assert await example.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    timezone = panel.locator(".booking-timezone")
+                    await expect(timezone).to_be_visible()
+                    await expect(timezone.locator("bdi")).to_have_text(["(UTC+3)", "(UTC+2)"])
+                    earlier, later = ("الثلاثاء ٦ المسا", "الثلاثاء ٥ المسا") if url == ar else (
+                        "Tuesday at 6 p.m.", "Tuesday at 5 p.m.")
+                    await expect(timezone).to_contain_text(earlier)
+                    await expect(timezone).to_contain_text(later)
+                    assert await timezone.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and width == 390:
+                        lang = "ar" if url == ar else "en"
+                        await timezone.screenshot(path=output / f"booking-timezone-{lang}-390.png",
+                                                  animations="disabled")
                     # WebKit may scroll while offscreen cards settle after a language jump.
                     # Read a single layout snapshot so all positions share the same viewport.
                     boxes = await cards.evaluate_all("""items =>

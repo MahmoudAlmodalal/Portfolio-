@@ -1496,6 +1496,14 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border-block-start: 1px dashed var(--line);
   overflow-wrap: anywhere;
 }
+#booking-status-ar .handover-scope .booking-timezone {
+  margin-block: .7rem 0;
+  padding-block: .55rem;
+  padding-inline: min(.65rem, 3vw);
+  border-inline-start: 2px solid var(--line);
+  overflow-wrap: anywhere;
+}
+#booking-status-ar .handover-scope .booking-timezone strong { display: block; margin-block-end: .2rem; }
 #booking-status-ar [data-booking-state="received"] { border-block-start-color: #84501f; }
 #booking-status-ar [data-booking-state="received"] strong { color: #84501f; }
 #booking-status-ar [data-booking-state="confirmed"] { border-block-start-color: #305e49; }
