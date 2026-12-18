@@ -1264,6 +1264,26 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 }
 .commerce-first-scope h3 { margin-block: .1em .55em; }
 .commerce-scope-grid { margin-block: .35rem .25rem; }
+.commerce-check-jump {
+  display: flex;
+  align-items: center;
+  gap: .32em;
+  min-block-size: 44px;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  color: var(--brick);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
+.commerce-check-jump span { flex: none; }
+.commerce-first-scope :is(.commerce-catalogue-check, .commerce-delivery-check, .commerce-seller-check) {
+  scroll-margin-block-start: 7rem;
+}
+.commerce-first-scope :is(.commerce-catalogue-check, .commerce-delivery-check, .commerce-seller-check):target {
+  outline: 2px solid var(--brick);
+  outline-offset: 3px;
+}
 .commerce-seller-check, .commerce-delivery-check { margin-block: .7rem; padding-inline-start: .65rem; border-inline-start: 2px solid var(--brick); overflow-wrap: anywhere; }
 .commerce-catalogue-check {
   margin: .65rem 0;

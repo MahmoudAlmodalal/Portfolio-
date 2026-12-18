@@ -66,6 +66,27 @@ async def main():
                     await expect(section.locator("dt")).to_have_text(labels)
                     await expect(section.locator("dd").nth(1)).to_contain_text("قبل الدفع" if language == "ar" else "before payment")
                     await expect(section.locator("dd").nth(2)).to_contain_text("إرجاع" if language == "ar" else "return")
+                    jumps = section.locator(".commerce-check-jump")
+                    await expect(jumps).to_have_count(3)
+                    if engine.name == "chromium" and width == 390:
+                        await section.locator(".commerce-scope-grid").screenshot(
+                            path=out / f"shop-check-shortcuts-{language}-390.png", animations="disabled")
+                    suffix = "-ar" if language == "ar" else ""
+                    jump_labels = (["جرّب تغيير السعر", "جرّب مناطق التوصيل", "افحص شو البائع بشوف"]
+                                   if language == "ar" else
+                                   ["Try a price change", "Check delivery coverage", "Check what sellers can see"])
+                    for label, kind in zip(jump_labels, ("price", "delivery", "seller")):
+                        jump = section.get_by_role("link", name=label, exact=True)
+                        anchor = f"#shop-check-{kind}{suffix}"
+                        await expect(jump).to_have_attribute("href", anchor)
+                        box = await jump.bounding_box()
+                        assert box and box["height"] >= 44 and box["x"] >= -1
+                        assert box["x"] + box["width"] <= width + 1
+                        await jump.press("Enter")
+                        await expect(page).to_have_url((ROOT / filename).as_uri() + anchor)
+                        await expect(section.locator(anchor)).to_be_in_viewport()
+                        await expect(section.locator(anchor)).to_be_focused()
+                    await page.goto(section_url)
                     price_check = section.locator(".commerce-catalogue-check")
                     await expect(price_check).to_contain_text(
                         "مش عملية بيع حقيقية" if language == "ar" else "not a live sale")
