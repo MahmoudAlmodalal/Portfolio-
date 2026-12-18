@@ -146,6 +146,28 @@ async def main():
                         page = await browser.new_page(viewport={"width": width, "height": 844},
                                                       java_script_enabled=False, reduced_motion="reduce")
                         await page.route("https://**/*", lambda request: request.abort())
+                        for lang, nav_name, label, dest, title in (
+                            ("en", "Find your way back", "See services", "/#skills", "What I can build for your team."),
+                            ("ar", "متابعة التصفّح بالعربي", "شوف الخدمات بالعربي",
+                             "/ar.html#services-ar", "نبدأ بمشكلة واضحة"),
+                        ):
+                            assert (await page.goto(origin + path)).status == 404
+                            nav = page.get_by_role("navigation", name=nav_name, exact=True)
+                            link = nav.get_by_role("link", name=label, exact=True)
+                            await expect(link).to_have_attribute("href", dest)
+                            await link.focus()
+                            await expect(link).to_be_focused()
+                            box = await link.bounding_box()
+                            assert box and box["height"] >= 44 and box["x"] >= -1
+                            assert box["x"] + box["width"] <= width + 1
+                            assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                            if engine.name == "chromium" and width == 390:
+                                await nav.screenshot(path=output / f"not-found-services-route-{lang}-390.png",
+                                                     animations="disabled")
+                            await link.press("Enter")
+                            await expect(page).to_have_url(origin + dest)
+                            await expect(page.get_by_role("heading", name=title, exact=True)).to_be_visible()
+
                         probe = origin + path + "?example_private=not-for-email#private-fragment"
                         assert (await page.goto(probe)).status == 404
                         for lang, label, note in (
