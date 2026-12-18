@@ -372,6 +372,14 @@ jobs:
           path: qa-artifacts/policy-conflict-check-*.png
           if-no-files-found: error
           retention-days: 2
+      - name: Save the draft-only support pilot in both languages
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-support-draft-pilot-proof
+          path: qa-artifacts/support-draft-pilot-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the Arabic sample preview guide
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_preview_guide.py

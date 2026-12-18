@@ -106,6 +106,19 @@ async def main():
                     if engine.name == "chromium" and width == 390:
                         await example.screenshot(path=output / f"document-answer-boundaries-{lang}-390.png",
                                                  animations="disabled")
+                    pilot = example.locator(".support-review-pilot")
+                    await expect(pilot).to_be_visible()
+                    for phrase in (("مش بردود تلقائية", "بطلبات وهمية", "وبيقرّر شو يرسل") if lang == "ar"
+                                   else ("not automatic replies", "made-up orders", "decides what to send")):
+                        await expect(pilot).to_contain_text(phrase)
+                    assert await pilot.evaluate("""el => {
+                        const box = el.getBoundingClientRect();
+                        return box.width > 0 && box.left >= -1 && box.right <= innerWidth + 1 &&
+                               el.scrollWidth <= el.clientWidth + 1;
+                    }"""), (engine.name, lang, width, scale)
+                    if engine.name == "chromium" and width == 390:
+                        await pilot.screenshot(path=output / f"support-draft-pilot-{lang}-390.png",
+                                               animations="disabled")
                     update = example.locator(".policy-update-example")
                     question = update.locator("summary")
                     await expect(update.locator("p").first).to_be_hidden()

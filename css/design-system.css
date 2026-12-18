@@ -1587,6 +1587,15 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .support-example strong { color: var(--accent-dark); font-size: .8rem; }
 .support-example span { margin-top: .25rem; color: var(--text); font-size: .83rem; line-height: 1.45; }
 .support-example > p { margin: .5rem 0 0; color: var(--muted); font-size: .8rem; line-height: 1.45; }
+.support-example > .support-review-pilot {
+  margin-block: .65rem 0;
+  padding: .5rem .65rem;
+  border-inline-start: 3px solid currentColor;
+  background: var(--paper-strong);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.support-review-pilot strong { margin-block-end: .2em; }
 .support-example > .answer-source {
   margin: 0 0 .55rem;
   padding: .5em;
