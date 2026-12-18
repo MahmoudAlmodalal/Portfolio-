@@ -224,6 +224,7 @@ async def main():
                             ("Answers from documents", "clientmore", "clientMORE"),
                             ("Organize files", "doc-sorter", "Doc-sorter"),
                             ("Bilingual event website", "andalusia", "Andalusia CMS"),
+                            ("Property website concept", "real-estate-landing-page", "Real Estate Landing Page"),
                         ):
                             assert (await page.goto(origin + path)).status == 404
                             if width == 320:
@@ -241,6 +242,9 @@ async def main():
                             if engine.name == "chromium" and width == 390 and slug == "2wash":
                                 await page.screenshot(path=output / "not-found-direct-examples-390.png",
                                                       animations="disabled")
+                            if engine.name == "chromium" and width == 390 and slug == "real-estate-landing-page":
+                                await nav.screenshot(path=output / "not-found-property-en-390.png",
+                                                       animations="disabled")
                             if engine.name == "chromium" and width == 390 and slug == "doc-sorter":
                                 await nav.screenshot(path=output / "not-found-file-sorting-390.png",
                                                      animations="disabled")
@@ -254,6 +258,7 @@ async def main():
                             ("إجابات من المستندات", "clientmore", "clientMORE"),
                             ("ترتيب الملفات", "doc-sorter", "Doc-sorter"),
                             ("موقع فعاليات بلغتين", "andalusia", "أندلسيا"),
+                            ("تصوّر لموقع عقارات", "property", "البحث عن بيت حسب المنطقة"),
                         ):
                             assert (await page.goto(origin + path)).status == 404
                             panel = page.locator(".recovery-ar-examples")
@@ -267,6 +272,9 @@ async def main():
                             assert box and box["height"] >= 44 and box["x"] >= -1, (engine.name, width, label, box)
                             assert box["x"] + box["width"] <= width + 1, (engine.name, width, label, box)
                             assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                            if engine.name == "chromium" and width == 390 and slug == "property":
+                                await panel.screenshot(path=output / "not-found-property-ar-390.png",
+                                                       animations="disabled")
                             if engine.name == "chromium" and width == 390 and slug == "andalusia":
                                 await panel.screenshot(path=output / "not-found-arabic-examples-390.png",
                                                        animations="disabled")
@@ -274,7 +282,7 @@ async def main():
                             await expect(page).to_have_url(origin + f"/ar.html#example-{slug}-ar")
                             await expect(page.get_by_role("article", name=title, exact=True)).to_be_visible()
                         await page.close()
-                        print(f"{engine.name} {width}px: 10 English and Arabic no-script examples from a nested 404")
+                        print(f"{engine.name} {width}px: 12 English and Arabic no-script examples from a nested 404")
                     for width, scripts, query, project in (
                         (390, True, "EduTracker", "EduTracker"),
                         (390, True, "مشغل وسائط", "VividPlay"),
