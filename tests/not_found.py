@@ -155,6 +155,14 @@ async def main():
                             nav = page.get_by_role("navigation", name=nav_name, exact=True)
                             link = nav.get_by_role("link", name=label, exact=True)
                             await expect(link).to_have_attribute("href", dest)
+                            icons = nav.locator('svg.recovery-action-icon[aria-hidden="true"][focusable="false"]')
+                            await expect(icons).to_have_count(3)
+                            assert await icons.evaluate_all("""icons => icons.every(icon => {
+                                const a = icon.closest('a'), i = icon.getBoundingClientRect();
+                                const t = a.querySelector('span').getBoundingClientRect();
+                                return i.width >= 14 && i.height >= 14 && (getComputedStyle(a).direction === "rtl"
+                                    ? i.left >= t.right - 1 : i.right <= t.left + 1);
+                            })""")
                             await link.focus()
                             await expect(link).to_be_focused()
                             box = await link.bounding_box()

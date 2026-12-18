@@ -146,6 +146,17 @@ nav a { border: 1px solid #d7c8b8; border-radius: 3px; }
 .recovery-ar-examples nav { gap: .35rem; }
 nav .main-action { gap: .4rem; background: #2b1d14; color: #fff8ed; border-color: #2b1d14; text-decoration: none; }
 nav a:hover { border-color: #9f3600; }
+:is(nav[aria-label="Find your way back"], .recovery-ar > nav) a { gap: .38em; }
+.recovery-action-icon {
+  flex: none;
+  inline-size: 1.2em;
+  block-size: 1.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
 .recovery-link-report {
   margin-block-start: .8rem;
   padding: .5em min(.65rem, 3vw);
