@@ -66,6 +66,14 @@ async def main():
                     await expect(section.locator("dt")).to_have_text(labels)
                     await expect(section.locator("dd").nth(1)).to_contain_text("قبل الدفع" if language == "ar" else "before payment")
                     await expect(section.locator("dd").nth(2)).to_contain_text("إرجاع" if language == "ar" else "return")
+                    delivery = section.locator(".commerce-delivery-check")
+                    await expect(delivery).to_contain_text("خارج مناطق التوصيل" if language == "ar" else "outside your delivery area")
+                    await expect(delivery).to_contain_text("قبل طلب الدفع" if language == "ar" else "before asking for payment")
+                    await expect(delivery).to_contain_text("إذا بتوفّره" if language == "ar" else "pickup if you have it")
+                    assert await delivery.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and width == 390:
+                        await delivery.screenshot(path=out / f"shop-first-scope-delivery-{language}-390.png",
+                                                  animations="disabled")
                     for link_target in (catalogue, marketplace, other):
                         box = await section.locator(f'a[href="{link_target}"]').bounding_box()
                         assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1

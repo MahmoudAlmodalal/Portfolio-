@@ -2790,6 +2790,7 @@ button:focus-visible {
 }
 .commerce-first-scope h3 { margin-block: .1em .55em; }
 .commerce-scope-grid { margin-block: .35rem .25rem; }
+.commerce-delivery-check { margin-block: .7rem; padding-inline-start: .65rem; border-inline-start: 2px solid var(--accent-on-dark); overflow-wrap: anywhere; }
 .commerce-scope-actions { display: flex; flex-wrap: wrap; gap: .15rem 1rem; }
 .commerce-scope-actions a { min-block-size: 44px; min-inline-size: 0; max-inline-size: 100%; }
 .commerce-scope-route {
