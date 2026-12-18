@@ -43,7 +43,36 @@ async def main():
                                               reduced_motion="reduce", java_script_enabled=False)
                 await page.route("https://**/*", lambda route: route.abort())
                 await page.goto((ROOT / "ar.html").as_uri())
-                top = page.get_by_role("navigation", name="التنقل الرئيسي")
+                header = page.get_by_role("banner")
+                top = header.get_by_role("navigation", name="التنقل الرئيسي")
+                language = header.get_by_role("link", name="English", exact=True)
+                await expect(language).to_have_attribute("hreflang", "en")
+                await expect(language).to_have_attribute("href", "index.html")
+                await expect(top.get_by_role("link")).to_have_count(4)
+                if width == 390:
+                    assert await header.evaluate("""header => {
+                        const mark = header.querySelector('.mark').getBoundingClientRect();
+                        const language = header.querySelector('.language').getBoundingClientRect();
+                        const nav = header.querySelector('nav').getBoundingClientRect();
+                        const rows = new Set([...header.querySelectorAll('nav a')]
+                          .map(link => Math.round(link.getBoundingClientRect().top)));
+                        return Math.abs(mark.top - language.top) <= 1 &&
+                          nav.top >= Math.max(mark.bottom, language.bottom) &&
+                          language.right < mark.left && language.width >= 44 &&
+                          language.height >= 44 && rows.size === 1;
+                    }"""), (engine.name, width)
+                    if engine.name == "chromium":
+                        await header.screenshot(path=output / "arabic-compact-header-390.png",
+                                                animations="disabled")
+                if width == 320:
+                    await page.add_style_tag(content="html { font-size: 200% !important; }")
+                    assert await header.evaluate("""header => [...header.querySelectorAll('a')].every(link => {
+                        const r = link.getBoundingClientRect();
+                        return r.left >= -1 && r.right <= innerWidth + 1 && r.height >= 44;
+                    })"""), (engine.name, width)
+                    if engine.name == "chromium":
+                        await header.screenshot(path=output / "arabic-compact-header-320-zoom.png",
+                                                animations="disabled")
                 services = top.get_by_role("link", name="الخدمات", exact=True)
                 await expect(services).to_have_attribute("href", "#services-ar")
                 await services.focus()
