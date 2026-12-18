@@ -59,6 +59,11 @@ async def main():
                 await expect(en_check.locator("dd").first).to_have_text("Both pages show 19 May.")
                 guests_en = en_check.locator(".event-booked-guests")
                 await expect(guests_en).to_contain_text("Tell guests with existing bookings")
+                full_en = en_check.locator(".event-full-session")
+                await expect(full_en).to_contain_text("without their agreement")
+                assert await full_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await full_en.screenshot(path=output / "andalusia-full-session-en-390.png", animations="disabled")
                 assert await guests_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await guests_en.screenshot(path=output / "andalusia-booked-guests-en-390.png", animations="disabled")
@@ -85,6 +90,11 @@ async def main():
                     await ar_check.screenshot(path=output / "andalusia-when-to-share-390.png", animations="disabled")
                 guests_ar = ar_check.locator(".event-booked-guests")
                 await expect(guests_ar).to_contain_text("بلغهم بالموعد الجديد مباشرة")
+                full_ar = ar_check.locator(".event-full-session")
+                await expect(full_ar).to_contain_text("بدون موافقته")
+                assert await full_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await full_ar.screenshot(path=output / "andalusia-full-session-ar-390.png", animations="disabled")
                 assert await guests_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await guests_ar.screenshot(path=output / "andalusia-booked-guests-ar-390.png", animations="disabled")
