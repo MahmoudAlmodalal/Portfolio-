@@ -132,7 +132,11 @@ async def main():
                                                   animations="disabled")
                     await shortcuts.get_by_role("link", name=name).press("Enter")
                     await expect(page).to_have_url(re.compile(f"#{slug}$"))
-                    await expect(page.locator(f"#{slug}").get_by_role("heading", name=re.compile(heading))).to_be_in_viewport()
+                    destination = page.locator(f"#{slug}")
+                    context = f"{engine.name}, {width}px, scripts={scripts}, {slug}"
+                    await expect(destination.get_by_role("heading", name=re.compile(heading)), context).to_be_in_viewport()
+                    if scripts:
+                        await expect(destination, context).to_be_focused()
                     if scripts:
                         await expect(page.get_by_role("searchbox", name="Find a project")).to_have_value("")
                         await expect(page.get_by_role("button", name="All", exact=True)).to_have_attribute("aria-pressed", "true")

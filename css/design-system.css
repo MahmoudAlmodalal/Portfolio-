@@ -1515,6 +1515,14 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   text-decoration: underline;
   text-underline-offset: .18em;
 }
+.website-example-choice a[data-website-choice-jump] {
+  display: block;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 46px;
+  padding-block: .35em;
+}
 .website-example-choice .project-link::after { display: none; }
 .case-enquiry-choice {
   margin-block: .75rem 0;

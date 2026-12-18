@@ -88,7 +88,7 @@ async def main():
                     await link.focus()
                     await expect(link).to_be_focused()
                     box = await link.bounding_box()
-                    assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
+                    assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1, (engine.name, width, source, box)
                     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                     if engine.name == "chromium" and width == 390:
                         await callout.screenshot(path=evidence / f"website-choice-{source}-390.png",
