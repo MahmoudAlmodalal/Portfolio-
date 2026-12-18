@@ -68,7 +68,10 @@ async def main():
                     await route.press("Enter")
                     await expect(page).to_have_url(source + "#" + privacy_id)
                     privacy = page.locator("#" + privacy_id)
-                    await expect(privacy).to_be_in_viewport()
+                    context = f"{engine.name}, {width}px, {lang}, scripts={scripts}"
+                    await expect(privacy, context).to_be_in_viewport()
+                    if lang == "en" and scripts:
+                        await expect(privacy, context).to_be_focused()
                     destination = privacy.locator("..")
                     if await destination.get_attribute("open") is None:
                         await privacy.focus()
@@ -100,7 +103,10 @@ async def main():
                                                        animations="disabled")
                     await contact_route.press("Enter")
                     await expect(page).to_have_url(source + "#" + privacy_id)
-                    await expect(privacy).to_be_in_viewport()
+                    context = f"{engine.name}, {width}px, {lang}, scripts={scripts}"
+                    await expect(privacy, context).to_be_in_viewport()
+                    if lang == "en" and scripts:
+                        await expect(privacy, context).to_be_focused()
                     if await destination.get_attribute("open") is None:
                         await privacy.focus()
                         await privacy.press("Enter")
