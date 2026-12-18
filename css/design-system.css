@@ -3757,3 +3757,23 @@ body.lightbox-open { touch-action: auto; }
   gap: .1em;
 }
 .attendance-report-sample > div:last-child { border-color: var(--accent-dark); }
+
+/* An example, not a reported measurement: show what the visitor can do. */
+.repair-speed-figure { margin: .7rem 0 .9rem; min-inline-size: 0; }
+.repair-speed-figure figcaption { font-size: .88em; }
+.repair-speed-example {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .5rem;
+  margin: .55rem 0 .85rem;
+  min-inline-size: 0;
+}
+.repair-speed-example div {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  border: 1px solid rgba(255, 248, 237, .24);
+  background: rgba(255, 248, 237, .045);
+  padding: .45rem .55rem;
+}
+.repair-speed-example dt { font-weight: 700; }
+.repair-speed-example dd { margin: .2rem 0 0; }

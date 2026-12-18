@@ -1729,3 +1729,23 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 }
 #estimate-ar .estimate-choices li:first-child { border-inline-start: 3px solid var(--brick); }
 #estimate-ar .estimate-choices strong { display: block; }
+
+/* An example, not a reported measurement: show what the visitor can do. */
+.repair-speed-figure { margin: .7rem 0 .9rem; min-inline-size: 0; }
+.repair-speed-figure figcaption { font-size: .88em; }
+.repair-speed-example {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .5rem;
+  margin: .55rem 0 .85rem;
+  min-inline-size: 0;
+}
+.repair-speed-example div {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: .45rem .55rem;
+}
+.repair-speed-example dt { font-weight: 700; }
+.repair-speed-example dd { margin: .2rem 0 0; }

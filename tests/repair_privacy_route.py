@@ -38,6 +38,16 @@ async def main():
                     if engine.name == "chromium" and width == 390:
                         await slow.screenshot(path=output / f"repair-slow-page-{lang}-390.png",
                                               animations="disabled")
+                    example = panel.locator(".repair-speed-example")
+                    await expect(example.locator("dt")).to_have_text(
+                        ["قبل التعديل", "بعد التعديل"] if lang == "ar" else ["Before", "After"])
+                    await expect(example.locator("dd").last).to_contain_text(
+                        "الصور الثانية لسه عم تتحمّل" if lang == "ar" else "other images are still loading")
+                    assert await example.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and width == 390:
+                        await panel.locator(".repair-speed-figure").screenshot(
+                            path=output / f"repair-mobile-speed-comparison-{lang}-390.png",
+                                                 animations="disabled")
                     route = panel.locator(".repair-privacy-route")
                     await expect(route).to_have_attribute("href", "#" + privacy_id)
                     await route.focus()
