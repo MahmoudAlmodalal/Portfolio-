@@ -468,7 +468,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-library-search-proof
-          path: qa-artifacts/arabic-library-search-result-390.png
+          path: |
+            qa-artifacts/arabic-library-search-result-390.png
+            qa-artifacts/arabic-library-search-shortcut-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Save the bilingual-website search proof
@@ -515,7 +517,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-library-copy-proof
-          path: qa-artifacts/bookflow-two-copies-390.png
+          path: |
+            qa-artifacts/bookflow-two-copies-390.png
+            qa-artifacts/bookflow-ara-copy-check-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify phone navigation labels and targets

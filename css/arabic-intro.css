@@ -1485,7 +1485,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .sample-zoom-dialog > a { display: inline-flex; align-items: center; gap: .25em; min-block-size: 46px; }
 
 /* Standalone Arabic customer examples. */
-:is(.noor-ar-story, .property-ar-story) {
+:is(.noor-ar-story, .property-ar-story, .library-ar-story) {
   max-inline-size: 48rem;
   margin-block-start: 1.2rem;
   padding: clamp(.85rem, 3vw, 1.4rem);
@@ -1496,12 +1496,12 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   overflow-wrap: anywhere;
   scroll-margin-block-start: 1rem;
 }
-:is(.noor-ar-story, .property-ar-story):target { outline: 2px solid var(--brick); outline-offset: 3px; }
-:is(.noor-ar-story, .property-ar-story) > h3 { margin-block: .2rem .4rem; }
-:is(.noor-ar-story, .property-ar-story) > p { margin-block: .25rem .45rem; }
-:is(.noor-ar-story, .property-ar-story) figure { margin-inline: 0; }
-:is(.noor-ar-story, .property-ar-story) figcaption { color: var(--brick); font-weight: 700; }
-:is(.noor-ar-story, .property-ar-story) > a {
+:is(.noor-ar-story, .property-ar-story, .library-ar-story):target { outline: 2px solid var(--brick); outline-offset: 3px; }
+:is(.noor-ar-story, .property-ar-story, .library-ar-story) > h3 { margin-block: .2rem .4rem; }
+:is(.noor-ar-story, .property-ar-story, .library-ar-story) > p { margin-block: .25rem .45rem; }
+:is(.noor-ar-story, .property-ar-story, .library-ar-story) figure { margin-inline: 0; }
+:is(.noor-ar-story, .property-ar-story, .library-ar-story) figcaption { color: var(--brick); font-weight: 700; }
+:is(.noor-ar-story, .property-ar-story, .library-ar-story) > a {
   display: inline-flex;
   align-items: center;
   gap: .35em;
@@ -1511,7 +1511,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   font-weight: 650;
   overflow-wrap: anywhere;
 }
-:is(.noor-ar-story, .property-ar-story) > a span { flex: none; }
+:is(.noor-ar-story, .property-ar-story, .library-ar-story) > a span { flex: none; }
 .attendance-related-example {
   margin-block: .65rem .15rem;
   padding: .3rem .65rem;

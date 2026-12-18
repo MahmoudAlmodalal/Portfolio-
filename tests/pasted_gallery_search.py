@@ -55,6 +55,13 @@ async def main():
                     await expect(search).to_have_value(pasted)
                 if expected == "case-bookflow-lms":
                     assert baseline == [expected], (normal, baseline)
+                    if normal == "استعارة كتاب":
+                        arabic_result = page.get_by_role("link", name="النتيجة بالعربي", exact=True)
+                        await expect(arabic_result).to_have_attribute("href", "ar.html#example-library-ar")
+                        await expect(arabic_result).to_have_attribute("referrerpolicy", "no-referrer")
+                        if engine.name == "chromium":
+                            await page.locator(".project-discovery").screenshot(
+                                path=output / "arabic-library-search-shortcut-390.png", animations="disabled")
                     await search.press("Enter")
                     heading = page.locator("#title-case-bookflow-lms")
                     await expect(heading).to_be_focused()
