@@ -404,6 +404,19 @@ jobs:
           path: qa-artifacts/arabic-draft-character-limit-*.png
           if-no-files-found: error
           retention-days: 2
+      - name: Verify the project search shortcut and preserved query
+        if: matrix.check == 'focused-journeys'
+        run: python tests/gallery_search_shortcut.py
+      - name: Save the gallery search shortcut evidence
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-gallery-search-shortcut-proof
+          path: |
+            qa-artifacts/gallery-search-shortcut-390.png
+            qa-artifacts/gallery-search-focused-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the catalogue and marketplace gallery shortcuts
         if: matrix.check == 'interactions'
         run: python tests/commerce_case_index.py

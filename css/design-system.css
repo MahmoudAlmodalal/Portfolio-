@@ -3433,6 +3433,13 @@ body.lightbox-open { touch-action: auto; }
 }
 
 .project-heading-options { min-width: 0; }
+.gallery-heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25em .8em;
+}
+.gallery-heading-actions > a { max-inline-size: 100%; overflow-wrap: anywhere; }
+.gallery-heading-actions .gallery-search-route,
 .project-heading-options .gallery-language-route {
   display: inline-flex;
   align-items: center;
@@ -3444,6 +3451,13 @@ body.lightbox-open { touch-action: auto; }
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: .2em;
+}
+
+.gallery-search-route span { flex: none; }
+#project-search { scroll-margin-block: 7rem 5rem; }
+.gallery-search-route:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 
 .noor-study-note {
