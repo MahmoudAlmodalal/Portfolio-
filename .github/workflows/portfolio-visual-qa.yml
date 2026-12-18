@@ -316,6 +316,14 @@ jobs:
           path: qa-artifacts/shop-check-shortcuts-*-390.png
           if-no-files-found: error
           retention-days: 2
+      - name: Save shop cases linking to practical checks
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-shop-case-check-proof
+          path: qa-artifacts/shop-case-check-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Save bilingual seller order examples
         if: matrix.check == 'focused-journeys'
         uses: actions/upload-artifact@v4

@@ -2880,6 +2880,7 @@ button:focus-visible {
   overflow-wrap: anywhere;
 }
 .commerce-check-jump span { flex: none; }
+.comparison-example .commerce-check-jump { color: var(--accent-dark); }
 .commerce-first-scope :is(.commerce-catalogue-check, .commerce-delivery-check, .commerce-seller-check) {
   scroll-margin-block-start: 7rem;
 }

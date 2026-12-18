@@ -152,6 +152,25 @@ async def main():
                     await section.locator(f'a[href="{marketplace}"]').press("Enter")
                     await expect(page).to_have_url((ROOT / filename).as_uri() + marketplace)
                     await expect(page.locator(marketplace)).to_be_visible()
+                    if width == 390:
+                        cases = (("example-souqi-ar", "شوف كيف تفحص صلاحيات البائع", "seller-ar", "souqi-ar"),) if language == "ar" else (
+                            ("case-phone-sales", "See how to check a price change", "price", "catalogue-en"),
+                            ("case-souqi-marketplace", "See how to check seller access", "seller", "souqi-en"),
+                        )
+                        for card, label, kind, proof in cases:
+                            home = (ROOT / filename).as_uri()
+                            target_hash = f"#shop-check-{kind}"
+                            await page.goto(home + "#" + card)
+                            route = page.locator("#" + card).get_by_role("link", name=label, exact=True)
+                            await expect(route).to_have_attribute("href", target_hash)
+                            assert (await route.bounding_box())["height"] >= 44
+                            if engine.name == "chromium":
+                                await route.locator("..").screenshot(
+                                    path=out / f"shop-case-check-{proof}-390.png", animations="disabled")
+                            await route.press("Enter")
+                            await expect(page).to_have_url(home + target_hash)
+                            await expect(page.locator(target_hash)).to_be_focused()
+                            await expect(page.locator(target_hash)).to_be_in_viewport()
                 await page.close()
             print(f"{engine.name}: shop scope compares three options with bilingual and example links")
             await browser.close()
