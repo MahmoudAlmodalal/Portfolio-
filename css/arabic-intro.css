@@ -942,7 +942,11 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   cursor: pointer;
 }
 .sample-share-btn:hover { border-color: var(--brick); }
-.sample-copy .sample-share-status:empty { margin: 0; }
+.sample-copy .sample-share-status:empty,
+.short-example-share .sample-share-status:empty { margin: 0; }
+.short-example-share:not(:has(button:not([hidden]))) { display: none; }
+.short-example-share { margin-block-start: .3rem; }
+.short-example-share button { min-height: 46px; }
 .sample-copy .sample-share-status { font-size: .83rem; }
 .sample-share-manual label { font-size: .82rem; font-weight: 700; }
 .sample-share-manual input {

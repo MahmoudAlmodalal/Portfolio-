@@ -266,12 +266,13 @@ if (introShare && introShareStatus && introShareManual && introShareUrl) {
 
 
 // A shared example points to its card, not the visitor's current scroll or query.
-document.querySelectorAll('.sample-grid article[id]').forEach(card => {
-  const button = card.querySelector('[data-sample-share]');
+document.querySelectorAll('[data-sample-share]').forEach(button => {
+  const card = button.closest('article[id]');
+  if (!card) return;
   const status = card.querySelector('[data-sample-share-status]');
   const fallback = card.querySelector('[data-sample-share-manual]');
   const field = fallback?.querySelector('input');
-  if (!button || !status || !fallback || !field) return;
+  if (!status || !fallback || !field) return;
   button.hidden = false;
   let revision = 0;
   button.addEventListener('click', async () => {

@@ -592,6 +592,17 @@ jobs:
             qa-artifacts/arabic-short-examples-return-390.png
           if-no-files-found: error
           retention-days: 2
+      - name: Verify copying each short Arabic example without sending
+        if: matrix.check == 'focused-journeys'
+        run: python tests/arabic_short_example_links.py
+      - name: Save the short library example's copy confirmation
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-short-library-share-proof
+          path: qa-artifacts/arabic-short-library-share-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the Arabic first-message example and privacy note
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_first_message.py
