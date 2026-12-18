@@ -689,13 +689,15 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .handover-booking-check { display: block; margin-block-start: .25em; }
 /* Separate follow-up checks from the main handover step. */
 .handover-publish-check,
+.handover-access-change,
 .handover-access-check {
   margin-block-start: .55em;
   padding: .45em .6em;
   border-inline-start: 2px solid var(--brick);
 }
 .handover-publish-check strong,
-.handover-access-check strong { display: block; }
+.handover-access-check strong,
+.handover-access-change strong { display: block; }
 .handover-scope .handover-recheck {
   margin-block: .7rem 0;
   padding-block-start: .6rem;

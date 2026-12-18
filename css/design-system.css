@@ -2750,13 +2750,15 @@ button:focus-visible {
 .handover-booking-check { display: block; margin-block-start: .25em; }
 /* Separate follow-up checks from the main handover step. */
 .handover-publish-check,
+.handover-access-change,
 .handover-access-check {
   margin-block-start: .55em;
   padding: .45em .6em;
   border-inline-start: 2px solid var(--accent-on-dark);
 }
 .handover-publish-check strong,
-.handover-access-check strong { display: block; }
+.handover-access-check strong,
+.handover-access-change strong { display: block; }
 .process-questions-list .process-handover .handover-recheck {
   margin-block: .7rem 0;
   padding-block-start: .6rem;

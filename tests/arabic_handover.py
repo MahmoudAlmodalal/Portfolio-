@@ -93,6 +93,14 @@ async def main():
                 await expect(note).to_be_visible()
                 await expect(note).to_contain_text("بنعيد التجربة قبل ما نفتح النموذج للزبائن")
                 assert await note.evaluate("el => el.scrollWidth <= el.clientWidth")
+                change = faq.locator(".handover-access-change")
+                await expect(change).to_have_css("border-right-width", "2px")
+                await expect(change).to_contain_text("صاحب الموقع بقدر يدخل بحسابه")
+                await expect(change).to_contain_text("شيل صلاحية الشخص اللي خلّص")
+                assert await change.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await change.screenshot(path=output / "handover-access-change-ar-390.png",
+                                            animations="disabled")
                 ar_restore_tip = faq.locator(".handover-restore-tip")
                 await expect(ar_restore_tip).to_contain_text("ترجع النسخة الاحتياطية بمكان منفصل")
                 ar_restore = ar_restore_tip.get_by_role("link", name="شوف مثال فحص النسخة الاحتياطية")
@@ -157,6 +165,14 @@ async def main():
                 if engine.name == "chromium" and width == 1440:
                     await en_access.locator("..").screenshot(
                         path=output / "handover-account-roles-en-1440.png", animations="disabled")
+                change = english.locator(".handover-access-change")
+                await expect(change).to_have_css("border-left-width", "2px")
+                await expect(change).to_contain_text("First check that the owner can sign in")
+                await expect(change).to_contain_text("remove the departing person’s access")
+                assert await change.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await change.screenshot(path=output / "handover-access-change-en-390.png",
+                                            animations="disabled")
                 en_restore_tip = english.locator(".handover-restore-tip")
                 await expect(en_restore_tip).to_contain_text("a backup restored to a separate test site")
                 en_restore = en_restore_tip.get_by_role("link", name="See a backup restore example")
