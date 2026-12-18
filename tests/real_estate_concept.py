@@ -39,6 +39,13 @@ async def main():
                     await expect(card).to_have_css("content-visibility", "visible")
                 await expect(card.get_by_text("Concept illustration", exact=True)).to_be_visible()
                 await expect(card.locator(".case-access-note")).to_contain_text("not a live search or current inventory")
+                check = card.get_by_role("figure", name="What if no homes match?")
+                await expect(check).to_contain_text("let them change the area")
+                await expect(check).to_contain_text("not a working filter")
+                await expect(check.get_by_role("button")).to_have_count(0)
+                assert await check.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390 and not scripts:
+                    await check.screenshot(path=output / "property-no-listings-example-390.png", animations="disabled")
                 assert (await card.get_by_role("link", name="View on Mostaql").get_attribute("href")).startswith("https://mostaql.com/portfolio/3416259-")
                 action = card.get_by_role("link", name="Plan a similar property page")
                 await action.scroll_into_view_if_needed()
