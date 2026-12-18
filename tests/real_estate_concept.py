@@ -47,6 +47,7 @@ async def main():
                 unavailable_en = check.locator(".property-unavailable-example")
                 await expect(unavailable_en).to_contain_text("same area and price range")
                 await expect(unavailable_en.locator("a, button, input")).to_have_count(0)
+                await expect(unavailable_en).to_have_css("border-top-style", "solid")
                 assert await unavailable_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390 and not scripts:
                     await unavailable_en.screenshot(
@@ -99,6 +100,7 @@ async def main():
                 unavailable_ar = story.locator(".property-unavailable-example")
                 await expect(unavailable_ar).to_contain_text("نفس الحي ونطاق السعر")
                 await expect(unavailable_ar.locator("a, button, input")).to_have_count(0)
+                await expect(unavailable_ar).to_have_css("border-top-style", "solid")
                 assert await unavailable_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390 and not scripts:
                     await unavailable_ar.screenshot(

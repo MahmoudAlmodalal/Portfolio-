@@ -3980,3 +3980,13 @@ body.lightbox-open { touch-action: auto; }
   max-inline-size: 100%;
   overflow-wrap: anywhere;
 }
+
+.comparison-example.property-first-check .property-unavailable-example {
+  box-sizing: border-box;
+  padding: .45em .6em;
+  margin-block: .55em;
+  border: 1px solid var(--accent-dark);
+  border-inline-start-width: 3px;
+  border-radius: .2em;
+  overflow-wrap: anywhere;
+}
