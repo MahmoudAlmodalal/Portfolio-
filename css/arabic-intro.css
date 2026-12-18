@@ -154,7 +154,19 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   text-decoration: none;
   overflow-wrap: anywhere;
 }
+.sample-choice-icon {
+  flex: none;
+  inline-size: clamp(1rem, 5vw, 1.4rem);
+  block-size: auto;
+  color: var(--brick);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .sample-choice-copy {
+  flex: 1;
   display: grid;
   gap: .08em;
   min-inline-size: 0;
@@ -1371,6 +1383,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   }
   .outline, .sample-grid article, .brief-form { border-color: CanvasText; }
   .sample-shortcuts a { border-color: LinkText; }
+  .sample-choice-icon { color: LinkText; }
   .sample-shortcuts:target, .sample-grid article:target, #booking-journey-ar-title:target {
     outline: 2px solid Highlight;
     outline-offset: 3px;

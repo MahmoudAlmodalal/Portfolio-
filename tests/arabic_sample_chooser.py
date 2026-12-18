@@ -66,6 +66,16 @@ async def main():
                         return {x, y, width, height, fits: link.scrollWidth <= link.clientWidth};
                     })""")
                     assert len(controls) == 6, controls
+                    icons = chooser.locator("svg.sample-choice-icon[aria-hidden='true']")
+                    await expect(icons).to_have_count(6)
+                    assert await icons.evaluate_all("""icons => icons.every(icon => {
+                        const a = icon.closest('a');
+                        const symbol = icon.getBoundingClientRect();
+                        const label = a.querySelector('.sample-choice-copy').getBoundingClientRect();
+                        const arrow = a.querySelector('.sample-choice-arrow').getBoundingClientRect();
+                        return symbol.width >= 16 && symbol.height >= 16 &&
+                            symbol.left >= label.right - 1 && label.left >= arrow.right - 1;
+                    })"""), (engine.name, width, scale)
                     attendance = chooser.get_by_role("link", name="حضور الطلاب", exact=True)
                     await expect(attendance).to_have_attribute("href", "#example-edutracker-ar")
                     descriptions = ("2Wash", "EduTracker", "clientMORE", "أندلسيا", "سوقي", "Doc-sorter")

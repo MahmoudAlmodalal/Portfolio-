@@ -717,6 +717,8 @@ jobs:
           path: |
             qa-artifacts/arabic-short-examples-390.png
             qa-artifacts/arabic-short-examples-return-390.png
+            qa-artifacts/arabic-example-choices-grid-390.png
+            qa-artifacts/arabic-example-choices-grid-320-text200.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify copying each short Arabic example without sending
