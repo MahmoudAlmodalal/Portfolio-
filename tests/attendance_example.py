@@ -76,6 +76,14 @@ async def main():
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 if engine.name == "chromium" and width == 390:
                     await rtl.screenshot(path=output / "attendance-ar-390.png", animations="disabled")
+                unmarked = rtl.locator(".attendance-unmarked-check")
+                await expect(unmarked.locator("p")).to_be_hidden()
+                await unmarked.locator("summary").press("Enter")
+                await expect(unmarked.locator("p")).to_be_visible()
+                await expect(unmarked.locator("p")).to_contain_text("«لسه ما تسجّل» بدل «غايب»")
+                assert await unmarked.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await unmarked.screenshot(path=output / "arabic-attendance-not-marked-390.png", animations="disabled")
                 await ar_card.get_by_role("link", name="التفاصيل بالإنجليزي").press("Enter")
                 await expect(page).to_have_url(EN)
                 await page.go_back()
