@@ -96,6 +96,9 @@ async def main():
                     if lang == "ar" and scripts:
                         await contact.locator("#brief-extra").fill("مثال بدون أسماء")
                     contact_route = contact.locator(".contact-privacy-route")
+                    route_label = ("شو بقدر أشارك عن المشكلة بأمان؟" if lang == "ar"
+                                   else "What’s safe to share about the issue?")
+                    await expect(contact_route).to_have_accessible_name(route_label)
                     await expect(contact_route).to_have_attribute("href", "#" + privacy_id)
                     assert (await contact_route.bounding_box())["height"] >= 44
                     if engine.name == "chromium" and width == 390:
@@ -107,6 +110,9 @@ async def main():
                     await expect(privacy, context).to_be_in_viewport()
                     if lang == "en" and scripts:
                         await expect(privacy, context).to_be_focused()
+                        if width == 320:
+                            await page.screenshot(path=output / f"privacy-contact-focus-{engine.name}-320.png",
+                                                  animations="disabled")
                     if await destination.get_attribute("open") is None:
                         await privacy.focus()
                         await privacy.press("Enter")
