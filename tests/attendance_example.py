@@ -81,6 +81,12 @@ async def main():
                 await unmarked.locator("summary").press("Enter")
                 await expect(unmarked.locator("p")).to_be_visible()
                 await expect(unmarked.locator("p")).to_contain_text("«لسه ما تسجّل» بدل «غايب»")
+                rows = unmarked.locator(".attendance-report-sample")
+                await expect(rows.locator("dt")).to_have_text(["حاضر", "غايب", "لسه ما تسجّل"])
+                await expect(rows.locator("dd")).to_have_text(["١٨", "١", "١"])
+                values = await rows.locator("dd").all_text_contents()
+                assert sum(int(value) for value in values) == 20
+                assert await rows.evaluate("el => [el, ...el.children].every(n => n.scrollWidth <= n.clientWidth + 1)")
                 assert await unmarked.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await unmarked.screenshot(path=output / "arabic-attendance-not-marked-390.png", animations="disabled")

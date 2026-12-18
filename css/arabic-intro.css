@@ -1563,25 +1563,30 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   cursor: pointer;
 }
 :is(.attendance-sync-check, .attendance-unmarked-check) p { margin: .1em 0 .55em; color: var(--quiet); }
-.attendance-sync-check .attendance-counts {
+:is(.attendance-sync-check, .attendance-unmarked-check) .attendance-counts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr));
   gap: .45em;
   margin: .2em 0 .55em;
 }
-.attendance-sync-check .attendance-counts > div {
+:is(.attendance-sync-check, .attendance-unmarked-check) .attendance-counts > div {
   padding: .35em .55em;
   min-inline-size: 0;
   border: 1px solid var(--line);
   border-radius: .35em;
 }
-.attendance-sync-check .attendance-counts dt { font-weight: 650; }
-.attendance-sync-check .attendance-counts dd {
+:is(.attendance-sync-check, .attendance-unmarked-check) .attendance-counts dt { font-weight: 650; }
+:is(.attendance-sync-check, .attendance-unmarked-check) .attendance-counts dd {
   margin: 0;
   font-size: 1.25em;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+
+.attendance-unmarked-check .attendance-report-sample {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.4em), 1fr));
+}
+.attendance-report-sample > div:last-child { border-color: var(--brick); background: var(--surface); }
 
 /* Keep the billing condition with the corresponding cost in RTL. */
 #running-costs-ar .running-bills {
