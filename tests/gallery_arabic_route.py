@@ -1,5 +1,6 @@
 """Open the matching Arabic case from the preview, never a generic landing page."""
 import asyncio
+import re
 from pathlib import Path
 
 from playwright.async_api import async_playwright, expect
@@ -41,9 +42,15 @@ async def main():
                             "You can read the Arabic example without signing in."
                         )
                         assert await note.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
-                        await expect(dialog.get_by_role("link", name="Open sign-in page")).to_have_attribute(
-                            "target", "_blank"
+                        sign_in = dialog.get_by_role("link", name="Open sign-in page")
+                        await expect(sign_in).to_have_attribute("target", "_blank")
+                        await expect(sign_in).to_have_class(re.compile(r"\bbtn-ghost\b"))
+                        await expect(dialog).to_have_class(re.compile(r"\blightbox-prefers-case\b"))
+                        assert await arabic.evaluate("el => getComputedStyle(el).backgroundColor") != (
+                            await sign_in.evaluate("el => getComputedStyle(el).backgroundColor")
                         )
+                    else:
+                        await expect(dialog).not_to_have_class(re.compile(r"\blightbox-prefers-case\b"))
                     assert await arabic.evaluate("el => el.offsetHeight") >= 44
                     await arabic.focus()
                     if engine.name == "chromium" and slug == "andalusia" and width == 390:

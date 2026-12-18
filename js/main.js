@@ -380,7 +380,11 @@ function openLightbox(gallery, initialIndex = 0, meta = {}) {
   const kicker = meta.kicker || 'PROJECT PREVIEW';
   if (lightboxKicker) lightboxKicker.textContent = kicker;
   if (lightboxFooterKicker) lightboxFooterKicker.textContent = kicker;
+  const preferCaseLink = Boolean(meta.preferCaseLink && meta.arabic);
+  lightbox.classList.toggle('lightbox-prefers-case', preferCaseLink);
   if (lightboxLink) {
+    lightboxLink.classList.toggle('btn-primary', !preferCaseLink);
+    lightboxLink.classList.toggle('btn-ghost', preferCaseLink);
     if (meta.link) {
       lightboxLink.href = meta.link;
       lightboxLink.style.display = 'inline-flex';
@@ -647,6 +651,7 @@ if (lightbox) {
         kicker: cardImgAnchor.dataset.kicker || (kickerEl ? kickerEl.textContent.trim() : 'CASE STUDY PREVIEW'),
         link: cardImgAnchor.dataset.link || (primaryLink ? primaryLink.href : ''),
         linkLabel: cardImgAnchor.dataset.linkLabel,
+        preferCaseLink: cardImgAnchor.dataset.preferCaseLink === 'true',
         enquiry: card.id ? titleEl?.textContent.trim() : '',
         arabic: card.querySelector('a[hreflang="ar"][href^="ar.html#example-"]')?.getAttribute('href'),
         caseId: card.id,

@@ -2990,6 +2990,13 @@ button:focus-visible {
   white-space: nowrap;
 }
 #lightbox-arabic { margin-block-start: .4rem; }
+.lightbox-prefers-case #lightbox-arabic {
+  color: var(--cream);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.lightbox-prefers-case #lightbox-arabic:hover { background: var(--accent-light); }
+.lightbox-prefers-case #lightbox-arabic .case-language-code { color: inherit; }
 .lightbox-enquiry[hidden] { display: none; }
 #lightbox-copy-example, #lightbox-retry { background: var(--paper-strong); font-family: inherit; cursor: pointer; }
 .lightbox-copy-status, .lightbox-copy-field { flex-basis: 100%; font-size: .85rem; }
