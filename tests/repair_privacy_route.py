@@ -75,6 +75,15 @@ async def main():
                         await privacy.press("Enter")
                     await expect(destination).to_have_attribute("open", "")
                     await expect(destination).to_contain_text(advice)
+                    text_example = destination.locator(".share-text-example")
+                    await expect(text_example).to_be_visible()
+                    assert await text_example.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    expected_example = ("اخترت الثلاثاء الساعة ١٠، بس التأكيد طلع الساعة ١١" if lang == "ar"
+                                        else "I picked Tuesday at 10:00, but the confirmation showed 11:00.")
+                    await expect(text_example).to_contain_text(expected_example)
+                    if engine.name == "chromium" and width == 390:
+                        await text_example.screenshot(path=output / f"share-without-screenshot-{lang}-390.png",
+                                                      animations="disabled")
                     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                     if engine.name == "chromium" and width == 390:
                         await destination.screenshot(path=output / f"repair-share-safely-{lang}-390.png",
