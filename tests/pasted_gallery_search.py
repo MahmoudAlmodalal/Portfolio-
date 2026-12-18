@@ -18,6 +18,8 @@ CASES = (
     ("bilingual website", "“Bilingual—website?”", "case-andalusia"),
     ("متابعة الحفظ", "«مُتابَعَةُ الحِفْظ؟»", "case-noor-al-huda"),
     ("حضور الطلاب", "«حُضورُ الطُلّاب؟»", "case-edutracker"),
+    ("استعارة كتاب", "«اسْتِعارَةُ كِتاب؟»", "case-bookflow-lms"),
+    ("borrow a book", "“Borrow—a book?”", "case-bookflow-lms"),
 )
 
 
@@ -51,6 +53,16 @@ async def main():
                     await expect(heading).to_be_focused()
                     await expect(heading).to_be_in_viewport()
                     await expect(search).to_have_value(pasted)
+                if expected == "case-bookflow-lms":
+                    assert baseline == [expected], (normal, baseline)
+                    await search.press("Enter")
+                    heading = page.locator("#title-case-bookflow-lms")
+                    await expect(heading).to_be_focused()
+                    await expect(heading).to_be_in_viewport()
+                    await expect(search).to_have_value(pasted)
+                    if engine.name == "chromium" and normal == "استعارة كتاب":
+                        await page.locator("#case-bookflow-lms").screenshot(
+                            path=output / "arabic-library-search-result-390.png", animations="disabled")
                 if expected == "case-andalusia":
                     assert baseline == ["case-andalusia"], (normal, baseline)
                     if engine.name == "chromium" and normal == "موقع بلغتين":

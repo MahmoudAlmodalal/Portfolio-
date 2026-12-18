@@ -122,7 +122,9 @@ async def main():
                     if case_id in ("case-doc-sorter", "case-mysellproject-shell"):
                         back_to_guide = case.get_by_role("link", name="Back to preview guide", exact=True)
                         await expect(back_to_guide).to_have_attribute("href", "#preview-guide-title")
-                        assert (await back_to_guide.bounding_box())["height"] >= 44
+                        await back_to_guide.scroll_into_view_if_needed()
+                        height = await back_to_guide.evaluate("el => el.getBoundingClientRect().height")
+                        assert height >= 44, (engine.name, width, case_id, height)
                         if width == 390:
                             if engine.name == "chromium":
                                 if case_id == "case-doc-sorter":
