@@ -2868,6 +2868,23 @@ button:focus-visible {
 .commerce-first-scope h3 { margin-block: .1em .55em; }
 .commerce-scope-grid { margin-block: .35rem .25rem; }
 .commerce-seller-check, .commerce-delivery-check { margin-block: .7rem; padding-inline-start: .65rem; border-inline-start: 2px solid var(--accent-on-dark); overflow-wrap: anywhere; }
+.commerce-catalogue-check {
+  margin: .65rem 0;
+  padding: .65rem;
+  border: 1px solid currentColor;
+  border-inline-start: 3px solid var(--accent-on-dark);
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+.commerce-catalogue-check figcaption { font-weight: 700; margin-block-end: .45rem; }
+.catalogue-check-prices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: .4rem;
+}
+.commerce-catalogue-check p { margin: .4rem 0 0; }
+.catalogue-check-prices p { margin: 0; padding: .3rem .45rem; border: 1px solid currentColor; }
+.catalogue-check-prices strong { display: block; }
 .commerce-scope-actions { display: flex; flex-wrap: wrap; gap: .15rem 1rem; }
 .commerce-scope-actions a { min-block-size: 44px; min-inline-size: 0; max-inline-size: 100%; }
 .commerce-scope-route {

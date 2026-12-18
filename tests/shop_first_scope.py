@@ -66,6 +66,17 @@ async def main():
                     await expect(section.locator("dt")).to_have_text(labels)
                     await expect(section.locator("dd").nth(1)).to_contain_text("قبل الدفع" if language == "ar" else "before payment")
                     await expect(section.locator("dd").nth(2)).to_contain_text("إرجاع" if language == "ar" else "return")
+                    price_check = section.locator(".commerce-catalogue-check")
+                    await expect(price_check).to_contain_text(
+                        "مش عملية بيع حقيقية" if language == "ar" else "not a live sale")
+                    await expect(price_check.locator(".catalogue-check-prices strong")).to_have_text(
+                        ["٢٠", "٢٢"] if language == "ar" else ["20", "22"])
+                    await expect(price_check.locator("a, button, input, form")).to_have_count(0)
+                    assert await price_check.evaluate("""el => [el, ...el.querySelectorAll('p')].every(part =>
+                        part.scrollWidth <= part.clientWidth + 1)"""), (engine.name, width, language)
+                    if engine.name == "chromium" and width == 390:
+                        await price_check.screenshot(path=out / f"shop-catalogue-price-{language}-390.png",
+                                                     animations="disabled")
                     delivery = section.locator(".commerce-delivery-check")
                     await expect(delivery).to_contain_text("خارج مناطق التوصيل" if language == "ar" else "outside your delivery area")
                     await expect(delivery).to_contain_text("قبل طلب الدفع" if language == "ar" else "before asking for payment")

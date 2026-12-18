@@ -300,6 +300,14 @@ jobs:
       - name: Verify the bilingual shop scope comparison
         if: matrix.check == 'focused-journeys'
         run: python tests/shop_first_scope.py
+      - name: Save bilingual test catalogue prices
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-test-catalogue-price-proof
+          path: qa-artifacts/shop-catalogue-price-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Save bilingual seller order examples
         if: matrix.check == 'focused-journeys'
         uses: actions/upload-artifact@v4
