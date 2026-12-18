@@ -1166,6 +1166,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   text-underline-offset: .17em;
 }
 .commerce-scope-route > span { flex: none; }
+.commerce-first-scope > .commerce-scope-route { min-block-size: 46px; }
 .commerce-first-scope:target { outline: 2px solid var(--brick); outline-offset: -2px; }
 .commerce-first-scope { border-inline-start: 3px solid var(--brick); background: var(--paper); }
 #start-simple-ar .start-simple-next {

@@ -2811,6 +2811,7 @@ button:focus-visible {
   text-underline-offset: .17em;
 }
 .commerce-scope-route > span { flex: none; }
+.commerce-first-scope > .commerce-scope-route { min-block-size: 46px; }
 .commerce-first-scope:target { outline: 2px solid var(--accent-on-dark); outline-offset: -2px; }
 .commerce-first-scope { border-inline-start: 3px solid var(--accent-on-dark); background: rgba(255, 248, 237, .055); }
 .process-questions > .commerce-first-scope { grid-column: 1 / -1; margin: 0; }

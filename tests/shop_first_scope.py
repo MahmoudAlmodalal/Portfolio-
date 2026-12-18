@@ -90,9 +90,13 @@ async def main():
                     contact_name = "Tell me what shoppers should do first" if language == "en" else "احكِ لي شو بدّك الزبون يعمل أول شي"
                     contact = section.get_by_role("link", name=contact_name, exact=True)
                     await expect(contact).to_have_attribute("href", "#contact")
-                    bounds = await contact.bounding_box()
-                    assert bounds and bounds["height"] >= 44 and bounds["x"] >= -1
-                    assert bounds["x"] + bounds["width"] <= width + 1
+                    await contact.scroll_into_view_if_needed()
+                    bounds = await contact.evaluate("el => el.getBoundingClientRect().toJSON()")
+                    assert bounds["height"] >= 44 and bounds["left"] >= -1, (engine.name, language, width, bounds)
+                    assert bounds["right"] <= width + 1, (engine.name, language, width, bounds)
+                    if engine.name == "chromium" and width == 390:
+                        await contact.screenshot(path=out / f"shop-first-scope-contact-{language}-390.png",
+                                                 animations="disabled")
                     await contact.press("Enter")
                     await expect(page).to_have_url((ROOT / filename).as_uri() + "#contact")
                     contact_section = page.locator("#contact")
