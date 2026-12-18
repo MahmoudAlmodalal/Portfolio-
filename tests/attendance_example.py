@@ -87,6 +87,10 @@ async def main():
                 values = await rows.locator("dd").all_text_contents()
                 assert sum(int(value) for value in values) == 20
                 assert await rows.evaluate("el => [el, ...el.children].every(n => n.scrollWidth <= n.clientWidth + 1)")
+                if width == 390:
+                    bottoms = await rows.locator("dd").evaluate_all(
+                        "labels => labels.map(label => label.getBoundingClientRect().bottom)")
+                    assert max(bottoms) - min(bottoms) <= 1, (engine.name, bottoms)
                 assert await unmarked.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await unmarked.screenshot(path=output / "arabic-attendance-not-marked-390.png", animations="disabled")
