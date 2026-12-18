@@ -65,6 +65,8 @@ async def main():
                 closed_en = en_check.locator(".event-no-alternative")
                 await expect(closed_en).to_contain_text("say registration is closed")
                 await expect(closed_en.locator("a, button, form")).to_have_count(0)
+                await expect(full_en).to_have_css("border-top-style", "solid")
+                await expect(closed_en).to_have_css("border-top-style", "dashed")
                 assert await closed_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await closed_en.screenshot(path=output / "andalusia-registration-closed-en-390.png",
@@ -103,6 +105,8 @@ async def main():
                 closed_ar = ar_check.locator(".event-no-alternative")
                 await expect(closed_ar).to_contain_text("التسجيل مسكّر")
                 await expect(closed_ar.locator("a, button, form")).to_have_count(0)
+                await expect(full_ar).to_have_css("border-top-style", "solid")
+                await expect(closed_ar).to_have_css("border-top-style", "dashed")
                 assert await closed_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await closed_ar.screenshot(path=output / "andalusia-registration-closed-ar-390.png",

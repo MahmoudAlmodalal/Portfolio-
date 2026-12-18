@@ -394,6 +394,18 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   color: var(--ink);
 }
 .event-language-check > p { margin: 0 0 .35em; }
+.event-language-check > :is(.event-full-session, .event-no-alternative) {
+  box-sizing: border-box;
+  padding: .45em .6em;
+  margin-block: .5em;
+  border: 1px solid var(--brick);
+  border-inline-start-width: 3px;
+  border-radius: .2em;
+  overflow-wrap: anywhere;
+}
+.event-language-check > .event-no-alternative {
+  border-style: dashed;
+}
 .event-share-decisions {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 10em), 1fr));
