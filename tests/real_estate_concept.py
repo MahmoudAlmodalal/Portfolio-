@@ -99,6 +99,21 @@ async def main():
                 if scripts:
                     await expect(page.locator("#brief-example-title")).to_have_text("موقع عقارات")
                     await expect(page.locator("#brief-example-review")).to_have_attribute("href", "#example-property-ar")
+                base_ar = AR.split("#")[0]
+                await page.goto(base_ar + "#process-ar")
+                idea = page.locator("#start-with-an-idea-ar")
+                jump = idea.get_by_role("link", name="شوف مثال موقع عقارات بالعربي")
+                await expect(jump).to_be_hidden()
+                await idea.locator("summary").press("Enter")
+                await expect(idea).to_contain_text("قبل ما نبني البحث أو نربط العقارات الحقيقية")
+                await expect(jump).to_have_attribute("href", "#example-property-ar")
+                await jump.focus()
+                await expect(jump).to_be_focused()
+                if engine.name == "chromium" and width == 390 and not scripts:
+                    await idea.screenshot(path=output / "property-idea-first-arabic-390.png", animations="disabled")
+                await page.keyboard.press("Enter")
+                await expect(page).to_have_url(AR)
+                await expect(story.get_by_role("heading", name="البحث عن بيت حسب المنطقة")).to_be_in_viewport()
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts}: honest labels, contact, and design-first route")
             await browser.close()
