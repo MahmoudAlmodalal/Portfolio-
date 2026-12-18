@@ -587,7 +587,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-arabic-short-examples-proof
-          path: qa-artifacts/arabic-short-examples-390.png
+          path: |
+            qa-artifacts/arabic-short-examples-390.png
+            qa-artifacts/arabic-short-examples-return-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify the Arabic first-message example and privacy note
