@@ -86,6 +86,7 @@ jobs:
           path: |
             qa-artifacts/repair-share-safely-*-390.png
             qa-artifacts/contact-privacy-link-*-390.png
+            qa-artifacts/repair-slow-page-*-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify the shortcut to preview links

@@ -29,6 +29,15 @@ async def main():
                         await summary.focus()
                         await summary.press("Enter")
                     await expect(panel).to_have_attribute("open", "")
+                    slow = panel.locator(".repair-slow-page")
+                    await expect(slow).to_contain_text("على نفس الجهاز والاتصال" if lang == "ar"
+                                                      else "on the same phone and connection")
+                    await expect(slow).to_contain_text("تقدّر تستخدمه" if lang == "ar" else "is usable")
+                    bounds = await slow.evaluate("el => ({scroll: el.scrollWidth, client: el.clientWidth})")
+                    assert 0 < bounds["client"] and bounds["scroll"] <= bounds["client"] + 1
+                    if engine.name == "chromium" and width == 390:
+                        await slow.screenshot(path=output / f"repair-slow-page-{lang}-390.png",
+                                              animations="disabled")
                     route = panel.locator(".repair-privacy-route")
                     await expect(route).to_have_attribute("href", "#" + privacy_id)
                     await route.focus()
