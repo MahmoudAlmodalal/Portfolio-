@@ -3639,7 +3639,12 @@ body.lightbox-open { touch-action: auto; }
   text-underline-offset: .2em;
 }
 
+.gallery-heading-actions .gallery-search-route { flex-wrap: nowrap; }
 .gallery-search-route span { flex: none; }
+.gallery-search-route .gallery-search-route-label {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
 #project-search { scroll-margin-block: 7rem 5rem; }
 .gallery-search-route:focus-visible {
   outline: 2px solid currentColor;

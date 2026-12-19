@@ -34,6 +34,15 @@ async def main():
                     const r = el.getBoundingClientRect();
                     return r.height >= 44 && r.left >= -1 && r.right <= innerWidth + 1;
                 }""")
+                assert await shortcut.evaluate("""el => {
+                    const words = el.querySelector('.gallery-search-route-label').getBoundingClientRect();
+                    const arrow = el.querySelector('[aria-hidden="true"]').getBoundingClientRect();
+                    return arrow.left >= words.right - 1 && arrow.top < words.bottom &&
+                           arrow.bottom > words.top;
+                }"""), (engine.name, width)
+                if engine.name == 'chromium' and width == 320:
+                    await page.locator('.gallery-heading-actions').screenshot(
+                        path=output / 'gallery-search-shortcut-320-200pct.png', animations='disabled')
                 if engine.name == 'chromium' and width == 390:
                     await page.locator('.gallery-heading-actions').screenshot(
                         path=output / 'gallery-search-shortcut-390.png', animations='disabled')

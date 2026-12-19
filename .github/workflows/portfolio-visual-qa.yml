@@ -479,6 +479,7 @@ jobs:
           name: portfolio-gallery-search-shortcut-proof
           path: |
             qa-artifacts/gallery-search-shortcut-390.png
+            qa-artifacts/gallery-search-shortcut-320-200pct.png
             qa-artifacts/gallery-search-focused-390.png
           if-no-files-found: error
           retention-days: 2
