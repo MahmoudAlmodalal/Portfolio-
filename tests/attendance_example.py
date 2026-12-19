@@ -46,6 +46,12 @@ async def main():
                 await unmarked_en.locator("summary").press("Enter")
                 await expect(unmarked_en.locator("p")).to_contain_text("Don’t count it as an absence")
                 rows_en = unmarked_en.locator(".attendance-report-sample")
+                correction_en = unmarked_en.locator(".attendance-correction-example")
+                await expect(correction_en).to_contain_text("19 present, 0 absent and 1 not marked")
+                assert await correction_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await correction_en.screenshot(path=output / "attendance-mark-correction-en-390.png",
+                                                   animations="disabled")
                 await expect(rows_en.locator("dt")).to_have_text(["Present", "Absent", "Not marked"])
                 await expect(rows_en.locator("dd")).to_have_text(["18", "1", "1"])
                 assert await rows_en.evaluate("el => [el, ...el.children].every(n => n.scrollWidth <= n.clientWidth + 1)")
@@ -93,6 +99,12 @@ async def main():
                 await expect(unmarked.locator("p")).to_be_visible()
                 await expect(unmarked.locator("p")).to_contain_text("«لسه ما تسجّل» بدل «غايب»")
                 rows = unmarked.locator(".attendance-report-sample")
+                correction_ar = unmarked.locator(".attendance-correction-example")
+                await expect(correction_ar).to_contain_text("١٩ حاضر، ٠ غايب، و١ لسه ما تسجّل")
+                assert await correction_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await correction_ar.screenshot(path=output / "attendance-mark-correction-ar-390.png",
+                                                   animations="disabled")
                 await expect(rows.locator("dt")).to_have_text(["حاضر", "غايب", "لسه ما تسجّل"])
                 await expect(rows.locator("dd")).to_have_text(["١٨", "١", "١"])
                 values = await rows.locator("dd").all_text_contents()

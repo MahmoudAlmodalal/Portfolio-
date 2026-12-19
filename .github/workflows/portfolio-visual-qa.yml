@@ -829,7 +829,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-attendance-not-marked-proof
-          path: qa-artifacts/*-attendance-not-marked-390.png
+          path: |
+            qa-artifacts/*-attendance-not-marked-390.png
+            qa-artifacts/attendance-mark-correction-*-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify gallery expansion from the count
