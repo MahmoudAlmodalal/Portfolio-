@@ -16,15 +16,19 @@ async def main():
     async with async_playwright() as p:
         for engine in (p.chromium, p.firefox, p.webkit):
             browser = await engine.launch()
-            for width, scripts in ((390, True), (320, True), (390, False), (1440, True)):
+            for width, scripts, zoom in ((390, True, 100), (320, True, 100), (320, True, 200),
+                                         (390, False, 100), (1440, True, 100)):
                 page = await browser.new_page(viewport={"width": width, "height": 900},
                                               java_script_enabled=scripts, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
                 await page.goto(SOURCE)
+                if zoom == 200:
+                    await page.add_style_tag(content="html { font-size: 200% !important; }")
+                    await expect(page.locator("html")).to_have_css("font-size", "32px")
                 search = page.get_by_role("search", name="ابحث في كل الأعمال")
                 query = search.get_by_role("searchbox", name="ابحث في كل الأعمال")
                 await expect(query).to_have_accessible_description(
-                    "اكتب بالعربي أو بالإنجليزي. النتائج بتظهر في المعرض الإنجليزي. إذا ظهر رابط «النتيجة بالعربي»، افتحه لتشوف نفس المثال بالعربي.")
+                    "ابحث باللغتين. النتائج بتظهر في المعرض الإنجليزي. إذا ظهر رابط «النتيجة بالعربي»، افتحه لتشوف نفس المثال بالعربي.")
                 fallback = page.get_by_role("link", name="تصفّح كل الأعمال بالإنجليزي", exact=True)
                 if scripts:
                     await expect(fallback).to_have_count(0)
@@ -37,6 +41,14 @@ async def main():
                 await query.fill(QUERY)
                 await expect(query).to_have_css("direction", "rtl")
                 assert await search.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                hints = search.locator("#full-gallery-search-note-ar > span")
+                await expect(hints).to_have_count(2)
+                await expect(hints.last.locator("strong")).to_have_text("«النتيجة بالعربي»،")
+                blocks = await hints.evaluate_all("els => els.map(el => el.getBoundingClientRect().toJSON())")
+                assert blocks[1]["top"] >= blocks[0]["bottom"] - 1
+                if engine.name == "chromium" and zoom == 200:
+                    await search.screenshot(path=output / "arabic-gallery-search-start-320-200pct.png",
+                                            animations="disabled")
                 button = search.get_by_role("button", name="اعرض النتائج")
                 assert await button.evaluate("el => el.getBoundingClientRect().height >= 44")
                 if engine.name == "chromium" and width == 390 and scripts:

@@ -84,6 +84,7 @@ jobs:
           name: portfolio-arabic-gallery-search-start-proof
           path: |
             qa-artifacts/arabic-gallery-search-start-390.png
+            qa-artifacts/arabic-gallery-search-start-320-200pct.png
             qa-artifacts/arabic-gallery-search-result-390.png
             qa-artifacts/arabic-gallery-browse-fallback-390.png
             qa-artifacts/arabic-no-search-match-390.png

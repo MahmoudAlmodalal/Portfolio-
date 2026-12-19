@@ -274,6 +274,8 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .full-gallery-search-ar input:placeholder-shown { direction: rtl; }
 .full-gallery-search-ar button { color: var(--surface); background: var(--brick); border: 1px solid var(--brick); cursor: pointer; }
 .full-gallery-search-ar p { margin-block: .35rem 0; color: var(--quiet); font-size: .86em; }
+#full-gallery-search-note-ar > span { display: block; }
+#full-gallery-search-note-ar > span + span { margin-block-start: .28em; }
 .supplemental-samples li { min-inline-size: 0; }
 .supplemental-samples a {
   display: flex;
