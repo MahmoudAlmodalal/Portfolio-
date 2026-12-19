@@ -31,8 +31,21 @@ async def main():
                         await page.add_style_tag(content="html {font-size: 200% !important}")
                         await expect(page.locator("html")).to_have_css("font-size", "32px")
                     outline = page.get_by_role("complementary", name="نبدأ بمشكلة واضحة")
+                    icons = outline.locator(".outline-choice-icon")
+                    await expect(icons).to_have_count(6)
+                    assert await icons.evaluate_all("""nodes =>
+                        new Set(nodes.map(n => n.querySelector('path').getAttribute('d'))).size === 6
+                        && nodes.every(n => n.getAttribute('aria-hidden') === 'true'
+                            && n.getAttribute('focusable') === 'false' &&
+                            n.getBoundingClientRect().width >= 16)""")
                     link = outline.get_by_role("link", name=title, exact=True)
                     await expect(link).to_have_accessible_description(re.compile(desc))
+                    assert await link.evaluate("""el => {
+                        const icon = el.querySelector('svg').getBoundingClientRect();
+                        const label = el.querySelector('strong').getBoundingClientRect();
+                        const arrow = el.querySelector('.outline-arrow').getBoundingClientRect();
+                        return arrow.right <= label.left && label.right <= icon.left;
+                    }""")
                     await expect(link).to_have_attribute("href", fragment)
                     await link.focus()
                     await expect(link).to_be_focused()

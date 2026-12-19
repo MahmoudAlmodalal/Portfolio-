@@ -106,7 +106,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .outline-links li { border-block-start: 1px solid var(--line); }
 .outline-links a {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   min-height: 60px;
   align-items: center;
   gap: .2rem .5rem;
@@ -116,6 +116,19 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 }
 .outline-links a:hover { background: var(--paper); }
 .outline-links a:focus-visible { outline-offset: -3px; }
+.outline-choice-icon {
+  inline-size: clamp(16px, .95rem, 20px);
+  block-size: clamp(16px, .95rem, 20px);
+  color: var(--brick);
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+@media (forced-colors: active) {
+  .outline-choice-icon { color: LinkText; }
+}
 .outline-links strong { text-decoration: underline; text-underline-offset: .2em; }
 .outline-desc { grid-column: 1 / -1; color: var(--quiet); }
 .outline .services-language {
