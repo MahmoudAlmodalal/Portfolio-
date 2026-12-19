@@ -476,7 +476,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-arabic-draft-length-proof
-          path: qa-artifacts/arabic-draft-character-limit-*.png
+          path: |
+            qa-artifacts/arabic-draft-character-limit-*.png
+            qa-artifacts/arabic-draft-copy-before-close-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify the project search shortcut and preserved query

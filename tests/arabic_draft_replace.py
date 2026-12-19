@@ -36,6 +36,12 @@ async def main():
                 actions = page.locator(".brief-draft-actions")
                 email = actions.get_by_role("link", name="افتح المسودة في بريدك")
                 copy = actions.get_by_role("button", name="انسخ نص المسودة")
+                reminder = page.locator("#brief-copy-before-close")
+                await expect(copy).to_have_accessible_description(
+                    "بدّك ترجع للنص بعدين؟ انسخه قبل ما تسكّر الصفحة.")
+                assert await reminder.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await reminder.screenshot(path=output / "arabic-draft-copy-before-close-390.png", animations="disabled")
                 await page.keyboard.press("Tab")
                 await expect(email).to_be_focused()
                 await page.keyboard.press("Tab")

@@ -1214,6 +1214,15 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .brief-preview { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid #785b49; }
 .brief-preview textarea { resize: vertical; margin-bottom: .25rem; }
 .brief-draft-space { margin: 0 0 .65rem; color: #e3c7b6; font-size: .88rem; overflow-wrap: anywhere; }
+.brief-copy-before-close {
+  margin: .45rem 0 .6rem;
+  padding-inline-start: .55em;
+  border-inline-start: 2px solid #e5a785;
+  color: #ead5c8;
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+.brief-copy-before-close strong { color: #fff8ed; }
 .brief-draft-space.is-full { color: #ffc0a4; font-weight: 700; }
 .brief-update-note:not(:empty) {
   margin: .45rem 0;
