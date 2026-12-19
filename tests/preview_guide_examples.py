@@ -41,7 +41,14 @@ async def main():
                 await library_link.press("Enter")
                 await expect(page).to_have_url(HOME + "#case-bookflow-lms")
                 library = page.get_by_role("article", name="BookFlow LMS", exact=True)
-                await expect(library).to_be_in_viewport()
+                context = f"{engine.name}, {width}px, scripts={scripts}, library shortcut"
+                await expect(library, context).to_be_in_viewport()
+                title = library.get_by_role("heading", name="BookFlow LMS", exact=True)
+                await expect(title, context).to_be_in_viewport()
+                if scripts:
+                    await expect(library, context).to_be_focused()
+                if engine.name == "webkit" and width == 1440:
+                    await title.screenshot(path=output / "library-gallery-destination-webkit.png", animations="disabled")
                 await expect(library.locator(".project-media-type")).to_have_text("Demo page screenshot")
                 assert len(page.context.pages) == 1
                 await page.go_back()
