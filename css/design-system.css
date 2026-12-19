@@ -4127,3 +4127,20 @@ body.lightbox-open { touch-action: auto; }
 }
 
 #projects .project-search-example { font-weight: 700; overflow-wrap: anywhere; }
+
+.bookflow-copy-sample {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4em;
+  margin-block-start: .45em;
+}
+.bookflow-copy-sample > span {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  padding: .3em .5em;
+  border: 1px solid var(--line-strong);
+  border-radius: .3em;
+  background: var(--surface-quiet);
+  overflow-wrap: anywhere;
+}
