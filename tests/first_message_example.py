@@ -68,6 +68,21 @@ async def main():
                 await expect(draft).to_have_attribute("href", original)
                 await summary.press("Enter")
                 await expect(example.locator("blockquote")).to_be_hidden()
+                timing = contact.locator("#contact-timing-en")
+                await expect(timing).to_contain_text("fixed or flexible")
+                assert await timing.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await timing.screenshot(path=output / "contact-timing-en-390.png", animations="disabled")
+                if scripts:
+                    await page.goto((ROOT / "ar.html").as_uri() + "#contact")
+                    field = page.locator("#brief-extra")
+                    arabic_hint = page.locator("#brief-timing-ar")
+                    await expect(arabic_hint).to_have_text("لو ذكرت موعد، احكي إذا ثابت أو ممكن يتغيّر.")
+                    await expect(field).to_have_accessible_description(re.compile("إذا ثابت أو ممكن يتغيّر"))
+                    assert await field.evaluate("el => !el.required")
+                    assert await arabic_hint.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and width == 390:
+                        await arabic_hint.screenshot(path=output / "contact-timing-ar-390.png", animations="disabled")
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts}: example opens by keyboard; customer draft untouched")
             await browser.close()
