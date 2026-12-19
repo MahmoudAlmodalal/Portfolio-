@@ -2071,6 +2071,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border-inline-start: 2px solid var(--brick);
   overflow-wrap: anywhere;
 }
+.property-empty-next { display: block; margin-block-start: .4em; overflow-wrap: anywhere; }
 .property-ar-story .property-unavailable-example {
   box-sizing: border-box;
   padding: .45em .6em;

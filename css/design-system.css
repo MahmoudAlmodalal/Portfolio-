@@ -4100,6 +4100,7 @@ body.lightbox-open { touch-action: auto; }
   border-inline-start: 2px solid var(--accent-dark);
   overflow-wrap: anywhere;
 }
+.property-empty-next { display: block; margin-block-start: .4em; overflow-wrap: anywhere; }
 .comparison-example.property-first-check .property-unavailable-example {
   box-sizing: border-box;
   padding: .45em .6em;
