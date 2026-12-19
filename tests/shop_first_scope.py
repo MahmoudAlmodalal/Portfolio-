@@ -115,6 +115,13 @@ async def main():
                         return first.bottom <= second.top &&
                             nodes.every(node => node.scrollWidth <= node.clientWidth + 1);
                     }""")
+                    guard = delivery.locator(".delivery-check-guard")
+                    await expect(guard.locator("strong")).to_have_text(
+                        "ما تعرض رسوم صفر لعنوان خارج التغطية." if language == "ar"
+                        else "Don’t show a zero fee for an unsupported address.")
+                    await expect(guard).to_contain_text(
+                        "التوصيل مجاني" if language == "ar" else "free delivery")
+                    assert await guard.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     assert await delivery.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     if engine.name == "chromium" and width == 390:
                         await delivery.screenshot(path=out / f"shop-first-scope-delivery-{language}-390.png",
