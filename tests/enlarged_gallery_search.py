@@ -43,7 +43,7 @@ async def main():
                 await expect(example).to_have_attribute("lang", "ar")
                 await expect(example).to_have_text("تنظيم المواعيد")
                 english_example = page.locator('#project-search-hint [lang="en"]')
-                await expect(english_example).to_have_text("schedule an appointment")
+                await expect(english_example).to_have_text("appointments")
                 await expect(english_example).to_have_css("font-weight", "700")
                 await search.fill(await english_example.inner_text())
                 await expect(page.locator(".project-card:visible .project-title")).to_have_text(["2Wash"])
