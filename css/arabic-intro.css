@@ -1372,7 +1372,8 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .catalogue-check-prices strong { display: block; }
 .commerce-scope-actions { display: flex; flex-wrap: wrap; gap: .15rem 1rem; }
 .commerce-scope-actions a { min-block-size: 44px; min-inline-size: 0; max-inline-size: 100%; }
-.commerce-scope-route {
+/* Keep this shortcut above the generic .sample-copy link minimum. */
+.commerce-scope-route, .sample-copy a.commerce-scope-route {
   display: flex;
   box-sizing: border-box;
   inline-size: fit-content;

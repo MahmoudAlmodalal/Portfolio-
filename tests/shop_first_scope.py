@@ -53,6 +53,7 @@ async def main():
                     route = page.locator("#" + launch_from).get_by_role("link", name=name, exact=True)
                     await expect(route).to_have_attribute("href", "#" + target)
                     await expect(route).to_have_css("text-decoration-line", "underline")
+                    await expect(route).to_have_css("min-height", "46px")
                     box = await route.bounding_box()
                     route_context = (engine.name, width, language, name, box)
                     assert box and box["height"] >= 44, route_context
