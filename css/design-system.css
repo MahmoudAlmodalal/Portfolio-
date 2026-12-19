@@ -3013,6 +3013,14 @@ button:focus-visible {
   outline-offset: 3px;
 }
 .commerce-seller-check, .commerce-delivery-check { margin-block: .7rem; padding-inline-start: .65rem; border-inline-start: 2px solid var(--accent-on-dark); overflow-wrap: anywhere; }
+.commerce-delivery-check .delivery-check-state {
+  display: block;
+  margin-block-start: .4em;
+}
+.delivery-check-state + .delivery-check-state {
+  border-block-start: 1px solid var(--line-strong);
+  padding-block-start: .4em;
+}
 .commerce-catalogue-check {
   margin: .65rem 0;
   padding: .65rem;

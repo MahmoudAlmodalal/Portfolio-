@@ -103,9 +103,18 @@ async def main():
                         await price_check.screenshot(path=out / f"shop-catalogue-price-{language}-390.png",
                                                      animations="disabled")
                     delivery = section.locator(".commerce-delivery-check")
-                    await expect(delivery).to_contain_text("خارج مناطق التوصيل" if language == "ar" else "outside your delivery area")
+                    await expect(delivery).to_contain_text("خارج مناطق التوصيل" if language == "ar" else "Outside your delivery area")
                     await expect(delivery).to_contain_text("قبل طلب الدفع" if language == "ar" else "before asking for payment")
                     await expect(delivery).to_contain_text("إذا بتوفّره" if language == "ar" else "pickup if you have it")
+                    states = delivery.locator(".delivery-check-state")
+                    await expect(states).to_have_count(2)
+                    await expect(states.first).to_contain_text(
+                        "اعرض رسوم التوصيل قبل الدفع" if language == "ar" else "Show the delivery fee before payment")
+                    assert await states.evaluate_all("""nodes => {
+                        const [first, second] = nodes.map(node => node.getBoundingClientRect());
+                        return first.bottom <= second.top &&
+                            nodes.every(node => node.scrollWidth <= node.clientWidth + 1);
+                    }""")
                     assert await delivery.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     if engine.name == "chromium" and width == 390:
                         await delivery.screenshot(path=out / f"shop-first-scope-delivery-{language}-390.png",

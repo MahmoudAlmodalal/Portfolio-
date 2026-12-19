@@ -334,7 +334,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-shop-check-shortcut-proof
-          path: qa-artifacts/shop-check-shortcuts-*-390.png
+          path: |
+            qa-artifacts/shop-check-shortcuts-*-390.png
+            qa-artifacts/shop-first-scope-delivery-*-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Save shop cases linking to practical checks
