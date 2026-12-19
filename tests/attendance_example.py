@@ -62,6 +62,9 @@ async def main():
                 refresh = correction_en.locator(".attendance-report-refresh")
                 await expect(refresh.locator("strong")).to_have_text("Before sharing:")
                 await expect(refresh).to_contain_text("A file already downloaded won’t update by itself.")
+                await expect(refresh.locator(".attendance-version-tip strong")).to_have_text("Attendance · 19 May · Corrected")
+                assert await refresh.locator(".attendance-version-tip").evaluate(
+                    "el => el.scrollWidth <= el.clientWidth + 1")
                 await expect(refresh.locator("a, button, input")).to_have_count(0)
                 assert await refresh.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 await expect(correction_en).to_contain_text("19 present, 0 absent and 1 not marked")
@@ -148,6 +151,9 @@ async def main():
                 refresh = correction_ar.locator(".attendance-report-refresh")
                 await expect(refresh.locator("strong")).to_have_text("قبل ما تشارك التقرير:")
                 await expect(refresh).to_contain_text("الملف اللي نزّلته قبل ما بيتحدّث لحاله.")
+                await expect(refresh.locator(".attendance-version-tip strong")).to_have_text("الحضور · ١٩ أيار · نسخة مصحّحة")
+                assert await refresh.locator(".attendance-version-tip").evaluate(
+                    "el => el.scrollWidth <= el.clientWidth + 1")
                 await expect(refresh.locator("a, button, input")).to_have_count(0)
                 assert await refresh.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 await expect(correction_ar).to_contain_text("١٩ حاضر، ٠ غايب، و١ لسه ما تسجّل")

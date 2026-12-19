@@ -2145,3 +2145,11 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border-inline-start: 2px solid var(--brick);
   overflow-wrap: anywhere;
 }
+
+.attendance-version-tip {
+  display: block;
+  margin-block-start: .4em;
+  padding-block-start: .38em;
+  border-block-start: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
