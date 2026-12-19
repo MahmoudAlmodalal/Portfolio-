@@ -262,6 +262,9 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border-radius: .35rem;
   background: var(--surface);
 }
+@media (max-width: 400px) {
+  .full-gallery-search-ar { padding-inline: min(.8rem, 3vw); }
+}
 .full-gallery-search-ar label { display: block; margin-block-end: .3rem; font-weight: 700; }
 .full-gallery-search-ar > div { display: flex; flex-wrap: wrap; gap: .45rem; }
 .full-gallery-search-ar input, .full-gallery-search-ar button {

@@ -28,7 +28,7 @@ async def main():
                 search = page.get_by_role("search", name="ابحث في كل الأعمال")
                 query = search.get_by_role("searchbox", name="ابحث في كل الأعمال")
                 await expect(query).to_have_accessible_description(
-                    "ابحث باللغتين. النتائج بتظهر في المعرض الإنجليزي. إذا ظهر رابط «النتيجة بالعربي»، افتحه لتشوف نفس المثال بالعربي.")
+                    "ابحث باللغتين. النتائج بتظهر في المعرض الإنجليزي. إذا ظهر «النتيجة بالعربي»، افتحه لنفس المثال.")
                 fallback = page.get_by_role("link", name="تصفّح كل الأعمال بالإنجليزي", exact=True)
                 if scripts:
                     await expect(fallback).to_have_count(0)
@@ -46,6 +46,10 @@ async def main():
                 await expect(hints.last.locator("strong")).to_have_text("«النتيجة بالعربي»،")
                 blocks = await hints.evaluate_all("els => els.map(el => el.getBoundingClientRect().toJSON())")
                 assert blocks[1]["top"] >= blocks[0]["bottom"] - 1
+                if zoom == 200:
+                    form_box = await search.bounding_box()
+                    query_box = await query.bounding_box()
+                    assert query_box["width"] >= form_box["width"] * .90, (engine.name, query_box, form_box)
                 if engine.name == "chromium" and zoom == 200:
                     await search.screenshot(path=output / "arabic-gallery-search-start-320-200pct.png",
                                             animations="disabled")
