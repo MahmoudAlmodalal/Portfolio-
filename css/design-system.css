@@ -772,6 +772,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   @container desktop-shortcuts (min-width: 55rem) {
     /* Marketplace has the longest label; let the whole word fit at desktop widths. */
     .case-index ul { grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.26fr); }
+    /* Keep the desktop row compact even when an adjacent label wraps. */
+    .case-index a { padding-block: .2rem; }
   }
   @container desktop-shortcuts (max-width: 42rem) {
     .case-index ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
