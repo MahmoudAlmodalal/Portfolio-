@@ -546,6 +546,10 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .preview-label-variants li { min-width: 0; overflow-wrap: anywhere; }
 .preview-label-variants li > p { margin-block: .35rem 0; }
 .preview-guide-example:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+.preview-guide-original > .preview-guide-example {
+  box-sizing: border-box;
+  min-block-size: 46px;
+}
 .preview-guide-example {
   display: flex;
   align-items: center;

@@ -45,8 +45,11 @@ async def check(origin):
                 )
                 await expect(link).to_have_attribute("href", IMAGE.lstrip("/"))
                 await expect(link).to_have_attribute("target", "_blank")
+                await expect(link).to_have_css("min-height", "46px")
                 box = await link.bounding_box()
-                assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
+                geometry = (engine.name, width, scripts, box)
+                assert box and box["height"] >= 44, geometry
+                assert box["x"] >= -1 and box["x"] + box["width"] <= width + 1, geometry
                 print(f"{engine.name} {width}px: opening saved image", flush=True)
                 async with page.expect_popup(timeout=8000) as event:
                     await link.press("Enter")
