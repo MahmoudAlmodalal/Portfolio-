@@ -72,6 +72,22 @@ async def main():
                 else:
                     await expect(page).to_have_url(URL + "#contact")
                     await expect(page.get_by_role("link", name="Start a project email")).to_be_visible()
+                await page.goto(URL + "#skills")
+                service = page.locator("#skills").get_by_role("link", name="Property website Design concept")
+                await expect(service).to_have_accessible_description(
+                    "Review how visitors choose an area before building the search.")
+                await expect(service).to_have_attribute("href", CASE)
+                await service.focus()
+                await expect(service).to_be_focused()
+                bounds = await service.bounding_box()
+                assert bounds and bounds["height"] >= 44 and 0 <= bounds["x"], (engine.name, width, bounds)
+                assert bounds["x"] + bounds["width"] <= width + 1, (engine.name, width, bounds)
+                if engine.name == "chromium" and width == 390 and not scripts:
+                    await service.screenshot(path=output / "property-service-shortcut-390.png",
+                                             animations="disabled")
+                await service.press("Enter")
+                await expect(page).to_have_url(URL + CASE)
+                await expect(card.get_by_role("heading", name="Real Estate Landing Page")).to_be_in_viewport()
                 await page.goto(URL + "#process")
                 question = page.get_by_text("I have an idea, not a full brief.", exact=True)
                 concept = page.get_by_role("link", name="See a property page concept")

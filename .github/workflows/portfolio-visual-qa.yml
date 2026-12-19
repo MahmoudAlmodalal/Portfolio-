@@ -706,6 +706,7 @@ jobs:
           path: |
             qa-artifacts/property-no-listings-example-390.png
             qa-artifacts/property-unavailable-*-390.png
+            qa-artifacts/property-service-shortcut-390.png
             qa-artifacts/property-arabic-story-390.png
             qa-artifacts/property-idea-first-arabic-390.png
           if-no-files-found: error

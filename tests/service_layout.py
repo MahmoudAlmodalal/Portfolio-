@@ -44,8 +44,8 @@ async def main():
                 if width == 1099:
                     assert abs(a["y"] - b["y"]) < 2 and b["x"] > a["right"], data
                 proof = cards.locator(".service-proof-link")
-                await expect(proof).to_have_count(9)
-                await expect(proof.locator(".service-proof-arrow")).to_have_text(["↑"] * 9)
+                await expect(proof).to_have_count(10)
+                await expect(proof.locator(".service-proof-arrow")).to_have_text(["↑"] * 10)
                 for link in await proof.all():
                     assert await link.evaluate("""link => {
                         const target = document.getElementById(link.hash.slice(1));
@@ -71,7 +71,10 @@ async def main():
                 last_business = cards.nth(0).get_by_role("link", name="Multi-seller marketplace Souqi")
                 first_team = cards.nth(1).get_by_role("link", name="School attendance EduTracker")
                 compare = cards.nth(0).get_by_role("link", name="Compare ways to start selling online", exact=True)
+                property_design = cards.nth(0).get_by_role("link", name="Property website Design concept")
                 await last_business.focus()
+                await page.keyboard.press("Tab")
+                await expect(property_design).to_be_focused()
                 await page.keyboard.press("Tab")
                 await expect(compare).to_be_focused()
                 await expect(compare).to_have_attribute("href", "#shop-scope")
