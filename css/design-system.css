@@ -3882,6 +3882,22 @@ body.lightbox-open { touch-action: auto; }
   margin-block: .2em;
 }
 
+#running-costs .running-renewal-example {
+  margin-block: .95em .75em;
+  padding: .65em .75em;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--accent-on-dark);
+  border-radius: .5rem;
+}
+#running-costs .running-renewal-example > p { margin: 0 0 .4em; }
+#running-costs .running-renewal-example dl { margin: 0; }
+#running-costs .running-renewal-example dl > div {
+  padding-block: .35em;
+  border-block-start: 1px solid var(--border);
+}
+#running-costs .running-renewal-example dt { font-weight: 700; }
+#running-costs .running-renewal-example dd { margin: 0; }
+
 /* Keep the support agreement distinct from recurring third-party bills. */
 .running-support-note {
   margin-block: .7rem .4rem;
