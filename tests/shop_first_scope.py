@@ -131,6 +131,13 @@ async def main():
                     await expect(seller).to_contain_text("مش طلب البائع الثاني أو رقم زبونه" if language == "ar"
                                                          else "not the other seller’s order or customer phone number")
                     await expect(seller.locator("form, input, button, a")).to_have_count(0)
+                    sample = seller.locator(".seller-visibility-sample")
+                    await expect(sample.locator("bdi")).to_have_text(["A-12", "B-24"])
+                    await expect(sample.locator("strong")).to_have_text(
+                        ["بيظهر للبائع أ:", "ما بيظهر للبائع أ:"] if language == "ar"
+                        else ["Seller A can see:", "Seller A can’t see:"])
+                    assert await sample.evaluate("""el => [el, ...el.children].every(node =>
+                        node.scrollWidth <= node.clientWidth + 1)""")
                     assert await seller.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     if engine.name == "chromium" and width == 390:
                         await seller.screenshot(path=out / f"shop-seller-order-{language}-390.png",

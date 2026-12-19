@@ -337,6 +337,7 @@ jobs:
           path: |
             qa-artifacts/shop-check-shortcuts-*-390.png
             qa-artifacts/shop-first-scope-delivery-*-390.png
+            qa-artifacts/shop-seller-order-*-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Save shop cases linking to practical checks

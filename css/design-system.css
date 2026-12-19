@@ -3017,6 +3017,20 @@ button:focus-visible {
   display: block;
   margin-block-start: .4em;
 }
+.seller-visibility-sample {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4em;
+  margin-block-start: .45em;
+}
+.seller-visibility-sample > span {
+  padding: .3em .5em;
+  border: 1px solid var(--line-strong);
+  border-radius: .3em;
+  background: rgba(255, 248, 237, .065);
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
 .commerce-delivery-check .delivery-check-guard {
   display: block;
   padding: .35em .55em;
