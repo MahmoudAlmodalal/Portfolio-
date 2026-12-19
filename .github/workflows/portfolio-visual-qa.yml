@@ -635,6 +635,14 @@ jobs:
       - name: Verify pasted Arabic and English gallery searches
         if: matrix.check == 'focused'
         run: python tests/pasted_gallery_search.py
+      - name: Save booking search in both languages
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-booking-intent-search-proof
+          path: qa-artifacts/booking-intent-search-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Save the customer support search result
         if: matrix.check == 'focused'
         uses: actions/upload-artifact@v4

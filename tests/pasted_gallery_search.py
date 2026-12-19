@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 URL = (ROOT / "index.html").as_uri()
 CASES = (
     ("حجز مواعيد", "«حَجْز، مواعيد؟»", "case-2wash"),
+    ("تنظيم المواعيد", "«تَنْظيم، المَواعيد؟»", "case-2wash"),
+    ("schedule an appointment", "“Schedule—an appointment?”", "case-2wash"),
     ("EduTracker", "\u2066“EduTracker?”\u2069", "case-edutracker"),
     ("Phone Sales", "“Phone—Sales”", "case-phone-sales"),
     ("ترتيب الملفات", "«تَرْتِيبُ المَلَفَّات؟»", "case-doc-sorter"),
@@ -114,7 +116,20 @@ async def main():
                     heading = page.locator("#title-case-taskflow-workspace")
                     await expect(heading).to_be_focused()
                     await expect(heading).to_be_in_viewport()
-                if engine.name == "chromium" and expected == "case-2wash":
+                if normal in ("تنظيم المواعيد", "schedule an appointment"):
+                    assert baseline == ["case-2wash"], (normal, baseline)
+                    if normal == "تنظيم المواعيد":
+                        link = page.get_by_role("link", name="النتيجة بالعربي", exact=True)
+                        await expect(link).to_have_attribute("href", "ar.html#example-booking-ar")
+                        await expect(link).to_have_attribute("referrerpolicy", "no-referrer")
+                    if engine.name == "chromium":
+                        language = "ar" if normal == "تنظيم المواعيد" else "en"
+                        await page.locator(".project-discovery").screenshot(
+                            path=output / f"booking-intent-search-{language}-390.png", animations="disabled")
+                    await search.press("Enter")
+                    await expect(page.locator("#title-case-2wash")).to_be_focused()
+                    await expect(page.locator("#title-case-2wash")).to_be_in_viewport()
+                if engine.name == "chromium" and normal == "حجز مواعيد":
                     await page.locator(".project-discovery").screenshot(
                         path=output / "arabic-pasted-search-390.png", animations="disabled")
                     await search.press("Enter")
