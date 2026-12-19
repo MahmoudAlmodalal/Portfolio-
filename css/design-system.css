@@ -2381,6 +2381,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .65rem;
 }
+.contact-brief .contact-timing-sample { display: block; margin-block-start: .3em; font-size: inherit; }
 .contact-brief li {
   padding: .65rem .75rem;
   border-inline-start: 2px solid var(--accent-on-dark);

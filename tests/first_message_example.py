@@ -70,6 +70,8 @@ async def main():
                 await expect(example.locator("blockquote")).to_be_hidden()
                 timing = contact.locator("#contact-timing-en")
                 await expect(timing).to_contain_text("fixed or flexible")
+                await expect(timing.locator(".contact-timing-sample")).to_have_text(
+                    "“Before enrolment opens” is fixed. “Sometime next month” is flexible.")
                 assert await timing.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await timing.screenshot(path=output / "contact-timing-en-390.png", animations="disabled")
@@ -79,10 +81,14 @@ async def main():
                     arabic_hint = page.locator("#brief-timing-ar")
                     await expect(arabic_hint).to_have_text("لو ذكرت موعد، احكي إذا ثابت أو ممكن يتغيّر.")
                     await expect(field).to_have_accessible_description(re.compile("إذا ثابت أو ممكن يتغيّر"))
+                    await expect(field).to_have_accessible_description(re.compile("قبل ما يفتح التسجيل"))
+                    await expect(page.locator("#brief-timing-example-ar")).to_contain_text("خلال الشهر الجاي")
+                    assert await page.locator(".brief-timing-note").evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     assert await field.evaluate("el => !el.required")
                     assert await arabic_hint.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     if engine.name == "chromium" and width == 390:
-                        await arabic_hint.screenshot(path=output / "contact-timing-ar-390.png", animations="disabled")
+                        await page.locator(".brief-timing-note").screenshot(
+                            path=output / "contact-timing-ar-390.png", animations="disabled")
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts}: example opens by keyboard; customer draft untouched")
             await browser.close()
