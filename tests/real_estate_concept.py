@@ -132,6 +132,21 @@ async def main():
                     await expect(page.locator("#brief-example-title")).to_have_text("موقع عقارات")
                     await expect(page.locator("#brief-example-review")).to_have_attribute("href", "#example-property-ar")
                 base_ar = AR.split("#")[0]
+                await page.goto(base_ar + "#services-ar")
+                property_ar = page.locator("#services-ar").get_by_role("link", name="بدي موقع عقارات", exact=True)
+                await expect(property_ar).to_have_accessible_description("شوف تصوّر البحث حسب الحي قبل برمجة الموقع.")
+                await expect(property_ar).to_have_attribute("href", "#example-property-ar")
+                await property_ar.focus()
+                await expect(property_ar).to_be_focused()
+                ar_bounds = await property_ar.bounding_box()
+                assert ar_bounds and ar_bounds["height"] >= 44 and ar_bounds["x"] >= -1, (engine.name, width, ar_bounds)
+                assert ar_bounds["x"] + ar_bounds["width"] <= width + 1, (engine.name, width, ar_bounds)
+                if engine.name == "chromium" and width == 390 and not scripts:
+                    await property_ar.screenshot(path=output / "property-service-shortcut-ar-390.png",
+                                                 animations="disabled")
+                await property_ar.press("Enter")
+                await expect(page).to_have_url(AR)
+                await expect(story.get_by_role("heading", name="البحث عن بيت حسب المنطقة")).to_be_in_viewport()
                 await page.goto(base_ar + "#process-ar")
                 idea = page.locator("#start-with-an-idea-ar")
                 jump = idea.get_by_role("link", name="شوف مثال موقع عقارات بالعربي")
