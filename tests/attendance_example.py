@@ -25,7 +25,11 @@ async def main():
                 await expect(block).to_be_hidden()
                 await card.locator(".project-details > summary").press("Enter")
                 await expect(block.get_by_role("listitem").locator("strong")).to_have_text(
-                    ["Start attendance", "Keep taking attendance offline"])
+                    ["Start attendance", "Keep taking attendance offline", "Check the school register"])
+                steps_en = block.get_by_role("list")
+                await expect(steps_en).to_contain_text("before marking attendance complete")
+                if engine.name == "chromium" and width == 390:
+                    await steps_en.screenshot(path=output / "attendance-register-step-en-390.png", animations="disabled")
                 await expect(block).to_contain_text("not offline payments or messaging")
                 english_check = block.locator(".attendance-sync-check")
                 await expect(english_check.locator("p")).to_be_hidden()
@@ -94,7 +98,11 @@ async def main():
                                                   animations="disabled")
                 rtl = ar_card.locator(".attendance-journey")
                 await expect(rtl.get_by_role("listitem").locator("strong")).to_have_text(
-                    ["يبدأ تسجيل الحضور", "يكمّل بدون إنترنت"])
+                    ["يبدأ تسجيل الحضور", "يكمّل بدون إنترنت", "يتأكد من سجل المدرسة"])
+                steps_ar = rtl.get_by_role("list")
+                await expect(steps_ar).to_contain_text("قبل ما يعتبر الحضور مكتمل")
+                if engine.name == "chromium" and width == 390:
+                    await steps_ar.screenshot(path=output / "attendance-register-step-ar-390.png", animations="disabled")
                 await expect(rtl).to_contain_text("مش عن الدفع أو الرسائل بدون إنترنت")
                 arabic_check = rtl.locator(".attendance-sync-check")
                 check = arabic_check.locator("summary")
