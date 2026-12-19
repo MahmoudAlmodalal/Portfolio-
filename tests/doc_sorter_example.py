@@ -8,6 +8,22 @@ ROOT = Path(__file__).resolve().parents[1]
 URL = (ROOT / "index.html").as_uri() + "#case-doc-sorter"
 
 
+async def check_scope_panel(scope, heading, leading_edge):
+    await expect(scope.locator("strong")).to_have_text(heading)
+    await expect(scope.locator(":scope > span")).to_have_count(2)
+    assert await scope.evaluate(
+        """(el, edge) => {
+            const style = getComputedStyle(el);
+            const [head, first, second] = Array.from(el.children, node => node.getBoundingClientRect());
+            return style["border" + edge + "Width"] === "3px"
+                && getComputedStyle(el.lastElementChild).borderTopWidth === "1px"
+                && head.bottom <= first.top && first.bottom <= second.top
+                && el.scrollWidth <= el.clientWidth + 1;
+        }""",
+        leading_edge,
+    )
+
+
 async def main():
     output = ROOT / "qa-artifacts"
     output.mkdir(exist_ok=True)
@@ -33,7 +49,7 @@ async def main():
                 scope = example.locator(".archive-sorting-scope")
                 await expect(scope).to_contain_text("An invoice PDF and a contract PDF both go in the PDF folder.")
                 await expect(scope).to_contain_text("branch or month need a separate rule")
-                assert await scope.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                await check_scope_panel(scope, "By file type, not by content", "Left")
                 if engine.name == "chromium" and width == 390:
                     await scope.screenshot(path=output / "doc-sorter-type-scope-en-390.png", animations="disabled")
                 review = example.locator(".archive-review-note")
@@ -144,7 +160,7 @@ async def main():
                 await expect(ar_scope).to_contain_text("بيروحوا لنفس المجلد")
                 await expect(ar_scope).to_contain_text("الفرز حسب الفرع أو الشهر بده قاعدة ثانية")
                 await expect(ar_scope.locator("bdi")).to_have_text("PDF")
-                assert await ar_scope.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                await check_scope_panel(ar_scope, "حسب نوع الملف، مش محتواه", "Right")
                 if engine.name == "chromium" and width == 390:
                     await ar_scope.screenshot(path=output / "doc-sorter-type-scope-ar-390.png", animations="disabled")
                 await page.close()

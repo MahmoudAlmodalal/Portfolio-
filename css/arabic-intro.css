@@ -530,6 +530,21 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   font: .83em/1.45 ui-monospace, monospace;
   overflow-wrap: anywhere;
 }
+.event-journey p.archive-sorting-scope {
+  display: grid;
+  gap: .32em;
+  margin-block: .65em;
+  padding: .62em .72em;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--brick);
+  border-radius: .42em;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.archive-sorting-scope > span + span {
+  padding-block-start: .32em;
+  border-block-start: 1px solid var(--line);
+}
 .archive-review-note {
   padding-inline-start: .6em;
   border-inline-start: 2px solid var(--brick);
