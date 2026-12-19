@@ -29,6 +29,13 @@ async def main():
                 await expect(copy_check).to_contain_text("one on loan, one on the shelf")
                 await expect(copy_check).to_contain_text("without changing the other copy’s loan")
                 assert await copy_check.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                return_en = case.locator(".bookflow-return-check")
+                await expect(return_en).to_contain_text("not shelved")
+                await expect(return_en.locator("button, a, input")).to_have_count(0)
+                assert await return_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and not scripts:
+                    await return_en.screenshot(path=output / "bookflow-return-before-shelving-en-390.png",
+                                                animations="disabled")
                 if engine.name == "chromium" and not scripts:
                     await copy_check.screenshot(path=output / "bookflow-two-copies-390.png", animations="disabled")
                 key = case.locator(".library-status-key")
@@ -98,6 +105,13 @@ async def main():
                 await expect(page).to_have_url(ar_url + "#example-library-ar")
                 ar_case = page.locator("#example-library-ar")
                 await expect(ar_case.get_by_role("heading", name="نسختين من نفس الكتاب")).to_be_in_viewport()
+                return_ar = ar_case.locator(".bookflow-return-check")
+                await expect(return_ar).to_contain_text("لسه مش عالرف")
+                await expect(return_ar.locator("button, a, input")).to_have_count(0)
+                assert await return_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and not scripts:
+                    await return_ar.screenshot(path=output / "bookflow-return-before-shelving-ar-390.png",
+                                                animations="disabled")
                 await expect(ar_case).to_contain_text("مش سجلات مكتبة حقيقية")
                 assert await ar_case.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and not scripts:
