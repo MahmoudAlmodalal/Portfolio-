@@ -27,8 +27,24 @@ async def main():
                     summary = panel.locator("summary")
                     await expect(summary).to_have_text(question)
                     await expect(panel.locator("li").first).to_be_hidden()
-                    await summary.focus()
+                    estimate_hash = "#estimate-question-ar" if lang == "ar" else "#estimate-question"
+                    estimate = page.locator(estimate_hash)
+                    await estimate.press("Enter")
+                    estimate_link = estimate.locator("..").locator(".estimate-running-route")
+                    await expect(estimate_link).to_have_text(
+                        "شوف التكاليف اللي بتستمر بعد الإطلاق ↓" if lang == "ar"
+                        else "See costs that continue after launch ↓")
+                    await expect(estimate_link).to_have_attribute("href", selector + "-question")
+                    box = await estimate_link.bounding_box()
+                    assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1, box
+                    if engine.name == "chromium" and width == 390:
+                        await estimate_link.screenshot(path=output / f"estimate-to-running-costs-{lang}-390.png",
+                                                       animations="disabled")
+                    await estimate_link.press("Enter")
+                    await expect(page).to_have_url((ROOT / file).as_uri() + selector + "-question")
+                    await expect(summary).to_be_in_viewport()
                     await expect(summary).to_be_focused()
+                    await expect(panel.locator("li").first).to_be_hidden()
                     await page.keyboard.press("Enter")
                     assert await panel.evaluate("(node) => node.open")
                     await expect(panel.get_by_role("listitem")).to_have_count(3)
