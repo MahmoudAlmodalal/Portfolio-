@@ -57,8 +57,14 @@ async def main():
                 await expect(catalogue).to_have_accessible_description(
                     "إذا بدّك تعرض المنتجات بدون ما تدير حسابات لبائعين، ممكن تبدأ بكتالوج أبسط.")
                 await expect(catalogue).to_have_attribute("hreflang", "en")
-                target = await catalogue.bounding_box()
-                assert target and target["height"] >= 44, (engine.name, width, target)
+                for shortcut in (catalogue, card.locator(".event-journey > .commerce-check-jump")):
+                    await expect(shortcut).to_have_css("min-height", "46px")
+                    bounds = await shortcut.bounding_box()
+                    assert bounds and bounds["height"] >= 44, (engine.name, width, bounds)
+                    assert bounds["x"] >= -1 and bounds["x"] + bounds["width"] <= width + 1, bounds
+                if engine.name == "chromium" and width == 390 and not scripts:
+                    await catalogue.screenshot(path=output / "arabic-souqi-catalogue-shortcut-390.png",
+                                              animations="disabled")
                 await catalogue.press("Enter")
                 await expect(page).to_have_url(EN + "#case-phone-sales")
                 await expect(page.locator("#case-phone-sales").get_by_role("heading", name="Phone Sales")).to_be_in_viewport()
