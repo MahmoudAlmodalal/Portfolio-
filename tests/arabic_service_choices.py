@@ -65,6 +65,19 @@ async def main():
                     await expect(page).to_have_url(URL + fragment)
                     await expect(page.get_by_role("article", name=name, exact=True)).to_be_focused()
                     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                await page.goto(URL + "#services-ar")
+                if scale == 200:
+                    await page.add_style_tag(content="html {font-size: 200% !important}")
+                footer = page.locator(".services-followup")
+                cta = footer.get_by_role("link", name="شوف باقي أمثلة الشغل", exact=True)
+                await expect(cta).to_have_attribute("href", "#samples")
+                for route in (cta, footer.get_by_role("link", name="Services in English", exact=True)):
+                    box = await route.bounding_box()
+                    assert box and box["height"] >= 44 and box["x"] >= -1
+                    assert box["x"] + box["width"] <= width + 1
+                await cta.press("Enter")
+                await expect(page).to_have_url(URL + "#samples")
+                await expect(page.locator("#samples-heading")).to_be_in_viewport()
                 await page.close()
                 print(f"{engine.name} {width}px scripts={js} text={scale}%: all Arabic service choices", flush=True)
             await browser.close()
