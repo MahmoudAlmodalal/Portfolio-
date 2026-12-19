@@ -54,7 +54,9 @@ async def main():
                     await expect(route).to_have_attribute("href", "#" + target)
                     await expect(route).to_have_css("text-decoration-line", "underline")
                     box = await route.bounding_box()
-                    assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
+                    route_context = (engine.name, width, language, name, box)
+                    assert box and box["height"] >= 44, route_context
+                    assert box["x"] >= -1 and box["x"] + box["width"] <= width + 1, route_context
                     if engine.name == "chromium":
                         await route.screenshot(path=out / f"shop-first-scope-route-{language}-{width}.png",
                                                animations="disabled")

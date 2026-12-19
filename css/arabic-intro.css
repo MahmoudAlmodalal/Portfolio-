@@ -1374,9 +1374,11 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .commerce-scope-actions a { min-block-size: 44px; min-inline-size: 0; max-inline-size: 100%; }
 .commerce-scope-route {
   display: flex;
+  box-sizing: border-box;
   inline-size: fit-content;
+  min-inline-size: 0;
   max-inline-size: 100%;
-  min-block-size: 44px;
+  min-block-size: 46px;
   align-items: center;
   gap: .35rem;
   margin-block-start: .55rem;
@@ -1390,7 +1392,6 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   text-underline-offset: .17em;
 }
 .commerce-scope-route > span { flex: none; }
-.commerce-first-scope > .commerce-scope-route { min-block-size: 46px; }
 .commerce-first-scope:target { outline: 2px solid var(--brick); outline-offset: -2px; }
 .commerce-first-scope { border-inline-start: 3px solid var(--brick); background: var(--paper); }
 #start-simple-ar .start-simple-next {
