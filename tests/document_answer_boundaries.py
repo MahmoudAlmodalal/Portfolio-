@@ -116,6 +116,15 @@ async def main():
                     await expect(stages.locator("strong")).to_have_text(
                         ["جرّب كم سؤال", "راجع المسودّة", "خلّي القرار للموظف"] if lang == "ar"
                         else ["Try a few questions", "Read the draft", "Let staff decide"])
+                    rephrase = stages.nth(1).locator(".support-pilot-rephrase")
+                    questions = ("قدّيش معي وقت أرجّعه؟", "إمتى آخر يوم للإرجاع؟", "لنفس البند") if lang == "ar" else (
+                        "How long do I have to return it?", "What’s the last day I can send it back?", "cite the same rule")
+                    for phrase in questions:
+                        await expect(rephrase).to_contain_text(phrase)
+                    await expect(rephrase.get_by_role("link")).to_have_count(0)
+                    if engine.name == "chromium" and width == 390:
+                        await stages.nth(1).screenshot(
+                            path=output / f"support-same-rule-{lang}-390.png", animations="disabled")
                     assert await pilot.evaluate("""el => {
                         const box = el.getBoundingClientRect();
                         return box.width > 0 && box.left >= -1 && box.right <= innerWidth + 1 &&
