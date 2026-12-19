@@ -2600,9 +2600,9 @@ footer {
   margin: .25rem 0 .45rem;
 }
 .contact-message-example .contact-scope-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .35em;
+  display: block;
+  inline-size: fit-content;
+  padding-block: .54rem;
   min-block-size: 44px;
   max-inline-size: 100%;
   overflow-wrap: anywhere;

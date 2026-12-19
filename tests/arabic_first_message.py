@@ -96,6 +96,17 @@ async def main():
                 scope = example.get_by_role("link", name="شوف شو ممكن تشمل النسخة الأولى")
                 await expect(scope).to_have_attribute("href", "#estimate-question-ar")
                 assert (await scope.bounding_box())["height"] >= 44
+                # Keep the arrow beside the last word when the link wraps.
+                assert await scope.evaluate("""el => {
+                    const text = el.firstChild;
+                    const last = document.createRange();
+                    last.setStart(text, text.length - 1);
+                    last.setEnd(text, text.length);
+                    const word = last.getBoundingClientRect();
+                    const arrow = el.querySelector('span').getBoundingClientRect();
+                    return Math.abs(word.top - arrow.top) < 3 &&
+                        Math.min(Math.abs(word.right - arrow.left), Math.abs(word.left - arrow.right)) < 24;
+                }""")
                 if engine.name == "chromium" and width == 390:
                     await example.screenshot(path=output / "contact-scope-shortcut-ar-390.png", animations="disabled")
                 await scope.press("Enter")
