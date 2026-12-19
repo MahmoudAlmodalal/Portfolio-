@@ -571,7 +571,12 @@ async def main():
             await expect(page.get_by_label("Email address")).to_be_hidden()
             await expect(manual_draft).to_have_value(contextual["body"][0].replace("\r\n", "\n"))
             await expect(manual_draft).to_have_accessible_description(
-                "Copy the draft below, paste it into the message body, and edit it before sending.")
+                "Copy the selected text into a new email and edit it before sending. "
+                "Coming back later? Copy the text before closing this page.")
+            assert await manual_draft.evaluate(
+                "el => el.selectionStart === 0 && el.selectionEnd === el.value.length")
+            reminder = page.locator("#contact-draft-copy-before-close")
+            assert await reminder.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
             if width == 390:
                 await page.locator("#contact-draft-manual").screenshot(
                     path="qa-artifacts/contact-manual-draft-390.png", animations="disabled")
