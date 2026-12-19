@@ -1942,3 +1942,18 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border-radius: .2em;
   overflow-wrap: anywhere;
 }
+
+.bookflow-return-stages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3em;
+  margin-block: .4em 0;
+}
+.bookflow-return-stages strong {
+  max-inline-size: 100%;
+  padding: .15em .4em;
+  border: 1px solid var(--brick);
+  border-radius: .2em;
+  overflow-wrap: anywhere;
+}

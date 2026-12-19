@@ -32,6 +32,9 @@ async def main():
                 return_en = case.locator(".bookflow-return-check")
                 await expect(return_en).to_contain_text("not shelved")
                 await expect(return_en.locator("button, a, input")).to_have_count(0)
+                stages_en = return_en.locator(".bookflow-return-stages")
+                await expect(stages_en.locator("strong")).to_have_text(["Returned", "On the shelf"])
+                await expect(stages_en.locator('[aria-hidden="true"]')).to_have_count(1)
                 assert await return_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and not scripts:
                     await return_en.screenshot(path=output / "bookflow-return-before-shelving-en-390.png",
@@ -108,6 +111,9 @@ async def main():
                 return_ar = ar_case.locator(".bookflow-return-check")
                 await expect(return_ar).to_contain_text("لسه مش عالرف")
                 await expect(return_ar.locator("button, a, input")).to_have_count(0)
+                stages_ar = return_ar.locator(".bookflow-return-stages")
+                await expect(stages_ar.locator("strong")).to_have_text(["تم الإرجاع", "على الرف"])
+                await expect(stages_ar.locator('[aria-hidden="true"]')).to_have_count(1)
                 assert await return_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and not scripts:
                     await return_ar.screenshot(path=output / "bookflow-return-before-shelving-ar-390.png",

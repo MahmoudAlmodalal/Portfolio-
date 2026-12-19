@@ -3990,3 +3990,18 @@ body.lightbox-open { touch-action: auto; }
   border-radius: .2em;
   overflow-wrap: anywhere;
 }
+
+.bookflow-return-stages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3em;
+  margin-block: .4em 0;
+}
+.bookflow-return-stages strong {
+  max-inline-size: 100%;
+  padding: .15em .4em;
+  border: 1px solid var(--accent-dark);
+  border-radius: .2em;
+  overflow-wrap: anywhere;
+}
