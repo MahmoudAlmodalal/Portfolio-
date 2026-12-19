@@ -310,12 +310,19 @@
               <details class="attendance-unmarked-check">
                 <summary>Does an unmarked student count as absent?</summary>
                 <p>No. In a sample school report, leave the state as “Not marked” until the teacher records it. Don’t count it as an absence.</p>
+                <p class="attendance-report-phase"><strong>Before correction</strong></p>
                 <dl class="attendance-counts attendance-report-sample" aria-label="Sample report for a class of 20 students">
                   <div><dt>Present</dt><dd>18</dd></div>
                   <div><dt>Absent</dt><dd>1</dd></div>
                   <div><dt>Not marked</dt><dd>1</dd></div>
                 </dl>
                 <p class="attendance-correction-example"><strong>Correct one mistaken absence:</strong> If the teacher changes it to present, the sample report should show 19 present, 0 absent and 1 not marked. The class still has 20 students.</p>
+                <p class="attendance-report-phase"><strong>After correction</strong></p>
+                <dl class="attendance-counts attendance-correction-result" aria-label="Sample report after correcting one absence">
+                  <div><dt>Present</dt><dd>19</dd></div>
+                  <div><dt>Absent</dt><dd>0</dd></div>
+                  <div><dt>Not marked</dt><dd>1</dd></div>
+                </dl>
               </details>
               <p>This example covers attendance, not offline payments or messaging.</p>
             </div>

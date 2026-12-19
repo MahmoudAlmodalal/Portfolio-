@@ -42,14 +42,23 @@ async def main():
                 if engine.name == "chromium" and width == 390:
                     await block.screenshot(path=output / "attendance-en-390.png", animations="disabled")
                 unmarked_en = block.locator(".attendance-unmarked-check")
-                await expect(unmarked_en.locator("p:not(.attendance-correction-example)")).to_be_hidden()
+                await expect(unmarked_en.locator("p:not(.attendance-correction-example):not(.attendance-report-phase)")).to_be_hidden()
                 await expect(unmarked_en.locator(".attendance-correction-example")).to_be_hidden()
                 await unmarked_en.locator("summary").press("Enter")
-                await expect(unmarked_en.locator("p:not(.attendance-correction-example)")).to_contain_text("Don’t count it as an absence")
+                await expect(unmarked_en.locator(".attendance-report-phase")).to_have_text(["Before correction", "After correction"])
+                await expect(unmarked_en.locator("p:not(.attendance-correction-example):not(.attendance-report-phase)")).to_contain_text("Don’t count it as an absence")
                 rows_en = unmarked_en.locator(".attendance-report-sample")
                 correction_en = unmarked_en.locator(".attendance-correction-example")
                 await expect(correction_en).to_contain_text("19 present, 0 absent and 1 not marked")
                 assert await correction_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                corrected_en = unmarked_en.locator(".attendance-correction-result")
+                await expect(corrected_en.locator("dd")).to_have_text(["19", "0", "1"])
+                values_en = await corrected_en.locator("dd").all_text_contents()
+                assert sum(map(int, values_en)) == 20
+                assert await corrected_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await corrected_en.screenshot(path=output / "attendance-mark-correction-result-en-390.png",
+                                                  animations="disabled")
                 if engine.name == "chromium" and width == 390:
                     await correction_en.screenshot(path=output / "attendance-mark-correction-en-390.png",
                                                    animations="disabled")
@@ -95,15 +104,24 @@ async def main():
                 if engine.name == "chromium" and width == 390:
                     await rtl.screenshot(path=output / "attendance-ar-390.png", animations="disabled")
                 unmarked = rtl.locator(".attendance-unmarked-check")
-                await expect(unmarked.locator("p:not(.attendance-correction-example)")).to_be_hidden()
+                await expect(unmarked.locator("p:not(.attendance-correction-example):not(.attendance-report-phase)")).to_be_hidden()
                 await expect(unmarked.locator(".attendance-correction-example")).to_be_hidden()
                 await unmarked.locator("summary").press("Enter")
-                await expect(unmarked.locator("p:not(.attendance-correction-example)")).to_be_visible()
-                await expect(unmarked.locator("p:not(.attendance-correction-example)")).to_contain_text("«لسه ما تسجّل» بدل «غايب»")
+                await expect(unmarked.locator(".attendance-report-phase")).to_have_text(["قبل التصحيح", "بعد التصحيح"])
+                await expect(unmarked.locator("p:not(.attendance-correction-example):not(.attendance-report-phase)")).to_be_visible()
+                await expect(unmarked.locator("p:not(.attendance-correction-example):not(.attendance-report-phase)")).to_contain_text("«لسه ما تسجّل» بدل «غايب»")
                 rows = unmarked.locator(".attendance-report-sample")
                 correction_ar = unmarked.locator(".attendance-correction-example")
                 await expect(correction_ar).to_contain_text("١٩ حاضر، ٠ غايب، و١ لسه ما تسجّل")
                 assert await correction_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                corrected_ar = unmarked.locator(".attendance-correction-result")
+                await expect(corrected_ar.locator("dd")).to_have_text(["١٩", "٠", "١"])
+                values_ar = await corrected_ar.locator("dd").all_text_contents()
+                assert sum(map(int, values_ar)) == 20
+                assert await corrected_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await corrected_ar.screenshot(path=output / "attendance-mark-correction-result-ar-390.png",
+                                                  animations="disabled")
                 if engine.name == "chromium" and width == 390:
                     await correction_ar.screenshot(path=output / "attendance-mark-correction-ar-390.png",
                                                    animations="disabled")
