@@ -120,13 +120,24 @@ async def main():
                             // Re-create the same old card for both historical measurements.
                             // The newer related example can fill the spare flex space.
                             const related = el.nextElementSibling;
-                            if (related?.classList.contains('attendance-related-example')) related.hidden = true;
-                            const compact = gap();
-                            el.style.marginBlockStart = 'auto';
-                            const former = gap();
-                            el.style.removeProperty('margin-block-start');
-                            if (related?.classList.contains('attendance-related-example')) related.hidden = false;
-                            return [current, compact, former, parseFloat(getComputedStyle(document.documentElement).fontSize)];
+                            // The register check was not part of the old two-step card either.
+                            const registerCheck = example.querySelector('.attendance-register-check');
+                            if (!registerCheck) throw new Error('The current attendance example needs its register step');
+                            const additions = [registerCheck, related?.matches('.attendance-related-example') ? related : null].filter(Boolean);
+                            const styles = additions.map(node => node.getAttribute('style'));
+                            const actionStyle = el.getAttribute('style');
+                            const restore = (node, style) => style === null ? node.removeAttribute('style') : node.setAttribute('style', style);
+                            try {
+                                // An explicit display override also works on authored grid items.
+                                additions.forEach(node => node.style.setProperty('display', 'none', 'important'));
+                                const compact = gap();
+                                el.style.marginBlockStart = 'auto';
+                                const former = gap();
+                                return [current, compact, former, parseFloat(getComputedStyle(document.documentElement).fontSize)];
+                            } finally {
+                                restore(el, actionStyle);
+                                additions.forEach((node, index) => restore(node, styles[index]));
+                            }
                         }""")
                         assert 0 <= current_gap <= font_size * 2, (engine.name, width, current_gap, font_size)
                         if width == 1440:
