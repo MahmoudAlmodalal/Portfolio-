@@ -891,7 +891,7 @@ function updateVisibleProjectCount() {
     projectRecoveryArabic.hidden = !showArabicRecovery;
     projectRecoveryArabic.textContent = !showArabicRecovery ? '' : otherMatches
       ? 'ما في نتائج بهالتصنيف. جرّب البحث بكل التصنيفات بدون ما تغيّر الكلمات.'
-      : 'ما لقينا عمل مطابق. جرّب كلمة أبسط مثل «حجز» أو «حضور»، أو افتح دليل الأمثلة بالعربي.';
+      : 'ما لقينا عمل مطابق. جرّب مثال قريب من شغلك أو افتح دليل الأمثلة بالعربي.';
   }
   const hasCategory = activeCategory !== 'all';
   if (projectResultJump) {

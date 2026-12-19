@@ -86,22 +86,36 @@ async def main():
                     await expect(recovery).to_be_hidden()
                     await field.fill("تلسكوب فضائي تجريبي")
                     await expect(recovery).to_be_visible()
-                    await expect(recovery).to_contain_text("جرّب كلمة أبسط")
+                    await expect(recovery).to_contain_text("جرّب مثال قريب من شغلك")
                     await expect(page.get_by_role("link", name="جرّب دليل الأمثلة بالعربي")).to_have_attribute(
                         "href", "ar.html#sample-chooser")
                     if engine.name == "chromium":
                         await recovery.screenshot(path=output / "arabic-no-search-match-390.png",
                                                   animations="disabled")
                     actions = page.get_by_role("group", name="اقتراحات بحث بالعربي")
-                    attendance = actions.get_by_role("button", name="جرّب «حضور»")
+                    booking = actions.get_by_role("button", name="مثال تنظيم المواعيد")
+                    attendance = actions.get_by_role("button", name="مثال حضور الطلاب")
+                    for suggestion in (booking, attendance):
+                        assert await suggestion.evaluate("""el => {
+                            const box = el.getBoundingClientRect();
+                            return box.height >= 44 && box.left >= -1 && box.right <= innerWidth + 1;
+                        }""")
                     await expect(attendance).to_be_visible()
                     assert await attendance.evaluate("el => el.getBoundingClientRect().height >= 44")
                     if engine.name == "chromium":
                         await actions.screenshot(path=output / "arabic-search-suggestions-390.png",
                                                  animations="disabled")
+                    await booking.press("Enter")
+                    await expect(field).to_have_value("تنظيم المواعيد")
+                    await expect(page.locator(".project-card:visible .project-title")).to_have_text(["2Wash"])
+                    await expect(page.locator("#title-case-2wash")).to_be_focused()
+                    await expect(page.get_by_role("link", name="النتيجة بالعربي", exact=True)).to_have_attribute(
+                        "href", "ar.html#example-booking-ar")
+                    await field.fill("تلسكوب فضائي تجريبي")
                     await attendance.press("Enter")
-                    await expect(field).to_have_value("حضور")
-                    await expect(page.locator("#case-edutracker")).to_be_visible()
+                    await expect(field).to_have_value("حضور الطلاب")
+                    await expect(page.locator(".project-card:visible .project-title")).to_have_text(["EduTracker"])
+                    await expect(page.locator("#title-case-edutracker")).to_be_focused()
                     await expect(recovery).to_be_hidden()
                     await field.fill("xyz no matches")
                     await expect(page.locator("#project-no-results")).to_be_visible()
