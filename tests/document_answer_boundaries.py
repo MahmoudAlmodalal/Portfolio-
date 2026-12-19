@@ -133,6 +133,23 @@ async def main():
                     if engine.name == "chromium" and width == 390:
                         await pilot.screenshot(path=output / f"support-draft-pilot-{lang}-390.png",
                                                animations="disabled")
+                    mixed = example.locator(".support-mixed-reply")
+                    mixed_summary = mixed.locator("summary")
+                    await expect(mixed.locator("p").first).to_be_hidden()
+                    assert (await mixed_summary.bounding_box())["height"] >= 44
+                    await mixed_summary.press("Enter")
+                    await expect(mixed_summary).to_be_focused()
+                    await expect(mixed).to_have_attribute("open", "")
+                    for part in (("البند ٢", "١٤ يوم من الاستلام", "ما بتوضح مين بدفع الشحن", "ما بتوعد بشحن مجاني") if lang == "ar" else (
+                        "Section 2", "14 days from delivery", "doesn’t say who pays for shipping", "promise free shipping")):
+                        await expect(mixed).to_contain_text(part)
+                    await expect(mixed.get_by_role("link")).to_have_count(0)
+                    assert await mixed.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and width == 390:
+                        await mixed.screenshot(path=output / f"support-mixed-reply-{lang}-390.png",
+                                               animations="disabled")
+                    await mixed_summary.press("Enter")
+                    await expect(mixed.locator("p").first).to_be_hidden()
                     update = example.locator(".policy-update-example")
                     question = update.locator("summary")
                     await expect(update.locator("p").first).to_be_hidden()
