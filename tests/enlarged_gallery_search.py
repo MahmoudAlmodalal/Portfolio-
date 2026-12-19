@@ -25,7 +25,7 @@ async def main():
                 clear = page.locator("#project-search-clear")
                 row = page.locator(".project-search-row")
                 await expect(search).to_have_accessible_description(
-                    "Search in English or Arabic: حجز مواعيد. Press Enter to go to the first match.")
+                    "Try appointments or تنظيم المواعيد. Press Enter to go to the first match.")
                 guide = page.locator("#project-search-keyboard")
                 await expect(guide).to_have_text("Press Enter to go to the first match.")
                 await expect(guide).to_be_visible()
