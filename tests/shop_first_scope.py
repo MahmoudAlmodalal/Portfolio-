@@ -138,6 +138,13 @@ async def main():
                         else ["Seller A can see:", "Seller A can’t see:"])
                     assert await sample.evaluate("""el => [el, ...el.children].every(node =>
                         node.scrollWidth <= node.clientWidth + 1)""")
+                    switched = seller.locator(".seller-switch-sample")
+                    await expect(switched.locator("bdi")).to_have_text(["B-24", "A-12"])
+                    await expect(switched.locator("strong")).to_have_text(
+                        "هلّأ جرّب من حساب البائع ب:" if language == "ar" else "Now sign in as Seller B:")
+                    await expect(switched).to_contain_text(
+                        "مخفي" if language == "ar" else "should stay hidden")
+                    assert await switched.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     assert await seller.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     if engine.name == "chromium" and width == 390:
                         await seller.screenshot(path=out / f"shop-seller-order-{language}-390.png",

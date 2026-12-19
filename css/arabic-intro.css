@@ -1438,6 +1438,12 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   max-inline-size: 100%;
   box-sizing: border-box;
 }
+.seller-switch-sample {
+  display: block;
+  margin-block-start: .45em;
+  padding-block-start: .35em;
+  border-block-start: 1px solid var(--line);
+}
 .commerce-delivery-check .delivery-check-guard {
   display: block;
   padding: .35em .55em;
