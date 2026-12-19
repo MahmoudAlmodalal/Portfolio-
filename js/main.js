@@ -120,7 +120,7 @@ window.addEventListener('resize', updatePrimaryLocation, { passive: true });
 window.addEventListener('hashchange', updatePrimaryLocation);
 
 // Lazy content can move a jumped-to heading after native or scripted scrolling.
-function keepFocusedJumpVisible(target, heading, hash, { trackLateScroll = false, from = null } = {}) {
+function keepFocusedJumpVisible(target, heading, hash, { trackLateScroll = false, settleCommerce = false, from = null } = {}) {
   const correction = new AbortController();
   const stop = (event) => {
     // WebKit can finish dispatching the key activation of the source link
@@ -146,7 +146,11 @@ function keepFocusedJumpVisible(target, heading, hash, { trackLateScroll = false
     const bottom = dock?.height ? Math.min(innerHeight, dock.top) : innerHeight;
     const bottomClipped = box.bottom > bottom - 12 && box.height <= bottom - top - 36;
     if (box.top < top + 12 || box.top >= bottom || bottomClipped) {
-      if (trackLateScroll) {
+      if (settleCommerce) {
+        // Use fresh document coordinates instead of a possibly stale fragment scroll.
+        const y = window.scrollY + (box.top + box.bottom - top - bottom) / 2;
+        window.scrollTo({ top: y, behavior: 'instant' });
+      } else if (trackLateScroll) {
         heading.scrollIntoView({ behavior: 'instant', block: 'center' });
       } else {
         window.scrollTo({ top: window.scrollY + box.top - top - 24, behavior: 'instant' });
@@ -157,19 +161,30 @@ function keepFocusedJumpVisible(target, heading, hash, { trackLateScroll = false
     // A late scroll can land between the layout checks. Recheck on the next
     // frame, but stop after user input or when focus leaves this jump.
     let pending = false;
-    window.addEventListener('scroll', () => {
-      if (pending) return;
+    const scheduleAlign = () => {
+      if (pending || correction.signal.aborted) return;
       pending = true;
       requestAnimationFrame(() => {
         pending = false;
         align();
       });
-    }, { signal: correction.signal, passive: true });
+    };
+    window.addEventListener('scroll', scheduleAlign, { signal: correction.signal, passive: true });
+    if (settleCommerce) {
+      // Above-the-fold image decodes and gallery reflow can shift a deeper case.
+      document.addEventListener('load', scheduleAlign, { signal: correction.signal, capture: true });
+      if (typeof ResizeObserver === 'function') {
+        const observer = new ResizeObserver(scheduleAlign);
+        observer.observe(document.body);
+        correction.signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+      }
+    }
   }
   align();
   requestAnimationFrame(align);
-  for (const delay of (trackLateScroll ? [80, 220, 420, 650] : [80, 220, 420])) setTimeout(align, delay);
-  setTimeout(stop, trackLateScroll ? 850 : 500);
+  const checks = settleCommerce ? [80, 220, 420, 650, 950, 1250] : trackLateScroll ? [80, 220, 420, 650] : [80, 220, 420];
+  for (const delay of checks) setTimeout(align, delay);
+  setTimeout(stop, settleCommerce ? 1500 : trackLateScroll ? 850 : 500);
 }
 
 // Open and align the repair answer as one action. Native fragment scrolling
@@ -1114,7 +1129,7 @@ window.addEventListener('popstate', event => {
   const heading = target?.querySelector('.project-title');
   if (!heading?.getClientRects().length) return;
   keepFocusedJumpVisible(target, heading, hash, {
-    trackLateScroll: true, from: document.activeElement
+    trackLateScroll: true, settleCommerce: true, from: document.activeElement
   });
 });
 
@@ -1174,7 +1189,7 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
       if (summaryJump || stableHeadingJump || websiteChoice || commerceJump || documentChoice || projectTitleJump) {
         keepFocusedJumpVisible(
           target, summaryJump || stableHeadingJump ? target : (exampleTitle || target.querySelector('.project-title')), link.hash,
-          { trackLateScroll: websiteChoice || stableHeadingJump || commerceJump || documentChoice || projectTitleJump, from: link }
+          { trackLateScroll: websiteChoice || stableHeadingJump || commerceJump || documentChoice || projectTitleJump, settleCommerce: commerceJump, from: link }
         );
       }
       return;

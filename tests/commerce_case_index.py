@@ -138,7 +138,18 @@ async def main():
                     await expect(page).to_have_url(re.compile(f"#{slug}$"))
                     destination = page.locator(f"#{slug}")
                     context = f"{engine.name}, {width}px, scripts={scripts}, {slug}"
-                    await expect(destination.get_by_role("heading", name=re.compile(heading)), context).to_be_in_viewport()
+                    target_heading = destination.get_by_role("heading", name=re.compile(heading))
+                    try:
+                        await expect(target_heading, context).to_be_in_viewport()
+                    except AssertionError:
+                        print(await target_heading.evaluate("""el => ({
+                            hash: location.hash, scrollY, viewport: innerHeight,
+                            titleTop: el.getBoundingClientRect().top,
+                            titleHeight: el.getBoundingClientRect().height,
+                            active: document.activeElement?.id || document.activeElement?.tagName,
+                            cardDisplay: getComputedStyle(el.closest('.project-card')).display
+                        })"""), flush=True)
+                        raise
                     if scripts:
                         await expect(destination, context).to_be_focused()
                     if scripts:
