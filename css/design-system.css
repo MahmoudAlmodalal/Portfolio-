@@ -4160,3 +4160,11 @@ body.lightbox-open { touch-action: auto; }
   border-inline-start: 2px solid var(--accent-dark);
   overflow-wrap: anywhere;
 }
+
+.event-seat-offer {
+  display: block;
+  margin-block-start: .4em;
+  padding-block-start: .38em;
+  border-block-start: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}

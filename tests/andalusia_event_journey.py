@@ -70,6 +70,8 @@ async def main():
                 waitlist = closed_en.locator(".event-waitlist-example")
                 await expect(waitlist.locator("strong")).to_have_text("If there’s a waitlist:")
                 await expect(waitlist).to_contain_text("You don’t have a seat yet")
+                await expect(closed_en.locator(".event-seat-offer strong")).to_have_text("If a seat opens:")
+                await expect(closed_en.locator(".event-seat-offer")).to_contain_text("Confirm only after the visitor accepts")
                 assert await waitlist.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 assert await closed_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
@@ -114,6 +116,8 @@ async def main():
                 waitlist = closed_ar.locator(".event-waitlist-example")
                 await expect(waitlist.locator("strong")).to_have_text("إذا في قائمة انتظار:")
                 await expect(waitlist).to_contain_text("ما إلك مقعد مؤكّد بعد")
+                await expect(closed_ar.locator(".event-seat-offer strong")).to_have_text("إذا فضي مقعد:")
+                await expect(closed_ar.locator(".event-seat-offer")).to_contain_text("بس لما يوافق")
                 assert await waitlist.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 assert await closed_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
