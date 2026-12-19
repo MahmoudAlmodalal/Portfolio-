@@ -37,6 +37,18 @@ async def main():
             await expect(attendance).to_have_attribute("href", "#case-edutracker")
             await expect(categories.get_by_role("button")).to_have_count(4)
             await expect(search).to_be_visible()
+            extras = page.locator(".case-index-extras .case-index-extra-link")
+            await expect(extras).to_have_count(4)
+            await expect(page.locator(".case-index-extras").get_by_role("link", name="See a library loan example", exact=True)).to_be_visible()
+            boxes = await extras.evaluate_all("""links => links.map(link => {
+                const rect = link.getBoundingClientRect();
+                return [rect.top, rect.height, link.scrollWidth - link.clientWidth];
+            })""")
+            assert max(box[0] for box in boxes) - min(box[0] for box in boxes) <= 1, (engine.name, boxes)
+            assert all(box[1] >= 44 and box[2] <= 1 for box in boxes), (engine.name, boxes)
+            if engine.name == "firefox":
+                await page.locator(".case-index-extras").screenshot(
+                    path=output / "desktop-example-shortcuts-firefox-1440.png", animations="disabled")
             photo = page.locator("#case-2wash img")
 
             async def snapshot(kind):

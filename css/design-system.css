@@ -595,6 +595,14 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+@media (min-width: 1180px) {
+  /* Use one predictable row on desktop; longer labels can wrap inside a link. */
+  .case-index-extras {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .case-index-extra-link { min-inline-size: 0; }
+}
 .case-index-extra-link > span { flex: none; }
 .case-index-extra-link:hover { border-color: var(--accent-dark); }
 .case-index-extra-link:focus-visible {
