@@ -2064,6 +2064,13 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   overflow-wrap: anywhere;
 }
 
+.property-ar-story .property-empty-message {
+  display: block;
+  margin-block-start: .42em;
+  padding-inline-start: .5em;
+  border-inline-start: 2px solid var(--brick);
+  overflow-wrap: anywhere;
+}
 .property-ar-story .property-unavailable-example {
   box-sizing: border-box;
   padding: .45em .6em;

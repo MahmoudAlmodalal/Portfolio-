@@ -4093,6 +4093,13 @@ body.lightbox-open { touch-action: auto; }
   overflow-wrap: anywhere;
 }
 
+.comparison-example.property-first-check .property-empty-message {
+  display: block;
+  margin-block-start: .42em;
+  padding-inline-start: .5em;
+  border-inline-start: 2px solid var(--accent-dark);
+  overflow-wrap: anywhere;
+}
 .comparison-example.property-first-check .property-unavailable-example {
   box-sizing: border-box;
   padding: .45em .6em;
