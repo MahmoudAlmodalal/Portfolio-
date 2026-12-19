@@ -80,7 +80,7 @@ async def main():
                     await expect(result_link).to_be_visible()
                 else:
                     await expect(page.get_by_role("article", name="BookFlow LMS", exact=True)).to_be_visible()
-                if scripts and width == 390:
+                if scripts and zoom == 100:
                     field = page.get_by_role("searchbox", name="Find a project")
                     recovery = page.locator("#project-recovery-ar")
                     await expect(recovery).to_be_hidden()
@@ -89,7 +89,7 @@ async def main():
                     await expect(recovery).to_contain_text("جرّب مثال قريب من شغلك")
                     await expect(page.get_by_role("link", name="جرّب دليل الأمثلة بالعربي")).to_have_attribute(
                         "href", "ar.html#sample-chooser")
-                    if engine.name == "chromium":
+                    if engine.name == "chromium" and width == 390:
                         await recovery.screenshot(path=output / "arabic-no-search-match-390.png",
                                                   animations="disabled")
                     actions = page.get_by_role("group", name="اقتراحات بحث بالعربي")
@@ -101,9 +101,20 @@ async def main():
                             const box = el.getBoundingClientRect();
                             return box.height >= 44 && box.left >= -1 && box.right <= innerWidth + 1;
                         }""")
+                    boxes = await actions.evaluate("""el => {
+                        const group = el.getBoundingClientRect();
+                        const buttons = [...el.querySelectorAll('button')].map(b => b.getBoundingClientRect().toJSON());
+                        return {width: group.width, buttons};
+                    }""")
+                    first, second, third = boxes["buttons"]
+                    assert abs(first["y"] - second["y"]) < 1
+                    if width < 480:
+                        assert third["y"] > first["y"] and abs(third["width"] - boxes["width"]) < 2, boxes
+                    elif width >= 760:
+                        assert abs(first["y"] - third["y"]) < 1 and abs(first["width"] - third["width"]) < 2, boxes
                     await expect(attendance).to_be_visible()
                     assert await attendance.evaluate("el => el.getBoundingClientRect().height >= 44")
-                    if engine.name == "chromium":
+                    if engine.name == "chromium" and width == 390:
                         await actions.screenshot(path=output / "arabic-search-suggestions-390.png",
                                                  animations="disabled")
                     await booking.press("Enter")
