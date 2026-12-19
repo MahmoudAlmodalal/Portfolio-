@@ -24,7 +24,7 @@ async def main():
                 search = page.get_by_role("search", name="ابحث في كل الأعمال")
                 query = search.get_by_role("searchbox", name="ابحث في كل الأعمال")
                 await expect(query).to_have_accessible_description(
-                    "اكتب بالعربي أو بالإنجليزي. النتائج بتظهر في المعرض الإنجليزي.")
+                    "اكتب بالعربي أو بالإنجليزي. النتائج بتظهر في المعرض الإنجليزي. إذا ظهر رابط «النتيجة بالعربي»، افتحه لتشوف نفس المثال بالعربي.")
                 fallback = page.get_by_role("link", name="تصفّح كل الأعمال بالإنجليزي", exact=True)
                 if scripts:
                     await expect(fallback).to_have_count(0)
@@ -55,6 +55,13 @@ async def main():
                     if engine.name == "chromium" and width == 390:
                         await page.locator(".project-discovery").screenshot(
                             path=output / "arabic-gallery-search-result-390.png", animations="disabled")
+                    await result_link.press("Enter")
+                    await expect(page).to_have_url((ROOT / "ar.html").as_uri() + "#example-library-ar")
+                    await expect(page.locator("#example-library-ar")).to_be_in_viewport()
+                    await page.go_back()
+                    await page.wait_for_url("**/index.html?*#projects")
+                    await expect(page.get_by_role("searchbox", name="Find a project")).to_have_value(QUERY)
+                    await expect(result_link).to_be_visible()
                 else:
                     await expect(page.get_by_role("article", name="BookFlow LMS", exact=True)).to_be_visible()
                 if scripts and width == 390:
