@@ -70,6 +70,15 @@ async def main():
                 content_ar = card.locator(".estimate-content-note")
                 await expect(content_ar).to_contain_text("مش لازم تجهّز كل إشي قبل أول رسالة")
                 assert await content_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                rows_ar = content_ar.locator(".estimate-content-example > div")
+                await expect(rows_ar.locator("dt")).to_have_text(['شو جاهز عندي؟', 'بشو بحتاج مساعدة؟'])
+                rows = await rows_ar.evaluate_all("""els => els.map(el => {
+                    const {x, y, width, height} = el.getBoundingClientRect();
+                    return {x, y, width, height, fits: el.scrollWidth <= el.clientWidth + 1};
+                })""")
+                assert len(rows) == 2 and all(row["fits"] for row in rows)
+                if width <= 390:
+                    assert rows[0]["y"] + rows[0]["height"] <= rows[1]["y"] + 1, rows
                 if engine.name == "chromium" and width == 390:
                     await content_ar.screenshot(path=output / "estimate-content-ready-ar-390.png", animations="disabled")
                 decision = card.locator(".estimate-deadline")
@@ -131,6 +140,15 @@ async def main():
                 content_en = estimate.locator(".estimate-content-note")
                 await expect(content_en).to_contain_text("You don’t need it all before the first message.")
                 assert await content_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                rows_en = content_en.locator(".estimate-content-example > div")
+                await expect(rows_en.locator("dt")).to_have_text(['Already have', 'Need help with'])
+                rows = await rows_en.evaluate_all("""els => els.map(el => {
+                    const {x, y, width, height} = el.getBoundingClientRect();
+                    return {x, y, width, height, fits: el.scrollWidth <= el.clientWidth + 1};
+                })""")
+                assert len(rows) == 2 and all(row["fits"] for row in rows)
+                if width <= 390:
+                    assert rows[0]["y"] + rows[0]["height"] <= rows[1]["y"] + 1, rows
                 if engine.name == "chromium" and width == 390:
                     await content_en.screenshot(path=output / "estimate-content-ready-en-390.png", animations="disabled")
                 decision_en = estimate.locator(".estimate-deadline")

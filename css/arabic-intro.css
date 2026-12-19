@@ -1995,6 +1995,23 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border-inline-start: 2px solid var(--brick);
 }
 
+#estimate-ar .estimate-content-example {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .4rem;
+  margin-block: .45rem .7rem;
+  overflow-wrap: anywhere;
+}
+#estimate-ar .estimate-content-example > div {
+  padding: .4rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  min-inline-size: 0;
+}
+#estimate-ar .estimate-content-example dt { font-weight: 700; }
+#estimate-ar .estimate-content-example dd { margin: .15em 0 0; }
+
+
 .estimate-refund-example,
 .estimate-payment-pending {
   margin: .65em 0 .75em;
