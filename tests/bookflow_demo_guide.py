@@ -35,6 +35,12 @@ async def main():
                 stages_en = return_en.locator(".bookflow-return-stages")
                 await expect(stages_en.locator("strong")).to_have_text(["Returned", "On the shelf"])
                 await expect(stages_en.locator('[aria-hidden="true"]')).to_have_count(1)
+                boundary_en = case.locator(".bookflow-design-boundary")
+                await expect(boundary_en).to_contain_text("not controls in the demo")
+                await expect(boundary_en.locator("a, button")).to_have_count(0)
+                if engine.name == "chromium" and not scripts:
+                    await boundary_en.locator("..").screenshot(
+                        path=output / "bookflow-design-boundary-en-390.png", animations="disabled")
                 assert await return_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and not scripts:
                     await return_en.screenshot(path=output / "bookflow-return-before-shelving-en-390.png",
@@ -114,6 +120,12 @@ async def main():
                 stages_ar = return_ar.locator(".bookflow-return-stages")
                 await expect(stages_ar.locator("strong")).to_have_text(["تم الإرجاع", "على الرف"])
                 await expect(stages_ar.locator('[aria-hidden="true"]')).to_have_count(1)
+                boundary_ar = ar_case.locator(".bookflow-design-boundary")
+                await expect(boundary_ar).to_contain_text("مش أزرار في الديمو")
+                await expect(boundary_ar.locator("a, button")).to_have_count(0)
+                if engine.name == "chromium" and not scripts:
+                    await boundary_ar.locator("..").screenshot(
+                        path=output / "bookflow-design-boundary-ar-390.png", animations="disabled")
                 assert await return_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and not scripts:
                     await return_ar.screenshot(path=output / "bookflow-return-before-shelving-ar-390.png",
