@@ -952,6 +952,7 @@ jobs:
           name: portfolio-arabic-enquiry-demo-proof
           path: |
             qa-artifacts/arabic-enquiry-demo-390.png
+            qa-artifacts/arabic-enquiry-demo-safety-390.png
             qa-artifacts/arabic-enquiry-mixed-direction-390.png
           if-no-files-found: error
           retention-days: 2

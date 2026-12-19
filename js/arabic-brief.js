@@ -79,6 +79,8 @@ if (brief && audience && need && draft && preview && mail && directMail) {
 
   if (demoFill && demoFormStatus && demoExampleStatus) {
     demoFill.hidden = false;
+    const safetyNote = document.getElementById("brief-demo-safety");
+    if (safetyNote) safetyNote.hidden = false;
     demoFill.addEventListener('click', () => {
       demoExampleStatus.textContent = '';
       if (selectedExample || !preview.hidden || fields.some(field => field.value.length)) {

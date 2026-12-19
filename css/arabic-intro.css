@@ -1045,6 +1045,13 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   text-decoration: underline;
   text-underline-offset: .17em;
 }
+.contact-example-ar .brief-demo-safety {
+  margin-block-start: .6rem;
+  padding-inline-start: .55em;
+  border-inline-start: 2px solid #e5a785;
+  overflow-wrap: anywhere;
+}
+.contact-example-ar .brief-demo-safety strong { color: #fff8ed; }
 .contact-example-ar .brief-demo-fill { margin-block-start: .4rem; min-block-size: 44px; }
 .contact-example-ar #brief-demo-example-status:empty,
 #brief-demo-form-status:empty { margin: 0; }

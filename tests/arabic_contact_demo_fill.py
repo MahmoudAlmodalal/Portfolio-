@@ -22,12 +22,21 @@ async def main():
                 summary = page.locator(".contact-example-ar summary")
                 await summary.click()
                 control = page.get_by_role("button", name="جرّب تعبئة الحقول بالمثال", exact=True)
+                safety = page.locator("#brief-demo-safety")
                 if not scripts:
                     await expect(control).to_be_hidden()
+                    await expect(safety).to_be_hidden()
                     await expect(page.locator("#brief-fallback")).to_be_visible()
                     await page.close()
                     continue
                 await expect(control).to_be_visible()
+                await expect(safety).to_be_visible()
+                await expect(control).to_have_accessible_description(
+                    "للتجربة بس: إذا الحقول فاضية وما كتبت مسودة، الزر بعبّيها بالمثال. ما بغيّر نصك وما ببعت رسالة.")
+                assert await safety.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium":
+                    await page.locator(".contact-example-ar").screenshot(
+                        path=output / "arabic-enquiry-demo-safety-390.png", animations="disabled")
                 assert (await control.bounding_box())["height"] >= 44
                 audience = page.locator("#brief-audience")
                 need = page.locator("#brief-need")
