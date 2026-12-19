@@ -4168,3 +4168,11 @@ body.lightbox-open { touch-action: auto; }
   border-block-start: 1px solid var(--border);
   overflow-wrap: anywhere;
 }
+
+.attendance-report-refresh {
+  display: block;
+  margin-block-start: .4em;
+  padding-inline-start: .5em;
+  border-inline-start: 2px solid var(--accent-dark);
+  overflow-wrap: anywhere;
+}
