@@ -47,6 +47,10 @@ async def main():
                 await expect(sample.locator("a, button, input")).to_have_count(0)
                 assert await sample.evaluate("""el => [el, ...el.children].every(node =>
                     node.scrollWidth <= node.clientWidth + 1)""")
+                next_step = case.locator(".bookflow-copy-next")
+                await expect(next_step).to_have_text("Lend copy 2. Keep copy 1’s loan unchanged.")
+                await expect(next_step.locator("a, button, input")).to_have_count(0)
+                assert await next_step.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 return_en = case.locator(".bookflow-return-check")
                 await expect(return_en).to_contain_text("not shelved")
                 await expect(return_en.locator("button, a, input")).to_have_count(0)
@@ -138,6 +142,10 @@ async def main():
                 await expect(sample.locator("a, button, input")).to_have_count(0)
                 assert await sample.evaluate("""el => [el, ...el.children].every(node =>
                     node.scrollWidth <= node.clientWidth + 1)""")
+                next_step = ar_case.locator(".bookflow-copy-next")
+                await expect(next_step).to_have_text("أعِر النسخة ٢. خلّي إعارة النسخة ١ زي ما هي.")
+                await expect(next_step.locator("a, button, input")).to_have_count(0)
+                assert await next_step.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 return_ar = ar_case.locator(".bookflow-return-check")
                 await expect(return_ar).to_contain_text("لسه مش عالرف")
                 await expect(return_ar.locator("button, a, input")).to_have_count(0)

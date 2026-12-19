@@ -4144,3 +4144,11 @@ body.lightbox-open { touch-action: auto; }
   background: var(--surface-quiet);
   overflow-wrap: anywhere;
 }
+
+.bookflow-copy-next {
+  display: block;
+  margin-block-start: .45em;
+  padding-inline-start: .5em;
+  border-inline-start: 2px solid var(--accent-dark);
+  overflow-wrap: anywhere;
+}
