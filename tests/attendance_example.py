@@ -32,6 +32,12 @@ async def main():
                 await english_check.locator("summary").press("Enter")
                 await expect(english_check.locator("p")).to_contain_text("the school register still shows 17")
                 await expect(english_check.locator("p")).to_contain_text("the last entry hasn’t reached it yet")
+                conflict_en = english_check.locator(".attendance-conflict-example")
+                await expect(conflict_en).to_contain_text("rather than counting the student twice")
+                assert await conflict_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await conflict_en.screenshot(path=output / "attendance-conflict-en-390.png",
+                                                  animations="disabled")
                 counts_en = english_check.locator(".attendance-counts")
                 await expect(counts_en.locator("dt")).to_have_text(["Teacher’s device", "School register"])
                 await expect(counts_en.locator("dd")).to_have_text(["18", "17"])
@@ -92,6 +98,12 @@ async def main():
                 await expect(arabic_check.locator("p")).to_contain_text("سجّل حضور ١٨ طالب")
                 await expect(arabic_check.locator("p")).to_contain_text("سجل المدرسة لسه بيعرض ١٧")
                 await expect(arabic_check.locator("p")).to_contain_text("مثال افتراضي")
+                conflict_ar = arabic_check.locator(".attendance-conflict-example")
+                await expect(conflict_ar).to_contain_text("بدل ما ينحسب الطالب مرتين")
+                assert await conflict_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await conflict_ar.screenshot(path=output / "attendance-conflict-ar-390.png",
+                                                  animations="disabled")
                 counts_ar = arabic_check.locator(".attendance-counts")
                 await expect(counts_ar.locator("dt")).to_have_text(["عند المعلم", "بسجل المدرسة"])
                 await expect(counts_ar.locator("dd")).to_have_text(["١٨", "١٧"])
