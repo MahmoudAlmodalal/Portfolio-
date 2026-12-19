@@ -67,6 +67,11 @@ async def main():
                         assert abs(blocks[0]["y"] - blocks[1]["y"]) <= 1, blocks
 
                 await verify_choices(card)
+                content_ar = card.locator(".estimate-content-note")
+                await expect(content_ar).to_contain_text("مش لازم تجهّز كل إشي قبل أول رسالة")
+                assert await content_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await content_ar.screenshot(path=output / "estimate-content-ready-ar-390.png", animations="disabled")
                 decision = card.locator(".estimate-deadline")
                 await expect(decision).to_contain_text("موعد الإعلان ثابت")
                 await expect(decision).to_contain_text("يراجعها يدويًا")
@@ -123,6 +128,11 @@ async def main():
                 await expect(estimate.locator("li").first).to_contain_text("request a time")
                 await expect(estimate.locator("li").nth(1)).to_contain_text("Estimate separately")
                 await verify_choices(estimate)
+                content_en = estimate.locator(".estimate-content-note")
+                await expect(content_en).to_contain_text("You don’t need it all before the first message.")
+                assert await content_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await content_en.screenshot(path=output / "estimate-content-ready-en-390.png", animations="disabled")
                 decision_en = estimate.locator(".estimate-deadline")
                 await expect(decision_en).to_contain_text("if your team can review them manually")
                 await expect(decision_en).to_contain_text("Estimate online payments separately")

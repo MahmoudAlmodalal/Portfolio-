@@ -3990,7 +3990,7 @@ body.lightbox-open { touch-action: auto; }
   #booking-status .booking-status-grid li { padding-inline: min(.5rem, 2vw); }
 }
 
-#estimate-en .process-handover :is(.estimate-deadline, .estimate-payment-gate) {
+#estimate-en .process-handover :is(.estimate-content-note, .estimate-deadline, .estimate-payment-gate) {
   margin-block: .7em .25em;
   padding-inline-start: .65em;
   overflow-wrap: anywhere;
