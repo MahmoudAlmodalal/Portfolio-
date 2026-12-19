@@ -95,7 +95,8 @@ async def main():
                     actions = page.get_by_role("group", name="اقتراحات بحث بالعربي")
                     booking = actions.get_by_role("button", name="مثال تنظيم المواعيد")
                     attendance = actions.get_by_role("button", name="مثال حضور الطلاب")
-                    for suggestion in (booking, attendance):
+                    file_sorting = actions.get_by_role("button", name="مثال فرز الفواتير")
+                    for suggestion in (booking, attendance, file_sorting):
                         assert await suggestion.evaluate("""el => {
                             const box = el.getBoundingClientRect();
                             return box.height >= 44 && box.left >= -1 && box.right <= innerWidth + 1;
@@ -116,6 +117,13 @@ async def main():
                     await expect(field).to_have_value("حضور الطلاب")
                     await expect(page.locator(".project-card:visible .project-title")).to_have_text(["EduTracker"])
                     await expect(page.locator("#title-case-edutracker")).to_be_focused()
+                    await field.fill("تلسكوب فضائي تجريبي")
+                    await file_sorting.press("Enter")
+                    await expect(field).to_have_value("فرز الفواتير")
+                    await expect(page.locator(".project-card:visible .project-title")).to_have_text(["Doc-sorter"])
+                    await expect(page.locator("#title-case-doc-sorter")).to_be_focused()
+                    await expect(page.get_by_role("link", name="النتيجة بالعربي", exact=True)).to_have_attribute(
+                        "href", "ar.html#example-doc-sorter-ar")
                     await expect(recovery).to_be_hidden()
                     await field.fill("xyz no matches")
                     await expect(page.locator("#project-no-results")).to_be_visible()
