@@ -1995,6 +1995,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border-inline-start: 2px solid var(--brick);
 }
 
+#estimate-ar .estimate-content-caption { margin-block: .5rem .25rem; font-weight: 700; }
 #estimate-ar .estimate-content-example {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));

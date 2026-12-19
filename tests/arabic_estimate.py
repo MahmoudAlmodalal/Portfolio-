@@ -70,6 +70,9 @@ async def main():
                 content_ar = card.locator(".estimate-content-note")
                 await expect(content_ar).to_contain_text("مش لازم تجهّز كل إشي قبل أول رسالة")
                 assert await content_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                caption_ar = content_ar.locator(".estimate-content-caption")
+                await expect(caption_ar).to_have_text('مثال: شو تكتب برسالتك؟')
+                await expect(content_ar.locator("dl")).to_have_accessible_name('مثال: شو تكتب برسالتك؟')
                 rows_ar = content_ar.locator(".estimate-content-example > div")
                 await expect(rows_ar.locator("dt")).to_have_text(['شو جاهز عندي؟', 'بشو بحتاج مساعدة؟'])
                 rows = await rows_ar.evaluate_all("""els => els.map(el => {
@@ -79,8 +82,10 @@ async def main():
                 assert len(rows) == 2 and all(row["fits"] for row in rows)
                 if width <= 390:
                     assert rows[0]["y"] + rows[0]["height"] <= rows[1]["y"] + 1, rows
-                if engine.name == "chromium" and width == 390:
-                    await content_ar.screenshot(path=output / "estimate-content-ready-ar-390.png", animations="disabled")
+                elif width == 1440:
+                    assert abs(rows[0]["y"] - rows[1]["y"]) <= 1, rows
+                if engine.name == "chromium" and width in (390, 1440):
+                    await content_ar.screenshot(path=output / f"estimate-content-ready-ar-{width}.png", animations="disabled")
                 decision = card.locator(".estimate-deadline")
                 await expect(decision).to_contain_text("موعد الإعلان ثابت")
                 await expect(decision).to_contain_text("يراجعها يدويًا")
@@ -140,6 +145,9 @@ async def main():
                 content_en = estimate.locator(".estimate-content-note")
                 await expect(content_en).to_contain_text("You don’t need it all before the first message.")
                 assert await content_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                caption_en = content_en.locator(".estimate-content-caption")
+                await expect(caption_en).to_have_text('Example: what to write in your message')
+                await expect(content_en.locator("dl")).to_have_accessible_name('Example: what to write in your message')
                 rows_en = content_en.locator(".estimate-content-example > div")
                 await expect(rows_en.locator("dt")).to_have_text(['Already have', 'Need help with'])
                 rows = await rows_en.evaluate_all("""els => els.map(el => {
@@ -149,8 +157,10 @@ async def main():
                 assert len(rows) == 2 and all(row["fits"] for row in rows)
                 if width <= 390:
                     assert rows[0]["y"] + rows[0]["height"] <= rows[1]["y"] + 1, rows
-                if engine.name == "chromium" and width == 390:
-                    await content_en.screenshot(path=output / "estimate-content-ready-en-390.png", animations="disabled")
+                elif width == 1440:
+                    assert abs(rows[0]["y"] - rows[1]["y"]) <= 1, rows
+                if engine.name == "chromium" and width in (390, 1440):
+                    await content_en.screenshot(path=output / f"estimate-content-ready-en-{width}.png", animations="disabled")
                 decision_en = estimate.locator(".estimate-deadline")
                 await expect(decision_en).to_contain_text("if your team can review them manually")
                 await expect(decision_en).to_contain_text("Estimate online payments separately")

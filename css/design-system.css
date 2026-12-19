@@ -3997,6 +3997,7 @@ body.lightbox-open { touch-action: auto; }
   border-inline-start: 2px solid var(--accent-on-dark);
 }
 
+#estimate-en .estimate-content-caption { margin-block: .5rem .25rem; font-weight: 700; }
 #estimate-en .estimate-content-example {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
