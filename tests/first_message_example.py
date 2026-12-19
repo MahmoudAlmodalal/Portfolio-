@@ -75,8 +75,14 @@ async def main():
                 await expect(page).to_have_url((ROOT / "index.html").as_uri() + "#estimate-question")
                 estimate = page.locator("#estimate-question")
                 await expect(estimate).to_be_focused()
-                await estimate.press("Enter")
-                await expect(page.locator("#estimate-en .estimate-choices")).to_be_visible()
+                choices = page.locator("#estimate-en .estimate-choices")
+                if not scripts:
+                    await expect(choices).to_be_hidden()
+                    await estimate.press("Enter")
+                await expect(choices).to_be_visible()
+                if scripts and engine.name == "chromium" and width == 390:
+                    await choices.screenshot(path=output / "contact-scope-open-en-390.png",
+                                             animations="disabled")
                 await page.go_back()
                 await expect(page).to_have_url((ROOT / "index.html").as_uri() + "#contact")
                 await expect(draft).to_have_attribute("href", original)
