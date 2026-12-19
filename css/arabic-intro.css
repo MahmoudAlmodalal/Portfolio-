@@ -704,6 +704,13 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border-inline-start-color: #3d583e;
   background: #e4ecdd;
 }
+.plan-step-copy .preview-two-roles {
+  margin-block: .45em 0;
+  padding-inline-start: .55em;
+  border-inline-start: 2px solid var(--brick);
+  overflow-wrap: anywhere;
+}
+.preview-two-roles strong { color: var(--ink); }
 .plan-check-sample dt { color: var(--ink); font-weight: 700; }
 .plan-check-sample dd { margin: .15em 0 0; }
 .plan-steps li {

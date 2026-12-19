@@ -2768,6 +2768,13 @@ button:focus-visible {
   padding: .4em .55em;
   border: 1px solid rgba(255, 248, 237, .28);
 }
+.process-steps .preview-two-roles {
+  margin-block: .45em 0;
+  padding-inline-start: .55em;
+  border-inline-start: 2px solid var(--accent-on-dark);
+  overflow-wrap: anywhere;
+}
+.process-steps .preview-two-roles strong { color: var(--cream); }
 .process-preview-messages dt { color: var(--accent-on-dark); }
 .process-preview-messages dd { margin: 0; color: var(--cream); font-weight: 700; }
 .process-steps .process-deliverable {

@@ -86,6 +86,18 @@ async def main():
                 ):
                     await page.goto(home)
                     step = page.locator(section).get_by_role("listitem").nth(1)
+                    both_roles = step.locator(".preview-two-roles")
+                    for phrase in (
+                        ("The customer sees a receipt", "staff sees a request waiting for approval")
+                        if language == "en" else
+                        ("الزبون يشوف إن الطلب وصل", "موظف المركز يشوف الطلب بانتظار الموافقة")
+                    ):
+                        await expect(both_roles).to_contain_text(phrase)
+                    assert await both_roles.evaluate("""el => {
+                        const b = el.getBoundingClientRect();
+                        return b.left >= -1 && b.right <= innerWidth + 1
+                            && el.scrollWidth <= el.clientWidth + 1;
+                    }""")
                     compare = step.locator(".booking-preview-jump")
                     await expect(compare).to_have_attribute("href", target)
                     box = await compare.bounding_box()
