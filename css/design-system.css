@@ -2923,6 +2923,12 @@ button:focus-visible {
   overflow-wrap: anywhere;
 }
 .handover-link-check figcaption { font-weight: 700; }
+.handover-link-check .handover-printed-link {
+  margin-block: .55rem 0;
+  padding-block-start: .55rem;
+  border-block-start: 1px dashed currentColor;
+}
+
 .handover-link-pair {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.6rem), 1fr));
