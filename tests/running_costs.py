@@ -67,6 +67,15 @@ async def main():
                     if engine.name == "chromium" and width in (390, 1440):
                         await bills.screenshot(path=output / f"running-bill-triggers-{lang}-{width}.png",
                                                animations="disabled")
+                    renewal = panel.locator(".running-renewal-example")
+                    await expect(renewal).to_be_visible()
+                    for phrase in (("أول سنة مشمولة", "موعد التجديد وسعره", "للشخص اللي بيدفع") if lang == "ar"
+                                   else ("the first year is included", "price after year one", "the person who pays")):
+                        await expect(renewal).to_contain_text(phrase)
+                    assert await renewal.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and width == 390:
+                        await renewal.screenshot(path=output / f"running-renewal-example-{lang}-390.png",
+                                                 animations="disabled")
                     support = panel.locator(".running-support-note")
                     await expect(support).to_be_visible()
                     for phrase in (("إذا تعطّل الحجز", "إلها تكلفة منفصلة") if lang == "ar"
