@@ -30,6 +30,22 @@ async def main():
                 if width == 320:
                     await page.add_style_tag(content="html { font-size: 200% !important; }")
                 chooser = page.locator("#project-shortcuts")
+                library_link = chooser.get_by_role("link", name="See a library loan example", exact=True)
+                await expect(library_link).to_have_attribute("href", "#case-bookflow-lms")
+                await expect(library_link).not_to_have_attribute("target", "_blank")
+                bounds = await library_link.bounding_box()
+                assert bounds and bounds["height"] >= 44 and bounds["x"] >= -1, bounds
+                assert bounds["x"] + bounds["width"] <= width + 1, bounds
+                if engine.name == "chromium" and width == 390:
+                    await library_link.screenshot(path=output / "library-gallery-shortcut-390.png", animations="disabled")
+                await library_link.press("Enter")
+                await expect(page).to_have_url(HOME + "#case-bookflow-lms")
+                library = page.get_by_role("article", name="BookFlow LMS", exact=True)
+                await expect(library).to_be_in_viewport()
+                await expect(library.locator(".project-media-type")).to_have_text("Demo page screenshot")
+                assert len(page.context.pages) == 1
+                await page.go_back()
+                await expect(page).to_have_url(HOME + "#project-shortcuts")
                 noor_link = chooser.get_by_role("link", name="See a memorization tracking example", exact=True)
                 await expect(noor_link).to_have_attribute("href", "#case-noor-al-huda")
                 await expect(noor_link).not_to_have_attribute("target", "_blank")
