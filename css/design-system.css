@@ -4042,3 +4042,5 @@ body.lightbox-open { touch-action: auto; }
   border-radius: .2em;
   overflow-wrap: anywhere;
 }
+
+#projects .project-search-example { font-weight: 700; overflow-wrap: anywhere; }

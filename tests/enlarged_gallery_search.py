@@ -41,6 +41,12 @@ async def main():
                 assert guide_fits, (engine.name, width, zoom)
                 example = page.locator("#project-search-hint bdi")
                 await expect(example).to_have_attribute("lang", "ar")
+                await expect(example).to_have_text("تنظيم المواعيد")
+                english_example = page.locator('#project-search-hint [lang="en"]')
+                await expect(english_example).to_have_text("schedule an appointment")
+                await expect(english_example).to_have_css("font-weight", "700")
+                await search.fill(await english_example.inner_text())
+                await expect(page.locator(".project-card:visible .project-title")).to_have_text(["2Wash"])
                 await search.fill(await example.inner_text())
                 await expect(page.locator("#case-2wash")).to_be_visible()
                 # A non-replaced inline span has no client width. Compare
@@ -49,7 +55,8 @@ async def main():
                     const hint = example.closest('#project-search-hint');
                     const note = hint.closest('.projects-heading-note');
                     const {left, right} = note.getBoundingClientRect();
-                    const lines = [...hint.getClientRects(), ...example.getClientRects()]
+                    const english = hint.querySelector('[lang="en"]');
+                    const lines = [...hint.getClientRects(), ...english.getClientRects(), ...example.getClientRects()]
                         .filter(rect => rect.width > 0)
                         .map(({left, right}) => ({left, right}));
                     return {left, right, lines};
