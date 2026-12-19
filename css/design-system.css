@@ -600,6 +600,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   .case-index-extras {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-block-start: .15rem;
+    margin-block-end: 0;
   }
   .case-index-extra-link { min-inline-size: 0; }
 }
