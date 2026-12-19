@@ -766,7 +766,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   }
   .case-index-title { margin: 0; }
   @container desktop-shortcuts (min-width: 55rem) {
-    .case-index ul { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    /* Marketplace has the longest label; let the whole word fit at desktop widths. */
+    .case-index ul { grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.26fr); }
   }
   @container desktop-shortcuts (max-width: 42rem) {
     .case-index ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
