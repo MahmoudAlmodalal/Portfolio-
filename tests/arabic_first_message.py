@@ -90,6 +90,9 @@ async def main():
                     await expect(page.locator("#brief-preview")).to_be_hidden()
                 await expect(page).to_have_url(AR)
                 await summary.press("Enter")
+                scope_hint = example.get_by_text("شو ممكن يتأجل؟", exact=True).locator("..")
+                await expect(scope_hint).to_contain_text("رسائل التذكير ممكن تنضاف بعدين")
+                assert await scope_hint.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 scope = example.get_by_role("link", name="شوف شو ممكن تشمل النسخة الأولى")
                 await expect(scope).to_have_attribute("href", "#estimate-question-ar")
                 assert (await scope.bounding_box())["height"] >= 44

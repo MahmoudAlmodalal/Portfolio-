@@ -52,6 +52,9 @@ async def main():
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 if engine.name == "chromium" and width in (320, 1440):
                     await example.screenshot(path=output / f"first-client-message-{width}.png", animations="disabled")
+                scope_hint = example.get_by_text("What can wait?", exact=True).locator("..")
+                await expect(scope_hint).to_contain_text("Add online payments later if needed.")
+                assert await scope_hint.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 scope = example.get_by_role("link", name="See what to include in the first version")
                 await expect(scope).to_have_attribute("href", "#estimate-question")
                 assert (await scope.bounding_box())["height"] >= 44
