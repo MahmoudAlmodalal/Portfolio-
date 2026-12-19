@@ -43,6 +43,10 @@ async def main():
                 await expect(record).to_contain_text("آخر زر انضغط")
                 await expect(record).to_contain_text("مش حجز حقيقي")
                 await expect(record).to_contain_text("الموظف يقدر يعدّل الحجز بعد ما الزبون يبعثه")
+                preserve = record.locator(".repair-preserve-note")
+                await expect(preserve.locator("strong")).to_have_text("شو لازم يضل شغّال؟")
+                await expect(preserve).to_have_css("display", "block")
+                assert await preserve.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 assert await record.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if name == "chromium" and width == 390:
                     await record.screenshot(path=output / "repair-keep-working-ar-390.png", animations="disabled")

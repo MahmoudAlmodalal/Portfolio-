@@ -117,6 +117,10 @@ async def main():
                 await expect(record).to_contain_text("last button the customer tapped")
                 await expect(record).to_contain_text("not a real booking")
                 await expect(record).to_contain_text("staff can edit the booking after the customer sends it")
+                preserve = record.locator(".repair-preserve-note")
+                await expect(preserve.locator("strong")).to_have_text("Keep working:")
+                await expect(preserve).to_have_css("display", "block")
+                assert await preserve.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 assert await record.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390 and source == "hero":
                     await record.screenshot(path=output / "repair-keep-working-en-390.png", animations="disabled")

@@ -1524,6 +1524,13 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   padding-top: .45rem;
   border-block-start: 1px solid var(--line);
 }
+.plan-repair .repair-preserve-note {
+  display: block;
+  padding: .45em .6em;
+  margin-block-start: .45em;
+  border-inline-start: 2px solid var(--brick);
+  background: var(--surface);
+}
 .repair-email {
   display: inline-flex;
   align-items: center;

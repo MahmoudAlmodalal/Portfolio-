@@ -3099,6 +3099,13 @@ button:focus-visible {
   color: var(--accent-on-dark);
 }
 
+.process-repair-example .repair-preserve-note {
+  display: block;
+  padding: .45em .6em;
+  margin-block-start: .45em;
+  border-inline-start: 2px solid var(--accent-on-dark);
+  background: rgba(255, 248, 237, .065);
+}
 .process-repair-example .process-repair-link {
   display: inline-flex;
   align-items: center;
