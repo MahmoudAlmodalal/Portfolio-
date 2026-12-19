@@ -385,7 +385,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-repeated-submission-proof-ar
-          path: qa-artifacts/repair-repeat-submit-ar-390.png
+          path: |
+            qa-artifacts/repair-repeat-submit-ar-390.png
+            qa-artifacts/repair-keep-working-ar-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify the desktop services arrangement and reading order
@@ -455,7 +457,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-repeated-submission-proof-en
-          path: qa-artifacts/repair-repeat-submit-en-1440.png
+          path: |
+            qa-artifacts/repair-repeat-submit-en-1440.png
+            qa-artifacts/repair-keep-working-en-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify the Quick Tasks illustration and separate source link

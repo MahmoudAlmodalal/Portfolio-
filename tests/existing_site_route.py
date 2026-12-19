@@ -116,6 +116,10 @@ async def main():
                 record = answer.locator(".repair-reproduce")
                 await expect(record).to_contain_text("last button the customer tapped")
                 await expect(record).to_contain_text("not a real booking")
+                await expect(record).to_contain_text("staff can edit the booking after the customer sends it")
+                assert await record.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390 and source == "hero":
+                    await record.screenshot(path=output / "repair-keep-working-en-390.png", animations="disabled")
                 check = answer.locator(".repair-verification")
                 await expect(check).to_contain_text("on the same phone")
                 if engine.name == "chromium" and width == 1440 and source == "hero":

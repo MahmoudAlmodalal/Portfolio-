@@ -42,6 +42,10 @@ async def main():
                 record = card.locator(".repair-reproduce")
                 await expect(record).to_contain_text("آخر زر انضغط")
                 await expect(record).to_contain_text("مش حجز حقيقي")
+                await expect(record).to_contain_text("الموظف يقدر يعدّل الحجز بعد ما الزبون يبعثه")
+                assert await record.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if name == "chromium" and width == 390:
+                    await record.screenshot(path=output / "repair-keep-working-ar-390.png", animations="disabled")
                 check = card.locator(".repair-verification")
                 await expect(check).to_contain_text("على نفس الموبايل")
                 if name == "chromium" and width == 390:
