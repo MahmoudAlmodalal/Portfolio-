@@ -259,7 +259,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-arabic-home-choices-proof
-          path: qa-artifacts/arabic-service-choices-390.png
+          path: |
+            qa-artifacts/arabic-service-choices-390.png
+            qa-artifacts/arabic-service-icons-forced-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify the illustrated booking states in Arabic and English

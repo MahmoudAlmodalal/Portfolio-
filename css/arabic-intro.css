@@ -117,9 +117,14 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .outline-links a:hover { background: var(--paper); }
 .outline-links a:focus-visible { outline-offset: -3px; }
 .outline-choice-icon {
-  inline-size: clamp(16px, .95rem, 20px);
-  block-size: clamp(16px, .95rem, 20px);
+  box-sizing: border-box;
+  inline-size: clamp(27px, 1.65rem, 30px);
+  block-size: clamp(27px, 1.65rem, 30px);
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
   color: var(--brick);
+  background: var(--paper);
   stroke: currentColor;
   stroke-width: 1.6;
   stroke-linecap: round;
@@ -127,7 +132,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   fill: none;
 }
 @media (forced-colors: active) {
-  .outline-choice-icon { color: LinkText; }
+  .outline-choice-icon { color: LinkText; border-color: LinkText; background: Canvas; }
 }
 .outline-links strong { text-decoration: underline; text-underline-offset: .2em; }
 .outline-desc { grid-column: 1 / -1; color: var(--quiet); }

@@ -37,7 +37,8 @@ async def main():
                         new Set(nodes.map(n => n.querySelector('path').getAttribute('d'))).size === 6
                         && nodes.every(n => n.getAttribute('aria-hidden') === 'true'
                             && n.getAttribute('focusable') === 'false' &&
-                            n.getBoundingClientRect().width >= 16)""")
+                            n.getBoundingClientRect().width >= 27
+                            && getComputedStyle(n).borderTopStyle === 'solid')""")
                     link = outline.get_by_role("link", name=title, exact=True)
                     await expect(link).to_have_accessible_description(re.compile(desc))
                     assert await link.evaluate("""el => {
@@ -55,6 +56,10 @@ async def main():
                             el.scrollWidth <= el.clientWidth + 1;
                     }"""), (engine.name, width, scale)
                     if engine.name == "chromium" and width == 390 and name == "2Wash":
+                        await page.emulate_media(forced_colors="active")
+                        await expect(link.locator(".outline-choice-icon")).to_have_css("border-top-style", "solid")
+                        await outline.screenshot(path=output / "arabic-service-icons-forced-390.png", animations="disabled")
+                        await page.emulate_media(forced_colors="none")
                         await outline.screenshot(path=output / "arabic-service-choices-390.png", animations="disabled")
                     await link.press("Enter")
                     await expect(page).to_have_url(URL + fragment)
