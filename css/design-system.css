@@ -4152,3 +4152,11 @@ body.lightbox-open { touch-action: auto; }
   border-inline-start: 2px solid var(--accent-dark);
   overflow-wrap: anywhere;
 }
+
+.event-waitlist-example {
+  display: block;
+  margin-block-start: .4em;
+  padding-inline-start: .5em;
+  border-inline-start: 2px solid var(--accent-dark);
+  overflow-wrap: anywhere;
+}

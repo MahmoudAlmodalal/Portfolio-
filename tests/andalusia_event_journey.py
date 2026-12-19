@@ -67,6 +67,10 @@ async def main():
                 await expect(closed_en.locator("a, button, form")).to_have_count(0)
                 await expect(full_en).to_have_css("border-top-style", "solid")
                 await expect(closed_en).to_have_css("border-top-style", "dashed")
+                waitlist = closed_en.locator(".event-waitlist-example")
+                await expect(waitlist.locator("strong")).to_have_text("If there’s a waitlist:")
+                await expect(waitlist).to_contain_text("You don’t have a seat yet")
+                assert await waitlist.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 assert await closed_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await closed_en.screenshot(path=output / "andalusia-registration-closed-en-390.png",
@@ -107,6 +111,10 @@ async def main():
                 await expect(closed_ar.locator("a, button, form")).to_have_count(0)
                 await expect(full_ar).to_have_css("border-top-style", "solid")
                 await expect(closed_ar).to_have_css("border-top-style", "dashed")
+                waitlist = closed_ar.locator(".event-waitlist-example")
+                await expect(waitlist.locator("strong")).to_have_text("إذا في قائمة انتظار:")
+                await expect(waitlist).to_contain_text("ما إلك مقعد مؤكّد بعد")
+                assert await waitlist.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 assert await closed_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await closed_ar.screenshot(path=output / "andalusia-registration-closed-ar-390.png",
