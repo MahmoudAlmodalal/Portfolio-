@@ -110,6 +110,10 @@ async def main():
                 if engine.name == "chromium" and width == 390:
                     await ar_restore_tip.screenshot(path=output / "handover-restore-tip-ar-390.png", animations="disabled")
                 old_link = faq.locator(".handover-link-check")
+                printed_ar = old_link.locator(".handover-printed-link")
+                await expect(printed_ar).to_contain_text("من نفس الورقة بالموبايل، بدون تسجيل دخول")
+                await expect(printed_ar).to_contain_text("قبل ما تطبع نسخ زيادة")
+                assert await printed_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 await expect(old_link).to_contain_text("مش الصفحة الرئيسية")
                 await expect(old_link.locator("code")).to_have_text(["/book", "/courses/book"])
                 await expect(old_link.locator("a, button, input, form")).to_have_count(0)
@@ -192,6 +196,10 @@ async def main():
                 if engine.name == "chromium" and width == 390:
                     await en_restore_tip.screenshot(path=output / "handover-restore-tip-en-390.png", animations="disabled")
                 old_link = english.locator(".handover-link-check")
+                printed_en = old_link.locator(".handover-printed-link")
+                await expect(printed_en).to_contain_text("Scan the printed copy with a phone, without signing in")
+                await expect(printed_en).to_contain_text("before printing more")
+                assert await printed_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 await expect(old_link).to_contain_text("not the homepage")
                 await expect(old_link.locator("code")).to_have_text(["/book", "/courses/book"])
                 await expect(old_link.locator("a, button, input, form")).to_have_count(0)
