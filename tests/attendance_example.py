@@ -60,7 +60,7 @@ async def main():
                 rows_en = unmarked_en.locator(".attendance-report-sample")
                 correction_en = unmarked_en.locator(".attendance-correction-example")
                 refresh = correction_en.locator(".attendance-report-refresh")
-                await expect(refresh.locator("strong")).to_have_text("Before sharing:")
+                await expect(refresh.locator(":scope > strong")).to_have_text("Before sharing:")
                 await expect(refresh).to_contain_text("A file already downloaded won’t update by itself.")
                 await expect(refresh.locator(".attendance-version-tip strong")).to_have_text("Attendance · 19 May · Corrected")
                 assert await refresh.locator(".attendance-version-tip").evaluate(
@@ -149,7 +149,7 @@ async def main():
                 rows = unmarked.locator(".attendance-report-sample")
                 correction_ar = unmarked.locator(".attendance-correction-example")
                 refresh = correction_ar.locator(".attendance-report-refresh")
-                await expect(refresh.locator("strong")).to_have_text("قبل ما تشارك التقرير:")
+                await expect(refresh.locator(":scope > strong")).to_have_text("قبل ما تشارك التقرير:")
                 await expect(refresh).to_contain_text("الملف اللي نزّلته قبل ما بيتحدّث لحاله.")
                 await expect(refresh.locator(".attendance-version-tip strong")).to_have_text("الحضور · ١٩ أيار · نسخة مصحّحة")
                 assert await refresh.locator(".attendance-version-tip").evaluate(
