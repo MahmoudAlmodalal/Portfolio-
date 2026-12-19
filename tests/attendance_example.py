@@ -62,6 +62,14 @@ async def main():
                 values_en = await corrected_en.locator("dd").all_text_contents()
                 assert sum(map(int, values_en)) == 20
                 assert await corrected_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                columns_en = await corrected_en.evaluate("""el => {
+                    const before = el.parentElement.querySelector(".attendance-report-sample");
+                    const tracks = node => getComputedStyle(node).gridTemplateColumns.trim().split(/ +/).length;
+                    return [tracks(before), tracks(el)];
+                }""")
+                assert columns_en[0] == columns_en[1], (engine.name, width, columns_en)
+                if width == 390:
+                    assert columns_en == [3, 3], (engine.name, width, columns_en)
                 if engine.name == "chromium" and width == 390:
                     await corrected_en.screenshot(path=output / "attendance-mark-correction-result-en-390.png",
                                                   animations="disabled")
@@ -131,6 +139,14 @@ async def main():
                 values_ar = await corrected_ar.locator("dd").all_text_contents()
                 assert sum(map(int, values_ar)) == 20
                 assert await corrected_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                columns_ar = await corrected_ar.evaluate("""el => {
+                    const before = el.parentElement.querySelector(".attendance-report-sample");
+                    const tracks = node => getComputedStyle(node).gridTemplateColumns.trim().split(/ +/).length;
+                    return [tracks(before), tracks(el)];
+                }""")
+                assert columns_ar[0] == columns_ar[1], (engine.name, width, columns_ar)
+                if width == 390:
+                    assert columns_ar == [3, 3], (engine.name, width, columns_ar)
                 if engine.name == "chromium" and width == 390:
                     await corrected_ar.screenshot(path=output / "attendance-mark-correction-result-ar-390.png",
                                                   animations="disabled")

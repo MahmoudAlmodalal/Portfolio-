@@ -3927,15 +3927,15 @@ body.lightbox-open { touch-action: auto; }
 
 
 .attendance-unmarked-check > p { margin-block-start: .5em; }
-.attendance-unmarked-check .attendance-report-sample {
+.attendance-unmarked-check :is(.attendance-report-sample, .attendance-correction-result) {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.4em), 1fr));
 }
-.attendance-report-sample > div {
+:is(.attendance-report-sample, .attendance-correction-result) > div {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   gap: .1em;
 }
-.attendance-report-sample > div:last-child { border-color: var(--accent-dark); }
+:is(.attendance-report-sample, .attendance-correction-result) > div:last-child { border-color: var(--accent-dark); }
 
 /* An example, not a reported measurement: show what the visitor can do. */
 .repair-speed-figure { margin: .7rem 0 .9rem; min-inline-size: 0; }

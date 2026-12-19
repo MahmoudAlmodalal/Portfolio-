@@ -1786,16 +1786,16 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   font-variant-numeric: tabular-nums;
 }
 
-.attendance-unmarked-check .attendance-report-sample {
+.attendance-unmarked-check :is(.attendance-report-sample, .attendance-correction-result) {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.4em), 1fr));
 }
 .attendance-unmarked-check > p { margin-block-start: .5em; }
-.attendance-report-sample > div {
+:is(.attendance-report-sample, .attendance-correction-result) > div {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   gap: .1em;
 }
-.attendance-report-sample > div:last-child { border-color: var(--brick); background: var(--surface); }
+:is(.attendance-report-sample, .attendance-correction-result) > div:last-child { border-color: var(--brick); background: var(--surface); }
 
 @media (forced-colors: active) {
   .supplemental-samples a { border-color: LinkText; }
