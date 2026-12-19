@@ -238,6 +238,7 @@ jobs:
             qa-artifacts/back-to-preview-guide-390.png
             qa-artifacts/myshell-return-options-390.png
             qa-artifacts/noor-gallery-shortcut-390.png
+            qa-artifacts/library-gallery-shortcut-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify the Arabic homepage service choices

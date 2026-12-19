@@ -1159,12 +1159,19 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
       }
       clearOldTeamTargetPaint();
       target.focus({ preventScroll: true });
-      target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      const commerceTitle = commerceJump ? target.querySelector('.project-title') : null;
+      // A filter reset can reflow the gallery before WebKit performs its scroll.
+      // For shop comparisons, use the title itself as the initial scroll anchor.
+      if (commerceTitle) {
+        commerceTitle.scrollIntoView({ behavior: 'instant', block: 'center' });
+      } else {
+        target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      }
       const websiteChoice = link.hasAttribute('data-website-choice-jump');
       const documentChoice = link.hasAttribute('data-document-example-jump');
       if (summaryJump || stableHeadingJump || websiteChoice || commerceJump || documentChoice) {
         keepFocusedJumpVisible(
-          target, summaryJump || stableHeadingJump ? target : target.querySelector('.project-title'), link.hash,
+          target, summaryJump || stableHeadingJump ? target : (commerceTitle || target.querySelector('.project-title')), link.hash,
           { trackLateScroll: websiteChoice || stableHeadingJump || commerceJump || documentChoice, from: link }
         );
       }
