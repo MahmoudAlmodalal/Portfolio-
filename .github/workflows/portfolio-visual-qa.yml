@@ -71,6 +71,7 @@ jobs:
           name: portfolio-arabic-services-navigation-proof
           path: |
             qa-artifacts/arabic-header-services-*.png
+            qa-artifacts/arabic-header-about-*.png
             qa-artifacts/arabic-compact-header-*.png
             qa-artifacts/arabic-footer-nav-*.png
           if-no-files-found: error

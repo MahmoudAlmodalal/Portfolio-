@@ -959,7 +959,11 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   .plan-steps { grid-template-columns: 1fr; }
 }
 
-.about-ar { padding-block: 0 clamp(1.6rem, 5vw, 3.2rem); }
+.about-ar {
+  padding-block: 0 clamp(1.6rem, 5vw, 3.2rem);
+  scroll-margin-block-start: 1rem;
+}
+.about-ar:focus-visible { outline-offset: -3px; }
 .about-ar-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

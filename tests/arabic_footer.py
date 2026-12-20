@@ -50,7 +50,8 @@ async def main():
                 language = header.get_by_role("link", name="English", exact=True)
                 await expect(language).to_have_attribute("hreflang", "en")
                 await expect(language).to_have_attribute("href", "index.html")
-                await expect(top.get_by_role("link")).to_have_count(4)
+                await expect(top.get_by_role("link")).to_have_text(
+                    ["أمثلة الأعمال", "الخدمات", "كيف بنشتغل؟", "نبذة عني", "تواصل معي"])
                 if width == 390:
                     assert await header.evaluate("""header => {
                         const mark = header.querySelector('.mark').getBoundingClientRect();
@@ -81,6 +82,21 @@ async def main():
                     if engine.name == "chromium":
                         await header.screenshot(path=output / "arabic-compact-header-320-zoom.png",
                                                 animations="disabled")
+                about = top.get_by_role("link", name="نبذة عني", exact=True)
+                await expect(about).to_have_attribute("href", "#about-ar")
+                await about.focus()
+                await expect(about).to_be_focused()
+                assert (await about.bounding_box())["height"] >= 44
+                if engine.name == "chromium" and width in (390, 1440):
+                    await header.screenshot(path=output / f"arabic-header-about-{width}.png",
+                                            animations="disabled")
+                await about.press("Enter")
+                await expect(page).to_have_url(re.compile(r"ar\.html#about-ar$"))
+                await expect(page.locator("#about-ar")).to_be_focused()
+                await expect(page.locator("#about-ar-heading")).to_be_in_viewport()
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                await page.go_back()
+                await expect(page).to_have_url(re.compile(r"ar\.html$"))
                 services = top.get_by_role("link", name="الخدمات", exact=True)
                 await expect(services).to_have_attribute("href", "#services-ar")
                 await services.focus()
