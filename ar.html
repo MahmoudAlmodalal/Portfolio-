@@ -814,6 +814,14 @@
         <summary id="handover-question-ar">كيف بنجرّب الموقع وبنستلمه؟</summary>
         <p>قبل الإطلاق بنجرّب أهم خطوة سوا. وعند التسليم، فريقك بيكون معه خطوات مكتوبة للشغل اليومي، وبيعرف مين مسؤول عن الحسابات.</p>
         <div class="handover-scope">
+          <div class="handover-link-share" data-handover-copy data-copied="تم نسخ رابط قائمة التسليم." data-manual="حدّد الرابط بالأسفل وانسخه.">
+            <a data-checklist-link href="#handover-question-ar">رابط مباشر لقائمة التسليم</a>
+            <button type="button" data-checklist-copy hidden>انسخ رابط قائمة التسليم</button>
+            <span data-checklist-status role="status"></span>
+            <label data-checklist-fallback hidden>رابط القائمة للنسخ
+              <input type="url" readonly dir="ltr">
+            </label>
+          </div>
           <p id="handover-steps-ar"><strong>مثال: موقع لحجز دورات</strong></p>
           <ol class="handover-checklist" aria-labelledby="handover-steps-ar">
             <li><strong>جرّب:</strong> ابعث طلب حجز تجريبي من الموبايل وسمّيه «حجز تجريبي ٠١». <span class="handover-booking-check">خلّي مسؤول الحجوزات يلاقي نفس الطلب بصندوق الاستلام المتفق عليه. رسالة «تم الإرسال» عند الزائر مش دليل إنه وصل للفريق.</span></li>
@@ -1083,6 +1091,7 @@
   </dialog>
   <script src="js/arabic-brief.js" defer></script>
   <script src="js/preview-guide.js" defer></script>
+  <script src="js/handover-share.js" defer></script>
   <script src="js/contact-scope.js" defer></script>
 </body>
 </html>

@@ -4417,3 +4417,26 @@ body.lightbox-open { touch-action: auto; }
 }
 .policy-channel-example dt { font-weight: 700; }
 .policy-channel-example dd { margin-inline-start: 0; }
+
+.handover-link-share { margin-block: .35em .65em; }
+.handover-link-share :is(button, a):not([hidden]) {
+  display: inline-flex;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  align-items: center;
+  padding-inline: .55em;
+  border: 1px solid currentColor;
+  border-radius: .35em;
+  color: var(--accent-on-dark);
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+}
+.handover-link-share [role="status"]:not(:empty),
+.handover-link-share label:not([hidden]) { display: block; margin-block-start: .35em; }
+.handover-link-share input {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  font: inherit;
+}

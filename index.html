@@ -1444,6 +1444,14 @@
         <summary id="handover-question">What happens when it’s ready?</summary>
         <p>We’ll try the main tasks together before launch and go through the handover notes so your team knows what to do next.</p>
         <div class="process-handover">
+          <div class="handover-link-share" data-handover-copy data-copied="Checklist link copied." data-manual="Select and copy the link below.">
+            <a data-checklist-link href="#handover-question">Direct checklist link</a>
+            <button type="button" data-checklist-copy hidden>Copy checklist link</button>
+            <span data-checklist-status role="status"></span>
+            <label data-checklist-fallback hidden>Checklist link to copy
+              <input type="url" readonly dir="ltr">
+            </label>
+          </div>
           <p id="handover-steps-en"><strong>Example: a course booking site</strong></p>
           <ol class="handover-checklist" aria-labelledby="handover-steps-en">
             <li><strong>Try it:</strong> Send a test booking request from a phone and label it “Test booking 01”. <span class="handover-booking-check">Ask the booking lead to find that exact request in the agreed inbox. A “Request sent” message on the site isn’t proof the team received it.</span></li>
@@ -1955,6 +1963,7 @@
 <script src="js/animations.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/preview-guide.js" defer></script>
+<script src="js/handover-share.js" defer></script>
 <script src="js/contact-scope.js" defer></script>
 </body>
 </html>

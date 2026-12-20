@@ -1,0 +1,67 @@
+"""Share the checklist only, including when clipboard access is blocked."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+CASES = (
+    ("en", "index.html", "handover-question", "Copy checklist link", "Checklist link copied."),
+    ("ar", "ar.html", "handover-question-ar", "انسخ رابط قائمة التسليم", "تم نسخ رابط قائمة التسليم."),
+)
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for js in (False, True):
+                page = await browser.new_page(viewport={"width": 390, "height": 844},
+                                              java_script_enabled=js, reduced_motion="reduce")
+                await page.route("https://**/*", lambda route: route.abort())
+                for lang, filename, target, name, confirmation in CASES:
+                    url = (ROOT / filename).as_uri()
+                    await page.goto(url + "?sample=ignore#" + target)
+                    title = page.locator("#" + target)
+                    guide = title.locator("..")
+                    if await guide.get_attribute("open") is None:
+                        await title.press("Enter")
+                    await expect(guide).to_have_attribute("open", "")
+                    box = guide.locator("[data-handover-copy]")
+                    direct = box.locator("[data-checklist-link]")
+                    button = box.get_by_role("button", name=name)
+                    field = box.get_by_role("textbox")
+                    if not js:
+                        await expect(direct).to_be_visible()
+                        await expect(direct).to_have_attribute("href", "#" + target)
+                        assert (await direct.bounding_box())["height"] >= 44
+                        await expect(button).to_have_count(0)
+                        continue
+                    await expect(direct).to_be_hidden()
+                    assert (await button.bounding_box())["height"] >= 44
+                    await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+                        configurable: true, value: {writeText: async value => { window.checklistCopy = value; }}
+                    })""")
+                    await button.press("Enter")
+                    await expect(box.get_by_role("status")).to_have_text(confirmation)
+                    assert await page.evaluate("window.checklistCopy") == url + "#" + target
+                    await expect(button).to_be_focused()
+                    if engine.name == "chromium":
+                        await box.screenshot(path=output / f"handover-share-{lang}-390.png", animations="disabled")
+                    await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+                        configurable: true, value: {writeText: async () => { throw Error('Denied'); }}
+                    })""")
+                    await button.press("Enter")
+                    await expect(field).to_have_value(url + "#" + target)
+                    await expect(field).to_be_focused()
+                    assert await field.evaluate("el => el.readOnly && el.selectionStart === 0 && el.selectionEnd === el.value.length")
+                    assert await box.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    assert len(page.context.pages) == 1
+                await page.close()
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

@@ -143,6 +143,17 @@ jobs:
       - name: Verify the Arabic go-live and handover checklist
         if: matrix.check == 'focused'
         run: python tests/arabic_handover.py
+      - name: Verify copying the public handover checklist link
+        if: matrix.check == 'focused'
+        run: python tests/handover_share.py
+      - name: Save the checklist copy confirmation in both languages
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-handover-share-proof
+          path: qa-artifacts/handover-share-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Save the bilingual first-day support example
         if: matrix.check == 'focused'
         uses: actions/upload-artifact@v4
