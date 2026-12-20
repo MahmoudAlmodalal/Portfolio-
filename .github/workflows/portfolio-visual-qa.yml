@@ -612,6 +612,14 @@ jobs:
       - name: Verify reciprocal language links for services
         if: matrix.check == 'focused'
         run: python tests/service_language_routes.py
+      - name: Save the service-fit path to contact
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-service-fit-proof
+          path: qa-artifacts/services-fit-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Check English footer navigation without JavaScript
         if: matrix.check == 'focused'
         run: python tests/english_footer.py

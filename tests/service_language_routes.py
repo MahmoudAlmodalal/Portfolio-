@@ -61,6 +61,23 @@ async def main():
                     await page.screenshot(path=output / "services-language-return-firefox-390.png", animations="disabled")
                 await page.go_back()
                 await expect(page).to_have_url(AR)
+                for url, label, wording, code in (
+                    (AR, "احكِ لي عن المهمة", "مش مطلوب تختار الأداة من البداية", "ar"),
+                    (EN, "Describe the task", "You don’t need to choose a tool first", "en"),
+                ):
+                    await page.goto(url)
+                    fit = page.locator(".service-fit-note")
+                    await expect(fit).to_contain_text(wording)
+                    link = fit.get_by_role("link", name=label, exact=True)
+                    box = await link.bounding_box()
+                    assert box and box["height"] >= 44 and box["x"] >= 0 and box["x"] + box["width"] <= width + 1
+                    assert await fit.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and width == 390 and not scripts:
+                        await fit.screenshot(path=output / f"services-fit-{code}-390.png", animations="disabled")
+                    await link.press("Enter")
+                    await expect(page).to_have_url(url.split("#")[0] + "#contact")
+                    await expect(page.locator("section#contact:target")).to_be_visible()
+                    assert len(page.context.pages) == 1
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts}: both service links reach the corresponding section")

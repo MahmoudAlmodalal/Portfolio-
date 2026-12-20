@@ -2295,3 +2295,29 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 }
 #contact .contact-example-check dt { font-weight: 700; }
 #contact .contact-example-check dd { margin: 0; }
+
+.service-fit-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  margin-block: .8rem;
+  padding: .45rem .65rem;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--brick);
+  border-radius: .4rem;
+}
+.service-fit-note p {
+  min-inline-size: 0;
+  flex: 1 1 15rem;
+  margin: 0;
+}
+.service-fit-note a {
+  display: inline-flex;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  align-items: center;
+  color: var(--brick);
+  font-weight: 700;
+}
