@@ -103,6 +103,13 @@ async def main():
                 if engine.name == "chromium" and width == 390:
                     await change.screenshot(path=output / "handover-access-change-ar-390.png",
                                             animations="disabled")
+                first_day = faq.locator(".handover-launch-watch")
+                await expect(first_day.locator("dt")).to_have_text(['مين بتابع الطلبات؟', 'لو نموذج الحجز تعطّل؟'])
+                await expect(first_day.locator("dd").first).to_contain_text('حدا ينوب عنه إذا غاب')
+                await expect(first_day.locator("dd").last).to_contain_text('الفريق فعلاً بيتابعها')
+                assert await first_day.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await first_day.screenshot(path=output / "handover-first-day-ar-390.png", animations="disabled")
                 ar_restore_tip = faq.locator(".handover-restore-tip")
                 await expect(ar_restore_tip).to_contain_text("ترجع النسخة الاحتياطية بمكان منفصل")
                 ar_restore = ar_restore_tip.get_by_role("link", name="شوف مثال فحص النسخة الاحتياطية")
@@ -192,6 +199,13 @@ async def main():
                 if engine.name == "chromium" and width == 390:
                     await change.screenshot(path=output / "handover-access-change-en-390.png",
                                             animations="disabled")
+                first_day = english.locator(".handover-launch-watch")
+                await expect(first_day.locator("dt")).to_have_text(['Who checks requests?', 'What if the form stops working?'])
+                await expect(first_day.locator("dd").first).to_contain_text('a backup if they’re away')
+                await expect(first_day.locator("dd").last).to_contain_text('your team is actually checking')
+                assert await first_day.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await first_day.screenshot(path=output / "handover-first-day-en-390.png", animations="disabled")
                 en_restore_tip = english.locator(".handover-restore-tip")
                 await expect(en_restore_tip).to_contain_text("a backup restored to a separate test site")
                 en_restore = en_restore_tip.get_by_role("link", name="See a backup restore example")
