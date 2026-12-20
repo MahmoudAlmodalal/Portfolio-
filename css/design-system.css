@@ -2958,7 +2958,7 @@ button:focus-visible {
   gap: .35em;
   margin-block: .35em;
 }
-.handover-link-pair > p {
+.handover-link-check .handover-link-pair > p {
   min-inline-size: 0;
   margin: 0;
   padding: .3em .4em;
