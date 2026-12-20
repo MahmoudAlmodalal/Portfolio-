@@ -28,7 +28,11 @@ async def main():
                     await page.add_style_tag(content="html { font-size: 200% !important; }")
                 if width <= 600:
                     await expect(starters).to_be_hidden()
-                    await page.locator("#project-shortcuts summary").press("Enter")
+                    await page.locator("#project-shortcuts > summary").press("Enter")
+                starter_panel = page.locator(".project-search-starter-panel")
+                toggle = starter_panel.locator("summary")
+                await expect(starters).to_be_hidden()
+                await toggle.press("Enter")
                 await expect(starters).to_be_visible()
                 field = page.get_by_role("searchbox", name="Find a project")
                 assert await starters.evaluate("""el => [...el.querySelectorAll('button')].every(btn => {

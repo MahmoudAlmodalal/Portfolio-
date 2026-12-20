@@ -1389,7 +1389,7 @@ if (searchField && searchUI && searchClear) {
     else if (projectNoResults) revealProjectHeading(projectNoResults.querySelector('h3'), projectNoResults);
   });
   searchClear.addEventListener('click', clearProjectQuery);
-  const searchStarters = document.querySelector('.project-search-starters');
+  const searchStarters = document.querySelector('.project-search-starter-panel');
   if (searchStarters) searchStarters.hidden = false;
   searchStarters?.querySelectorAll('[data-project-search-starter]').forEach(button => {
     button.addEventListener('click', () => {

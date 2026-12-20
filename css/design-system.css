@@ -4514,3 +4514,22 @@ body.lightbox-open { touch-action: auto; }
   cursor: pointer;
 }
 .project-search-starters > button:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: -3px; }
+
+.project-search-starter-panel { min-inline-size: 0; align-self: start; }
+.project-search-starter-panel > summary {
+  min-block-size: 46px;
+  padding: .6rem .65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2);
+  background: var(--paper-strong);
+  color: var(--accent-dark);
+  font-size: .85rem;
+  font-weight: 650;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1180px) {
+  .case-index-extras:has(.project-search-starter-panel:not([hidden])) {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, .85fr);
+  }
+}
