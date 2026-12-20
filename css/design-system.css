@@ -4442,3 +4442,16 @@ body.lightbox-open { touch-action: auto; }
   max-inline-size: 100%;
   font: inherit;
 }
+
+/* A visitor can compare browser demos without scrolling through the gallery. */
+.browser-demo-return {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-block-size: 46px;
+  max-inline-size: 100%;
+  color: var(--accent-dark);
+  line-height: 1.35;
+  text-underline-offset: .18em;
+}
+.browser-demo-return span { flex: none; }

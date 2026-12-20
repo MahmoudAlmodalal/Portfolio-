@@ -85,6 +85,17 @@ jobs:
           path: qa-artifacts/gallery-skip-*-390.png
           if-no-files-found: error
           retention-days: 2
+      - name: Verify that visitors can compare browser demos without scrolling
+        if: matrix.check == 'interactions'
+        run: python tests/browser_demo_return.py
+      - name: Save the return controls for browser demos
+        if: matrix.check == 'interactions'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-browser-demo-return-proof
+          path: qa-artifacts/browser-demo-return-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the Arabic entrance to the full work search
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_full_gallery_search.py
