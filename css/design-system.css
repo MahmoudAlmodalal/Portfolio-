@@ -4494,3 +4494,23 @@ body.lightbox-open { touch-action: auto; }
 @media (any-pointer: coarse) {
   .lightbox-swipe-hint:not([hidden]) { display: block; }
 }
+
+.project-search-starters { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; margin-top: .5rem; }
+.project-search-starters > span { color: var(--muted); font-size: .85rem; margin-inline-end: .2rem; }
+.project-search-starters > button {
+  min-block-size: 46px;
+  min-inline-size: 46px;
+  max-inline-size: 100%;
+  padding: .35em .7em;
+  text-align: start;
+  overflow-wrap: anywhere;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 650;
+  color: var(--accent-dark);
+  background: var(--paper-strong);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2);
+  cursor: pointer;
+}
+.project-search-starters > button:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: -3px; }

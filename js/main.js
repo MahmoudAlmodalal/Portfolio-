@@ -1389,6 +1389,21 @@ if (searchField && searchUI && searchClear) {
     else if (projectNoResults) revealProjectHeading(projectNoResults.querySelector('h3'), projectNoResults);
   });
   searchClear.addEventListener('click', clearProjectQuery);
+  searchUI.querySelectorAll('[data-project-search-starter]').forEach(button => {
+    button.addEventListener('click', () => {
+      const all = filterBar?.querySelector('[data-filter="all"]');
+      if (all) applyProjectCategory(all);
+      searchField.value = button.dataset.projectSearchStarter;
+      searchField.dispatchEvent(new Event('input'));
+      const url = new URL(location.href);
+      if (url.searchParams.has('work') || url.searchParams.has('find')) {
+        url.searchParams.delete('work');
+        url.searchParams.delete('find');
+        history.replaceState(history.state, '', url.href);
+      }
+      searchField.focus();
+    });
+  });
 }
 
 projectRecoveryAllCategories?.addEventListener('click', () => {
