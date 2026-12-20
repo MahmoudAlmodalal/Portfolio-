@@ -32,6 +32,17 @@ async def main():
                 }""")
                 draft = page.get_by_role("link", name="Start a project email")
                 assert urlsplit(await draft.get_attribute("href")).query, "The guided draft remains separate."
+                guided_card = page.get_by_role("group", name="Start with a few questions")
+                direct_card = page.get_by_role("group", name="Write your own email")
+                await expect(guided_card.get_by_role("link", name="Start a project email")).to_be_visible()
+                await expect(direct_card.get_by_role("link", name="ghg17273@gmail.com", exact=True)).to_be_visible()
+                one, two = await guided_card.bounding_box(), await direct_card.bounding_box()
+                assert one and two
+                if width == 1440:
+                    assert one["x"] + one["width"] <= two["x"]
+                    assert abs(one["y"] - two["y"]) < 1
+                else:
+                    assert one["y"] + one["height"] <= two["y"]
                 await direct.focus()
                 await expect(direct).to_be_focused()
                 if engine.name == "chromium" and scale == 100:
