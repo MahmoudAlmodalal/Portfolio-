@@ -69,6 +69,11 @@ async def main():
                     await expect(section.locator("dt")).to_have_text(labels)
                     await expect(section.locator("dd").nth(1)).to_contain_text("قبل الدفع" if language == "ar" else "before payment")
                     await expect(section.locator("dd").nth(2)).to_contain_text("إرجاع" if language == "ar" else "return")
+                    enquiry_state = section.locator(".commerce-scope-grid .catalogue-order-boundary")
+                    await expect(enquiry_state).to_contain_text(
+                        "وصل استفسارك. لسه ما تمّ تأكيد أي طلب" if language == "ar"
+                        else "We received your enquiry. No order has been placed yet.")
+                    assert await enquiry_state.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     jumps = section.locator(".commerce-check-jump")
                     await expect(jumps).to_have_count(3)
                     if engine.name == "chromium" and width == 390:
