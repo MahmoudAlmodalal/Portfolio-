@@ -864,7 +864,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .handover-link-check figcaption { font-weight: 700; }
 .handover-link-check .handover-printed-link {
   margin-block: .55rem 0;
-  padding-block-start: .55rem;
+  padding-block-start: max(8px, .55rem);
   border-block-start: 1px dashed currentColor;
 }
 
