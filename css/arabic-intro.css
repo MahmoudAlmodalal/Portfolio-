@@ -1479,8 +1479,16 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   padding: .4rem .5rem;
   background: var(--surface);
 }
-.delivery-total-example > span { display: block; }
-.delivery-total-example > span + span { margin-block-start: .2em; }
+.delivery-total-example > .delivery-total-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .45em;
+  padding-block: .25em;
+  border-block-end: 1px dotted currentColor;
+}
+.delivery-total-row small { display: block; font-size: .88em; }
+.delivery-total-row b { font-variant-numeric: tabular-nums; }
 .delivery-check-state + .delivery-check-state {
   border-block-start: 1px solid var(--line);
   padding-block-start: .4em;

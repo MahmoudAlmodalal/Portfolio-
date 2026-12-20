@@ -146,6 +146,16 @@ async def main():
                     await expect(totals.locator("b")).to_have_text(
                         ["٤٥", "٤٨"] if language == "ar" else ["45", "48"])
                     assert await totals.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    rows = totals.locator(".delivery-total-row")
+                    await expect(rows).to_have_count(2)
+                    total_label = "المجموع" if language == "ar" else "Total"
+                    await expect(rows.locator(".delivery-total-value small")).to_have_text([total_label, total_label])
+                    for row in await rows.all():
+                        assert await row.evaluate("""el => {
+                            const amount = el.querySelector('.delivery-total-value').getBoundingClientRect();
+                            const label = el.firstElementChild.getBoundingClientRect();
+                            return el.scrollWidth <= el.clientWidth + 1 && Math.abs(amount.top - label.top) < 3;
+                        }"""), (language, width)
                     assert await delivery.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     if engine.name == "chromium" and width == 390:
                         await delivery.screenshot(path=out / f"shop-first-scope-delivery-{language}-390.png",
