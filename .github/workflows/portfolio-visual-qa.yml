@@ -39,7 +39,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        check: [focused, focused-journeys, renders, interactions]
+        # Split the longest serial lane without changing checks or their evidence.
+        check: [focused, focused-journeys, focused-journeys-b, renders, interactions]
     steps:
       - name: Checkout portfolio
         uses: actions/checkout@v4
@@ -548,16 +549,16 @@ jobs:
         if: matrix.check == 'focused-journeys'
         run: python tests/myshell_example.py
       - name: Verify the enquiry and booking service choices
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/enquiry_booking_choices.py
       - name: Verify the lecture attendance spreadsheet example
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/lecture_attendance_example.py
       - name: Verify when a document answer should not guess
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/document_answer_boundaries.py
       - name: Save the illustrative return policy by purchase channel
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-policy-channel-proof
@@ -565,7 +566,7 @@ jobs:
           if-no-files-found: error
           retention-days: 2
       - name: Save the conflicting policy examples
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-policy-conflict-proof
@@ -573,7 +574,7 @@ jobs:
           if-no-files-found: error
           retention-days: 2
       - name: Save the draft-only support pilot in both languages
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-support-draft-pilot-proof
@@ -581,10 +582,10 @@ jobs:
           if-no-files-found: error
           retention-days: 2
       - name: Verify the Arabic sample preview guide
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/arabic_preview_guide.py
       - name: Save the direct Arabic demo link proof
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-arabic-demo-link-proof
@@ -592,10 +593,10 @@ jobs:
           if-no-files-found: error
           retention-days: 2
       - name: Check keyboard navigation between the two preview guides
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/preview_guide_languages.py
       - name: Save both preview guide language controls
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-preview-guide-language-proof
@@ -605,10 +606,10 @@ jobs:
           if-no-files-found: error
           retention-days: 2
       - name: Verify project steps in both languages
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/process_language_routes.py
       - name: Save the bilingual links to more booking messages
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-preview-booking-messages-proof
@@ -633,10 +634,10 @@ jobs:
         if: matrix.check == 'focused'
         run: python tests/quick_tasks_illustration.py
       - name: Verify the Arabic draft retains edits until explicitly replaced
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/arabic_draft_replace.py
       - name: Save the Arabic draft length hint
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-arabic-draft-length-proof
@@ -646,10 +647,10 @@ jobs:
           if-no-files-found: error
           retention-days: 2
       - name: Verify the project search shortcut and preserved query
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/gallery_search_shortcut.py
       - name: Save the gallery search shortcut evidence
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-gallery-search-shortcut-proof
@@ -671,19 +672,19 @@ jobs:
           if-no-files-found: error
           retention-days: 2
       - name: Verify direct links to the saved Arabic case images
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/arabic_image_zoom_links.py
       - name: Verify the Arabic booking workflow illustration
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/arabic_booking_workflow.py
       - name: Verify the printable Arabic selected work summary
         if: matrix.check == 'focused'
         run: python tests/print_arabic_portfolio.py
       - name: Verify the printable selected work summary
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/print_portfolio_summary.py
       - name: Save the English print fallback
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-english-print-fallback-proof
@@ -708,7 +709,7 @@ jobs:
         if: matrix.check == 'focused'
         run: python tests/reopen_preview.py
       - name: Verify career timeline headings and mobile reading order
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/experience_timeline.py
       - name: Verify the local team follow-up example
         if: matrix.check == 'focused'
@@ -722,13 +723,13 @@ jobs:
           if-no-files-found: error
           retention-days: 2
       - name: Check service links for catalogue and marketplace clients
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/commerce_service_paths.py
       - name: Check the layout of one search result with a note
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/single_result_note_layout.py
       - name: Save the single-project result label
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-single-match-count-proof
@@ -750,7 +751,7 @@ jobs:
         if: matrix.check == 'focused'
         run: python tests/voltgrid_design_label.py
       - name: Check Arabic project deliverables at each step
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/arabic_project_steps.py
       - name: Verify reciprocal language links for services
         if: matrix.check == 'focused'
@@ -966,16 +967,16 @@ jobs:
         if: matrix.check == 'focused'
         run: python tests/booking_workflow_link.py
       - name: Verify fallback from a missing small Arabic preview
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/arabic_thumbnail_recovery.py
       - name: Verify smaller Arabic gallery thumbnails on mobile
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/arabic_responsive_thumbnails.py
       - name: Verify Arabic example navigation in high contrast
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/arabic_gallery_contrast.py
       - name: Save short-example high contrast proof
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-arabic-short-contrast-proof
@@ -983,10 +984,10 @@ jobs:
           if-no-files-found: error
           retention-days: 2
       - name: Verify choosing another Arabic example by keyboard
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/arabic_sample_chooser.py
       - name: Save the short Arabic example shortcuts
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-arabic-short-examples-proof
@@ -998,10 +999,10 @@ jobs:
           if-no-files-found: error
           retention-days: 2
       - name: Verify copying each short Arabic example without sending
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/arabic_short_example_links.py
       - name: Save the short library example's copy confirmation
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-short-library-share-proof
@@ -1009,19 +1010,19 @@ jobs:
           if-no-files-found: error
           retention-days: 2
       - name: Verify the Arabic first-message example and privacy note
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/arabic_first_message.py
       - name: Verify Arabic contact profile shortcut
         if: matrix.check == 'focused'
         run: python tests/arabic_contact_profile.py
       - name: Check the Momentum planning example and overview
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/momentum_example.py
       - name: Verify client-facing inventory pilot evidence
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/inventory_pilot_proof.py
       - name: Save the changes-after-backup examples
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-changes-after-backup-proof
@@ -1035,10 +1036,10 @@ jobs:
         if: matrix.check == 'interactions'
         run: python tests/gallery_language_links.py
       - name: Verify the bilingual school attendance example
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/attendance_example.py
       - name: Save the unmarked-attendance example
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-attendance-not-marked-proof
@@ -1050,25 +1051,25 @@ jobs:
           if-no-files-found: error
           retention-days: 2
       - name: Verify gallery expansion from the count
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/results_toggle.py
       - name: Verify CV print controls
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/cv_print_action.py
       - name: Verify keyboard focus on a preview retry
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/preview_retry.py
       - name: Verify teaching sample and outline link
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/teaching_sample.py
       - name: Verify desktop project spacing
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/desktop_work_spacing.py
       - name: Verify current portfolio search sharing
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/share_current_results.py
       - name: Save the results-copy disclosure next to the Arabic route
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-search-copy-disclosure-proof
@@ -1076,7 +1077,7 @@ jobs:
           if-no-files-found: error
           retention-days: 2
       - name: Save the category-only fallback labels
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-gallery-category-fallback-proof
@@ -1084,7 +1085,7 @@ jobs:
           if-no-files-found: error
           retention-days: 2
       - name: Save the focused gallery copy fallback
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-gallery-copy-keeps-focus-proof
@@ -1120,16 +1121,16 @@ jobs:
         if: matrix.check == 'interactions'
         run: python tests/native_preview_destinations.py
       - name: Verify catalogue and marketplace paths
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/marketplace_examples.py
       - name: Verify the uncropped marketplace preview
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/full_marketplace_preview.py
       - name: Verify the client message example
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/first_message_example.py
       - name: Save the first-version client checks
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-first-message-check-proof
@@ -1137,7 +1138,7 @@ jobs:
           if-no-files-found: error
           retention-days: 2
       - name: Save both client timing examples
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-contact-timing-proof
@@ -1145,10 +1146,10 @@ jobs:
           if-no-files-found: error
           retention-days: 2
       - name: Verify using the Arabic enquiry example without overwriting drafts
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         run: python tests/arabic_contact_demo_fill.py
       - name: Save the filled Arabic enquiry example
-        if: matrix.check == 'focused-journeys'
+        if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-arabic-enquiry-demo-proof

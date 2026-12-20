@@ -4,7 +4,7 @@ set -euo pipefail
 
 case "${1:-}" in
   renders) browsers=(chromium) ;;
-  focused|focused-journeys|interactions) browsers=(chromium firefox webkit) ;;
+  focused|focused-journeys|focused-journeys-b|interactions) browsers=(chromium firefox webkit) ;;
   *) echo "Unknown portfolio browser test group: ${1:-<missing>}" >&2; exit 2 ;;
 esac
 

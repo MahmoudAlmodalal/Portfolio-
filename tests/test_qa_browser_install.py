@@ -75,6 +75,15 @@ exec env "$@"
         self.assertEqual(calls, ["hosted APT options checked", expected, "wait 10",
                                  "hosted APT options checked", expected, "-m playwright install chromium firefox webkit"])
 
+    def test_both_journey_groups_run_all_three_engines(self):
+        expected = ["-m playwright install-deps chromium firefox webkit",
+                    "-m playwright install chromium firefox webkit"]
+        for group in ("focused-journeys", "focused-journeys-b"):
+            with self.subTest(group=group):
+                result, calls = self.simulate(group)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(calls, expected)
+
     def test_browser_download_failure_is_not_hidden(self):
         result, calls = self.simulate("renders", download_exit=17)
         self.assertEqual(result.returncode, 17)
