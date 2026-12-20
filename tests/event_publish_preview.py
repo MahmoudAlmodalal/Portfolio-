@@ -1,0 +1,47 @@
+"""The bilingual draft/published example has a native keyboard disclosure."""
+import asyncio
+from pathlib import Path
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+CASES = (
+    ("en", "index.html", "case-andalusia", ["Draft for review", "Published event"], "not a claim"),
+    ("ar", "ar.html", "example-andalusia-ar", ["مسودة للعميل يراجعها", "فعالية منشورة"], "مش وصف"),
+)
+
+
+async def main():
+    out = ROOT / "qa-artifacts"
+    out.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for lang, file, slug, states, qualifier in CASES:
+                for width, scripts in ((390, False), (320, True), (1440, True)):
+                    page = await browser.new_page(viewport={"width": width, "height": 900},
+                                                  java_script_enabled=scripts, reduced_motion="reduce")
+                    await page.route("https://**/*", lambda route: route.abort())
+                    await page.goto((ROOT / file).as_uri() + "#" + slug)
+                    if width == 320:
+                        await page.add_style_tag(content="html { font-size: 200% !important; }")
+                    box = page.locator("#" + slug + " .event-publish-check")
+                    summary = box.locator("summary")
+                    await expect(box.locator("dd").first).to_be_hidden()
+                    await summary.press("Enter")
+                    await expect(summary).to_be_focused()
+                    await expect(box.locator("dt")).to_have_text(states)
+                    await expect(box.locator("p")).to_contain_text(qualifier)
+                    await expect(box.locator("dd").last).to_be_visible()
+                    dims = await summary.bounding_box()
+                    assert dims and dims["height"] >= 44 and dims["x"] >= 0 and dims["x"] + dims["width"] <= width + 1
+                    assert await box.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and width == 390:
+                        await box.screenshot(path=out / f"event-publish-{lang}-390.png", animations="disabled")
+                    await summary.press("Enter")
+                    await expect(box.locator("dd").first).to_be_hidden()
+                    await page.close()
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

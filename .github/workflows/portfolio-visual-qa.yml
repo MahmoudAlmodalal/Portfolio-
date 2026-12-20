@@ -142,6 +142,17 @@ jobs:
           path: qa-artifacts/search-starters-*.png
           if-no-files-found: error
           retention-days: 2
+      - name: Verify the bilingual event draft and publish example
+        if: matrix.check == 'interactions'
+        run: python tests/event_publish_preview.py
+      - name: Save the event review example on mobile
+        if: matrix.check == 'interactions'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-event-publish-proof
+          path: qa-artifacts/event-publish-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the Arabic entrance to the full work search
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_full_gallery_search.py

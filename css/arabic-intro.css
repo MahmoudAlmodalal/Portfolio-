@@ -2474,3 +2474,24 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .booking-visual-chooser button { min-inline-size: 0; max-inline-size: 100%; white-space: normal; }
 .booking-visual-chooser button[aria-pressed="true"] { background: var(--brick); color: var(--surface); }
 .booking-visual-current { flex-basis: 100%; font-size: .87rem; color: var(--quiet); }
+
+.event-publish-check {
+  margin-block: .65rem;
+  padding-inline: .6rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.event-publish-check summary {
+  min-block-size: 46px;
+  padding-block: .6rem;
+  color: var(--brick);
+  font-weight: 700;
+  cursor: pointer;
+}
+.event-publish-check dl { display: grid; gap: .5rem; margin: .4rem 0 .65rem; }
+.event-publish-check dl > div { padding: .45rem .55rem; border-inline-start: 3px solid var(--brick); }
+.event-publish-check dt { font-weight: 700; }
+.event-publish-check dd { margin: .2em 0 0; }
+@media print { .event-publish-check { display: none; } }
