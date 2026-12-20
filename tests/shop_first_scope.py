@@ -96,6 +96,12 @@ async def main():
                         "مش عملية بيع حقيقية" if language == "ar" else "not a live sale")
                     await expect(price_check.locator(".catalogue-check-prices strong")).to_have_text(
                         ["٢٠", "٢٢"] if language == "ar" else ["20", "22"])
+                    public_price = price_check.locator(".catalogue-public-price-check")
+                    await expect(public_price).to_contain_text(
+                        "قائمة المنتجات وصفحة المنتج يعرضوا ٢٢" if language == "ar"
+                        else "The product list and the product page should both show 22")
+                    await expect(public_price).to_contain_text(
+                        "إذا وحدة لسه بتعرض ٢٠" if language == "ar" else "If one still shows 20")
                     await expect(price_check.locator("a, button, input, form")).to_have_count(0)
                     assert await price_check.evaluate("""el => [el, ...el.querySelectorAll('p')].every(part =>
                         part.scrollWidth <= part.clientWidth + 1)"""), (engine.name, width, language)
