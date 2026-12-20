@@ -126,7 +126,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-arabic-booking-visual-proof
-          path: qa-artifacts/arabic-booking-visual-390.png
+          path: |
+            qa-artifacts/arabic-booking-visual-390.png
+            qa-artifacts/arabic-booking-controls-first-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify the Arabic entrance to the full work search

@@ -1090,6 +1090,11 @@
         <button type="submit" autofocus>سكّر المعاينة</button>
       </form>
     </div>
+    <div id="booking-visual-chooser" class="booking-visual-chooser" role="group" aria-label="صور رحلة الحجز" hidden>
+      <button type="button" data-booking-visual-choice="0" aria-pressed="true">لقطة العميل</button>
+      <button type="button" data-booking-visual-choice="1" aria-pressed="false">رسم رحلة المركز</button>
+      <p id="booking-visual-current" class="booking-visual-current" role="status"></p>
+    </div>
     <p id="sample-zoom-caption"></p>
     <div class="sample-zoom-media">
       <img id="sample-zoom-image" alt="" aria-hidden="true" hidden>
@@ -1097,11 +1102,6 @@
       <button id="sample-zoom-retry" type="button" hidden>جرّب تحميل الصورة مرة ثانية</button>
     </div>
     <a id="sample-zoom-original" href="images/live/edutracker.webp">افتح ملف الصورة الأصلي <span aria-hidden="true">↗</span></a>
-    <div id="booking-visual-chooser" class="booking-visual-chooser" role="group" aria-label="صور رحلة الحجز" hidden>
-      <button type="button" data-booking-visual-choice="0" aria-pressed="true">لقطة العميل</button>
-      <button type="button" data-booking-visual-choice="1" aria-pressed="false">رسم رحلة المركز</button>
-      <p id="booking-visual-current" class="booking-visual-current" role="status"></p>
-    </div>
   </dialog>
   <script src="js/arabic-brief.js" defer></script>
   <script src="js/preview-guide.js" defer></script>

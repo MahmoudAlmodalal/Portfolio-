@@ -2467,8 +2467,9 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   flex-wrap: wrap;
   align-items: center;
   gap: .35rem;
-  padding-block-start: .55rem;
-  border-block-start: 1px solid var(--line);
+  margin-block-start: .55rem;
+  padding-block: .45rem;
+  border-block: 1px solid var(--line);
 }
 .booking-visual-chooser button { min-inline-size: 0; max-inline-size: 100%; white-space: normal; }
 .booking-visual-chooser button[aria-pressed="true"] { background: var(--brick); color: var(--surface); }

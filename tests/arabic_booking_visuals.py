@@ -13,8 +13,8 @@ async def main():
     async with async_playwright() as p:
         for engine in (p.chromium, p.firefox, p.webkit):
             browser = await engine.launch()
-            for width in (390, 320, 1440):
-                page = await browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
+            for width, height in ((390, 700), (320, 568), (1440, 900)):
+                page = await browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
                 await page.goto(HOME + "#example-booking-ar")
                 if width == 320:
@@ -29,6 +29,21 @@ async def main():
                 original = dialog.locator("#sample-zoom-original")
                 await expect(customer).to_have_attribute("aria-pressed", "true")
                 await expect(image).to_be_visible()
+                await expect(customer).to_be_in_viewport(ratio=1)
+                await expect(center).to_be_in_viewport(ratio=1)
+                positions = await dialog.evaluate("""el => [
+                    el.querySelector('#booking-visual-chooser').getBoundingClientRect().bottom,
+                    el.querySelector('.sample-zoom-media').getBoundingClientRect().top,
+                    el.scrollTop
+                ]""")
+                assert positions[0] <= positions[1] + 1 and positions[2] <= 1, (engine.name, width, positions)
+                await expect(dialog.get_by_role("button", name="سكّر المعاينة")).to_be_focused()
+                await page.keyboard.press("Tab")
+                await expect(customer).to_be_focused()
+                await page.keyboard.press("Tab")
+                await expect(center).to_be_focused()
+                if engine.name == "chromium" and width == 390:
+                    await dialog.screenshot(path=out / "arabic-booking-controls-first-390.png", animations="disabled")
                 await center.press("Enter")
                 await expect(center).to_be_focused()
                 await expect(center).to_have_attribute("aria-pressed", "true")
