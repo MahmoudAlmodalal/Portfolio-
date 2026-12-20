@@ -1487,6 +1487,21 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .commerce-catalogue-check p { margin: .4rem 0 0; }
 .catalogue-check-prices p { margin: 0; padding: .3rem .45rem; border: 1px solid currentColor; }
 .catalogue-check-prices strong { display: block; }
+.catalogue-public-price-check ul {
+  list-style: none;
+  margin: .35rem 0;
+  padding: 0;
+}
+.catalogue-public-price-check li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .6em;
+  padding: .22rem .35rem;
+  border-block-end: 1px dotted currentColor;
+}
+.catalogue-public-price-check li strong { font-variant-numeric: tabular-nums; }
+
 .commerce-scope-actions { display: flex; flex-wrap: wrap; gap: .15rem 1rem; }
 .commerce-scope-actions a { min-block-size: 44px; min-inline-size: 0; max-inline-size: 100%; }
 /* Keep this shortcut above the generic .sample-copy link minimum. */

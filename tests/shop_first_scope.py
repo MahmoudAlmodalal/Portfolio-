@@ -97,9 +97,12 @@ async def main():
                     await expect(price_check.locator(".catalogue-check-prices strong")).to_have_text(
                         ["٢٠", "٢٢"] if language == "ar" else ["20", "22"])
                     public_price = price_check.locator(".catalogue-public-price-check")
-                    await expect(public_price).to_contain_text(
-                        "قائمة المنتجات وصفحة المنتج يعرضوا ٢٢" if language == "ar"
-                        else "The product list and the product page should both show 22")
+                    price_views = public_price.get_by_role("list").get_by_role("listitem")
+                    await expect(price_views).to_have_text(
+                        ["قائمة المنتجات ٢٢", "صفحة المنتج ٢٢"] if language == "ar"
+                        else ["Product list 22", "Product page 22"])
+                    assert await price_views.evaluate_all("""items => items.every(el =>
+                        el.scrollWidth <= el.clientWidth + 1)"""), (engine.name, width, language)
                     await expect(public_price).to_contain_text(
                         "إذا وحدة لسه بتعرض ٢٠" if language == "ar" else "If one still shows 20")
                     await expect(price_check.locator("a, button, input, form")).to_have_count(0)
