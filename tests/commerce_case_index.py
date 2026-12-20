@@ -86,23 +86,23 @@ async def main():
                             "el => [...el.children].map(li => li.getBoundingClientRect().top)")
                         assert all(b > a for a, b in zip(positions, positions[1:])), (engine.name, positions)
                     if scale == 200 or width >= 1180:
-                        title = shortcuts.get_by_role("link", name=CASES[1][0]).locator("strong")
-                        word_layout = await title.evaluate("""el => {
-                            const word = 'marketplace';
-                            const text = el.firstChild;
-                            const offset = text.textContent.indexOf(word);
-                            if (offset < 0) return {fragments: 0};
-                            const range = new Range();
-                            range.setStart(text, offset);
-                            range.setEnd(text, offset + word.length);
-                            return {fragments: range.getClientRects().length,
-                                    labelWidth: el.clientWidth,
-                                    panelWidth: el.closest('details').clientWidth};
-                        }""")
-                        assert word_layout["fragments"] == 1, (engine.name, width, scale, word_layout)
-                        if engine.name == "chromium" and width == 1440 and name == CASES[0][0]:
-                            await title.locator("xpath=../..").screenshot(
-                                path=output / "commerce-case-index-marketplace-label-1440.png", animations="disabled")
+                        for label, word in ((CASES[1][0], "marketplace"), ("School attendance EduTracker", "attendance")):
+                            title = shortcuts.get_by_role("link", name=label).locator("strong")
+                            word_layout = await title.evaluate("""(el, word) => {
+                                const text = el.firstChild;
+                                const offset = text.textContent.indexOf(word);
+                                if (offset < 0) return {fragments: 0};
+                                const range = new Range();
+                                range.setStart(text, offset);
+                                range.setEnd(text, offset + word.length);
+                                return {fragments: range.getClientRects().length,
+                                        labelWidth: el.clientWidth,
+                                        panelWidth: el.closest('details').clientWidth};
+                            }""", word)
+                            assert word_layout["fragments"] == 1, (engine.name, width, scale, label, word_layout)
+                            if engine.name == "chromium" and width == 1440 and name == CASES[0][0]:
+                                await title.locator("xpath=../..").screenshot(
+                                    path=output / f"commerce-case-index-{word}-label-1440.png", animations="disabled")
                     if engine.name == "chromium" and name == CASES[0][0]:
                         await shortcuts.screenshot(path=output / f"commerce-case-index-{width}.png",
                                                    animations="disabled")
