@@ -1355,6 +1355,16 @@ if (searchField && searchUI && searchClear) {
   searchUI.hidden = false;
   searchField.value = sharedQuery;
   applyProjectQuery();
+  document.querySelector('.gallery-search-route[href="#project-search"]')?.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.currentTarget;
+    event.preventDefault();
+    // Keep the query and Back history, without the browser's stale fragment scroll.
+    if (location.hash !== link.hash) history.pushState(history.state, '', link.hash);
+    searchField.focus({ preventScroll: true });
+    keepFocusedJumpVisible(searchField, searchField, link.hash, { trackLateScroll: true, from: link });
+  });
   searchField.addEventListener('input', () => {
     applyProjectQuery();
     isProjectsExpanded = false;

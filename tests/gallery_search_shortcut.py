@@ -51,10 +51,24 @@ async def main():
                 await expect(field).to_be_focused()
                 await expect(field).to_be_in_viewport()
                 await expect(field).to_have_value('clientMORE')
+                await page.wait_for_function("""() => {
+                    const field = document.getElementById('project-search');
+                    const bounds = field.getBoundingClientRect();
+                    const header = document.getElementById('site-nav').getBoundingClientRect().bottom;
+                    const dock = document.getElementById('mobile-dock').getBoundingClientRect();
+                    return bounds.top >= header && bounds.bottom <= (dock.height ? dock.top : innerHeight);
+                }""")
                 assert await page.evaluate('document.documentElement.scrollWidth === innerWidth')
                 if engine.name == 'chromium' and width == 390:
                     await page.locator('#project-search-ui').screenshot(
                         path=output / 'gallery-search-focused-390.png', animations='disabled')
+                await page.go_back()
+                await expect(page).to_have_url(START)
+                await expect(field).to_have_value('clientMORE')
+                await shortcut.click()
+                await expect(page).to_have_url(START.replace('#projects', '#project-search'))
+                await expect(field).to_be_focused()
+                await expect(field).to_be_in_viewport()
                 await page.close()
             await browser.close()
 
