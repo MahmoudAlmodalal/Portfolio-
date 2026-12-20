@@ -30,7 +30,7 @@ async def main():
                 await expect(page).to_have_url(URL.replace("#case-bookflow-lms", "#project-shortcuts"))
                 chooser = page.locator("#project-shortcuts")
                 await expect(chooser).to_have_attribute("open", "")
-                await expect(chooser.locator("summary")).to_be_in_viewport()
+                await expect(chooser.locator(":scope > summary")).to_be_in_viewport()
                 await expect(chooser.get_by_role("link", name="See a library loan example", exact=True)).to_be_visible()
                 await page.goto(URL)
                 await expect(case.get_by_text("Demo page screenshot", exact=True)).to_be_visible()

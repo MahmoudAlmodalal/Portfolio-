@@ -1085,7 +1085,7 @@ if (exampleShortcuts) {
   const adaptShortcuts = () => {
     const active = document.activeElement;
     // Preserve a focused index control even when it sits outside the list.
-    const focusInside = active !== exampleShortcuts.querySelector('summary') && exampleShortcuts.contains(active);
+    const focusInside = active !== exampleShortcuts.querySelector(':scope > summary') && exampleShortcuts.contains(active);
     exampleShortcuts.open = !compactShortcuts.matches || focusInside ||
       location.hash === '#project-shortcuts';
   };

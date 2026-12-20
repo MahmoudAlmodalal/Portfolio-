@@ -65,7 +65,7 @@ async def main():
                                 # preceding case. Close it the way a visitor can, then
                                 # check that each return link reopens a closed chooser.
                                 if await panel.get_attribute("open") is not None:
-                                    await panel.locator("summary").press("Enter")
+                                    await panel.locator(":scope > summary").press("Enter")
                                 await expect(panel).not_to_have_attribute("open", "")
                             assert await link.evaluate("a => a.getBoundingClientRect().height >= 44")
                             await link.focus()
