@@ -4419,9 +4419,11 @@ body.lightbox-open { touch-action: auto; }
 .policy-channel-example dd { margin-inline-start: 0; }
 
 .handover-link-share { margin-block: .35em .65em; }
-.handover-link-share :is(button, a):not([hidden]) {
+.process-handover .handover-link-share > :is([data-checklist-link], [data-checklist-copy]):not([hidden]) {
   display: inline-flex;
-  min-block-size: 44px;
+  box-sizing: border-box;
+  min-height: 46px;
+  min-block-size: 46px;
   max-inline-size: 100%;
   align-items: center;
   padding-inline: .55em;

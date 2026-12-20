@@ -36,11 +36,15 @@ async def main():
                     if not js:
                         await expect(direct).to_be_visible()
                         await expect(direct).to_have_attribute("href", "#" + target)
-                        assert (await direct.bounding_box())["height"] >= 44
+                        await expect(direct).to_have_css("min-height", "46px")
+                        height = (await direct.bounding_box())["height"]
+                        assert height >= 44, (engine.name, lang, js, height)
                         await expect(button).to_have_count(0)
                         continue
                     await expect(direct).to_be_hidden()
-                    assert (await button.bounding_box())["height"] >= 44
+                    await expect(button).to_have_css("min-height", "46px")
+                    height = (await button.bounding_box())["height"]
+                    assert height >= 44, (engine.name, lang, js, height)
                     await page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
                         configurable: true, value: {writeText: async value => { window.checklistCopy = value; }}
                     })""")
