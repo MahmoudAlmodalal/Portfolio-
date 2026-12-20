@@ -450,6 +450,16 @@ jobs:
       - name: Verify shortcuts to sample browser demos without opening external sites
         if: matrix.check == 'focused-journeys'
         run: python tests/browser_demo_choices.py
+      - name: Save the Arabic browser demo shortcut and destination
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-arabic-browser-demo-finder-proof
+          path: |
+            qa-artifacts/arabic-browser-demo-finder-390.png
+            qa-artifacts/browser-demo-choices-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the Arabic direct email shortcut without opening mail
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_direct_email_shortcut.py

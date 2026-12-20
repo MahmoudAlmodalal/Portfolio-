@@ -212,6 +212,21 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   color: var(--quiet);
   font-size: .85rem;
 }
+.arabic-demo-finder {
+  margin-block: .35rem .8rem;
+  padding-inline: .7rem;
+  border-inline-start: 2px solid var(--line);
+}
+.arabic-demo-finder a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  font-weight: 700;
+}
+.arabic-demo-finder p { margin: 0; color: var(--quiet); font-size: .87rem; }
 .samples .gallery-language-route {
   display: inline-flex;
   align-items: center;

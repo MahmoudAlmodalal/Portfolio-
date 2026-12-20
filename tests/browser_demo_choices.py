@@ -133,6 +133,27 @@ async def main():
                     if engine.name == "chromium" and width == 1440:
                         await navigation.screenshot(path=output / "separate-demo-gallery-1440.png",
                                                     animations="disabled")
+                await page.goto((ROOT / "ar.html").as_uri() + "#samples")
+                finder = page.locator(".arabic-demo-finder")
+                arabic = finder.get_by_role("link", name="بدّك تجرّب مثال بنفسك؟")
+                await expect(arabic).to_have_attribute("href", "index.html#browser-demo-title")
+                await expect(arabic).to_have_attribute("hreflang", "en")
+                await expect(arabic).to_have_accessible_description(
+                    "بتروح لقائمة التجارب بالإنجليزي. اختَر تجربة كتب أو ترتيب ملفات أو تخطيط مهمة. ما بتنفتح أي تجربة تلقائيًا.")
+                assert await arabic.get_attribute("target") is None
+                await arabic.focus()
+                await expect(arabic).to_be_focused()
+                assert await finder.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                assert await arabic.evaluate("el => el.offsetHeight") >= 44
+                if engine.name == "chromium" and width == 390:
+                    await finder.screenshot(path=output / "arabic-browser-demo-finder-390.png",
+                                            animations="disabled")
+                tabs_before = len(page.context.pages)
+                await arabic.press("Enter")
+                await expect(page).to_have_url(URL + "#browser-demo-title")
+                assert len(page.context.pages) == tabs_before
+                await expect(navigation.get_by_role("heading")).to_be_in_viewport()
+                await expect(navigation.get_by_role("link")).to_have_count(3)
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts}: three demo cards and no external launch")
