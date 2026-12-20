@@ -926,7 +926,8 @@ function updateVisibleProjectCount() {
     if (projectResultName) projectResultName.textContent = singleTitle;
   }
   if (projectResultArabic) {
-    const arabicPath = arabicQuery && matches.length === 1
+    // A project name typed in English can still be read in Arabic.
+    const arabicPath = hasSearch && matches.length === 1
       ? matches[0].querySelector('a.case-arabic-link[hreflang="ar"]')?.getAttribute('href') || '' : '';
     // Use only the card's existing local case route, never the search phrase.
     const hasArabicExample = /^ar\.html#example-[a-z0-9-]+$/i.test(arabicPath);

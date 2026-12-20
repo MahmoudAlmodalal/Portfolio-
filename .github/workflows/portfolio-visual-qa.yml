@@ -878,7 +878,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-arabic-single-result-proof
-          path: qa-artifacts/bilingual-arabic-result-390.png
+          path: |
+            qa-artifacts/bilingual-arabic-result-390.png
+            qa-artifacts/arabic-result-from-english-name-*.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify preview controls in system high contrast
