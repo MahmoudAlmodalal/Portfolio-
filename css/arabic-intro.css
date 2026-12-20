@@ -1473,6 +1473,14 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border-block-start: 1px dotted currentColor;
   overflow-wrap: anywhere;
 }
+.delivery-check-refresh .delivery-total-example {
+  display: block;
+  margin-block-start: .5rem;
+  padding: .4rem .5rem;
+  background: var(--surface);
+}
+.delivery-total-example > span { display: block; }
+.delivery-total-example > span + span { margin-block-start: .2em; }
 .delivery-check-state + .delivery-check-state {
   border-block-start: 1px solid var(--line);
   padding-block-start: .4em;

@@ -141,6 +141,11 @@ async def main():
                         "رسوم التوصيل والمجموع للعنوان الجديد" if language == "ar"
                         else "new delivery fee and total for that address")
                     assert await address_change.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    totals = address_change.locator(".delivery-total-example")
+                    await expect(totals).to_contain_text("مثال للتوضيح" if language == "ar" else "Example only")
+                    await expect(totals.locator("b")).to_have_text(
+                        ["٤٥", "٤٨"] if language == "ar" else ["45", "48"])
+                    assert await totals.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     assert await delivery.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     if engine.name == "chromium" and width == 390:
                         await delivery.screenshot(path=out / f"shop-first-scope-delivery-{language}-390.png",
