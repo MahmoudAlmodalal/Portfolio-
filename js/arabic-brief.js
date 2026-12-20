@@ -365,9 +365,47 @@ const zoomCaption = document.getElementById('sample-zoom-caption');
 const zoomStatus = document.getElementById('sample-zoom-status');
 const zoomOriginal = document.getElementById('sample-zoom-original');
 const zoomRetry = document.getElementById('sample-zoom-retry');
+const bookingVisualChooser = document.getElementById('booking-visual-chooser');
+const bookingVisualCurrent = document.getElementById('booking-visual-current');
+const bookingVisualButtons = [...(bookingVisualChooser?.querySelectorAll('[data-booking-visual-choice]') ?? [])];
+const bookingCenterVisual = {
+  source: 'images/illustrations/car-care-queue-ar.svg',
+  caption: 'رسم توضيحي لمتابعة المركز للموعد، مش لقطة من لوحة حجوزات حيّة.',
+  alt: 'الموعد قادم، ثم قيد الخدمة، ثم مكتمل.'
+};
 if (sampleDialog?.showModal && zoomImage && zoomTitle && zoomCaption && zoomStatus && zoomOriginal && zoomRetry) {
   let zoomTrigger = null;
   let retryingZoom = false;
+  let bookingCustomerVisual = null;
+  let bookingVisualIndex = 0;
+  function setZoomVisual({ source, caption, alt }) {
+    zoomCaption.textContent = caption;
+    retryingZoom = false;
+    zoomImage.hidden = true;
+    zoomRetry.hidden = true;
+    zoomStatus.textContent = 'جاري تحميل الصورة…';
+    zoomOriginal.href = source;
+    zoomImage.alt = alt;
+    if (alt) zoomImage.removeAttribute('aria-hidden');
+    else zoomImage.setAttribute('aria-hidden', 'true');
+    if (zoomImage.src !== zoomOriginal.href || !zoomImage.complete || !zoomImage.naturalWidth) {
+      zoomImage.src = source;
+    } else {
+      zoomImage.hidden = false;
+      zoomStatus.textContent = '';
+    }
+  }
+  bookingVisualButtons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      if (!sampleDialog.open || !bookingCustomerVisual || index === bookingVisualIndex) return;
+      bookingVisualIndex = index;
+      bookingVisualButtons.forEach((option, position) => {
+        option.setAttribute('aria-pressed', String(position === index));
+      });
+      setZoomVisual(index ? bookingCenterVisual : bookingCustomerVisual);
+      if (bookingVisualCurrent) bookingVisualCurrent.textContent = index ? 'الصورة ٢ من ٢: رسم رحلة المركز' : 'الصورة ١ من ٢: لقطة العميل';
+    });
+  });
   zoomImage.addEventListener('error', () => {
     if (!sampleDialog.open) return;
     retryingZoom = false;
@@ -397,6 +435,9 @@ if (sampleDialog?.showModal && zoomImage && zoomTitle && zoomCaption && zoomStat
     if (sampleDialog.open) return;
     const trigger = zoomTrigger;
     zoomTrigger = null;
+    bookingCustomerVisual = null;
+    if (bookingVisualChooser) bookingVisualChooser.hidden = true;
+    if (bookingVisualCurrent) bookingVisualCurrent.textContent = '';
     retryingZoom = false;
     zoomRetry.hidden = true;
     zoomImage.hidden = true;
@@ -416,15 +457,17 @@ if (sampleDialog?.showModal && zoomImage && zoomTitle && zoomCaption && zoomStat
       const figure = link.closest('figure');
       const name = link.closest('article')?.querySelector('h3')?.textContent.trim();
       zoomTitle.textContent = name ? 'معاينة: ' + name : 'معاينة الصورة';
-      zoomCaption.textContent = figure?.querySelector('[data-sample-caption]')?.textContent.trim() || '';
-      retryingZoom = false;
-      zoomRetry.hidden = true;
-      zoomStatus.textContent = 'جاري تحميل الصورة…';
-      zoomOriginal.href = link.href;
-      const alt = figure?.querySelector('img')?.alt || '';
-      zoomImage.alt = alt;
-      if (alt) zoomImage.removeAttribute('aria-hidden');
-      else zoomImage.setAttribute('aria-hidden', 'true');
+      const snapshot = {
+        source: link.href,
+        caption: figure?.querySelector('[data-sample-caption]')?.textContent.trim() || '',
+        alt: figure?.querySelector('img')?.alt || ''
+      };
+      bookingCustomerVisual = link.hasAttribute('data-booking-visual') ? snapshot : null;
+      bookingVisualIndex = 0;
+      if (bookingVisualChooser) bookingVisualChooser.hidden = !bookingCustomerVisual;
+      if (bookingVisualCurrent) bookingVisualCurrent.textContent = bookingCustomerVisual ? 'الصورة ١ من ٢: لقطة العميل' : '';
+      bookingVisualButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === 0)));
+      zoomCaption.textContent = snapshot.caption;
       try {
         sampleDialog.showModal();
       } catch {
@@ -432,7 +475,7 @@ if (sampleDialog?.showModal && zoomImage && zoomTitle && zoomCaption && zoomStat
       }
       event.preventDefault();
       zoomTrigger = link;
-      zoomImage.src = link.href;
+      setZoomVisual(snapshot);
     });
   }
 }

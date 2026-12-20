@@ -2461,3 +2461,15 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .marketplace-price-example dt bdi { display: inline-block; margin-inline-start: .25em; color: var(--brick); }
 .marketplace-price-example dd { margin: .2em 0 0; }
 @media print { .marketplace-price-example { display: none; } }
+
+.booking-visual-chooser:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+  padding-block-start: .55rem;
+  border-block-start: 1px solid var(--line);
+}
+.booking-visual-chooser button { min-inline-size: 0; max-inline-size: 100%; white-space: normal; }
+.booking-visual-chooser button[aria-pressed="true"] { background: var(--brick); color: var(--surface); }
+.booking-visual-current { flex-basis: 100%; font-size: .87rem; color: var(--quiet); }
