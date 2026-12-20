@@ -2618,6 +2618,12 @@ footer {
   text-decoration: underline;
   text-underline-offset: .17em;
 }
+#contact .contact-example-check {
+  border-inline-start: 2px solid var(--accent-dark);
+  padding-inline-start: .65em;
+  margin-block: .6em;
+}
+
 .contact-message-example blockquote {
   margin: 0 0 .85rem;
   padding-inline-start: .65rem;

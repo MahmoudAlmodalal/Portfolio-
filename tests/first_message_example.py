@@ -52,6 +52,12 @@ async def main():
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 if engine.name == "chromium" and width in (320, 1440):
                     await example.screenshot(path=output / f"first-client-message-{width}.png", animations="disabled")
+                success = example.locator(".contact-example-check")
+                await expect(success).to_contain_text("Request received")
+                await expect(success).to_contain_text("waiting for confirmation")
+                assert await success.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await success.screenshot(path=output / "first-message-check-en-390.png", animations="disabled")
                 scope_hint = example.get_by_text("What can wait?", exact=True).locator("..")
                 await expect(scope_hint).to_contain_text("Add online payments later if needed.")
                 assert await scope_hint.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
@@ -97,6 +103,16 @@ async def main():
                     await timing.screenshot(path=output / "contact-timing-en-390.png", animations="disabled")
                 if scripts:
                     await page.goto((ROOT / "ar.html").as_uri() + "#contact")
+                    arabic_example = page.locator(".contact-example-ar details")
+                    success = arabic_example.locator(".contact-example-check")
+                    await expect(success).to_be_hidden()
+                    await arabic_example.locator("summary").press("Enter")
+                    await expect(success).to_contain_text("طلب صيانة وهمي")
+                    await expect(success).to_contain_text("جاهز للاستلام")
+                    await expect(success).to_contain_text("الزبون يشوف نفس الحالة")
+                    assert await success.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and width == 390:
+                        await success.screenshot(path=output / "first-message-check-ar-390.png", animations="disabled")
                     field = page.locator("#brief-extra")
                     arabic_hint = page.locator("#brief-timing-ar")
                     await expect(arabic_hint).to_have_text("لو ذكرت موعد، احكي إذا ثابت أو ممكن يتغيّر.")
