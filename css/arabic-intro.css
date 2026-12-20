@@ -2474,7 +2474,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border: 1px solid currentColor;
   border-radius: .35rem;
 }
-.policy-delivery-date figcaption { font-weight: 700; }
+.policy-delivery-date h5 { margin: 0 0 .2em; font-size: .92em; font-weight: 700; }
 .policy-date-pair { display: flex; flex-wrap: wrap; gap: .35rem .8rem; }
 .policy-date-pair time { font-weight: 700; }
 

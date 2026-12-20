@@ -164,8 +164,12 @@ async def main():
                         "اشتريت أونلاين ولا من المحل؟" if lang == "ar" else "Did you buy it online or in the shop?")
                     dates = channel.locator(".policy-delivery-date")
                     await expect(dates).to_be_visible()
-                    await expect(dates.locator("figcaption")).to_contain_text(
+                    await expect(dates.get_by_role("heading", level=5)).to_contain_text(
                         "من أي يوم بنحسب" if lang == "ar" else "which date starts")
+                    if lang == "ar":
+                        preview = card.locator(":scope > figure")
+                        await expect(preview.locator("figcaption")).to_contain_text("ليست لوحة محادثات العملاء")
+                        await expect(card.locator("figcaption")).to_have_count(1)
                     assert await dates.locator("time").evaluate_all(
                         "items => items.map(date => date.getAttribute('datetime'))"
                     ) == ["2026-07-02", "2026-07-05"]
