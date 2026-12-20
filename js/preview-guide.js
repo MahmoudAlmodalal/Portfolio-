@@ -27,12 +27,16 @@
       if (alignment.signal.aborted || location.hash !== currentHash || !summary.getClientRects().length) return;
       const bounds = summary.getBoundingClientRect();
       if (bounds.top < 80 || bounds.bottom > innerHeight - 80) {
-        summary.scrollIntoView({block: "start", behavior: "instant"});
+        const top = window.scrollY + bounds.top - Math.min(96, innerHeight / 4);
+        window.scrollTo({top, behavior: "instant"});
       }
     }
     requestAnimationFrame(() => requestAnimationFrame(align));
     if (document.readyState !== "complete") window.addEventListener("load", align, {once: true, signal: alignment.signal});
     document.fonts?.ready.then(align);
+    // The gallery can reflow again when enlarged text or lazy images settle.
+    for (const delay of [100, 300, 700]) window.setTimeout(align, delay);
+    window.setTimeout(() => alignment.abort(), 1000);
   }
   openLinkedGuide();
   window.addEventListener("hashchange", openLinkedGuide);
