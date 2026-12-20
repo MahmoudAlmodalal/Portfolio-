@@ -111,6 +111,13 @@ async def main():
                 if not scripts:
                     await question.press("Enter")
                 await expect(page.locator("details:has(#existing-site-repair)")).to_have_attribute("open", "")
+                compare = page.locator(".repair-scope-compare")
+                await expect(compare.locator("dt")).to_have_text(['One step is broken', 'The same issue affects several steps'])
+                await expect(compare.locator("dd").first).to_contain_text('Keep the pages and actions people already use')
+                await expect(compare.locator("dd").last).to_contain_text('Test a small change on a copy')
+                assert await compare.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390 and source == "hero" and scripts:
+                    await compare.screenshot(path=output / "repair-scope-compare-en-390.png", animations="disabled")
                 answer = page.locator(".process-repair-example")
                 await expect(answer).to_contain_text("don’t see a confirmation")
                 record = answer.locator(".repair-reproduce")

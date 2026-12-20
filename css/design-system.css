@@ -4331,3 +4331,26 @@ body.lightbox-open { touch-action: auto; }
   padding: .24em .3em;
   margin-block-start: .22em;
 }
+
+.repair-scope-compare {
+  margin-block: .65em;
+  margin-inline: .85rem;
+  padding: .55em .65em;
+  border-inline-start: 2px solid var(--accent-on-dark);
+  background: rgba(255, 248, 237, .07);
+  overflow-wrap: anywhere;
+}
+.repair-scope-compare dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .45em;
+  margin: .5em 0 0;
+}
+.repair-scope-compare dl > div {
+  min-inline-size: 0;
+  padding: .35em .5em;
+  border: 1px solid rgba(255, 248, 237, .2);
+  border-radius: .35em;
+}
+.repair-scope-compare dt { font-weight: 700; }
+.repair-scope-compare dd { margin: 0; }

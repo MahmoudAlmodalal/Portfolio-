@@ -2329,3 +2329,25 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   padding: .24em .3em;
   margin-block-start: .22em;
 }
+
+.repair-scope-compare {
+  margin-block: .65em;
+  padding: .55em .65em;
+  border-inline-start: 2px solid var(--brick);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.repair-scope-compare dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .45em;
+  margin: .5em 0 0;
+}
+.repair-scope-compare dl > div {
+  min-inline-size: 0;
+  padding: .35em .5em;
+  border: 1px solid var(--line);
+  border-radius: .35em;
+}
+.repair-scope-compare dt { font-weight: 700; }
+.repair-scope-compare dd { margin: 0; }

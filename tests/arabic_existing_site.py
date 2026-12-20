@@ -39,6 +39,13 @@ async def main():
                 await title.press("Enter")
                 await expect(card).to_have_attribute("open", "")
                 await expect(card.get_by_text("رسالة تأكيد", exact=False)).to_be_visible()
+                compare = card.locator(".repair-scope-compare")
+                await expect(compare.locator("dt")).to_have_text(['المشكلة بخطوة وحدة', 'نفس المشكلة بأكثر من خطوة'])
+                await expect(compare.locator("dd").first).to_contain_text('الصفحات والخطوات اللي الناس بتستخدمها')
+                await expect(compare.locator("dd").last).to_contain_text('نسخة تجريبية قبل ما نقرر')
+                assert await compare.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if name == "chromium" and width == 390:
+                    await compare.screenshot(path=output / "repair-scope-compare-ar-390.png", animations="disabled")
                 record = card.locator(".repair-reproduce")
                 await expect(record).to_contain_text("آخر زر انضغط")
                 await expect(record).to_contain_text("مش حجز حقيقي")
