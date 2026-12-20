@@ -4325,7 +4325,7 @@ body.lightbox-open { touch-action: auto; }
 }
 
 #contact-start-en { scroll-margin-block-start: max(92px, 6rem); }
-#contact-start-en:target {
+#contact-start-en:is(:target, :focus) {
   outline: 2px solid var(--accent-on-dark);
   outline-offset: -2px;
   padding: .24em .3em;

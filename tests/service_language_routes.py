@@ -80,6 +80,7 @@ async def main():
                     await expect(landing).to_be_in_viewport()
                     await expect(landing).to_be_focused()
                     await expect(landing).to_have_css("outline-style", "solid")
+                    await expect(landing).to_have_css("outline-offset", "-2px")
                     contrast, gap, room = await landing.evaluate(r"""el => {
                         const luminance = value => value.match(/[\d.]+/g).slice(0, 3)
                             .map(v => Number(v) / 255)
