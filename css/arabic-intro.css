@@ -572,6 +572,12 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   padding-block-start: .32em;
   border-block-start: 1px solid var(--line);
 }
+.archive-preflight {
+  margin-block: .6em;
+  border-inline-start: 2px solid var(--brick);
+  padding-inline-start: .6em;
+}
+
 .archive-review-note {
   padding-inline-start: .6em;
   border-inline-start: 2px solid var(--brick);

@@ -69,6 +69,13 @@ async def main():
                     await steps.screenshot(path=output / "arabic-doc-sorter-filenames-320.png",
                                            animations="disabled")
                 await expect(steps).to_contain_text("بدون ما ترفع ملفاتك أو تغيّرها")
+                preflight = steps.locator(".archive-preflight")
+                await expect(preflight).to_contain_text("٣ أسماء ملفات وهمية")
+                await expect(preflight).to_contain_text("ملف لازم يضل بمكانه")
+                await expect(preflight).to_contain_text("قبل ما تنسخ الملفات")
+                assert await preflight.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await preflight.screenshot(path=output / "doc-sorter-preflight-ar-390.png", animations="disabled")
                 review = steps.locator(".archive-review-note")
                 names = review.locator(".archive-name-example")
                 await expect(names).to_have_attribute("dir", "ltr")

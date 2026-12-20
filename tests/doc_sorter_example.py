@@ -52,6 +52,13 @@ async def main():
                 await check_scope_panel(scope, "By file type, not by content", "Left")
                 if engine.name == "chromium" and width == 390:
                     await scope.screenshot(path=output / "doc-sorter-type-scope-en-390.png", animations="disabled")
+                preflight = example.locator(".archive-preflight")
+                await expect(preflight).to_contain_text("three fictional filenames")
+                await expect(preflight).to_contain_text("leave alone")
+                await expect(preflight).to_contain_text("before copying files")
+                assert await preflight.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await preflight.screenshot(path=output / "doc-sorter-preflight-en-390.png", animations="disabled")
                 review = example.locator(".archive-review-note")
                 names = review.locator(".archive-name-example")
                 await expect(names).to_have_attribute("dir", "ltr")

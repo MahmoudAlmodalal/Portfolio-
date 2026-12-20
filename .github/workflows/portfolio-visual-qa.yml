@@ -380,6 +380,14 @@ jobs:
       - name: Verify the Arabic file sorting example and English counterpart
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_doc_sorter_case.py
+      - name: Save file sorting preflight in both languages
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-doc-sorter-preflight-proof
+          path: qa-artifacts/doc-sorter-preflight-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify Arabic existing-site enquiries
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_existing_site.py

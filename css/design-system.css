@@ -1739,6 +1739,12 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   padding-block-start: .32em;
   border-block-start: 1px solid var(--border);
 }
+.archive-preflight {
+  margin-block: .6em;
+  border-inline-start: 2px solid var(--accent-dark);
+  padding-inline-start: .6em;
+}
+
 .archive-review-note {
   padding-inline-start: .6em;
   border-inline-start: 2px solid var(--accent-dark);
