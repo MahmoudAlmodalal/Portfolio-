@@ -4396,3 +4396,9 @@ body.lightbox-open { touch-action: auto; }
 }
 .handover-launch-watch dt { font-weight: 700; }
 .handover-launch-watch dd { margin-inline-start: 0; }
+
+.running-keep-address {
+  padding-inline-start: .6em;
+  border-inline-start: 2px solid var(--accent-on-dark);
+  overflow-wrap: anywhere;
+}

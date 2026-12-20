@@ -2393,3 +2393,9 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 }
 .handover-launch-watch dt { font-weight: 700; }
 .handover-launch-watch dd { margin-inline-start: 0; }
+
+.running-keep-address {
+  padding-inline-start: .6em;
+  border-inline-start: 2px solid var(--brick);
+  overflow-wrap: anywhere;
+}

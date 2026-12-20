@@ -81,6 +81,16 @@ async def main():
                     if engine.name == "chromium" and width == 390:
                         await renewal.screenshot(path=output / f"running-renewal-example-{lang}-390.png",
                                                  animations="disabled")
+                    address = panel.locator(".running-keep-address")
+                    for phrase in (
+                        ("عنوان موقعك نفسه", "بيفتح الموقع الجديد", "البريد المرتبط فيه لسه شغّال")
+                        if lang == "ar" else
+                        ("same website address", "opens the new site", "email at that address still works")
+                    ):
+                        await expect(address).to_contain_text(phrase)
+                    assert await address.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and width == 390:
+                        await address.screenshot(path=output / f"running-keep-address-{lang}-390.png", animations="disabled")
                     support = panel.locator(".running-support-note")
                     await expect(support).to_be_visible()
                     for phrase in (("إذا تعطّل الحجز", "إلها تكلفة منفصلة") if lang == "ar"
