@@ -4323,3 +4323,9 @@ body.lightbox-open { touch-action: auto; }
   color: var(--accent-dark);
   font-weight: 700;
 }
+
+#contact-start-en { scroll-margin-block-start: max(92px, 6rem); }
+#contact-start-en:target {
+  outline: 2px solid var(--accent-on-dark);
+  outline-offset: 4px;
+}

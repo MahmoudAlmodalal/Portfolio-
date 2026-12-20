@@ -61,9 +61,9 @@ async def main():
                     await page.screenshot(path=output / "services-language-return-firefox-390.png", animations="disabled")
                 await page.go_back()
                 await expect(page).to_have_url(AR)
-                for url, label, wording, code in (
-                    (AR, "احكِ لي عن المهمة", "مش مطلوب تختار الأداة من البداية", "ar"),
-                    (EN, "Describe the task", "You don’t need to choose a tool first", "en"),
+                for url, label, wording, code, heading_id in (
+                    (AR, "احكِ لي عن المهمة", "مش مطلوب تختار الأداة من البداية", "ar", "contact-heading"),
+                    (EN, "Describe the task", "You don’t need to choose a tool first", "en", "contact-start-en"),
                 ):
                     await page.goto(url)
                     fit = page.locator(".service-fit-note")
@@ -75,9 +75,15 @@ async def main():
                     if engine.name == "chromium" and width == 390 and not scripts:
                         await fit.screenshot(path=output / f"services-fit-{code}-390.png", animations="disabled")
                     await link.press("Enter")
-                    await expect(page).to_have_url(url.split("#")[0] + "#contact")
-                    await expect(page.locator("section#contact:target")).to_be_visible()
+                    await expect(page).to_have_url(url.split("#")[0] + "#" + heading_id)
+                    landing = page.locator(f"#{heading_id}:target")
+                    await expect(landing).to_be_in_viewport()
+                    await expect(landing).to_be_focused()
+                    await expect(landing).to_have_css("outline-style", "solid")
                     assert len(page.context.pages) == 1
+                    if engine.name == "chromium" and width == 390 and not scripts:
+                        await page.screenshot(path=output / f"services-contact-landing-{code}-390.png",
+                                              animations="disabled")
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts}: both service links reach the corresponding section")
