@@ -31,7 +31,7 @@ async def main():
                 for index, (button, field, next_control, status_id) in enumerate((
                     (contact.get_by_role("button", name="Copy message draft"),
                      contact.get_by_role("textbox", name="Message draft"),
-                     contact.get_by_role("button", name="Copy email"), "contact-draft-status"),
+                     contact.get_by_role("link", name="ghg17273@gmail.com", exact=True), "contact-draft-status"),
                     (contact.get_by_role("button", name="Copy email"),
                      contact.get_by_role("textbox", name="Email address"),
                      contact.get_by_role("link", name="See what to share about the issue"), "contact-copy-status"),

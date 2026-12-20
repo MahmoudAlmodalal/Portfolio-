@@ -2432,6 +2432,19 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   color: var(--cream);
   opacity: .78;
 }
+a.contact-address {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  color: var(--accent-on-dark);
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: .19em;
+  overflow-wrap: anywhere;
+}
+a.contact-address:focus-visible { outline-color: var(--accent-on-dark); }
 .contact-card-header {
   align-items: center;
   justify-content: flex-start;

@@ -803,6 +803,14 @@ jobs:
       - name: Verify contact destination and CV labels
         if: matrix.check == 'focused'
         run: python tests/contact_destinations.py
+      - name: Save the blank and guided email choices
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-contact-blank-email-proof
+          path: qa-artifacts/contact-blank-email-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the bilingual event update example
         if: matrix.check == 'focused'
         run: python tests/andalusia_event_journey.py

@@ -22,6 +22,21 @@ async def main():
                 await page.goto(URL)
                 if scale == 200:
                     await page.add_style_tag(content="html { font-size: 200% !important; }")
+                direct = page.get_by_role("link", name="ghg17273@gmail.com", exact=True)
+                await expect(direct).to_have_attribute("href", "mailto:ghg17273@gmail.com")
+                await expect(direct).to_have_accessible_description(
+                    "Choose the email address to write your own message without a template.")
+                assert await direct.evaluate("""el => {
+                    const box = el.getBoundingClientRect();
+                    return box.left >= 0 && box.right <= innerWidth + 1 && box.height >= 44;
+                }""")
+                draft = page.get_by_role("link", name="Start a project email")
+                assert urlsplit(await draft.get_attribute("href")).query, "The guided draft remains separate."
+                await direct.focus()
+                await expect(direct).to_be_focused()
+                if engine.name == "chromium" and scale == 100:
+                    await page.locator(".contact-email-start").screenshot(
+                        path=output / f"contact-blank-email-{width}.png", animations="disabled")
                 options = page.locator(".contact-links")
                 phone = options.get_by_role("link", name="Call +972 59-774-7084")
                 await expect(phone).to_have_attribute("href", "tel:+972597747084")
