@@ -864,6 +864,7 @@ jobs:
             qa-artifacts/*-attendance-not-marked-390.png
             qa-artifacts/attendance-mark-correction-*-390.png
             qa-artifacts/attendance-conflict-*-390.png
+            qa-artifacts/attendance-matching-total-*-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify gallery expansion from the count
