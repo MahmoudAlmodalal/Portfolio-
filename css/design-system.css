@@ -2945,6 +2945,13 @@ button:focus-visible {
   border-block-start: 1px dashed currentColor;
 }
 
+.process-questions-list .process-handover .handover-link-check > .handover-print-fallback {
+  margin-block: .55rem 0;
+  padding: .4em .65em;
+  border-inline-start: 2px solid var(--accent-on-dark);
+  overflow-wrap: anywhere;
+}
+
 .handover-link-pair {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.6rem), 1fr));

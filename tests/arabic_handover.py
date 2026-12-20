@@ -129,8 +129,12 @@ async def main():
                 await expect(old_link.locator("a, button, input, form")).to_have_count(0)
                 assert await old_link.evaluate("""el => [el, ...el.querySelectorAll('p, code')].every(
                     part => part.scrollWidth <= part.clientWidth + 1)"""), (engine.name, width)
-                if engine.name == "chromium" and width == 390:
-                    await old_link.screenshot(path=output / "handover-link-check-ar-390.png", animations="disabled")
+                print_fallback = old_link.locator(".handover-print-fallback")
+                await expect(print_fallback).to_contain_text('عنوان حجز قصير جنب الرمز')
+                await expect(print_fallback).to_contain_text('الطريقتين لازم يفتحوا نفس صفحة الحجز')
+                assert await print_fallback.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width in (390, 1440):
+                    await old_link.screenshot(path=output / f"handover-link-check-ar-{width}.png", animations="disabled")
                 order = await rows.evaluate_all("""items => items.map(li => {
                     const b = li.getBoundingClientRect();
                     return [b.top, b.bottom, b.left, b.right, li.scrollWidth, li.clientWidth];
@@ -227,8 +231,12 @@ async def main():
                 await expect(old_link.locator("a, button, input, form")).to_have_count(0)
                 assert await old_link.evaluate("""el => [el, ...el.querySelectorAll('p, code')].every(
                     part => part.scrollWidth <= part.clientWidth + 1)"""), (engine.name, width)
-                if engine.name == "chromium" and width == 390:
-                    await old_link.screenshot(path=output / "handover-link-check-en-390.png", animations="disabled")
+                print_fallback = old_link.locator(".handover-print-fallback")
+                await expect(print_fallback).to_contain_text('Put a short booking address next to the QR code')
+                await expect(print_fallback).to_contain_text('Both should open the same booking page')
+                assert await print_fallback.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width in (390, 1440):
+                    await old_link.screenshot(path=output / f"handover-link-check-en-{width}.png", animations="disabled")
                 assert (await en_restore.bounding_box())["height"] >= 44
                 await en_restore.press("Enter")
                 await expect(page).to_have_url((ROOT / "index.html").as_uri() + "#restore-check-en")
