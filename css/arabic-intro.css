@@ -2439,3 +2439,25 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   max-inline-size: 100%;
   font: inherit;
 }
+
+.marketplace-price-example {
+  margin-block: .8rem;
+  padding-inline: .65rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.marketplace-price-example summary {
+  min-block-size: 46px;
+  padding-block: .6rem;
+  color: var(--brick);
+  font-weight: 700;
+  cursor: pointer;
+}
+.marketplace-price-example dl { display: grid; gap: .5rem; margin: .4rem 0 .65rem; }
+.marketplace-price-example dl > div { padding: .5rem; border: 1px solid var(--line); border-radius: .35rem; }
+.marketplace-price-example dt { font-weight: 700; }
+.marketplace-price-example dt bdi { display: inline-block; margin-inline-start: .25em; color: var(--brick); }
+.marketplace-price-example dd { margin: .2em 0 0; }
+@media print { .marketplace-price-example { display: none; } }

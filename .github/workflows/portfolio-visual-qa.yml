@@ -96,6 +96,17 @@ jobs:
           path: qa-artifacts/browser-demo-return-*.png
           if-no-files-found: error
           retention-days: 2
+      - name: Check the illustrative Souqi price comparison
+        if: matrix.check == 'interactions'
+        run: python tests/marketplace_price_example.py
+      - name: Save the bilingual Souqi price comparison
+        if: matrix.check == 'interactions'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-marketplace-price-proof
+          path: qa-artifacts/marketplace-price-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the Arabic entrance to the full work search
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_full_gallery_search.py

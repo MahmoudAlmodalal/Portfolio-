@@ -1,0 +1,48 @@
+"""Souqi's illustrative old/new price comparison is readable and keyboard-accessible."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+CASES = (
+    ("en", "index.html", "case-souqi-marketplace", ["30 ILS", "35 ILS"], "not a checkout test"),
+    ("ar", "ar.html", "example-souqi-ar", ["30 ₪", "35 ₪"], "مش تجربة دفع"),
+)
+
+
+async def main():
+    out = ROOT / "qa-artifacts"
+    out.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for lang, file, slug, values, qualifier in CASES:
+                for width, scripts in ((390, False), (320, True), (1440, True)):
+                    page = await browser.new_page(viewport={"width": width, "height": 900},
+                                                  java_script_enabled=scripts, reduced_motion="reduce")
+                    await page.route("https://**/*", lambda route: route.abort())
+                    await page.goto((ROOT / file).as_uri() + "#" + slug)
+                    if width == 320:
+                        await page.add_style_tag(content="html { font-size: 200% !important; }")
+                    example = page.locator("#" + slug + "-price")
+                    summary = example.locator("summary")
+                    await expect(example.locator("dd").first).to_be_hidden()
+                    await summary.press("Enter")
+                    await expect(summary).to_be_focused()
+                    await expect(example.locator("dt bdi")).to_have_text(values)
+                    await expect(example.locator("p")).to_contain_text(qualifier)
+                    await expect(example.locator("dd").last).to_be_visible()
+                    box = await summary.bounding_box()
+                    assert box and box["height"] >= 44 and box["x"] >= 0 and box["x"] + box["width"] <= width + 1
+                    assert await example.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and width == 390:
+                        await example.screenshot(path=out / f"marketplace-price-{lang}-390.png", animations="disabled")
+                    await summary.press("Enter")
+                    await expect(example.locator("dd").first).to_be_hidden()
+                    await page.close()
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
