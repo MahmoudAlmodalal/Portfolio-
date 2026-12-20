@@ -41,6 +41,13 @@ async def main():
                 assert await unclear.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await unclear.screenshot(path=output / "team-followup-unclear-390.png", animations="disabled")
+                missing = disclosure.locator(".team-followup-missing")
+                await expect(missing).to_contain_text("Ask the trainer to resend it")
+                await expect(missing).to_contain_text("Keep the report open")
+                await expect(missing).to_contain_text("the file arrives and opens")
+                assert await missing.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await missing.screenshot(path=output / "team-followup-missing-en-390.png", animations="disabled")
                 await expect(disclosure.locator(".team-followup-note")).to_contain_text("not a live Telegram or OneDrive")
                 await page.keyboard.press("Tab")
                 notes = disclosure.get_by_role("link", name="Read the demo notes (Arabic)")
@@ -66,6 +73,13 @@ async def main():
                 await title.press("Enter")
                 await expect(panel.get_by_role("listitem").first).to_contain_text("خلّي المهمتين مفتوحتين")
                 await expect(panel.get_by_role("listitem").last).to_contain_text("مهمة الشرائح بتضلّ مفتوحة")
+                missing = panel.locator(".team-followup-missing")
+                await expect(missing).to_contain_text("يبعته مرة ثانية")
+                await expect(missing).to_contain_text("مهمة التقرير مفتوحة")
+                await expect(missing).to_contain_text("يوصل الملف وتقدر تفتحه")
+                assert await missing.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390:
+                    await missing.screenshot(path=output / "team-followup-missing-ar-390.png", animations="disabled")
                 await expect(panel).to_contain_text("مش محادثة حقيقية")
                 assert await panel.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:

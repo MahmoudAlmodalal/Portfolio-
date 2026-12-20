@@ -802,6 +802,13 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   background: var(--paper);
 }
 /* Number the example tasks in reading order; the list remains readable at text zoom. */
+#team-followup-ar .team-followup-missing {
+  margin-block: .65em;
+  padding-inline-start: .6em;
+  border-inline-start: 2px solid var(--brick);
+  overflow-wrap: anywhere;
+}
+
 .handover-checklist {
   display: grid;
   gap: .35rem;

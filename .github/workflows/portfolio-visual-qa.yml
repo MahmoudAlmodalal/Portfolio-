@@ -549,6 +549,14 @@ jobs:
       - name: Verify the local team follow-up example
         if: matrix.check == 'focused'
         run: python tests/team_followup_example.py
+      - name: Save the missing report example in both languages
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-team-missing-report-proof
+          path: qa-artifacts/team-followup-missing-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Check service links for catalogue and marketplace clients
         if: matrix.check == 'focused-journeys'
         run: python tests/commerce_service_paths.py
