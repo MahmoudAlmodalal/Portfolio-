@@ -154,6 +154,14 @@ jobs:
           path: qa-artifacts/handover-share-*-390.png
           if-no-files-found: error
           retention-days: 2
+      - name: Save what recipients see when opening the shared checklist
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-handover-share-recipient-proof
+          path: qa-artifacts/handover-share-recipient-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Save the bilingual first-day support example
         if: matrix.check == 'focused'
         uses: actions/upload-artifact@v4

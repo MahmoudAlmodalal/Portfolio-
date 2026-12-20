@@ -9,6 +9,11 @@
   const field = fallback?.querySelector("input");
   if (!(link && copy && status && fallback && field)) return;
 
+  // Recipients of the direct URL can read the checklist without opening a disclosure.
+  // A same-page jump still uses the browser's native controls.
+  const guide = box.closest("details");
+  if (guide && location.hash === link.hash) guide.open = true;
+
   copy.hidden = false;
   link.hidden = true;
   copy.addEventListener("click", async () => {

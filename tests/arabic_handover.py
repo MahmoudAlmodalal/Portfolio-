@@ -155,8 +155,10 @@ async def main():
                 await expect(page).to_have_url((ROOT / "index.html").as_uri() + "#handover-question")
                 english_title = page.locator("#handover-question")
                 await expect(english_title).to_be_in_viewport()
-                await english_title.press("Enter")
+                if not scripts:
+                    await english_title.press("Enter")
                 english = english_title.locator("..")
+                await expect(english).to_have_attribute("open", "")
                 await expect(english.locator(".handover-checklist")).to_contain_text("Send a test booking request from a phone")
                 await expect(english.locator(".handover-checklist")).to_contain_text("from 5 to 6 p.m.")
                 en_delivery = english.locator(".handover-booking-check")

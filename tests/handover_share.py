@@ -26,9 +26,15 @@ async def main():
                     await page.goto(url + "?sample=ignore#" + target)
                     title = page.locator("#" + target)
                     guide = title.locator("..")
-                    if await guide.get_attribute("open") is None:
+                    if not js:
+                        await expect(guide).not_to_have_attribute("open", "")
                         await title.press("Enter")
                     await expect(guide).to_have_attribute("open", "")
+                    await expect(guide.locator(".handover-checklist li").first).to_be_visible()
+                    if js and engine.name == "chromium":
+                        await expect(title).to_be_in_viewport()
+                        await page.screenshot(path=output / f"handover-share-recipient-{lang}-390.png",
+                                              animations="disabled")
                     box = guide.locator("[data-handover-copy]")
                     direct = box.locator("[data-checklist-link]")
                     button = box.get_by_role("button", name=name)
