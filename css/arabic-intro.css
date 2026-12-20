@@ -2223,6 +2223,35 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   overflow-wrap: anywhere;
 }
 
+.bookflow-hold-example {
+  min-inline-size: 0;
+  margin-block: .55rem;
+  padding-inline: .6rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  overflow-wrap: anywhere;
+}
+.bookflow-hold-example summary {
+  min-block-size: 46px;
+  padding-block: .55em;
+  color: var(--brick);
+  font-weight: 700;
+  cursor: pointer;
+}
+.bookflow-hold-example dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .45rem;
+  margin: .35rem 0 .6rem;
+}
+.bookflow-hold-example dl > div {
+  min-inline-size: 0;
+  padding: .35em .55em;
+  border-inline-start: 2px solid var(--brick);
+}
+.bookflow-hold-example dt { font-weight: 700; }
+.bookflow-hold-example dd { margin: .2em 0 0; }
+
 .bookflow-copy-sample {
   display: flex;
   flex-wrap: wrap;

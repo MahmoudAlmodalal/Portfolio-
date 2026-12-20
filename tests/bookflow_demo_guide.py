@@ -9,6 +9,35 @@ URL = (ROOT / "index.html").as_uri() + "#case-bookflow-lms"
 DEMO = "https://mahmoudalmodalal.github.io/bookflow-lms/"
 
 
+async def check_hold_example(page, case, language, engine, scripts, output):
+    panel = case.locator(".bookflow-hold-example")
+    summary = panel.locator("summary")
+    await expect(panel.locator("dt").first).to_be_hidden()
+    await summary.press("Enter")
+    await expect(summary).to_be_focused()
+    expected = {
+        "ar": (["القارئ بشوف", "الموظف بشوف"], "مش متاحة للاستعارة", "إعارة النسخة ١ بتضل زي ما هي", "مش خيار موجود في الديمو"),
+        "en": (["Readers see", "Staff see"], "isn’t available to borrow", "Copy 1’s loan stays unchanged", "not a control in the demo"),
+    }
+    labels, readers, staff, boundary = expected[language]
+    await expect(panel.locator("dt")).to_have_text(labels)
+    await expect(panel.locator("dd").first).to_contain_text(readers)
+    await expect(panel.locator("dd").last).to_contain_text(staff)
+    await expect(panel.locator("p")).to_contain_text(boundary)
+    await expect(panel.locator("a, button, input")).to_have_count(0)
+    bounds = await summary.bounding_box()
+    assert bounds and bounds["height"] >= 44
+    assert await panel.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+    if engine == "chromium" and not scripts:
+        for width in (390, 1440):
+            await page.set_viewport_size({"width": width, "height": 844})
+            assert await panel.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+            await panel.screenshot(path=output / f"bookflow-reserved-{language}-{width}.png", animations="disabled")
+        await page.set_viewport_size({"width": 390, "height": 844})
+    await summary.press("Enter")
+    await expect(panel.locator("dt").first).to_be_hidden()
+
+
 async def main():
     output = ROOT / "qa-artifacts"
     output.mkdir(exist_ok=True)
@@ -51,6 +80,7 @@ async def main():
                 await expect(next_step).to_have_text("Lend copy 2. Keep copy 1’s loan unchanged.")
                 await expect(next_step.locator("a, button, input")).to_have_count(0)
                 assert await next_step.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                await check_hold_example(page, case, "en", engine.name, scripts, output)
                 return_en = case.locator(".bookflow-return-check")
                 await expect(return_en).to_contain_text("not shelved")
                 await expect(return_en.locator("button, a, input")).to_have_count(0)
@@ -146,6 +176,7 @@ async def main():
                 await expect(next_step).to_have_text("أعِر النسخة ٢. خلّي إعارة النسخة ١ زي ما هي.")
                 await expect(next_step.locator("a, button, input")).to_have_count(0)
                 assert await next_step.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                await check_hold_example(page, ar_case, "ar", engine.name, scripts, output)
                 return_ar = ar_case.locator(".bookflow-return-check")
                 await expect(return_ar).to_contain_text("لسه مش عالرف")
                 await expect(return_ar.locator("button, a, input")).to_have_count(0)

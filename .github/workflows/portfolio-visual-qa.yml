@@ -907,6 +907,7 @@ jobs:
             qa-artifacts/bookflow-two-copies-390.png
             qa-artifacts/bookflow-ara-copy-check-390.png
             qa-artifacts/bookflow-design-boundary-*-390.png
+            qa-artifacts/bookflow-reserved-*.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify phone navigation labels and targets
