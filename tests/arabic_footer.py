@@ -92,6 +92,34 @@ async def main():
                 await expect(about).to_have_css("min-inline-size", "44px")
                 target = await about.evaluate("a => [a.offsetWidth, a.offsetHeight]")
                 assert min(target) >= 44, (engine.name, width, target)
+                if width == 390:
+                    async def check_ring():
+                        ring = await about.evaluate("""a => {
+                            const style = getComputedStyle(a);
+                            const here = a.getBoundingClientRect();
+                            const siblings = [...a.parentElement.querySelectorAll('a')]
+                                .filter(link => link !== a)
+                                .map(link => link.getBoundingClientRect())
+                                .filter(rect => Math.abs(rect.top - here.top) <= 1);
+                            return {
+                                width: parseFloat(style.outlineWidth),
+                                offset: parseFloat(style.outlineOffset),
+                                style: style.outlineStyle,
+                                gap: Math.min(...siblings.map(rect =>
+                                    Math.max(rect.left - here.right, here.left - rect.right)))
+                            };
+                        }""")
+                        assert ring["style"] == "solid" and ring["width"] >= 2, (engine.name, ring)
+                        assert ring["gap"] >= ring["width"] + ring["offset"] + 2, (engine.name, ring)
+                    await check_ring()
+                    if engine.name == "chromium":
+                        await page.emulate_media(forced_colors="active")
+                        assert await page.evaluate("matchMedia('(forced-colors: active)').matches")
+                        await check_ring()
+                        if width == 390:
+                            await header.screenshot(path=output / "arabic-header-about-high-contrast-390.png",
+                                                    animations="disabled")
+                        await page.emulate_media(forced_colors="none")
                 if engine.name == "chromium" and width in (390, 1440):
                     await header.screenshot(path=output / f"arabic-header-about-{width}.png",
                                             animations="disabled")
