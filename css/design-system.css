@@ -4569,3 +4569,8 @@ body.lightbox-open { touch-action: auto; }
   text-underline-offset: .18em;
 }
 .event-publish-language span { flex: none; }
+
+/* Native deep links must not land in a placeholder while the gallery lays out. */
+.additional-projects-grid:has(#event-publish-example-en:target) > .project-card {
+  content-visibility: visible;
+}

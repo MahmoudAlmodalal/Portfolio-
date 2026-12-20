@@ -74,8 +74,10 @@ async def main():
                     await page.keyboard.press("Escape")
                     await expect(frame).to_be_focused()
                 if engine.name == "chromium" and not scripts:
-                    await frame.scroll_into_view_if_needed()
+                    await frame.evaluate("el => el.scrollIntoView({block: 'center', behavior: 'instant'})")
+                    await expect(frame).to_be_in_viewport()
                     await asyncio.wait_for(frame.locator("img").evaluate("img => img.decode()"), timeout=10)
+                    assert await frame.locator("img").evaluate("img => img.complete && img.naturalWidth > 0")
                     print("Chromium: capturing the TaskFlow card", flush=True)
                     await case.screenshot(path=output / "taskflow-demo-limits-390.png",
                                           animations="disabled", timeout=10000)

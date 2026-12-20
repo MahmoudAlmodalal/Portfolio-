@@ -25,6 +25,7 @@ async def main():
                 for source, target in (("en", "ar"), ("ar", "en")):
                     summary = page.locator("#event-publish-example-" + source)
                     body = summary.locator("..")
+                    print(f"{engine.name} {width}px scripts={scripts}: {source} to {target}", flush=True)
                     await expect(summary).to_be_in_viewport()
                     if not scripts:
                         await expect(body.locator("dd").last).to_be_hidden()
