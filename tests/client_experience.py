@@ -1763,6 +1763,15 @@ async def main():
             await page.keyboard.press("Enter")
             await expect(page).to_have_url(address + "#contact")
             await expect(page.locator("section#contact")).to_be_focused()
+            # The optional privacy guide now precedes the email/form actions.
+            # Verify both stops so the shortcut still reaches the contact controls.
+            privacy = page.locator("#contact .contact-privacy-route")
+            await page.keyboard.press("Tab")
+            await expect(privacy).to_be_focused()
+            await expect(privacy).to_be_in_viewport()
+            if width == 390:
+                await page.screenshot(path=f"qa-artifacts/contact-skip-privacy-{locale}-390.png",
+                                      animations="disabled")
             await page.keyboard.press("Tab")
             if locale == "en":
                 await expect(page.get_by_role("link", name="Start a project email")).to_be_focused()
@@ -1772,7 +1781,7 @@ async def main():
                 await expect(page.get_by_label("مين رح يستخدمه؟")).to_be_focused()
             if locale == "en" and width == 390:
                 await page.screenshot(path="qa-artifacts/contact-skip-arrival-en.png", animations="disabled")
-            print(f"{width}px {locale}: second Tab offers contact shortcut; Enter and Tab reach the first contact action")
+            print(f"{width}px {locale}: second Tab offers contact shortcut; Enter and Tab reach privacy, then contact actions")
             await page.close()
         for width in (390, 1440):
             page = await browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
