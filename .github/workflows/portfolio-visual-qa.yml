@@ -74,6 +74,17 @@ jobs:
             qa-artifacts/arabic-footer-nav-*.png
           if-no-files-found: error
           retention-days: 2
+      - name: Verify skipping to project examples without using the menu
+        if: matrix.check == 'interactions'
+        run: python tests/gallery_skip_route.py
+      - name: Save the keyboard shortcuts to both project galleries
+        if: matrix.check == 'interactions'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-gallery-skip-proof
+          path: qa-artifacts/gallery-skip-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the Arabic entrance to the full work search
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_full_gallery_search.py
