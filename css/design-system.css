@@ -4455,3 +4455,8 @@ body.lightbox-open { touch-action: auto; }
   text-underline-offset: .18em;
 }
 .browser-demo-return span { flex: none; }
+
+.additional-projects-grid .project-card > .browser-demo-return {
+  width: fit-content;
+  margin-block-start: .4rem;
+}
