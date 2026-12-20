@@ -1962,6 +1962,17 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   font-variant-numeric: tabular-nums;
 }
 
+/* Compare how two equal attendance totals can hide different records. */
+.attendance-matching-total {
+  border-inline-start: 3px solid var(--brick);
+  margin-block: .6em;
+  padding: .45em .6em;
+}
+.attendance-matching-total > span { display: block; }
+.attendance-matching-total .attendance-counts { margin-block: .4em; }
+.attendance-matching-total .attendance-counts dd { font-size: inherit; font-weight: inherit; }
+.attendance-matching-record { display: block; }
+
 .attendance-unmarked-check :is(.attendance-report-sample, .attendance-correction-result) {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.4em), 1fr));
 }

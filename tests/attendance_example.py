@@ -37,20 +37,24 @@ async def main():
                 await expect(english_check.locator("p")).to_contain_text("the school register still shows 17")
                 await expect(english_check.locator("p")).to_contain_text("the last entry hasn’t reached it yet")
                 matching_en = english_check.locator(".attendance-matching-total")
-                await expect(matching_en).to_contain_text("18 present")
-                await expect(matching_en).to_contain_text("different students")
+                await expect(matching_en).to_contain_text("17 students match")
+                await expect(matching_en.locator(".attendance-matching-count")).to_have_text(['18 present', '18 present'])
+                await expect(matching_en.locator(".attendance-matching-record")).to_have_text(['Student A marked present', 'Student B marked present'])
+                await expect(matching_en.locator("dt").first).to_have_text("Teacher’s device")
+                assert await matching_en.locator("dl > div").evaluate_all(
+                    "rows => rows.every(row => row.scrollWidth <= row.clientWidth + 1)")
                 await expect(matching_en).to_contain_text("Compare the individual attendance records")
                 assert await matching_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await matching_en.screenshot(path=output / "attendance-matching-total-en-390.png",
                                                     animations="disabled")
-                conflict_en = english_check.locator(".attendance-conflict-example:not(.attendance-matching-total)")
+                conflict_en = english_check.locator(".attendance-conflict-example")
                 await expect(conflict_en).to_contain_text("rather than counting the student twice")
                 assert await conflict_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await conflict_en.screenshot(path=output / "attendance-conflict-en-390.png",
                                                   animations="disabled")
-                counts_en = english_check.locator(".attendance-counts")
+                counts_en = english_check.locator(":scope > .attendance-counts")
                 await expect(counts_en.locator("dt")).to_have_text(["Teacher’s device", "School register"])
                 await expect(counts_en.locator("dd")).to_have_text(["18", "17"])
                 assert await counts_en.evaluate("el => [el, ...el.children].every(n => n.scrollWidth <= n.clientWidth + 1)")
@@ -131,20 +135,24 @@ async def main():
                 await expect(arabic_check.locator("p")).to_contain_text("سجل المدرسة لسه بيعرض ١٧")
                 await expect(arabic_check.locator("p")).to_contain_text("مثال افتراضي")
                 matching_ar = arabic_check.locator(".attendance-matching-total")
-                await expect(matching_ar).to_contain_text("١٨ حاضر")
-                await expect(matching_ar).to_contain_text("يختلفوا بمين")
+                await expect(matching_ar).to_contain_text("سجلات ١٧ طالب")
+                await expect(matching_ar.locator(".attendance-matching-count")).to_have_text(['١٨ حاضر', '١٨ حاضر'])
+                await expect(matching_ar.locator(".attendance-matching-record")).to_have_text(['الطالب أ تسجّل حاضر', 'الطالب ب تسجّل حاضر'])
+                await expect(matching_ar.locator("dt").first).to_have_text("عند المعلّم")
+                assert await matching_ar.locator("dl > div").evaluate_all(
+                    "rows => rows.every(row => row.scrollWidth <= row.clientWidth + 1)")
                 await expect(matching_ar).to_contain_text("قارن حالة كل طالب")
                 assert await matching_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await matching_ar.screenshot(path=output / "attendance-matching-total-ar-390.png",
                                                     animations="disabled")
-                conflict_ar = arabic_check.locator(".attendance-conflict-example:not(.attendance-matching-total)")
+                conflict_ar = arabic_check.locator(".attendance-conflict-example")
                 await expect(conflict_ar).to_contain_text("بدل ما ينحسب الطالب مرتين")
                 assert await conflict_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await conflict_ar.screenshot(path=output / "attendance-conflict-ar-390.png",
                                                   animations="disabled")
-                counts_ar = arabic_check.locator(".attendance-counts")
+                counts_ar = arabic_check.locator(":scope > .attendance-counts")
                 await expect(counts_ar.locator("dt")).to_have_text(["عند المعلم", "بسجل المدرسة"])
                 await expect(counts_ar.locator("dd")).to_have_text(["١٨", "١٧"])
                 assert await counts_ar.evaluate("el => [el, ...el.children].every(n => n.scrollWidth <= n.clientWidth + 1)")
