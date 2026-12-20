@@ -51,7 +51,7 @@ async def main():
                 await expect(language).to_have_attribute("hreflang", "en")
                 await expect(language).to_have_attribute("href", "index.html")
                 await expect(top.get_by_role("link")).to_have_text(
-                    ["أمثلة الأعمال", "الخدمات", "كيف بنشتغل؟", "نبذة عني", "تواصل معي"])
+                    ["أمثلة الأعمال", "الخدمات", "كيف بنشتغل؟", "عني", "تواصل معي"])
                 if width == 390:
                     assert await header.evaluate("""header => {
                         const mark = header.querySelector('.mark').getBoundingClientRect();
@@ -82,11 +82,12 @@ async def main():
                     if engine.name == "chromium":
                         await header.screenshot(path=output / "arabic-compact-header-320-zoom.png",
                                                 animations="disabled")
-                about = top.get_by_role("link", name="نبذة عني", exact=True)
+                about = top.get_by_role("link", name="عني", exact=True)
                 await expect(about).to_have_attribute("href", "#about-ar")
                 await about.focus()
                 await expect(about).to_be_focused()
-                assert (await about.bounding_box())["height"] >= 44
+                target = await about.bounding_box()
+                assert target["width"] >= 44 and target["height"] >= 44, (engine.name, width, target)
                 if engine.name == "chromium" and width in (390, 1440):
                     await header.screenshot(path=output / f"arabic-header-about-{width}.png",
                                             animations="disabled")
