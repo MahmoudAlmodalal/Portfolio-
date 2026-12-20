@@ -2490,8 +2490,22 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   font-weight: 700;
   cursor: pointer;
 }
-.event-publish-check dl { display: grid; gap: .5rem; margin: .4rem 0 .65rem; }
-.event-publish-check dl > div { padding: .45rem .55rem; border-inline-start: 3px solid var(--brick); }
+.event-publish-check dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: .55rem;
+  margin: .4rem 0 .65rem;
+}
+.event-publish-check dl > div {
+  min-inline-size: 0;
+  padding: .55rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+}
+.event-publish-check dl > div:last-child {
+  border-inline-start: 3px solid var(--brick);
+  background: color-mix(in srgb, var(--surface), var(--brick) 6%);
+}
 .event-publish-check dt { font-weight: 700; }
 .event-publish-check dd { margin: .2em 0 0; }
 @media print { .event-publish-check { display: none; } }

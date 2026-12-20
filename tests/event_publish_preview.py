@@ -35,8 +35,22 @@ async def main():
                     dims = await summary.bounding_box()
                     assert dims and dims["height"] >= 44 and dims["x"] >= 0 and dims["x"] + dims["width"] <= width + 1
                     assert await box.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
-                    if engine.name == "chromium" and width == 390:
-                        await box.screenshot(path=out / f"event-publish-{lang}-390.png", animations="disabled")
+                    layout = await box.locator("dl > div").evaluate_all("""nodes => nodes.map(node => {
+                        const {left, right, top, bottom} = node.getBoundingClientRect();
+                        return {left, right, top, bottom};
+                    })""")
+                    draft, published = layout
+                    assert all(row["left"] >= 0 and row["right"] <= width + 1 for row in layout), layout
+                    if width == 1440:
+                        assert abs(draft["top"] - published["top"]) < 1, (engine.name, lang, layout)
+                        if lang == "ar":
+                            assert published["right"] <= draft["left"], layout
+                        else:
+                            assert draft["right"] <= published["left"], layout
+                    else:
+                        assert draft["bottom"] <= published["top"], layout
+                    if engine.name == "chromium" and width in (390, 1440):
+                        await box.screenshot(path=out / f"event-publish-{lang}-{width}.png", animations="disabled")
                     await summary.press("Enter")
                     await expect(box.locator("dd").first).to_be_hidden()
                     await page.close()
