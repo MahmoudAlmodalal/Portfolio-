@@ -31,7 +31,9 @@ async def main():
                         skip = page.get_by_role("link", name=label, exact=True)
                         await expect(skip).to_be_focused()
                     b = await skip.bounding_box()
-                    assert b and b["height"] >= 44 and b["x"] >= 0 and b["x"] + b["width"] <= width + 1
+                    assert b and b["height"] >= 44 and b["x"] >= 0 and b["x"] + b["width"] <= width + 1, (
+                        engine.name, lang, width, b
+                    )
                     await expect(skip).to_be_in_viewport(ratio=1)
                     if engine.name == "chromium" and width == 390:
                         await skip.screenshot(path=output / f"gallery-skip-{lang}-390.png", animations="disabled")

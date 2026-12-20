@@ -123,17 +123,25 @@ img {
   top: 1rem;
   left: 1rem;
   z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 46px;
+  max-inline-size: calc(100% - 2rem);
+  overflow-wrap: anywhere;
   padding: .7rem .9rem;
   color: var(--cream);
   background: var(--deep);
   font: 500 .68rem var(--mono);
   text-decoration: none;
-  transform: translateY(-180%);
-  transition: transform 180ms var(--ease);
+  transform: translateY(calc(-100% - 2rem));
+  clip-path: inset(50%);
+  pointer-events: none;
 }
 
 .skip-link:focus {
-  transform: translateY(0);
+  transform: none;
+  clip-path: none;
+  pointer-events: auto;
 }
 
 /* Consistent Max Content Width: max-w-6xl (1152px) with px-6 (24px) mobile, px-10 (40px) desktop */
