@@ -457,7 +457,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-preview-guide-language-proof
-          path: qa-artifacts/preview-guide-language-to-*-390.png
+          path: |
+            qa-artifacts/preview-guide-language-to-*-390.png
+            qa-artifacts/preview-guide-open-from-link-*-1440.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify project steps in both languages

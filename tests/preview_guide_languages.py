@@ -27,9 +27,12 @@ async def main():
                     summary = page.locator("summary:target")
                     await expect(summary).to_be_visible()
                     await expect(summary).to_have_css("outline-style", "solid")
-                    await summary.press("Enter")
                     guide = summary.locator("..")
+                    if not scripts:
+                        await expect(guide).not_to_have_attribute("open", "")
+                        await summary.press("Enter")
                     await expect(guide).to_have_attribute("open", "")
+                    await expect(guide.locator("dt").first).to_be_visible()
                     switch = guide.get_by_role("link", name=label)
                     await expect(switch).to_have_attribute("hreflang", language)
                     await expect(switch).to_have_attribute("lang", language)
@@ -40,6 +43,9 @@ async def main():
                     if engine.name == "chromium" and width == 390:
                         await switch.screenshot(path=output / f"preview-guide-language-to-{language}-390.png",
                                                 animations="disabled")
+                    if engine.name == "chromium" and scripts:
+                        await guide.screenshot(path=output / f"preview-guide-open-from-link-{language}-1440.png",
+                                               animations="disabled")
                     await page.keyboard.press("Enter")
                     await expect(page).to_have_url(next_url)
                     assert len(page.context.pages) == 1

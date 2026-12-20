@@ -253,7 +253,6 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   font-weight: 700;
   overflow-wrap: anywhere;
 }
-.sample-preview-guide > .preview-guide-language > span { flex: none; }
 .sample-preview-guide dl { margin: 0 .7rem; }
 .sample-preview-guide dl > div {
   padding-block: .55rem .3rem;
