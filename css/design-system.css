@@ -3050,6 +3050,13 @@ button:focus-visible {
   background: rgba(255, 248, 237, .065);
   border-inline-start: 2px solid var(--accent-on-dark);
 }
+.commerce-delivery-check .delivery-check-refresh {
+  display: block;
+  margin-block-start: .48em;
+  padding-block-start: .4em;
+  border-block-start: 1px dotted currentColor;
+  overflow-wrap: anywhere;
+}
 .delivery-check-state + .delivery-check-state {
   border-block-start: 1px solid var(--line-strong);
   padding-block-start: .4em;

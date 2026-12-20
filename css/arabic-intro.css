@@ -1466,6 +1466,13 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   background: var(--surface);
   border-inline-start: 2px solid var(--brick);
 }
+.commerce-delivery-check .delivery-check-refresh {
+  display: block;
+  margin-block-start: .48em;
+  padding-block-start: .4em;
+  border-block-start: 1px dotted currentColor;
+  overflow-wrap: anywhere;
+}
 .delivery-check-state + .delivery-check-state {
   border-block-start: 1px solid var(--line);
   padding-block-start: .4em;

@@ -136,6 +136,11 @@ async def main():
                     await expect(guard).to_contain_text(
                         "التوصيل مجاني" if language == "ar" else "free delivery")
                     assert await guard.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    address_change = delivery.locator(".delivery-check-refresh")
+                    await expect(address_change).to_contain_text(
+                        "رسوم التوصيل والمجموع للعنوان الجديد" if language == "ar"
+                        else "new delivery fee and total for that address")
+                    assert await address_change.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     assert await delivery.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     if engine.name == "chromium" and width == 390:
                         await delivery.screenshot(path=out / f"shop-first-scope-delivery-{language}-390.png",
