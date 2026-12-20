@@ -123,7 +123,11 @@ async def main():
                             // The register check was not part of the old two-step card either.
                             const registerCheck = example.querySelector('.attendance-register-check');
                             if (!registerCheck) throw new Error('The current attendance example needs its register step');
-                            const additions = [registerCheck, related?.matches('.attendance-related-example') ? related : null].filter(Boolean);
+                            // The new class report was not in that historical card either.
+                            const classReport = example.querySelector('.attendance-class-report');
+                            if (!classReport) throw new Error('The current example needs its class report');
+                            const additions = [registerCheck, classReport,
+                                related?.matches('.attendance-related-example') ? related : null].filter(Boolean);
                             const styles = additions.map(node => node.getAttribute('style'));
                             const actionStyle = el.getAttribute('style');
                             const restore = (node, style) => style === null ? node.removeAttribute('style') : node.setAttribute('style', style);
