@@ -2954,7 +2954,7 @@ button:focus-visible {
 
 .handover-link-pair {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.6rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   gap: .35em;
   margin-block: .35em;
 }
@@ -2964,7 +2964,8 @@ button:focus-visible {
   padding: .3em .4em;
   border: 1px solid currentColor;
 }
-.handover-link-pair code { display: block; text-align: start; }
+/* Keep the label and path on the same edge, but preserve LTR path characters. */
+.handover-link-pair code { display: block; text-align: left; }
 
 .process-questions-list .process-handover p.handover-access-change { padding: .45em min(.6em, 3vw); }
 .process-questions-list .process-handover .handover-recheck {

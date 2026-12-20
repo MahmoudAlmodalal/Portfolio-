@@ -8,6 +8,22 @@ ROOT = Path(__file__).resolve().parents[1]
 URL = (ROOT / "ar.html").as_uri() + "#process-ar"
 
 
+async def expect_link_pair(figure, width, arabic):
+    pair = figure.locator(".handover-link-pair")
+    first, second = await pair.locator("p").evaluate_all("""cards => cards.map(card => {
+        const {left, right, top, bottom} = card.getBoundingClientRect();
+        return {left, right, top, bottom};
+    })""")
+    if width == 1440:
+        assert abs(first["top"] - second["top"]) < 1, (first, second)
+        assert (second["right"] <= first["left"] if arabic else first["right"] <= second["left"])
+    else:
+        assert first["bottom"] <= second["top"], (width, first, second)
+    for path in await pair.locator("code").all():
+        await expect(path).to_have_css("direction", "ltr")
+        await expect(path).to_have_css("text-align", "right" if arabic else "left")
+
+
 async def main():
     output = ROOT / "qa-artifacts"
     output.mkdir(exist_ok=True)
@@ -126,6 +142,7 @@ async def main():
                 assert padding_ar >= 8, (engine.name, width, scale, padding_ar)
                 await expect(old_link).to_contain_text("مش الصفحة الرئيسية")
                 await expect(old_link.locator("code")).to_have_text(["/book", "/courses/book"])
+                await expect_link_pair(old_link, width, arabic=True)
                 await expect(old_link.locator("a, button, input, form")).to_have_count(0)
                 assert await old_link.evaluate("""el => [el, ...el.querySelectorAll('p, code')].every(
                     part => part.scrollWidth <= part.clientWidth + 1)"""), (engine.name, width)
@@ -228,6 +245,7 @@ async def main():
                 assert padding_en >= 8, (engine.name, width, scale, padding_en)
                 await expect(old_link).to_contain_text("not the homepage")
                 await expect(old_link.locator("code")).to_have_text(["/book", "/courses/book"])
+                await expect_link_pair(old_link, width, arabic=False)
                 await expect(old_link.locator("a, button, input, form")).to_have_count(0)
                 assert await old_link.evaluate("""el => [el, ...el.querySelectorAll('p, code')].every(
                     part => part.scrollWidth <= part.clientWidth + 1)"""), (engine.name, width)
