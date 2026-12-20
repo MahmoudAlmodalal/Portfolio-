@@ -78,6 +78,18 @@ async def main():
                         await privacy.press("Enter")
                     await expect(destination).to_have_attribute("open", "")
                     await expect(destination).to_contain_text(advice)
+                    screenshot = destination.locator(".share-screenshot-example")
+                    await expect(screenshot).to_be_visible()
+                    await expect(screenshot.locator("figcaption")).to_have_text(
+                        "مثال: صورة بتقدر تشاركها" if lang == "ar" else "Example: a screenshot you can share")
+                    await expect(screenshot.locator(".share-screenshot-masked")).to_contain_text(
+                        "مغطّيين" if lang == "ar" else "covered")
+                    await expect(screenshot.locator("strong")).to_contain_text(
+                        "تعذّر الإرسال" if lang == "ar" else "Couldn’t send")
+                    assert await screenshot.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and width == 390:
+                        await screenshot.screenshot(path=output / f"share-redacted-example-{lang}-390.png",
+                                                    animations="disabled")
                     text_example = destination.locator(".share-text-example")
                     await expect(text_example).to_be_visible()
                     assert await text_example.evaluate("el => el.scrollWidth <= el.clientWidth + 1")

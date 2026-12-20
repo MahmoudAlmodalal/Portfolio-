@@ -2577,3 +2577,23 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   overflow-wrap: anywhere;
 }
 .attendance-class-label span { display: block; margin-block-start: .2em; }
+
+.share-screenshot-example {
+  margin: .8rem 0;
+  padding: .65rem .85rem;
+  border-inline-start: 2px solid currentColor;
+  border-radius: .35rem;
+}
+.share-screenshot-example figcaption { font-weight: 700; }
+.share-screenshot-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .75rem;
+  align-items: center;
+  margin-block: .45rem;
+}
+.share-screenshot-masked {
+  padding: .2rem .45rem;
+  border: 1px dashed currentColor;
+  border-radius: .3rem;
+}

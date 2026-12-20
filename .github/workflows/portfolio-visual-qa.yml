@@ -192,6 +192,7 @@ jobs:
           name: portfolio-repair-safe-sharing-proof
           path: |
             qa-artifacts/repair-share-safely-*-390.png
+            qa-artifacts/share-redacted-example-*-390.png
             qa-artifacts/contact-privacy-link-*-390.png
             qa-artifacts/repair-slow-page-*-390.png
             qa-artifacts/repair-mobile-speed-comparison-*-390.png
