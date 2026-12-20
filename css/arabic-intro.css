@@ -875,6 +875,13 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .handover-publish-check strong,
 .handover-access-check strong,
 .handover-access-change strong { display: block; }
+.contact-safe-start {
+  display: grid;
+  justify-items: start;
+  gap: .45rem;
+  min-inline-size: 0;
+}
+.contact-safe-start > .contact-share-note { justify-self: stretch; }
 .contact-privacy-route {
   display: inline-flex;
   align-items: center;

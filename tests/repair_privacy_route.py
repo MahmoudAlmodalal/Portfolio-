@@ -108,6 +108,16 @@ async def main():
                     if lang == "ar" and scripts:
                         await contact.locator("#brief-extra").fill("مثال بدون أسماء")
                     contact_route = contact.locator(".contact-privacy-route")
+                    start = contact.locator(".contact-safe-start")
+                    await expect(start.locator(".contact-privacy-route")).to_have_count(1)
+                    first_action = contact.locator(".contact-email-shortcut" if lang == "ar" else ".contact-primary-email")
+                    assert await contact_route.evaluate(
+                        "(link, action) => Boolean(link.compareDocumentPosition(action) & Node.DOCUMENT_POSITION_FOLLOWING)",
+                        await first_action.element_handle(),
+                    ), context
+                    if engine.name == "chromium" and width == 390:
+                        await start.screenshot(path=output / f"contact-safe-start-{lang}-390.png",
+                                               animations="disabled")
                     route_label = ("شو بقدر أشارك عن المشكلة بأمان؟" if lang == "ar"
                                    else "What’s safe to share about the issue?")
                     await expect(contact_route).to_have_accessible_name(route_label)
