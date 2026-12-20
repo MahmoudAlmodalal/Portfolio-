@@ -4354,3 +4354,24 @@ body.lightbox-open { touch-action: auto; }
 }
 .repair-scope-compare dt { font-weight: 700; }
 .repair-scope-compare dd { margin: 0; }
+
+.booking-reschedule {
+  margin-block: .65em;
+  padding: .45em .65em;
+  border-inline-start: 2px solid var(--accent-on-dark);
+  overflow-wrap: anywhere;
+}
+.booking-reschedule dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: .45em;
+  margin: .4em 0;
+}
+.booking-reschedule dl > div {
+  min-inline-size: 0;
+  padding: .35em .5em;
+  border: 1px solid rgba(255, 248, 237, .24);
+  border-radius: .35em;
+}
+.booking-reschedule dt { font-weight: 700; }
+.booking-reschedule dd { margin-inline-start: 0; }

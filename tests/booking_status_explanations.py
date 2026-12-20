@@ -95,6 +95,18 @@ async def main():
                         lang = "ar" if url == ar else "en"
                         await timezone.screenshot(path=output / f"booking-timezone-{lang}-390.png",
                                                   animations="disabled")
+                    changes = panel.locator(".booking-reschedule")
+                    states = ["الموعد الأصلي", "الموعد المقترح"] if url == ar else ["Original time", "Proposed time"]
+                    times = ["الثلاثاء، ٥ المسا", "الثلاثاء، ٦ المسا"] if url == ar else ["Tuesday, 5 p.m.", "Tuesday, 6 p.m."]
+                    await expect(changes.locator("dt")).to_have_text(states)
+                    await expect(changes.locator("dd")).to_have_text(times)
+                    await expect(changes.locator("span")).to_contain_text(
+                        "مش مؤكّد إلا لما الزبون يوافق" if url == ar else "isn’t confirmed until the customer accepts")
+                    assert await changes.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and width == 390:
+                        lang = "ar" if url == ar else "en"
+                        await changes.screenshot(path=output / f"booking-reschedule-{lang}-390.png",
+                                                 animations="disabled")
                     # WebKit may scroll while offscreen cards settle after a language jump.
                     # Read a single layout snapshot so all positions share the same viewport.
                     boxes = await cards.evaluate_all("""items =>

@@ -275,6 +275,14 @@ jobs:
           path: qa-artifacts/booking-timezone-*-390.png
           if-no-files-found: error
           retention-days: 2
+      - name: Save both proposed booking change examples
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-booking-reschedule-proof
+          path: qa-artifacts/booking-reschedule-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Save both booking cancellation examples
         if: matrix.check == 'focused-journeys'
         uses: actions/upload-artifact@v4
