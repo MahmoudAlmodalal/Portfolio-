@@ -4708,3 +4708,19 @@ body.lightbox-open { touch-action: auto; }
   border: 1px dashed currentColor;
   border-radius: .3rem;
 }
+
+.contact-what-next {
+  margin-block: .7rem;
+  padding-inline: .65rem;
+  border: 1px solid var(--border);
+  border-radius: .4rem;
+  overflow-wrap: anywhere;
+}
+.contact-what-next summary {
+  min-block-size: 44px;
+  padding-block: .65rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.contact-what-next summary:focus-visible { outline-offset: -2px; }
+.contact-what-next p { margin-block: .25rem .65rem; }

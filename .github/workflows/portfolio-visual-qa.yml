@@ -1153,7 +1153,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-first-message-check-proof
-          path: qa-artifacts/first-message-check-*-390.png
+          path: |
+            qa-artifacts/first-message-check-*-390.png
+            qa-artifacts/contact-what-next-*-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Save both client timing examples

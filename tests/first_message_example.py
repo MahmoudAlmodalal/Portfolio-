@@ -131,6 +131,31 @@ async def main():
                     if engine.name == "chromium" and width == 390:
                         await page.locator(".brief-timing-note").screenshot(
                             path=output / "contact-timing-ar-390.png", animations="disabled")
+                for language, file, label, expected in (
+                    ("en", "index.html", "What happens after I send a message?",
+                     ("scope, timing and price", "doesn’t commit you to anything")),
+                    ("ar", "ar.html", "شو بصير بعد ما أبعث الرسالة؟",
+                     ("الشغل والمدة والسعر", "ما بتلزمك بإشي")),
+                ):
+                    link = (ROOT / file).as_uri() + "#contact"
+                    await page.goto(link)
+                    next_steps = page.locator("#contact .contact-what-next")
+                    reveal = next_steps.get_by_text(label, exact=True)
+                    await expect(next_steps.locator("p").first).to_be_hidden()
+                    assert await reveal.evaluate("el => el.offsetHeight") >= 44
+                    await reveal.press("Enter")
+                    await expect(next_steps).to_have_attribute("open", "")
+                    await expect(reveal).to_be_focused()
+                    for text in expected:
+                        await expect(next_steps).to_contain_text(text)
+                    await expect(page).to_have_url(link)
+                    await expect(next_steps.locator("a, button, form")).to_have_count(0)
+                    assert await next_steps.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and width == 390:
+                        await next_steps.screenshot(path=output / f"contact-what-next-{language}-390.png",
+                                                    animations="disabled")
+                    await reveal.press("Enter")
+                    await expect(next_steps.locator("p").first).to_be_hidden()
                 await page.close()
                 print(f"{engine.name} {width}px scripts={scripts}: example opens by keyboard; customer draft untouched")
             await browser.close()
