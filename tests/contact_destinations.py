@@ -36,13 +36,15 @@ async def main():
                 direct_card = page.get_by_role("group", name="Write your own email")
                 await expect(guided_card.get_by_role("link", name="Start a project email")).to_be_visible()
                 await expect(direct_card.get_by_role("link", name="ghg17273@gmail.com", exact=True)).to_be_visible()
-                one, two = await guided_card.bounding_box(), await direct_card.bounding_box()
-                assert one and two
+                # Resolve both positions in one frame, so a native fragment
+                # scroll between Playwright calls cannot skew their comparison.
+                one, two = await page.locator(".contact-email-choice").evaluate_all(
+                    """cards => cards.map(card => card.getBoundingClientRect().toJSON())""")
                 if width == 1440:
-                    assert one["x"] + one["width"] <= two["x"]
-                    assert abs(one["y"] - two["y"]) < 1
+                    assert one["right"] <= two["left"], (engine.name, one, two)
+                    assert abs(one["top"] - two["top"]) < 1, (engine.name, one, two)
                 else:
-                    assert one["y"] + one["height"] <= two["y"]
+                    assert one["bottom"] <= two["top"], (engine.name, width, one, two)
                 await direct.focus()
                 await expect(direct).to_be_focused()
                 if engine.name == "chromium" and scale == 100:

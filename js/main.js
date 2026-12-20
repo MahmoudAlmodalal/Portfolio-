@@ -1788,6 +1788,16 @@ document.querySelectorAll('.featured-project[id] .case-share-btn').forEach(butto
   });
 });
 
+// Preserve the contact heading after entering from the other language or a
+// shared #contact link. Lazy sections above it can move after fragment scroll.
+if (location.hash === '#contact') {
+  const contactSection = document.getElementById('contact');
+  const contactHeading = document.getElementById('contact-start-en');
+  if (contactSection && contactHeading && canFinishCaseFocus(contactSection, document.body)) {
+    keepFocusedJumpVisible(contactSection, contactHeading, '#contact', { trackLateScroll: true, settleCommerce: true });
+  }
+}
+
 const printSelectedWork = document.getElementById('print-selected-work');
 if (printSelectedWork && typeof window.print === 'function') {
   printSelectedWork.hidden = false;
