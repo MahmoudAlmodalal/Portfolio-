@@ -474,12 +474,12 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .event-journey :is(ol, ul) { list-style: none; margin: 0; padding: 0; }
 .event-journey li { display: grid; gap: .12em; padding-block: .35rem; border-block-start: 1px solid var(--line); }
 /* Keep the hypothetical policy-update check compact and optional. */
-:is(.policy-update-example, .support-mixed-reply) {
+:is(.policy-update-example, .support-mixed-reply, .policy-channel-example) {
   margin-block-start: .55rem;
   padding-inline: .45rem;
   border-block-start: 1px solid var(--line);
 }
-:is(.policy-update-example, .support-mixed-reply) summary {
+:is(.policy-update-example, .support-mixed-reply, .policy-channel-example) summary {
   min-block-size: 46px;
   padding-block: .4rem;
   color: var(--brick);
@@ -487,7 +487,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   cursor: pointer;
 }
 .support-mixed-reply summary { min-block-size: 46px; }
-:is(.policy-update-example, .support-mixed-reply) p { margin-block: .2rem .55rem; }
+:is(.policy-update-example, .support-mixed-reply, .policy-channel-example) p { margin-block: .2rem .55rem; }
 .policy-update-example .policy-conflict-check {
   padding: .45em .6em;
   border-inline-start: 2px solid var(--brick);
@@ -2399,3 +2399,18 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border-inline-start: 2px solid var(--brick);
   overflow-wrap: anywhere;
 }
+
+.policy-channel-example dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: .45em;
+  margin: .45em 0;
+}
+.policy-channel-example dl > div {
+  min-inline-size: 0;
+  border: 1px solid var(--line);
+  padding: .25em .5em;
+  border-radius: .35em;
+}
+.policy-channel-example dt { font-weight: 700; }
+.policy-channel-example dd { margin-inline-start: 0; }

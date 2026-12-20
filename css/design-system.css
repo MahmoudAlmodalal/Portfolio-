@@ -1372,12 +1372,12 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .mockup-reading-points dt { font-weight: 700; color: var(--accent-dark); }
 .mockup-reading-points dd { margin: 0; }
 /* Keep the hypothetical policy-update check compact and optional. */
-:is(.policy-update-example, .support-mixed-reply) {
+:is(.policy-update-example, .support-mixed-reply, .policy-channel-example) {
   margin-block-start: .55rem;
   padding-inline: .45rem;
   border-block-start: 1px solid var(--border);
 }
-:is(.policy-update-example, .support-mixed-reply) summary {
+:is(.policy-update-example, .support-mixed-reply, .policy-channel-example) summary {
   min-block-size: 46px;
   padding-block: .4rem;
   color: var(--accent-dark);
@@ -1385,7 +1385,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   cursor: pointer;
 }
 .support-mixed-reply summary { min-block-size: 46px; }
-:is(.policy-update-example, .support-mixed-reply) p { margin-block: .2rem .55rem; }
+:is(.policy-update-example, .support-mixed-reply, .policy-channel-example) p { margin-block: .2rem .55rem; }
 .policy-update-example .policy-conflict-check {
   padding: .45em .6em;
   border-inline-start: 2px solid var(--accent-dark);
@@ -1635,7 +1635,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .support-example [data-answer-path="staff"] { --answer-tone: #355477; }
 .support-example [data-answer-path] > strong { color: var(--answer-tone); }
 .support-example strong, .support-example span { display: block; }
-.support-example :is(.policy-update-example, .support-mixed-reply) strong { display: inline; }
+.support-example :is(.policy-update-example, .support-mixed-reply, .policy-channel-example) strong { display: inline; }
 .support-example strong { color: var(--accent-dark); font-size: .8rem; }
 .support-example span { margin-top: .25rem; color: var(--text); font-size: .83rem; line-height: 1.45; }
 .support-example > p { margin: .5rem 0 0; color: var(--muted); font-size: .8rem; line-height: 1.45; }
@@ -4402,3 +4402,18 @@ body.lightbox-open { touch-action: auto; }
   border-inline-start: 2px solid var(--accent-on-dark);
   overflow-wrap: anywhere;
 }
+
+.policy-channel-example dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: .45em;
+  margin: .45em 0;
+}
+.policy-channel-example dl > div {
+  min-inline-size: 0;
+  border: 1px solid var(--border);
+  padding: .25em .5em;
+  border-radius: .35em;
+}
+.policy-channel-example dt { font-weight: 700; }
+.policy-channel-example dd { margin-inline-start: 0; }

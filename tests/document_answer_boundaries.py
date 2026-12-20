@@ -150,6 +150,24 @@ async def main():
                                                animations="disabled")
                     await mixed_summary.press("Enter")
                     await expect(mixed.locator("p").first).to_be_hidden()
+                    channel = example.locator(".policy-channel-example")
+                    trigger = channel.locator("summary")
+                    await expect(channel.locator("dl")).to_be_hidden()
+                    assert (await trigger.bounding_box())["height"] >= 44
+                    await trigger.press("Enter")
+                    await expect(channel).to_have_attribute("open", "")
+                    await expect(channel.locator("dt")).to_have_text(
+                        ["طلب أونلاين", "شراء من المحل"] if lang == "ar" else ["Online order", "In-store purchase"])
+                    await expect(channel.locator("dd")).to_have_text(
+                        ["١٤ يوم", "٧ أيام"] if lang == "ar" else ["14 days", "7 days"])
+                    await expect(channel.locator(".policy-channel-cue")).to_contain_text(
+                        "اشتريت أونلاين ولا من المحل؟" if lang == "ar" else "Did you buy it online or in the shop?")
+                    assert await channel.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and width == 390:
+                        await channel.screenshot(path=output / f"policy-sales-channel-{lang}-390.png",
+                                                 animations="disabled")
+                    await trigger.press("Enter")
+                    await expect(channel.locator("dl")).to_be_hidden()
                     update = example.locator(".policy-update-example")
                     question = update.locator("summary")
                     await expect(update.locator("p").first).to_be_hidden()
