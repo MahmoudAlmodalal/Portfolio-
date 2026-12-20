@@ -268,6 +268,9 @@ function resetLightboxCopy(caseId = '') {
   }
 }
 const lightboxNav = document.getElementById('lightbox-gallery-nav');
+const lightboxMedia = lightbox?.querySelector('.lightbox-media-container');
+const lightboxSwipeHint = document.getElementById('lightbox-swipe-hint');
+let previewSwipe = null;
 const lightboxPrevBtn = document.getElementById('lightbox-prev-btn');
 const lightboxNextBtn = document.getElementById('lightbox-next-btn');
 const lightboxCounter = document.getElementById('lightbox-counter');
@@ -425,6 +428,9 @@ function openLightbox(gallery, initialIndex = 0, meta = {}) {
   }
   if (lightboxNav) lightboxNav.hidden = currentGallery.length <= 1;
   if (lightboxKeys) lightboxKeys.hidden = currentGallery.length <= 1;
+  if (lightboxSwipeHint) lightboxSwipeHint.hidden = currentGallery.length <= 1;
+  lightboxMedia?.toggleAttribute('data-swipe-preview', currentGallery.length > 1);
+  previewSwipe = null;
 
   updateLightboxImage();
 
@@ -448,6 +454,7 @@ function openLightbox(gallery, initialIndex = 0, meta = {}) {
 function closeLightbox() {
   if (!lightbox || !lightbox.classList.contains('active')) return;
   lightboxRequest++;
+  previewSwipe = null;
   resetLightboxCopy();
   lightbox.classList.remove('active');
   document.body.classList.remove('lightbox-open');
@@ -524,6 +531,24 @@ if (lightbox) {
       updateLightboxImage();
     });
   }
+
+  // Touch only. The browser keeps vertical scrolling and pinch-to-zoom.
+  lightboxMedia?.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'touch') return;
+    previewSwipe = event.isPrimary && currentGallery.length > 1 && !lightboxImg?.hidden &&
+      (window.visualViewport?.scale ?? 1) <= 1.01
+      ? { id: event.pointerId, x: event.clientX, y: event.clientY } : null;
+  });
+  lightboxMedia?.addEventListener('pointercancel', () => { previewSwipe = null; });
+  lightboxMedia?.addEventListener('pointerup', (event) => {
+    const start = previewSwipe;
+    previewSwipe = null;
+    if (!start || event.pointerId !== start.id || !lightbox.classList.contains('active')) return;
+    const x = event.clientX - start.x;
+    const y = event.clientY - start.y;
+    if (Math.abs(x) < 50 || Math.abs(x) < Math.abs(y) * 1.5) return;
+    (x < 0 ? lightboxNextBtn : lightboxPrevBtn)?.click();
+  });
 
   document.addEventListener('keydown', (e) => {
     if (!lightbox.classList.contains('active')) return;

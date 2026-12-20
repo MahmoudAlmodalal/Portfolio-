@@ -4482,3 +4482,15 @@ body.lightbox-open { touch-action: auto; }
 .marketplace-price-example dt bdi { display: inline-block; margin-inline-start: .25em; color: var(--accent-dark); }
 .marketplace-price-example dd { margin: .2em 0 0; }
 @media print { .marketplace-price-example { display: none; } }
+
+.lightbox-media-container[data-swipe-preview] { touch-action: pan-y pinch-zoom; }
+.lightbox-swipe-hint {
+  display: none;
+  margin: .08rem 0 0;
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1.35;
+}
+@media (any-pointer: coarse) {
+  .lightbox-swipe-hint:not([hidden]) { display: block; }
+}

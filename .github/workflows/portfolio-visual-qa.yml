@@ -107,6 +107,17 @@ jobs:
           path: qa-artifacts/marketplace-price-*-390.png
           if-no-files-found: error
           retention-days: 2
+      - name: Verify touch swipe and keyboard controls in image previews
+        if: matrix.check == 'interactions'
+        run: python tests/preview_touch_swipe.py
+      - name: Save a mobile image preview after swiping
+        if: matrix.check == 'interactions'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-touch-preview-proof
+          path: qa-artifacts/touch-preview-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the Arabic entrance to the full work search
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_full_gallery_search.py
