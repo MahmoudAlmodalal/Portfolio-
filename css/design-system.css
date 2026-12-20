@@ -4279,3 +4279,21 @@ body.lightbox-open { touch-action: auto; }
   border-block-start: 1px solid var(--border);
   overflow-wrap: anywhere;
 }
+
+#contact .contact-example-check > span { display: block; }
+#contact .contact-example-check dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: .45rem;
+  margin: .45rem 0 0;
+}
+#contact .contact-example-check dl > div {
+  min-inline-size: 0;
+  padding: .35rem .55rem;
+  border: 1px solid rgba(255, 248, 237, .22);
+  border-radius: .35rem;
+  background: rgba(255, 248, 237, .06);
+  overflow-wrap: anywhere;
+}
+#contact .contact-example-check dt { font-weight: 700; }
+#contact .contact-example-check dd { margin: 0; }

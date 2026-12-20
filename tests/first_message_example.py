@@ -54,7 +54,10 @@ async def main():
                     await example.screenshot(path=output / f"first-client-message-{width}.png", animations="disabled")
                 success = example.locator(".contact-example-check")
                 await expect(success).to_contain_text("Request received")
-                await expect(success).to_contain_text("waiting for confirmation")
+                await expect(success.locator("dt")).to_have_text(['Customer', 'Staff'])
+                await expect(success.locator("dd")).to_have_text(['Sees “Request received.”', 'See the same request waiting for confirmation.'])
+                assert await success.locator("dl > div").evaluate_all(
+                    "rows => rows.every(row => row.scrollWidth <= row.clientWidth + 1)")
                 assert await success.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await success.screenshot(path=output / "first-message-check-en-390.png", animations="disabled")
@@ -109,7 +112,10 @@ async def main():
                     await arabic_example.locator("summary").press("Enter")
                     await expect(success).to_contain_text("طلب صيانة وهمي")
                     await expect(success).to_contain_text("جاهز للاستلام")
-                    await expect(success).to_contain_text("الزبون يشوف نفس الحالة")
+                    await expect(success.locator("dt")).to_have_text(['الموظف', 'الزبون'])
+                    await expect(success.locator("dd")).to_have_text(['بيحدّث الحالة إلى «جاهز للاستلام».', 'بيشوف نفس الحالة بدون ما يتصل.'])
+                    assert await success.locator("dl > div").evaluate_all(
+                        "rows => rows.every(row => row.scrollWidth <= row.clientWidth + 1)")
                     assert await success.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     if engine.name == "chromium" and width == 390:
                         await success.screenshot(path=output / "first-message-check-ar-390.png", animations="disabled")
