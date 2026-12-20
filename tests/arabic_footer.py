@@ -86,8 +86,12 @@ async def main():
                 await expect(about).to_have_attribute("href", "#about-ar")
                 await about.focus()
                 await expect(about).to_be_focused()
-                target = await about.bounding_box()
-                assert target["width"] >= 44 and target["height"] >= 44, (engine.name, width, target)
+                # Check the CSS minimum independently and use layout CSS pixels
+                # for the hit area. At fractional x offsets Firefox may return
+                # 43.999992 for the 44px border box through getBoundingClientRect.
+                await expect(about).to_have_css("min-inline-size", "44px")
+                target = await about.evaluate("a => [a.offsetWidth, a.offsetHeight]")
+                assert min(target) >= 44, (engine.name, width, target)
                 if engine.name == "chromium" and width in (390, 1440):
                     await header.screenshot(path=output / f"arabic-header-about-{width}.png",
                                             animations="disabled")
