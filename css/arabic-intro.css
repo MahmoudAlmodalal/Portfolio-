@@ -238,6 +238,22 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   font-weight: 700;
   cursor: pointer;
 }
+#sample-preview-guide-title { scroll-margin-block-start: 1.25rem; }
+#sample-preview-guide-title:target { outline: 2px solid var(--brick); outline-offset: -2px; }
+.sample-preview-guide > .preview-guide-language {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  min-block-size: 46px;
+  max-inline-size: 100%;
+  inline-size: fit-content;
+  padding-inline: .7rem;
+  margin-block: .2rem;
+  color: var(--brick);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.sample-preview-guide > .preview-guide-language > span { flex: none; }
 .sample-preview-guide dl { margin: 0 .7rem; }
 .sample-preview-guide dl > div {
   padding-block: .55rem .3rem;

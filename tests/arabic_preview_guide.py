@@ -46,7 +46,7 @@ async def main():
                         const rect = link.getBoundingClientRect();
                         return {label: link.innerText, height: rect.height, left: rect.left, right: rect.right};
                     })""")
-                    assert len(boxes) == 4 and all(
+                    assert len(boxes) == 5 and all(
                         box["height"] >= 44 and box["left"] >= 0 and box["right"] <= width + 1
                         for box in boxes
                     ), (engine.name, width, scale, name, boxes)

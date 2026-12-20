@@ -961,6 +961,9 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 [data-gallery-deep-link],
 #preview-guide-title { scroll-margin-block-start: max(92px, 6rem); }
+#preview-guide-title:target { outline: 2px solid var(--accent-dark); outline-offset: 3px; }
+.preview-guide > .preview-guide-language { margin-block-start: .35rem; padding-inline: .5em; }
+.preview-guide-language > span { flex: none; }
 /* Keep the extra route out of ordinary card browsing. A guide deep link
    deliberately leaves a way back, even without scripts. */
 .additional-projects-grid .preview-guide-return { display: none; }

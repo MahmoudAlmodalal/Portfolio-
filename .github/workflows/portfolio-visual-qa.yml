@@ -449,6 +449,17 @@ jobs:
           path: qa-artifacts/arabic-doc-sorter-demo-route-390.png
           if-no-files-found: error
           retention-days: 2
+      - name: Check keyboard navigation between the two preview guides
+        if: matrix.check == 'focused-journeys'
+        run: python tests/preview_guide_languages.py
+      - name: Save both preview guide language controls
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-preview-guide-language-proof
+          path: qa-artifacts/preview-guide-language-to-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify project steps in both languages
         if: matrix.check == 'focused-journeys'
         run: python tests/process_language_routes.py
