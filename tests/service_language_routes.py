@@ -80,6 +80,22 @@ async def main():
                     await expect(landing).to_be_in_viewport()
                     await expect(landing).to_be_focused()
                     await expect(landing).to_have_css("outline-style", "solid")
+                    contrast, gap, room = await landing.evaluate(r"""el => {
+                        const luminance = value => value.match(/[\d.]+/g).slice(0, 3)
+                            .map(v => Number(v) / 255)
+                            .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
+                            .reduce((total, value, i) => total + value * [.2126, .7152, .0722][i], 0);
+                        const style = getComputedStyle(el);
+                        const a = luminance(style.outlineColor);
+                        const b = luminance(getComputedStyle(el.closest("#contact")).backgroundColor);
+                        const ringTop = el.getBoundingClientRect().top - parseFloat(style.outlineOffset)
+                            - parseFloat(style.outlineWidth);
+                        return [(Math.max(a, b) + .05) / (Math.min(a, b) + .05),
+                                ringTop - el.previousElementSibling.getBoundingClientRect().bottom,
+                                parseFloat(style.paddingTop)];
+                    }""")
+                    assert contrast >= 3 and gap >= 3 and room >= 4, (
+                        engine.name, width, code, contrast, gap, room)
                     assert len(page.context.pages) == 1
                     if engine.name == "chromium" and width == 390 and not scripts:
                         await page.screenshot(path=output / f"services-contact-landing-{code}-390.png",
