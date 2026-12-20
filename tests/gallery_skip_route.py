@@ -29,6 +29,13 @@ async def main():
                     print(f"{engine.name} {lang} width={width} scripts={js}", flush=True)
                     if width == 320:
                         await page.add_style_tag(content="html { font-size: 200% !important; }")
+                    # Start at the document entry point, independent of the
+                    # headless browser's own toolbar/initial tab state.
+                    await page.locator("body").evaluate("""body => {
+                        body.tabIndex = -1;
+                        body.focus({preventScroll: true});
+                    }""")
+                    await expect(page.locator("body")).to_be_focused()
                     for label in labels:
                         await page.keyboard.press("Tab")
                         skip = page.get_by_role("link", name=label, exact=True)

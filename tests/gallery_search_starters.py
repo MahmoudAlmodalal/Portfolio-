@@ -26,6 +26,10 @@ async def main():
                     continue
                 if width == 320:
                     await page.add_style_tag(content="html { font-size: 200% !important; }")
+                if width <= 600:
+                    await expect(starters).to_be_hidden()
+                    await page.locator("#project-shortcuts summary").press("Enter")
+                await expect(starters).to_be_visible()
                 field = page.get_by_role("searchbox", name="Find a project")
                 assert await starters.evaluate("""el => [...el.querySelectorAll('button')].every(btn => {
                     const r = btn.getBoundingClientRect();
@@ -46,9 +50,9 @@ async def main():
                     await field.press("Enter")
                     await expect(card.locator(".project-title")).to_be_focused()
                 if engine.name == "chromium" and width in (390, 1440):
-                    await field.focus()
-                    await expect(field).to_be_in_viewport()
-                    await starters.locator("..").screenshot(path=out / f"search-starters-{width}.png", animations="disabled")
+                    await starters.get_by_role("button").first.focus()
+                    await expect(starters).to_be_in_viewport()
+                    await starters.screenshot(path=out / f"search-starters-{width}.png", animations="disabled")
                 await page.close()
             await browser.close()
 
