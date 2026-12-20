@@ -102,9 +102,11 @@ async def main():
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 # Inspect the native link without launching any mail client or sending anything.
                 if name == "chromium" and width in (390, 1440):
-                    # The expanded FAQ can be taller than a phone. Keep the evidence
-                    # focused on the example on mobile, not the entire scrollable FAQ.
-                    capture = card.locator(".repair-scenario") if width == 390 else card
+                    # The expanded FAQ now exceeds one screen on some desktops too.
+                    # Frame the booking scenario, not all the scrollable FAQ content.
+                    # The repair-scope panel has its own separate evidence above.
+                    assert await card.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    capture = card.locator(".repair-scenario")
                     await capture.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
                     await expect(capture).to_be_in_viewport(ratio=1)
                     await capture.screenshot(path=output / f"arabic-existing-site-{width}.png",
