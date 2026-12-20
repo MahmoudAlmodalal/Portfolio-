@@ -1,5 +1,6 @@
 """The browser-demo menu and each corresponding card have reciprocal routes."""
 import asyncio
+import re
 from pathlib import Path
 
 from playwright.async_api import async_playwright, expect
@@ -31,9 +32,10 @@ async def main():
                 menu = page.get_by_role("navigation", name="Examples you can try in a browser")
                 heading = menu.get_by_role("heading", name="Examples you can try in a browser")
                 for label, slug in CASES:
+                    print(f"{engine.name} width={width} scripts={scripts} case={slug}", flush=True)
                     entry = menu.get_by_role("link", name=label, exact=True)
                     await entry.press("Enter")
-                    await expect(page).to_have_url(lambda url: url.endswith("#" + slug))
+                    await expect(page).to_have_url(re.compile(r"#" + re.escape(slug) + r"$"))
                     card = page.locator("#" + slug)
                     await expect(card).to_be_focused()
                     if scripts:
@@ -46,7 +48,7 @@ async def main():
                         await return_link.locator("..").screenshot(
                             path=output / f"browser-demo-return-{width}.png", animations="disabled")
                     await return_link.press("Enter")
-                    await expect(page).to_have_url(lambda url: url.endswith("#browser-demo-title"))
+                    await expect(page).to_have_url(re.compile(r"#browser-demo-title$"))
                     await expect(heading).to_be_focused()
                     await expect(heading).to_be_in_viewport()
                     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
