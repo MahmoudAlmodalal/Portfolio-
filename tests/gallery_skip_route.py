@@ -18,12 +18,15 @@ async def main():
         for engine in (p.chromium, p.firefox, p.webkit):
             browser = await engine.launch()
             for js, width in ((False, 390), (True, 320)):
-                page = await browser.new_page(viewport={"width": width, "height": 844},
-                                              java_script_enabled=js, reduced_motion="reduce")
-                await page.route("https://**/*", lambda route: route.abort())
                 for lang, file, target, labels in CASES:
+                    # Do not carry focus or history over from the previous locale.
+                    page = await browser.new_page(viewport={"width": width, "height": 844},
+                                                  java_script_enabled=js, reduced_motion="reduce")
+                    await page.route("https://**/*", lambda route: route.abort())
                     url = (ROOT / file).as_uri()
                     await page.goto(url)
+                    await page.bring_to_front()
+                    print(f"{engine.name} {lang} width={width} scripts={js}", flush=True)
                     if width == 320:
                         await page.add_style_tag(content="html { font-size: 200% !important; }")
                     for label in labels:
@@ -44,7 +47,7 @@ async def main():
                     heading = selected.get_by_role("heading", level=2).first
                     await expect(heading).to_be_in_viewport()
                     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
-                await page.close()
+                    await page.close()
             await browser.close()
 
 

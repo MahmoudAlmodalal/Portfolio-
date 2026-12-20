@@ -45,8 +45,12 @@ async def main():
                     box = await return_link.bounding_box()
                     assert box and box["height"] >= 44 and box["x"] >= 0 and box["x"] + box["width"] <= width + 1
                     if engine.name == "chromium" and scripts and width in (390, 1440) and slug == CASES[-1][1]:
+                        # Move keyboard focus off the card before framing its
+                        # actions; the page then stops keeping the title in view.
+                        await return_link.focus()
+                        await expect(return_link).to_be_focused()
                         actions = return_link.locator("..")
-                        await actions.evaluate("el => el.scrollIntoView({block: 'center', behavior: 'instant'})")
+                        await return_link.evaluate("el => el.scrollIntoView({block: 'center', behavior: 'instant'})")
                         await expect(return_link).to_be_in_viewport(ratio=1)
                         await expect(card).to_have_css("opacity", "1")
                         await actions.screenshot(
