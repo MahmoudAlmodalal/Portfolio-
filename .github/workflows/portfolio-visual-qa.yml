@@ -153,6 +153,17 @@ jobs:
           path: qa-artifacts/event-publish-*-390.png
           if-no-files-found: error
           retention-days: 2
+      - name: Check language switching for the event publication example
+        if: matrix.check == 'interactions'
+        run: python tests/event_publish_language.py
+      - name: Save the direct language links
+        if: matrix.check == 'interactions'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-event-language-proof
+          path: qa-artifacts/event-language-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the Arabic entrance to the full work search
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_full_gallery_search.py

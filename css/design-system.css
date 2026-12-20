@@ -4556,3 +4556,16 @@ body.lightbox-open { touch-action: auto; }
 .event-publish-check dt { font-weight: 700; }
 .event-publish-check dd { margin: .2em 0 0; }
 @media print { .event-publish-check { display: none; } }
+
+.event-publish-check summary { scroll-margin-block-start: 6rem; }
+.event-publish-language {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 46px;
+  max-inline-size: 100%;
+  gap: .35em;
+  color: var(--accent-dark);
+  overflow-wrap: anywhere;
+  text-underline-offset: .18em;
+}
+.event-publish-language span { flex: none; }
