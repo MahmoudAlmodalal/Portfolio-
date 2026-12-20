@@ -400,7 +400,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-booking-timezone-proof
-          path: qa-artifacts/booking-timezone-*-390.png
+          path: |
+            qa-artifacts/booking-timezone-*-390.png
+            qa-artifacts/booking-midnight-*-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Save both proposed booking change examples

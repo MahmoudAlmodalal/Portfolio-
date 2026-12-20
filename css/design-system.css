@@ -4000,6 +4000,20 @@ body.lightbox-open { touch-action: auto; }
   overflow-wrap: anywhere;
 }
 #booking-status .process-handover .booking-timezone strong { display: block; margin-block-end: .2rem; }
+#booking-status .process-handover .booking-midnight {
+  margin-block: .55rem .65rem;
+  padding: .6rem min(.7rem, 3vw);
+  border: 1px solid var(--border);
+  border-radius: .35rem;
+}
+#booking-status .process-handover .booking-midnight-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .85rem;
+  margin-block: .25em;
+}
+#booking-status .process-handover .booking-midnight-times p { margin: 0; max-inline-size: 100%; }
+#booking-status .process-handover .booking-midnight-times time { font-weight: 700; }
 #booking-status [data-booking-state="received"] { border-block-start-color: #ffd1a6; }
 #booking-status [data-booking-state="received"] strong { color: #ffd1a6; }
 #booking-status [data-booking-state="confirmed"] { border-block-start-color: #adeacc; }

@@ -1,5 +1,6 @@
 """In a booking preview, request, confirmation, availability and cancellation differ."""
 import asyncio
+from datetime import datetime
 from pathlib import Path
 
 from playwright.async_api import async_playwright, expect
@@ -94,6 +95,22 @@ async def main():
                     if engine.name == "chromium" and width == 390:
                         lang = "ar" if url == ar else "en"
                         await timezone.screenshot(path=output / f"booking-timezone-{lang}-390.png",
+                                                  animations="disabled")
+                    midnight = panel.locator(".booking-midnight")
+                    await expect(midnight).to_contain_text(
+                        "نفس الحجز، مش موعد جديد" if url == ar else "Don’t make it look like a second booking")
+                    times = midnight.locator("time")
+                    await expect(times).to_have_text(
+                        ["الجمعة ٣ تموز، ١١:٣٠ بالليل", "السبت ٤ تموز، ١٢:٣٠ بعد نص الليل"] if url == ar
+                        else ["Friday, 3 July · 11:30 p.m.", "Saturday, 4 July · 12:30 a.m."])
+                    a, b = [datetime.fromisoformat(v) for v in await times.evaluate_all(
+                        "nodes => nodes.map(el => el.getAttribute('datetime'))"
+                    )]
+                    assert a.date() != b.date() and a == b, (a, b)
+                    assert await midnight.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and width == 390:
+                        lang = "ar" if url == ar else "en"
+                        await midnight.screenshot(path=output / f"booking-midnight-{lang}-390.png",
                                                   animations="disabled")
                     changes = panel.locator(".booking-reschedule")
                     states = ["الموعد الأصلي", "الموعد المقترح"] if url == ar else ["Original time", "Proposed time"]
