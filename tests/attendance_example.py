@@ -9,6 +9,30 @@ EN = (ROOT / "index.html").as_uri() + "#case-edutracker"
 AR = (ROOT / "ar.html").as_uri() + "#example-edutracker-ar"
 
 
+async def check_class_report(story, lang, engine, width, output):
+    report = story.locator(".attendance-class-report")
+    summary = report.locator("summary")
+    label = report.locator(".attendance-class-label")
+    await expect(label).to_be_hidden()
+    await summary.press("Enter")
+    await expect(summary).to_be_focused()
+    await expect(label).to_be_visible()
+    heading, body = {
+        "ar": ("الحضور · الشعبة أ · ١٩ أيار", "للشعبة ب تقرير لحاله"),
+        "en": ("Attendance · Class A · 19 May", "Class B keeps a separate report"),
+    }[lang]
+    await expect(label.locator("strong")).to_have_text(heading)
+    await expect(label.locator("span")).to_contain_text(body)
+    await expect(report.locator("a, input, button")).to_have_count(0)
+    assert (await summary.bounding_box())["height"] >= 44
+    assert await report.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+    if engine == "chromium" and width in (390, 1440):
+        await report.screenshot(path=output / f"attendance-class-report-{lang}-{width}.png",
+                                animations="disabled")
+    await summary.press("Enter")
+    await expect(label).to_be_hidden()
+
+
 async def main():
     output = ROOT / "qa-artifacts"
     output.mkdir(exist_ok=True)
@@ -106,6 +130,7 @@ async def main():
                 if engine.name == "chromium" and width == 390:
                     await unmarked_en.screenshot(path=output / "english-attendance-not-marked-390.png",
                                                 animations="disabled")
+                await check_class_report(block, "en", engine.name, width, output)
                 await card.get_by_role("link", name="المثال بالعربي").press("Enter")
                 await expect(page).to_have_url(AR)
                 ar_card = page.locator("#example-edutracker-ar")
@@ -213,6 +238,7 @@ async def main():
                 assert await unmarked.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await unmarked.screenshot(path=output / "arabic-attendance-not-marked-390.png", animations="disabled")
+                await check_class_report(rtl, "ar", engine.name, width, output)
                 await ar_card.get_by_role("link", name="التفاصيل بالإنجليزي").press("Enter")
                 await expect(page).to_have_url(EN)
                 await page.go_back()

@@ -4010,15 +4010,15 @@ body.lightbox-open { touch-action: auto; }
 #booking-status [data-booking-state="cancelled"] strong { color: #dbccfa; }
 
 /* Optional check: attendance entered on a device versus the shared register. */
-:is(.attendance-sync-check, .attendance-unmarked-check) { border-block-start: 1px solid var(--border); }
-:is(.attendance-sync-check, .attendance-unmarked-check) summary {
+:is(.attendance-sync-check, .attendance-unmarked-check, .attendance-class-report) { border-block-start: 1px solid var(--border); }
+:is(.attendance-sync-check, .attendance-unmarked-check, .attendance-class-report) summary {
   min-block-size: 44px;
   padding-block: .4em;
   color: var(--accent-dark);
   font-weight: 700;
   cursor: pointer;
 }
-:is(.attendance-sync-check, .attendance-unmarked-check) p { margin: .1em 0 .55em; color: var(--muted); }
+:is(.attendance-sync-check, .attendance-unmarked-check, .attendance-class-report) p { margin: .1em 0 .55em; color: var(--muted); }
 :is(.attendance-sync-check, .attendance-unmarked-check) .attendance-counts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr));
@@ -4655,3 +4655,12 @@ body.lightbox-open { touch-action: auto; }
 .additional-projects-grid:has(#event-publish-example-en:target) > .project-card {
   content-visibility: visible;
 }
+
+
+.attendance-class-label {
+  margin-block: .4rem .6rem;
+  padding: .4em .65em;
+  border-inline-start: 2px solid var(--accent-dark);
+  overflow-wrap: anywhere;
+}
+.attendance-class-label span { display: block; margin-block-start: .2em; }
