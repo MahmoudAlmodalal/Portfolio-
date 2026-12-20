@@ -162,6 +162,21 @@ async def main():
                         ["١٤ يوم", "٧ أيام"] if lang == "ar" else ["14 days", "7 days"])
                     await expect(channel.locator(".policy-channel-cue")).to_contain_text(
                         "اشتريت أونلاين ولا من المحل؟" if lang == "ar" else "Did you buy it online or in the shop?")
+                    dates = channel.locator(".policy-delivery-date")
+                    await expect(dates).to_be_visible()
+                    await expect(dates.locator("figcaption")).to_contain_text(
+                        "من أي يوم بنحسب" if lang == "ar" else "which date starts")
+                    assert await dates.locator("time").evaluate_all(
+                        "items => items.map(date => date.getAttribute('datetime'))"
+                    ) == ["2026-07-02", "2026-07-05"]
+                    await expect(dates.locator("p").nth(1)).to_contain_text(
+                        "من ٥ تموز، يوم الاستلام" if lang == "ar" else "count from 5 July, when it arrived")
+                    await expect(dates.locator("p").nth(2)).to_contain_text(
+                        "اسأل عنه قبل ما تعطي" if lang == "ar" else "ask for the delivery date before")
+                    assert await dates.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and width == 390:
+                        await dates.screenshot(path=output / f"policy-return-delivery-{lang}-390.png",
+                                               animations="disabled")
                     assert await channel.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     if engine.name == "chromium" and width == 390:
                         await channel.screenshot(path=output / f"policy-sales-channel-{lang}-390.png",

@@ -4487,6 +4487,16 @@ body.lightbox-open { touch-action: auto; }
 .policy-channel-example dt { font-weight: 700; }
 .policy-channel-example dd { margin-inline-start: 0; }
 
+.policy-delivery-date {
+  margin: .65rem 0 0;
+  padding: .55rem .7rem .15rem;
+  border: 1px solid currentColor;
+  border-radius: .35rem;
+}
+.policy-delivery-date figcaption { font-weight: 700; }
+.policy-date-pair { display: flex; flex-wrap: wrap; gap: .35rem .8rem; }
+.policy-date-pair time { font-weight: 700; }
+
 .handover-link-share { margin-block: .35em .65em; }
 .process-handover .handover-link-share > :is([data-checklist-link], [data-checklist-copy]):not([hidden]) {
   display: inline-flex;
