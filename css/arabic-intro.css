@@ -1960,6 +1960,15 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   overflow-wrap: anywhere;
 }
 :is(.noor-ar-story, .property-ar-story, .library-ar-story) > a span { flex: none; }
+.property-ar-story > .property-design-source {
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+  padding: .3rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+}
+.property-ar-story > .property-design-source:hover { border-color: var(--brick); }
 .attendance-related-example {
   margin-block: .65rem .15rem;
   padding: .3rem .65rem;

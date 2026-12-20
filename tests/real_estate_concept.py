@@ -62,7 +62,8 @@ async def main():
                 assert await check.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390 and not scripts:
                     await check.screenshot(path=output / "property-no-listings-example-390.png", animations="disabled")
-                assert (await card.get_by_role("link", name="View on Mostaql").get_attribute("href")).startswith("https://mostaql.com/portfolio/3416259-")
+                design_url = await card.get_by_role("link", name="View on Mostaql").get_attribute("href")
+                assert design_url and design_url.startswith("https://mostaql.com/portfolio/3416259-")
                 action = card.get_by_role("link", name="Plan a similar property page")
                 await action.scroll_into_view_if_needed()
                 assert await action.evaluate("el => el.offsetHeight") >= 44
@@ -138,7 +139,19 @@ async def main():
                 assert await story.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390 and not scripts:
                     await story.screenshot(path=output / "property-arabic-story-390.png", animations="disabled")
-                await expect(story.get_by_role("link", name="التصميم والتفاصيل بالإنجليزي")).to_have_attribute(
+                design = story.get_by_role("link", name="شوف التصميم على مستقل تبويب جديد")
+                await expect(design).to_have_attribute("href", design_url)
+                await expect(design).to_have_attribute("target", "_blank")
+                await expect(design).to_have_attribute("rel", "noopener noreferrer")
+                await design.focus()
+                await expect(design).to_be_focused()
+                bounds = await design.bounding_box()
+                assert bounds and bounds["height"] >= 44
+                assert bounds["x"] >= 0 and bounds["x"] + bounds["width"] <= width + 1
+                if engine.name == "chromium" and ((width == 390 and not scripts) or width == 1440):
+                    await design.screenshot(path=output / f"property-design-direct-ar-{width}.png",
+                                            animations="disabled")
+                await expect(story.get_by_role("link", name="اقرأ تفاصيل المثال بالإنجليزي")).to_have_attribute(
                     "href", "index.html" + CASE)
                 await story.get_by_role("link", name="ناقش معي موقع عقارات").press("Enter")
                 await expect(page).to_have_url(AR.split("#")[0] + "#contact")
