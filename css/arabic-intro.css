@@ -885,6 +885,10 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .plan-steps .booking-preview-jump { padding-inline: .55rem; }
 .plan-steps .booking-preview-label { min-inline-size: 0; }
 .plan-steps .booking-preview-jump:focus-visible { outline-offset: -3px; }
+@media (max-width: 360px) {
+  .plan-steps li { grid-template-columns: minmax(0, 1fr); }
+  .plan-steps .plan-number { inline-size: 2rem; justify-self: start; }
+}
 .plan-deliverable strong { color: var(--brick); }
 .plan-contact {
   display: inline-flex;

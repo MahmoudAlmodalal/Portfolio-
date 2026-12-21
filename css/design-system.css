@@ -2952,6 +2952,10 @@ button:focus-visible {
 .process-steps .booking-preview-jump { padding-inline: .55rem; }
 .process-steps .booking-preview-label { min-inline-size: 0; }
 .process-steps .booking-preview-jump:focus-visible { outline-offset: -3px; }
+@media (max-width: 360px) {
+  .process-steps li { grid-template-columns: minmax(0, 1fr); }
+  .process-steps li > span { inline-size: 2.4rem; justify-self: start; }
+}
 .process-deliverable strong {
   color: var(--accent-on-dark);
 }

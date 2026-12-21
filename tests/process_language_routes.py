@@ -100,7 +100,7 @@ async def main():
                     }""")
                     compare = step.locator(".booking-preview-jump")
                     await expect(compare).to_have_accessible_name(
-                        "See full slots and cancelled bookings" if language == "en"
+                        "Full slot or cancellation?" if language == "en"
                         else "الموعد ممتلئ أو الحجز ملغى؟")
                     await expect(compare).to_have_attribute("href", target)
                     box = await compare.bounding_box()
@@ -113,6 +113,12 @@ async def main():
                         style: getComputedStyle(el).outlineStyle,
                     })""")
                     assert outline["width"] >= 2 and outline["style"] != "none", (engine.name, width, outline)
+                    if width == 320:
+                        assert await step.evaluate("""el => {
+                            const [number, body] = el.children;
+                            const n = number.getBoundingClientRect(), b = body.getBoundingClientRect();
+                            return n.bottom <= b.top && b.width >= el.clientWidth - 64;
+                        }"""), (engine.name, language, "step must use one column at 320px")
                     label = await compare.evaluate("""el => {
                         const bounds = el.getBoundingClientRect();
                         const text = document.createRange();
@@ -125,6 +131,9 @@ async def main():
                         engine.name, width, language, label)
                     if engine.name == "chromium" and width == 390:
                         await step.screenshot(path=output / f"process-booking-more-{language}-390.png", animations="disabled")
+                    if engine.name == "chromium" and width == 320:
+                        await compare.screenshot(path=output / f"process-booking-focus-{language}-320.png",
+                                                 animations="disabled")
                     await page.keyboard.press("Enter")
                     await expect(page).to_have_url(home.split("#")[0] + target)
                     question = page.locator(target)

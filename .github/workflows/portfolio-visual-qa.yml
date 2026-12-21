@@ -848,7 +848,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-preview-booking-messages-proof
-          path: qa-artifacts/process-booking-more-*-390.png
+          path: |
+            qa-artifacts/process-booking-more-*-390.png
+            qa-artifacts/process-booking-focus-*-320.png
           if-no-files-found: error
           retention-days: 2
       - name: Check the existing-site hero and service routes
