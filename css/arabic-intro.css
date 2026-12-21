@@ -2383,6 +2383,11 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 
 .property-unavailable-example p { margin-block: 0 .35em; }
 .property-unavailable-example .property-saved-title { margin-block-start: .6em; }
+
+.property-unavailable-example .property-saved-status { margin-block: .45rem; }
+.property-unavailable-example .property-saved-status strong { color: var(--brick); }
+.property-unavailable-example .property-return-label { margin-block-start: .55em; }
+
 .property-unavailable-example dl {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.25rem), 1fr));
