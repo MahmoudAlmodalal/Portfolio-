@@ -150,6 +150,17 @@ jobs:
           path: qa-artifacts/registration-same-name-check-*.png
           if-no-files-found: error
           retention-days: 2
+      - name: Verify the difference between a bookstore and a lending library
+        if: matrix.check == 'focused-journeys'
+        run: python tests/bookshop_or_loan.py
+      - name: Save the bookstore and library comparison
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-bookshop-or-loan-proof
+          path: qa-artifacts/bookshop-or-loan-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify keyboard return from an answer in both languages
         if: matrix.check == 'focused-journeys'
         run: python tests/process_quick_return.py
