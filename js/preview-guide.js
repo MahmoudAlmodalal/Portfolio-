@@ -30,8 +30,9 @@
       if (alignment.signal.aborted || location.hash !== currentHash || !summary.getClientRects().length) return;
       const bounds = summary.getBoundingClientRect();
       if (bounds.top < 80 || bounds.bottom > innerHeight - 80) {
-        const top = window.scrollY + bounds.top - Math.min(96, innerHeight / 4);
-        window.scrollTo({top, behavior: "instant"});
+        // Ask the browser to place the live element, rather than adding a
+        // rectangle to a scroll offset while WebKit is updating both.
+        summary.scrollIntoView({block: "center", inline: "nearest", behavior: "instant"});
       }
     }
     requestAnimationFrame(() => requestAnimationFrame(align));
@@ -49,6 +50,7 @@
       });
     };
     window.addEventListener("scroll", queue, {passive: true, signal: alignment.signal});
+    window.addEventListener("pageshow", queue, {once: true, signal: alignment.signal});
     document.addEventListener("load", queue, {capture: true, signal: alignment.signal});
     if (typeof ResizeObserver === "function") {
       const observer = new ResizeObserver(queue);

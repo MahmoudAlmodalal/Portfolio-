@@ -43,8 +43,12 @@ async def main():
                     # can run before the fragment has been set on location.
                     await page.evaluate("""() => {
                         setTimeout(() => {
+                            const heading = document.getElementById("booking-status-question");
+                            const previousTop = heading.getBoundingClientRect().top;
                             window.scrollTo({top: 0, behavior: "instant"});
-                            document.body.dataset.bookingLateScroll = "done";
+                            const shiftedTop = heading.getBoundingClientRect().top;
+                            document.body.dataset.bookingLateScroll =
+                                shiftedTop >= innerHeight && shiftedTop > previousTop ? "displaced" : "not-displaced";
                         }, 1400);
                     }""")
                 for url, panel_id, states, link_name, other in (
@@ -59,8 +63,17 @@ async def main():
                     summary = panel.locator("summary")
                     await expect(page).to_have_url(url)
                     if engine.name == "webkit" and width == 320 and url == en:
-                        await expect(page.locator("body")).to_have_attribute("data-booking-late-scroll", "done")
-                    await expect(summary, f"{engine.name} {width}px direct link: {panel_id}").to_be_in_viewport()
+                        await expect(page.locator("body")).to_have_attribute("data-booking-late-scroll", "displaced")
+                    try:
+                        await expect(summary, f"{engine.name} {width}px direct link: {panel_id}").to_be_in_viewport()
+                    except AssertionError:
+                        geometry = await summary.evaluate("""el => ({
+                            bounds: el.getBoundingClientRect().toJSON(),
+                            scroll: scrollY, height: innerHeight, hash: location.hash,
+                            state: document.readyState, active: document.activeElement?.id,
+                        })""")
+                        print(f"{engine.name} {width}px {panel_id} direct-entry geometry: {geometry}", flush=True)
+                        raise
                     await expect(panel).not_to_have_attribute("open", "")
                     await expect(summary).to_have_text(
                         "إمتى بيتأكّد حجزي؟" if url == ar else "When is my booking confirmed?")
