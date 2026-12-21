@@ -31,7 +31,14 @@ async def main():
                     await summary.press("Enter")
                     await expect(summary).to_be_focused()
                     await expect(example.locator("dt bdi")).to_have_text(values)
-                    await expect(example.locator("p")).to_contain_text(qualifier)
+                    await expect(example.locator("p").first).to_contain_text(qualifier)
+                    cart = example.locator(".marketplace-cart-price")
+                    await expect(cart).to_be_visible()
+                    for phrase in (("يوافق على السعر الجديد", "يشيل المنتج", "قبل تأكيد الطلب") if lang == "ar"
+                                   else ("accept the new price", "remove the item", "before placing the order")):
+                        await expect(cart).to_contain_text(phrase)
+                    await expect(cart.get_by_role("button")).to_have_count(0)
+                    assert await cart.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     await expect(example.locator("dd").last).to_be_visible()
                     box = await summary.bounding_box()
                     assert box and box["height"] >= 44 and box["x"] >= 0 and box["x"] + box["width"] <= width + 1
