@@ -55,10 +55,15 @@ async def main():
                 await expect(unavailable_en).to_contain_text("same area and price range")
                 await expect(unavailable_en.locator("a, button, input")).to_have_count(0)
                 await expect(unavailable_en).to_have_css("border-top-style", "solid")
+                kept = unavailable_en.locator('dl[aria-labelledby="property-saved-search-en"]')
+                await expect(kept.locator("dt")).to_have_text(['Neighborhood', 'Monthly rent'])
+                await expect(kept.locator("dd")).to_have_text(['Pine Quarter', '$700–$900'])
+                assert await kept.evaluate("""el => [el, ...el.querySelectorAll('dt, dd')]
+                    .every(row => row.scrollWidth <= row.clientWidth + 1)""")
                 assert await unavailable_en.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
-                if engine.name == "chromium" and width == 390 and not scripts:
+                if engine.name == "chromium" and ((width == 390 and not scripts) or width == 1440):
                     await unavailable_en.screenshot(
-                        path=output / "property-unavailable-en-390.png", animations="disabled")
+                        path=output / f"property-unavailable-en-{width}.png", animations="disabled")
                 assert await check.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390 and not scripts:
                     await check.screenshot(path=output / "property-no-listings-example-390.png", animations="disabled")
@@ -132,10 +137,15 @@ async def main():
                 await expect(unavailable_ar).to_contain_text("نفس الحي ونطاق السعر")
                 await expect(unavailable_ar.locator("a, button, input")).to_have_count(0)
                 await expect(unavailable_ar).to_have_css("border-top-style", "solid")
+                kept = unavailable_ar.locator('dl[aria-labelledby="property-saved-search-ar"]')
+                await expect(kept.locator("dt")).to_have_text(['الحي', 'الإيجار الشهري'])
+                await expect(kept.locator("dd")).to_have_text(['حي النخيل', '٧٠٠–٩٠٠ دولار'])
+                assert await kept.evaluate("""el => [el, ...el.querySelectorAll('dt, dd')]
+                    .every(row => row.scrollWidth <= row.clientWidth + 1)""")
                 assert await unavailable_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
-                if engine.name == "chromium" and width == 390 and not scripts:
+                if engine.name == "chromium" and ((width == 390 and not scripts) or width == 1440):
                     await unavailable_ar.screenshot(
-                        path=output / "property-unavailable-ar-390.png", animations="disabled")
+                        path=output / f"property-unavailable-ar-{width}.png", animations="disabled")
                 assert await story.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390 and not scripts:
                     await story.screenshot(path=output / "property-arabic-story-390.png", animations="disabled")

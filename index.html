@@ -743,7 +743,14 @@
         <figure class="comparison-example property-first-check" aria-labelledby="property-first-check-title">
           <figcaption id="property-first-check-title">What if no homes match?</figcaption>
           <p>If a visitor picks a neighborhood with no listings, show that it’s empty and let them change the area. Don’t quietly show homes from somewhere else. <span class="property-empty-message"><strong>Sample message:</strong> “No homes are listed in Pine Quarter right now.”</span> <span class="property-empty-next"><strong>Next step:</strong> “Change neighborhood.”</span></p>
-          <p class="property-unavailable-example"><strong>What if a saved listing is gone?</strong> Say it’s no longer available and offer a return to the same area and price range.</p>
+          <div class="property-unavailable-example">
+            <p><strong>What if a saved listing is gone?</strong> Say it’s no longer available and offer a return to the same area and price range.</p>
+            <p id="property-saved-search-en" class="property-saved-title"><strong>Example of filters to keep</strong></p>
+            <dl aria-labelledby="property-saved-search-en">
+              <div><dt>Neighborhood</dt><dd>Pine Quarter</dd></div>
+              <div><dt>Monthly rent</dt><dd>$700–$900</dd></div>
+            </dl>
+          </div>
           <p class="comparison-price-note">This is an example of the expected behavior, not a working filter.</p>
         </figure>
         <p class="case-access-note"><strong>Design preview only:</strong> The search field and listing numbers are examples, not a live search or current inventory.</p>

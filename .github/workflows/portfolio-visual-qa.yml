@@ -100,6 +100,23 @@ jobs:
           path: qa-artifacts/support-draft-pilot-*-390.png
           if-no-files-found: error
           retention-days: 2
+      - name: Verify the real estate design and contact route
+        if: matrix.check == 'focused'
+        run: python tests/real_estate_concept.py
+      - name: Save property case screenshots
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-property-case-proof
+          path: |
+            qa-artifacts/property-no-listings-example-390.png
+            qa-artifacts/property-unavailable-*.png
+            qa-artifacts/property-service-shortcut-390.png
+            qa-artifacts/property-service-shortcut-ar-390.png
+            qa-artifacts/property-arabic-story-390.png
+            qa-artifacts/property-design-direct-ar-*.png
+            qa-artifacts/property-idea-first-arabic-390.png
+          if-no-files-found: error
       - name: Verify the Noor offline-save explanation in Arabic
         if: matrix.check == 'focused'
         run: python tests/noor_arabic_offline.py
@@ -1009,23 +1026,6 @@ jobs:
       - name: Verify phone navigation labels and targets
         if: matrix.check == 'interactions'
         run: python tests/mobile_dock_labels.py
-      - name: Verify the real estate design and contact route
-        if: matrix.check == 'focused'
-        run: python tests/real_estate_concept.py
-      - name: Save property case screenshots
-        if: matrix.check == 'focused'
-        uses: actions/upload-artifact@v4
-        with:
-          name: portfolio-property-case-proof
-          path: |
-            qa-artifacts/property-no-listings-example-390.png
-            qa-artifacts/property-unavailable-*-390.png
-            qa-artifacts/property-service-shortcut-390.png
-            qa-artifacts/property-service-shortcut-ar-390.png
-            qa-artifacts/property-arabic-story-390.png
-            qa-artifacts/property-design-direct-ar-*.png
-            qa-artifacts/property-idea-first-arabic-390.png
-          if-no-files-found: error
       - name: Check the Arabic project estimate example
         if: matrix.check == 'focused'
         run: python tests/arabic_estimate.py

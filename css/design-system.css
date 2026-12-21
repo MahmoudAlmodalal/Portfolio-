@@ -4399,6 +4399,19 @@ body.lightbox-open { touch-action: auto; }
   overflow-wrap: anywhere;
 }
 .property-empty-next { display: block; margin-block-start: .4em; overflow-wrap: anywhere; }
+
+.property-unavailable-example p { margin-block: 0 .35em; }
+.property-unavailable-example .property-saved-title { margin-block-start: .6em; }
+.property-unavailable-example dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.25rem), 1fr));
+  gap: .35rem;
+  margin: .35rem 0;
+}
+.property-unavailable-example dl > div { min-inline-size: 0; padding: .3rem .5rem; border: 1px solid var(--border); background: var(--paper-strong); }
+.property-unavailable-example dt { font-size: .9em; }
+.property-unavailable-example dd { margin: .05em 0 0; font-weight: 700; }
+
 .comparison-example.property-first-check .property-unavailable-example {
   box-sizing: border-box;
   padding: .45em .6em;
