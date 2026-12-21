@@ -31,6 +31,17 @@ async def main():
                         await title.press("Enter")
                     await expect(guide).to_have_attribute("open", "")
                     await expect(guide.locator(".handover-checklist li").first).to_be_visible()
+                    reply = guide.locator(".handover-reply-check")
+                    await expect(reply).to_be_visible()
+                    for phrase in (("ردّ على الطلب التجريبي", "الإيميل اللي كتبه الزبون", "مش لصندوق بريد فريقك")
+                                   if lang == "ar" else ("Reply to the test request", "address entered",
+                                                         "not your own inbox")):
+                        await expect(reply).to_contain_text(phrase)
+                    await expect(reply.locator("a,button,input")).to_have_count(0)
+                    assert await reply.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if not js and engine.name == "chromium":
+                        await reply.screenshot(path=output / f"handover-share-recipient-reply-{lang}-390.png",
+                                               animations="disabled")
                     if js and engine.name == "chromium":
                         await expect(title).to_be_in_viewport()
                         await page.screenshot(path=output / f"handover-share-recipient-{lang}-390.png",
