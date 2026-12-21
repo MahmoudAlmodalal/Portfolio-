@@ -2011,7 +2011,7 @@ async def main():
             print(f"{width}px: 3 demo and guide cards accurately label the same original destination")
             await page.close()
         plain_examples = (
-            ("electricalpower-voltgrid", "power dashboard", "مراقبة الكهرباء", "How much power people are using."),
+            ("electricalpower-voltgrid", "power dashboard", "مراقبة الكهرباء", "Power people are using."),
             ("quick-tasks", "to-do list", "ترتيب المهام", "mark what matters first"),
             ("qur-an-recitation-evaluation", "recitation feedback", "تقييم التلاوة", "pronunciation, Tajweed, and fluency"),
         )
