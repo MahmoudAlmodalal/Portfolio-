@@ -35,6 +35,8 @@ async def main():
                 box = await route.bounding_box()
                 assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
                 if width == 390:
+                    heading_actions = page.locator(".gallery-heading-actions")
+                    await expect(heading_actions).not_to_contain_text('<a class="gallery-print-entry"', use_inner_text=True)
                     xs = await page.locator(".gallery-heading-actions a:visible").evaluate_all("""links =>
                         links.map(a => {
                             const b = a.getBoundingClientRect();

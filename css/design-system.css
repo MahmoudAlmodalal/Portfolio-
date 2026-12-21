@@ -3986,7 +3986,7 @@ body.lightbox-open { touch-action: auto; }
     grid-auto-columns: minmax(0, 1fr);
     gap: .35rem;
   }
-  .gallery-heading-actions > noscript { display: contents; }
+  .gallery-heading-actions noscript .gallery-print-entry { inline-size: 100%; box-sizing: border-box; }
   .gallery-heading-actions a:not([hidden]) {
     min-inline-size: 0;
     padding-inline: .2em;
