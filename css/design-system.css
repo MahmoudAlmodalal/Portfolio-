@@ -3982,7 +3982,7 @@ body.lightbox-open { touch-action: auto; }
 @media (max-width: 520px) {
   .gallery-heading-actions {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5em), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr));
     gap: .35rem;
   }
   .gallery-heading-actions noscript .gallery-print-entry { inline-size: 100%; box-sizing: border-box; }
