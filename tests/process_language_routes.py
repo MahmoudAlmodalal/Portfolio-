@@ -88,9 +88,9 @@ async def main():
                     step = page.locator(section).get_by_role("listitem").nth(1)
                     both_roles = step.locator(".preview-two-roles")
                     for phrase in (
-                        ("The customer sees a receipt", "staff sees a request waiting for approval")
+                        ('The customer sees “Request received,” not a confirmed seat', "Staff see that request waiting for approval")
                         if language == "en" else
-                        ("الزبون يشوف إن الطلب وصل", "موظف المركز يشوف الطلب بانتظار الموافقة")
+                        ("الزبون بشوف «طلبك وصل»، مش تأكيد لمقعده", "موظف المركز بشوف نفس الطلب بانتظار الموافقة")
                     ):
                         await expect(both_roles).to_contain_text(phrase)
                     assert await both_roles.evaluate("""el => {
@@ -99,6 +99,9 @@ async def main():
                             && el.scrollWidth <= el.clientWidth + 1;
                     }""")
                     compare = step.locator(".booking-preview-jump")
+                    await expect(compare).to_have_accessible_name(
+                        "See full slots and cancelled bookings" if language == "en"
+                        else "شوف شو بيظهر إذا امتلأ الموعد أو انلغى الحجز")
                     await expect(compare).to_have_attribute("href", target)
                     box = await compare.bounding_box()
                     assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
