@@ -66,9 +66,11 @@ async def main():
                     section = page.locator("#" + target)
                     await expect(section).to_have_css("outline-style", "solid")
                     await expect(section.get_by_role("heading", name=title, exact=True)).to_be_visible()
-                    await expect(section.locator("dt")).to_have_text(labels)
-                    await expect(section.locator("dd").nth(1)).to_contain_text("قبل الدفع" if language == "ar" else "before payment")
-                    await expect(section.locator("dd").nth(2)).to_contain_text("إرجاع" if language == "ar" else "return")
+                    choices = section.locator(".commerce-scope-grid")
+                    await expect(choices.locator("dt")).to_have_text(labels)
+                    await expect(choices.locator("dd")).to_have_count(3)
+                    await expect(choices.locator("dd").nth(1)).to_contain_text("قبل الدفع" if language == "ar" else "before payment")
+                    await expect(choices.locator("dd").nth(2)).to_contain_text("إرجاع" if language == "ar" else "return")
                     enquiry_state = section.locator(".commerce-scope-grid .catalogue-order-boundary")
                     await expect(enquiry_state).to_contain_text(
                         "وصل استفسارك. لسه ما تمّ تأكيد أي طلب" if language == "ar"
