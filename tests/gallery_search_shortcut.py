@@ -29,6 +29,19 @@ async def main():
                     continue
                 field = page.get_by_role('searchbox', name='Find a project')
                 await expect(field).to_have_value('clientMORE')
+                actions = page.locator(".gallery-heading-actions a:visible")
+                if width == 320:
+                    # Enlarged type gets full-width rows instead of splitting words
+                    # into fragments in three fixed-width columns.
+                    boxes = await actions.evaluate_all("""links => links.map(a => {
+                        const box = a.getBoundingClientRect();
+                        return {x: box.x, right: box.right, top: box.top, width: box.width,
+                                fit: a.scrollWidth <= a.clientWidth + 1};
+                    })""")
+                    assert len(boxes) == 3, boxes
+                    assert len({round(box["top"]) for box in boxes}) == 3, boxes
+                    assert all(box["x"] >= -1 and box["right"] <= width + 1 and box["width"] >= 220
+                               and box["fit"] for box in boxes), boxes
                 await shortcut.focus()
                 assert await shortcut.evaluate("""el => {
                     const r = el.getBoundingClientRect();
