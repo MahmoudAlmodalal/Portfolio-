@@ -38,13 +38,36 @@ async def main():
                         await expect(page.locator("html")).to_have_css("font-size", "32px")
                     details = page.locator(".arabic-demo-shortcuts")
                     await expect(details.get_by_role("link")).to_have_count(0)
-                    await details.locator("summary").press("Enter")
+                    summary = details.locator("summary")
+                    await summary.press("Enter")
+                    await expect(summary).to_have_css("outline-offset", "-3px")
+                    assert await details.evaluate("""el => {
+                        const heading = el.querySelector('summary').getBoundingClientRect();
+                        const note = el.querySelector('p').getBoundingClientRect();
+                        return note.top - heading.bottom >= 5;
+                    }""")
                     links = details.get_by_role("link")
                     await expect(links).to_have_count(3)
                     link = details.get_by_role("link", name=label, exact=True)
                     await expect(link).to_have_attribute("href", "index.html#" + target)
                     await expect(link).to_have_attribute("hreflang", "en")
                     assert await link.get_attribute("target") is None
+                    description = await link.locator("span").text_content()
+                    await expect(link).to_have_accessible_description(description)
+                    await link.locator("span").scroll_into_view_if_needed()
+                    assert await link.evaluate("""el => {
+                        const link = el.getBoundingClientRect();
+                        const card = el.parentElement.getBoundingClientRect();
+                        const note = el.querySelector('span').getBoundingClientRect();
+                        const hit = document.elementFromPoint(note.left + note.width / 2,
+                                                              note.top + note.height / 2);
+                        return card.height - link.height <= 2.1 && card.width - link.width <= 2.1 &&
+                               hit?.closest('a') === el;
+                    }"""), (engine.name, width, label)
+                    if i == 0:
+                        await page.keyboard.press("Tab")
+                        await expect(link).to_be_focused()
+                        await expect(link).to_have_css("outline-offset", "-3px")
                     assert await link.evaluate("""el => {
                         const b = el.getBoundingClientRect();
                         return b.height >= 44 && b.left >= -1 && b.right <= innerWidth + 1;
