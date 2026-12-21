@@ -1476,12 +1476,29 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 .studio-journey p { margin: 0; font-weight: 700; }
 .studio-journey .registration-same-name {
-  margin-block-start: .65rem;
+  margin: .65rem 0 0;
   padding-inline-start: .6rem;
   border-inline-start: 2px solid var(--accent-dark);
-  font-weight: 400;
   overflow-wrap: anywhere;
 }
+.registration-same-name figcaption { font-weight: 700; color: var(--accent-dark); }
+.registration-same-name p { margin-block: .28em; font-weight: 400; }
+.registration-same-name dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: .4rem;
+  margin: .45rem 0;
+}
+.registration-same-name dl > div {
+  min-inline-size: 0;
+  padding: .45em .55em;
+  background: var(--paper-strong);
+  border: 1px solid var(--border);
+}
+.registration-same-name dt { font-weight: 700; }
+.registration-same-name small { display: block; font-size: .88em; font-weight: 400; }
+.registration-same-name dd { margin: .25em 0 0; padding-block-start: .25em; border-block-start: 1px solid var(--border); }
+.registration-example-note { font-size: .9em; }
 .studio-journey ol { padding-inline-start: 1.65em; margin: .3rem 0 0; }
 .studio-journey li {
   padding: .25em .35em;

@@ -901,7 +901,15 @@
               <li><strong>Take attendance:</strong> Mark who was there at the first session.</li>
               <li><strong>Review:</strong> Look up the student’s record before a report.</li>
             </ol>
-            <p class="registration-same-name"><strong>Try this before launch:</strong> Add two sample students with the same name and different student numbers. Mark one present and one absent. The report should keep their attendance separate.</p>
+            <figure class="registration-same-name" aria-labelledby="registration-same-name-title">
+              <figcaption id="registration-same-name-title">Same name, two attendance records</figcaption>
+              <p>Test with two sample students with the same name and different student numbers. Mark one present and one absent. The report should keep their attendance separate.</p>
+              <dl aria-label="Expected example report">
+                <div><dt>Samir A. <small>Student 201</small></dt><dd>Present</dd></div>
+                <div><dt>Samir A. <small>Student 202</small></dt><dd>Absent</dd></div>
+              </dl>
+              <p class="registration-example-note">Expected example with fictional records, not a live report.</p>
+            </figure>
           </div>
         </div>
         <p class="case-access-note"><strong>Design preview:</strong> The laptop and phone are a mockup. The link opens the project on GitHub, not a live student portal.</p>

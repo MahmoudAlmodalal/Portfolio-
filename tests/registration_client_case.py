@@ -73,9 +73,14 @@ async def main():
                 await expect(sample).to_contain_text("same name and different student numbers")
                 await expect(sample).to_contain_text("Mark one present and one absent")
                 await expect(sample).to_contain_text("keep their attendance separate")
-                assert await sample.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
-                if engine.name == "chromium" and width == 390:
-                    await sample.screenshot(path=output / "registration-same-name-check-390.png",
+                await expect(sample).to_contain_text("fictional records, not a live report")
+                report = sample.locator('dl[aria-label="Expected example report"]')
+                await expect(report.locator("dt")).to_have_text(["Samir A. Student 201", "Samir A. Student 202"])
+                await expect(report.locator("dd")).to_have_text(["Present", "Absent"])
+                assert await sample.evaluate("""el => [el, ...el.querySelectorAll('dt, dd')]
+                    .every(row => row.scrollWidth <= row.clientWidth + 1)""")
+                if engine.name == "chromium":
+                    await sample.screenshot(path=output / f"registration-same-name-check-{width}.png",
                                             animations="disabled")
                 assert await card.evaluate("""card =>
                     card.querySelector('.studio-journey').getBoundingClientRect().bottom <=
