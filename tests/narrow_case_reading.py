@@ -42,7 +42,20 @@ async def main():
                     }"""), (engine.name, width, scale, scripts, slug, await text.bounding_box())
                     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                     if slug.endswith("voltgrid"):
-                        await text.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
+                        # Wait for a fresh layout after the deep link and text preference.
+                        # WebKit may align an old fragment position once more during reflow.
+                        await page.wait_for_function("""el => {
+                            const box = el.getBoundingClientRect();
+                            const header = document.getElementById('site-nav').getBoundingClientRect().bottom;
+                            const dock = document.getElementById('mobile-dock').getBoundingClientRect();
+                            const bottom = dock.height ? Math.min(innerHeight, dock.top) : innerHeight;
+                            if (box.top >= header && box.bottom <= bottom) return true;
+                            if (box.height >= bottom - header && box.top >= header + 8 &&
+                                box.top <= header + 28) return true;
+                            const desired = header + Math.max(16, (bottom - header - box.height) / 2);
+                            window.scrollTo({top: scrollY + box.top - desired, behavior: 'instant'});
+                            return false;
+                        }""", arg=await text.element_handle())
                         await expect(text).to_be_in_viewport()
                         if engine.name == "chromium" and width == 320 and scripts:
                             await page.screenshot(path=output / "narrow-case-reading-320-200pct.png",
