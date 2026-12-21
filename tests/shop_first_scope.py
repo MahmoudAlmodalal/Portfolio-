@@ -211,7 +211,9 @@ async def main():
                         assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
                     assert await section.evaluate("""el => [el, ...el.querySelectorAll('dd, a')].every(part =>
                         part.scrollWidth <= part.clientWidth + 1)"""), (engine.name, language, width)
-                    positions = await section.locator("dt").evaluate_all("terms => terms.map(term => Math.round(term.getBoundingClientRect().top))")
+                    positions = await choices.locator("dt").evaluate_all(
+                        "terms => terms.map(term => Math.round(term.getBoundingClientRect().top))")
+                    assert len(positions) == 3, (engine.name, language, positions)
                     if width == 390:
                         assert positions[0] < positions[1] < positions[2], (engine.name, language, positions)
                     else:
