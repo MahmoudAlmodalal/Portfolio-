@@ -33,7 +33,7 @@ async def main():
                     await expect(guide.locator(".handover-checklist li").first).to_be_visible()
                     reply = guide.locator(".handover-reply-check")
                     await expect(reply).to_be_visible()
-                    for phrase in (("ردّ على الطلب التجريبي", "الإيميل اللي كتبه الزبون", "مش لصندوق بريد فريقك")
+                    for phrase in (("ردّ على الطلب التجريبي", "الرد وصل للإيميل اللي كتبه الزبون", "مش لصندوق بريد فريقك")
                                    if lang == "ar" else ("Reply to the test request", "address entered",
                                                          "not your own inbox")):
                         await expect(reply).to_contain_text(phrase)
