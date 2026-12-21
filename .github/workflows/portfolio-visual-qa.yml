@@ -144,6 +144,17 @@ jobs:
             qa-artifacts/english-gallery-print-entry-*.png
           if-no-files-found: error
           retention-days: 2
+      - name: Verify the Quick Tasks illustration and separate source link
+        if: matrix.check == 'focused'
+        run: python tests/quick_tasks_illustration.py
+      - name: Save the Quick Tasks text-readable example
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-quick-tasks-reading-proof
+          path: qa-artifacts/quick-tasks-reading-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the Noor offline-save explanation in Arabic
         if: matrix.check == 'focused'
         run: python tests/noor_arabic_offline.py
@@ -784,9 +795,6 @@ jobs:
             qa-artifacts/repair-scope-compare-en-390.png
           if-no-files-found: error
           retention-days: 2
-      - name: Verify the Quick Tasks illustration and separate source link
-        if: matrix.check == 'focused'
-        run: python tests/quick_tasks_illustration.py
       - name: Verify the Arabic draft retains edits until explicitly replaced
         if: matrix.check == 'focused-journeys-b'
         run: python tests/arabic_draft_replace.py

@@ -22,7 +22,14 @@ async def main():
                 await page.route("https://**/*", lambda route: route.abort())
                 await page.goto(URL)
                 card = page.get_by_role("article", name="Quick Tasks")
-                await expect(card.locator(".comparison-example")).to_contain_text("the handover is still on the list")
+                states = card.locator('dl[aria-labelledby="quick-tasks-reading-title"]')
+                await expect(states.locator("dt")).to_have_text(["Do first", "Done", "Still to do"])
+                await expect(states.locator("dd")).to_have_text([
+                    "Review product requirements", "Finalize onboarding screens", "Prepare sprint handoff"])
+                assert await states.evaluate("""el => [el, ...el.querySelectorAll('dt, dd')]
+                    .every(row => row.scrollWidth <= row.clientWidth + 1)""")
+                if engine.name == "chromium" and ((width == 390 and not scripts) or width == 1440):
+                    await states.screenshot(path=output / f"quick-tasks-reading-{width}.png", animations="disabled")
                 await expect(card.locator(".comparison-price-note")).to_contain_text("not live project data")
                 await expect(card.get_by_role("link", name="View on GitHub")).to_have_attribute("href", REPO)
                 frame = card.locator(".project-card-img")

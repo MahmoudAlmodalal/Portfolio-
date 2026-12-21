@@ -1479,6 +1479,23 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .momentum-deadline-example dt { font-weight: 700; }
 .momentum-deadline-example dd { margin: .15em 0 0; }
 
+/* A text reading of the Quick Tasks illustration, independent of its colors. */
+.quick-tasks-states { margin: .45rem 0; display: grid; gap: .35rem; }
+.quick-tasks-states > div {
+  display: grid;
+  grid-template-columns: minmax(0, 6em) minmax(0, 1fr);
+  gap: .35rem;
+  align-items: start;
+  padding: .4em .5em;
+  background: var(--paper-strong);
+  border: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.quick-tasks-states dt { font-weight: 700; color: var(--accent-dark); }
+.quick-tasks-states dd { margin: 0; }
+@media (max-width: 350px) {
+  .quick-tasks-states > div { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+}
 .comparison-example .marketplace-owner-note {
   padding-block-start: .5em;
   border-block-start: 1px dashed var(--border);
