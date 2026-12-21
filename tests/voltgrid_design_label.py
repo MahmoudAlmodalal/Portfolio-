@@ -23,7 +23,15 @@ async def main():
                 card = page.get_by_role("article", name="ElectricalPower / VoltGrid")
                 await expect(card.locator(".project-media-type")).to_have_text("Presentation mockup")
                 example = card.locator(".comparison-example")
-                await expect(example).to_contain_text("electricity demand next to available capacity")
+                points = example.locator('dl[aria-labelledby="voltgrid-reading-title"]')
+                await expect(points.locator("dt")).to_have_text(["Needed now", "Available now", "Stored for later"])
+                await expect(points.locator("dd")).to_have_text([
+                    "How much power people are using.", "How much power can be supplied right now.",
+                    "Energy kept in reserve, shown separately from current supply."])
+                assert await points.evaluate("""el => [el, ...el.querySelectorAll('dt, dd')]
+                    .every(row => row.scrollWidth <= row.clientWidth + 1)""")
+                if engine.name == "chromium":
+                    await points.screenshot(path=output / f"voltgrid-reading-points-{width}.png", animations="disabled")
                 await expect(example).to_contain_text("does not display live electricity readings")
                 link = card.get_by_role("link", name="Open design page", exact=True)
                 await expect(link).to_have_attribute("href", DESIGN)

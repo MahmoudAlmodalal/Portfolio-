@@ -155,6 +155,17 @@ jobs:
           path: qa-artifacts/quick-tasks-reading-*.png
           if-no-files-found: error
           retention-days: 2
+      - name: Verify the purpose and limits of the VoltGrid example
+        if: matrix.check == 'focused'
+        run: python tests/voltgrid_design_label.py
+      - name: Save the VoltGrid design labels
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-voltgrid-reading-proof
+          path: qa-artifacts/voltgrid-reading-points-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the Noor offline-save explanation in Arabic
         if: matrix.check == 'focused'
         run: python tests/noor_arabic_offline.py
@@ -884,9 +895,6 @@ jobs:
           path: qa-artifacts/vividplay-action-destinations-*.png
           if-no-files-found: error
           retention-days: 2
-      - name: Verify the purpose and limits of the VoltGrid example
-        if: matrix.check == 'focused'
-        run: python tests/voltgrid_design_label.py
       - name: Check Arabic project deliverables at each step
         if: matrix.check == 'focused-journeys-b'
         run: python tests/arabic_project_steps.py

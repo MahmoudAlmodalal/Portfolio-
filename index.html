@@ -1084,7 +1084,12 @@
         <div class="project-desc comparison-story">
           <p>A landing page and dashboard design for a product about managing electricity.</p>
           <div class="comparison-example">
-            <p><strong>What the design shows:</strong> A visitor can see how the layout sets electricity demand next to available capacity, and shows stored energy separately.</p>
+            <p id="voltgrid-reading-title"><strong>What the design shows</strong></p>
+            <dl class="mockup-reading-points voltgrid-reading-points" aria-labelledby="voltgrid-reading-title">
+              <div><dt>Needed now</dt><dd>How much power people are using.</dd></div>
+              <div><dt>Available now</dt><dd>How much power can be supplied right now.</dd></div>
+              <div><dt>Stored for later</dt><dd>Energy kept in reserve, shown separately from current supply.</dd></div>
+            </dl>
             <p class="comparison-price-note">The public page presents the design. It does not display live electricity readings or operate a power grid.</p>
           </div>
         </div>
