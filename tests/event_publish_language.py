@@ -18,15 +18,31 @@ async def main():
                                                     java_script_enabled=scripts, reduced_motion="reduce")
                 await context.route("https://**/*", lambda route: route.abort())
                 if width == 320:
-                    await context.add_init_script("""document.addEventListener('DOMContentLoaded', () =>
-                        document.documentElement.style.setProperty('font-size', '200%', 'important'));""")
+                    await context.add_init_script("""(() => {
+                        const apply = () => {
+                            if (!document.documentElement) return false;
+                            document.documentElement.style.setProperty('font-size', '200%', 'important');
+                            return true;
+                        };
+                        if (!apply()) {
+                            const observer = new MutationObserver(() => {
+                                if (apply()) observer.disconnect();
+                            });
+                            observer.observe(document, {childList: true});
+                        }
+                    })()""")
                 page = await context.new_page()
                 await page.goto(PAGES["en"] + "#event-publish-example-en")
                 for source, target in (("en", "ar"), ("ar", "en")):
                     summary = page.locator("#event-publish-example-" + source)
                     body = summary.locator("..")
                     print(f"{engine.name} {width}px scripts={scripts}: {source} to {target}", flush=True)
-                    await expect(summary).to_be_in_viewport()
+                    if width == 320:
+                        await expect(page.locator("html")).to_have_css("font-size", "32px")
+                    await expect(summary, f"{engine.name} {width}px event link: {source}").to_be_in_viewport()
+                    if engine.name == "webkit" and width == 320:
+                        await page.screenshot(path=out / f"event-language-{source}-webkit-320.png",
+                                              animations="disabled")
                     if not scripts:
                         await expect(body.locator("dd").last).to_be_hidden()
                         await summary.press("Enter")

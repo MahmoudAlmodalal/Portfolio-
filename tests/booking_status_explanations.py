@@ -37,18 +37,16 @@ async def main():
                             observer.observe(document, {childList: true});
                         }
                     })()""")
+                await page.goto(en, wait_until="domcontentloaded")
                 if engine.name == "webkit" and width == 320:
-                    # Reproduce a late native scroll after the earlier startup checks.
-                    await page.add_init_script("""() => {
-                        if (location.hash !== "#booking-status-question") return;
-                        addEventListener("DOMContentLoaded", () => {
-                            setTimeout(() => {
-                                window.scrollTo({top: 0, behavior: "instant"});
-                                document.body.dataset.bookingLateScroll = "done";
-                            }, 1400);
-                        }, {once: true});
+                    # Schedule after the definite navigation; WebKit init scripts
+                    # can run before the fragment has been set on location.
+                    await page.evaluate("""() => {
+                        setTimeout(() => {
+                            window.scrollTo({top: 0, behavior: "instant"});
+                            document.body.dataset.bookingLateScroll = "done";
+                        }, 1400);
                     }""")
-                await page.goto(en)
                 for url, panel_id, states, link_name, other in (
                     (en, "booking-status", ["Request received:", "Booking confirmed:", "Time slot full:", "Booking cancelled:"],
                      "مثال حالة الحجز بالعربي", ar),

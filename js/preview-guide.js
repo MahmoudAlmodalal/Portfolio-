@@ -37,31 +37,27 @@
     requestAnimationFrame(() => requestAnimationFrame(align));
     if (document.readyState !== "complete") window.addEventListener("load", align, {once: true, signal: alignment.signal});
     document.fonts?.ready.then(align);
-    if (booking) {
-      // A deferred gallery layout or a late native fragment scroll can move
-      // the question after load. Recheck only until the visitor starts moving.
-      let pending = false;
-      const queue = () => {
-        if (pending || alignment.signal.aborted) return;
-        pending = true;
-        requestAnimationFrame(() => {
-          pending = false;
-          align();
-        });
-      };
-      window.addEventListener("scroll", queue, {passive: true, signal: alignment.signal});
-      document.addEventListener("load", queue, {capture: true, signal: alignment.signal});
-      if (typeof ResizeObserver === "function") {
-        const observer = new ResizeObserver(queue);
-        observer.observe(document.body);
-        alignment.signal.addEventListener("abort", () => observer.disconnect(), {once: true});
-      }
-      window.addEventListener("pagehide", () => alignment.abort(), {once: true, signal: alignment.signal});
+    // A deferred gallery layout or a late native fragment scroll can move
+    // the question after load. Recheck only until the visitor starts moving.
+    let pending = false;
+    const queue = () => {
+      if (pending || alignment.signal.aborted) return;
+      pending = true;
+      requestAnimationFrame(() => {
+        pending = false;
+        align();
+      });
+    };
+    window.addEventListener("scroll", queue, {passive: true, signal: alignment.signal});
+    document.addEventListener("load", queue, {capture: true, signal: alignment.signal});
+    if (typeof ResizeObserver === "function") {
+      const observer = new ResizeObserver(queue);
+      observer.observe(document.body);
+      alignment.signal.addEventListener("abort", () => observer.disconnect(), {once: true});
     }
-    for (const delay of booking ? [100, 300, 700, 1250, 1950, 2550] : [100, 300, 700]) {
-      window.setTimeout(align, delay);
-    }
-    window.setTimeout(() => alignment.abort(), booking ? 2900 : 1000);
+    window.addEventListener("pagehide", () => alignment.abort(), {once: true, signal: alignment.signal});
+    for (const delay of [100, 300, 700, 1250, 1950, 2550]) window.setTimeout(align, delay);
+    window.setTimeout(() => alignment.abort(), 2900);
   }
   openLinkedGuide();
   window.addEventListener("hashchange", openLinkedGuide);
