@@ -227,6 +227,39 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   font-weight: 700;
 }
 .arabic-demo-finder p { margin: 0; color: var(--quiet); font-size: .87rem; }
+
+.arabic-demo-shortcuts {
+  max-inline-size: 54rem;
+  margin-block: .4rem;
+  padding-inline: .6rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.arabic-demo-shortcuts summary {
+  box-sizing: border-box;
+  min-block-size: 44px;
+  padding-block: .5rem;
+  color: var(--brick);
+  font-weight: 700;
+  cursor: pointer;
+}
+.arabic-demo-shortcuts ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .35rem .6rem;
+  list-style: none;
+  padding: 0;
+  margin-block: .45rem .65rem;
+}
+.arabic-demo-shortcuts li {
+  min-inline-size: 0;
+  padding: .12rem .55rem .45rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.arabic-demo-shortcuts li span { display: block; font-size: .87rem; color: var(--quiet); }
+
 .samples .gallery-language-route {
   display: inline-flex;
   align-items: center;

@@ -1,0 +1,69 @@
+"""Choose a demo case from the Arabic gallery without launching the demo."""
+import asyncio
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+AR = (ROOT / "ar.html").as_uri() + "#samples"
+EN = (ROOT / "index.html").as_uri()
+CHOICES = (
+    ("دوّر على كتاب تجريبي", "case-bookflow-lms", "BookFlow LMS", "Open Arabic demo", "bookflow-lms"),
+    ("شوف وين بتروح الملفات", "case-doc-sorter", "Doc-sorter", "Open demo page", "docu-sort"),
+    ("خطّط لمهمة تجريبية", "case-taskflow-workspace", "TaskFlow Workspace", "Open demo page", "taskflow-workspace"),
+)
+HOST = "https://mahmoudalmodalal.github.io/"
+
+
+async def main():
+    output = ROOT / "qa-artifacts"
+    output.mkdir(exist_ok=True)
+    async with async_playwright() as p:
+        for engine in (p.chromium, p.firefox, p.webkit):
+            browser = await engine.launch()
+            for width, scripts, scale in ((320, True, 200), (390, False, 100), (1440, True, 100)):
+                page = await browser.new_page(java_script_enabled=scripts, reduced_motion="reduce",
+                                              viewport={"width": width, "height": 900})
+                external_demonstrations = []
+                async def block_external(route):
+                    if any(route.request.url.startswith(HOST + row[4] + "/") for row in CHOICES):
+                        external_demonstrations.append(route.request.url)
+                    await route.abort()
+                await page.route("https://**/*", block_external)
+                for i, (label, target, case_title, action, demo_path) in enumerate(CHOICES):
+                    await page.goto(AR)
+                    if scale == 200:
+                        await page.locator("html").evaluate(
+                            "el => el.style.setProperty('font-size', '200%', 'important')")
+                        await expect(page.locator("html")).to_have_css("font-size", "32px")
+                    details = page.locator(".arabic-demo-shortcuts")
+                    await expect(details.get_by_role("link")).to_have_count(0)
+                    await details.locator("summary").press("Enter")
+                    links = details.get_by_role("link")
+                    await expect(links).to_have_count(3)
+                    link = details.get_by_role("link", name=label, exact=True)
+                    await expect(link).to_have_attribute("href", "index.html#" + target)
+                    await expect(link).to_have_attribute("hreflang", "en")
+                    assert await link.get_attribute("target") is None
+                    assert await link.evaluate("""el => {
+                        const b = el.getBoundingClientRect();
+                        return b.height >= 44 && b.left >= -1 && b.right <= innerWidth + 1;
+                    }"""), (engine.name, width, label)
+                    if i == 0 and engine.name == "chromium" and width in (390, 1440):
+                        await details.screenshot(path=output / f"arabic-direct-demo-{width}.png",
+                                                 animations="disabled")
+                    await link.press("Enter")
+                    await expect(page).to_have_url(EN + "#" + target)
+                    article = page.get_by_role("article", name=case_title, exact=True)
+                    await expect(article).to_be_visible()
+                    demo = article.get_by_role("link", name=action, exact=True)
+                    await expect(demo).to_have_attribute("href", HOST + demo_path + "/")
+                    await expect(demo).to_have_attribute("target", "_blank")
+                    assert len(page.context.pages) == 1 and not external_demonstrations
+                    print(engine.name, width, scale, scripts, target, flush=True)
+                await page.close()
+            await browser.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
