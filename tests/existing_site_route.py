@@ -143,11 +143,16 @@ async def main():
                 await expect(repeat).to_contain_text("tap Send twice on the same sample request")
                 await expect(repeat).to_contain_text("one request, not two")
                 await expect(repeat).to_contain_text("one receipt")
-                uncertain = repeat.locator(".repair-uncertain-receipt")
+                uncertain = page.locator(".repair-uncertain-receipt")
                 await expect(uncertain).to_be_visible()
                 await expect(uncertain).to_contain_text("Keep what the visitor typed")
                 await expect(uncertain).to_contain_text("We can’t confirm your request arrived yet.")
                 await expect(uncertain).to_contain_text("Check whether it arrived before sending it again")
+                assert await uncertain.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 1440 and source == "hero":
+                    await uncertain.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
+                    await expect(uncertain).to_be_in_viewport(ratio=1)
+                    await uncertain.screenshot(path=output / "repair-uncertain-receipt-en-1440.png", animations="disabled")
                 assert await repeat.evaluate("el => el.scrollWidth <= el.clientWidth")
                 if engine.name == "chromium" and width == 1440 and source == "hero":
                     await repeat.screenshot(path=output / "repair-repeat-submit-en-1440.png", animations="disabled")

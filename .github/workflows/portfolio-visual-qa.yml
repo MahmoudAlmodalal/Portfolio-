@@ -795,6 +795,7 @@ jobs:
           name: portfolio-repeated-submission-proof-ar
           path: |
             qa-artifacts/repair-repeat-submit-ar-390.png
+            qa-artifacts/repair-uncertain-receipt-ar-390.png
             qa-artifacts/repair-keep-working-ar-390.png
             qa-artifacts/repair-scope-compare-ar-390.png
           if-no-files-found: error
@@ -864,6 +865,7 @@ jobs:
           name: portfolio-repeated-submission-proof-en
           path: |
             qa-artifacts/repair-repeat-submit-en-1440.png
+            qa-artifacts/repair-uncertain-receipt-en-1440.png
             qa-artifacts/repair-keep-working-en-390.png
             qa-artifacts/repair-scope-compare-en-390.png
           if-no-files-found: error
