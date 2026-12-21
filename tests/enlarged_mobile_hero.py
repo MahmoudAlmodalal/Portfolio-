@@ -54,6 +54,9 @@ async def main():
                     assert len(geometry["lines"]) == 1 and 0 <= geometry["lines"][0][0] and (
                         geometry["lines"][0][1] <= width
                     ), (engine.name, scale, geometry)
+                intro = hero.locator(".hero-desc")
+                await expect(intro).to_contain_text("Show what your company offers")
+                assert await intro.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 main = hero.get_by_role("link", name="Tell me about your project")
                 samples = hero.get_by_role("link", name="See selected work")
                 for link in (main, samples):
@@ -70,6 +73,9 @@ async def main():
                 await language.press("Enter")
                 await expect(page).to_have_url((ROOT / "ar.html").as_uri())
                 await expect(page.locator("html")).to_have_attribute("lang", "ar")
+                intro_ar = page.locator(".hero .lead")
+                await expect(intro_ar).to_contain_text("مواقع تعريفية بتوضّح خدمات شركتك")
+                assert await intro_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 await page.close()
                 print(f"{engine.name} {width}px text={scale}%: full name and language link, whole words and work route")
             await browser.close()
