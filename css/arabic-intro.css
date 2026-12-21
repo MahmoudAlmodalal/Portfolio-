@@ -2822,6 +2822,18 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 }
 .event-publish-language span { flex: none; }
 
+#andalusia-simple-site-ar {
+  margin-block: .65rem;
+  padding: .55rem .7rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--brick);
+  border-radius: .35rem;
+  overflow-wrap: anywhere;
+}
+#andalusia-simple-site-ar p { margin: 0; }
+#andalusia-simple-site-ar a:focus-visible { outline-offset: 2px; }
+
 
 .attendance-class-label {
   margin-block: .4rem .6rem;

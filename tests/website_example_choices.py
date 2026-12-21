@@ -129,9 +129,22 @@ async def main():
                 box = await link.bounding_box()
                 assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
-                if engine.name == "chromium" and width == 390:
-                    await choice.screenshot(path=evidence / "website-choice-arabic-alternative-390.png",
-                                            animations="disabled")
+                ring = await link.evaluate("""link => {
+                    const card = link.parentElement.getBoundingClientRect();
+                    const target = link.getBoundingClientRect();
+                    const {outlineWidth, outlineOffset, outlineStyle} = getComputedStyle(link);
+                    const out = Math.max(0, parseFloat(outlineWidth) + parseFloat(outlineOffset));
+                    return {
+                        shown: outlineStyle !== 'none' && parseFloat(outlineWidth) >= 2,
+                        room: Math.min(target.left - card.left, card.right - target.right,
+                                       target.top - card.top, card.bottom - target.bottom) - out
+                    };
+                }""")
+                assert ring["shown"] and ring["room"] >= 2, (engine.name, width, ring)
+                if engine.name == "chromium" and width in (390, 1440):
+                    name = ("website-choice-arabic-alternative-390.png" if width == 390
+                            else "website-choice-arabic-alternative-single-result-1440.png")
+                    await choice.screenshot(path=evidence / name, animations="disabled")
                 await link.press("Enter")
                 await expect(page).to_have_url(HOME + "#case-summit")
                 target = page.get_by_role("article", name="Summit Creative Studio", exact=True)
