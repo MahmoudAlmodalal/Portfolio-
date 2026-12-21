@@ -7,6 +7,7 @@ from playwright.async_api import async_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME = (ROOT / "index.html").as_uri()
+AR = (ROOT / "ar.html").as_uri() + "#example-andalusia-ar"
 PAIRS = (
     ("summit", "andalusia", "Andalusia CMS", "See the Andalusia example",
      "Need your team to update events in both languages?"),
@@ -113,8 +114,33 @@ async def main():
                                               animations="disabled")
                     await page.go_back()
                     await expect(page).to_have_url(HOME + f"#case-{source}")
+                await page.goto(AR)
+                arabic_card = page.locator("#example-andalusia-ar")
+                choice = arabic_card.locator("#andalusia-simple-site-ar")
+                link = choice.get_by_role("link", name="شوف مثال موقع خدمات (بالإنجليزي)", exact=True)
+                await expect(link).to_have_attribute("hreflang", "en")
+                await expect(link).to_have_attribute("href", "index.html#case-summit")
+                await expect(link).to_have_accessible_description(
+                    "بدك تعرض خدماتك وتستقبل طلبات تواصل بس؟ ما بتحتاج إدارة فعاليات إذا هاي كل متطلباتك."
+                )
+                await expect(arabic_card.locator(".sample-site, .sample-language-link, .sample-enquiry")).to_have_count(3)
+                await link.focus()
+                await expect(link).to_be_focused()
+                box = await link.bounding_box()
+                assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
+                assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
+                if engine.name == "chromium" and width == 390:
+                    await choice.screenshot(path=evidence / "website-choice-arabic-alternative-390.png",
+                                            animations="disabled")
+                await link.press("Enter")
+                await expect(page).to_have_url(HOME + "#case-summit")
+                target = page.get_by_role("article", name="Summit Creative Studio", exact=True)
+                await expect(target.get_by_role("heading", name="Summit Creative Studio", exact=True)).to_be_in_viewport()
+                await page.go_back()
+                await expect(page).to_have_url(AR)
+                await expect(link).to_be_visible()
                 await page.close()
-                print(f"{engine.name} {width}px scripts={scripts}: both website choices and Back")
+                print(f"{engine.name} {width}px scripts={scripts}: English comparison and Arabic alternative return")
             await browser.close()
 
 
