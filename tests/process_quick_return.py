@@ -60,7 +60,16 @@ async def main():
                         await back.press("Enter")
                         await expect(page).to_have_url(url + "#" + title)
                         await expect(heading).to_be_focused()
-                        await expect(heading).to_be_in_viewport()
+                        try:
+                            await expect(heading).to_be_in_viewport()
+                        except AssertionError:
+                            print("Return geometry:", await heading.evaluate("""el => ({
+                                rect: el.getBoundingClientRect().toJSON(), scrollY, innerHeight,
+                                parent: el.parentElement.getBoundingClientRect().toJSON(),
+                                counts: document.querySelectorAll('#' + el.id).length,
+                                focused: document.activeElement === el
+                            })"""), flush=True)
+                            raise
                         await expect(heading).to_have_css("outline-style", "solid")
                         await expect(heading).to_have_css("outline-width", "2px")
                         await expect(details).to_have_attribute("open", "")

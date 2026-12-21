@@ -1186,6 +1186,7 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
     // WebKit a native fragment can leave the heading offscreen at large text.
     const summaryJump = link.hasAttribute('data-summary-jump');
     const stableHeadingJump = link.hasAttribute('data-stable-heading-jump');
+    const quickAnswerReturn = link.classList.contains('quick-answers-return');
     const immediateJump = link.hasAttribute('data-paired-example') || summaryJump || stableHeadingJump;
     if (immediateJump && target?.getClientRects().length) {
       event.preventDefault();
@@ -1215,7 +1216,7 @@ document.querySelectorAll('.service-proof-link, [data-case-jump]').forEach((link
       if (summaryJump || stableHeadingJump || websiteChoice || commerceJump || documentChoice || projectTitleJump) {
         keepFocusedJumpVisible(
           target, summaryJump || stableHeadingJump ? target : (exampleTitle || target.querySelector('.project-title')), link.hash,
-          { trackLateScroll: websiteChoice || stableHeadingJump || commerceJump || documentChoice || projectTitleJump, settleCommerce: commerceJump, from: link }
+          { trackLateScroll: websiteChoice || stableHeadingJump || commerceJump || documentChoice || projectTitleJump, settleCommerce: commerceJump || quickAnswerReturn, from: link }
         );
       }
       return;
