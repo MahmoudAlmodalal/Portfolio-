@@ -38,6 +38,14 @@ async def main():
                         await expect(draft_link_check).to_contain_text(phrase)
                     await expect(draft_link_check.get_by_role("link")).to_have_count(0)
                     assert await draft_link_check.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    cancelled_link = box.locator(".event-cancelled-link-check")
+                    await expect(cancelled_link).to_be_visible()
+                    for phrase in (("خلّي الرابط نفسه", "تم إلغاء الفعالية", "باللغتين", "شيل خيار الحجز")
+                                   if lang == "ar" else ("Keep the original link", "This event was cancelled",
+                                                         "both languages", "Remove the booking option")):
+                        await expect(cancelled_link).to_contain_text(phrase)
+                    await expect(cancelled_link.locator("a,button,input")).to_have_count(0)
+                    assert await cancelled_link.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     await expect(box.locator("dd").last).to_be_visible()
                     dims = await summary.bounding_box()
                     assert dims and dims["height"] >= 44 and dims["x"] >= 0 and dims["x"] + dims["width"] <= width + 1
