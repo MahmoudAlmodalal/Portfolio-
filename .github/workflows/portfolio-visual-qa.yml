@@ -621,7 +621,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-booking-link-entry-proof
-          path: qa-artifacts/booking-link-entry-*-webkit-320.png
+          path: |
+            qa-artifacts/booking-link-entry-*-webkit-320.png
+            qa-artifacts/booking-link-answer-*-chromium-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Save the last available booking example

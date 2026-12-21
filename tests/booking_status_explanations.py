@@ -69,6 +69,18 @@ async def main():
                     await expect(summary).to_be_focused()
                     await summary.press("Enter")
                     await expect(panel).to_have_attribute("open", "")
+                    answer = panel.locator("summary + .booking-direct-answer")
+                    await expect(answer).to_be_visible()
+                    await expect(answer).to_have_text(
+                        "حجزك بيتأكّد لما الفريق يوافق عليه ويظهر إلك اسم الدورة والموعد. رسالة «طلبك وصل» مش تأكيد للحجز."
+                        if url == ar else
+                        "Your booking is confirmed when the team approves it and shows you the class and time. "
+                        "A message saying “Request received” isn’t a confirmation.")
+                    if engine.name == "chromium" and width == 390:
+                        await expect(answer).to_be_in_viewport(ratio=1)
+                        lang = "ar" if url == ar else "en"
+                        await page.screenshot(path=output / f"booking-link-answer-{lang}-chromium-390.png",
+                                              animations="disabled")
                     await expect(panel.locator("li strong")).to_have_text(states)
                     cards = panel.get_by_role("list").get_by_role("listitem")
                     await expect(cards).to_have_count(4)
