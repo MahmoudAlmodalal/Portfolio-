@@ -112,6 +112,7 @@ async def main():
                 change = faq.locator(".handover-access-change")
                 await expect(change).to_have_css("border-right-width", "2px")
                 await expect(change).to_contain_text("صاحب الموقع بقدر يدخل بحسابه")
+                await expect(change).to_contain_text("رسائل استرجاع الحساب بتوصل إله، مش للشخص اللي خلّص")
                 await expect(change).to_contain_text("شيل صلاحية الشخص اللي خلّص")
                 size = await change.evaluate("el => ({scroll: el.scrollWidth, client: el.clientWidth})")
                 assert 0 < size["client"] and size["scroll"] <= size["client"] + 1, (
@@ -215,6 +216,7 @@ async def main():
                 change = english.locator(".handover-access-change")
                 await expect(change).to_have_css("border-left-width", "2px")
                 await expect(change).to_contain_text("First check that the owner can sign in")
+                await expect(change).to_contain_text("account recovery email goes to the owner, not the departing person")
                 await expect(change).to_contain_text("remove the departing person’s access")
                 size = await change.evaluate("el => ({scroll: el.scrollWidth, client: el.clientWidth})")
                 assert 0 < size["client"] and size["scroll"] <= size["client"] + 1, (
