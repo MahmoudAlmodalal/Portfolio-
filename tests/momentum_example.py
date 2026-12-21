@@ -45,6 +45,12 @@ async def main():
                 await expect(moved.locator("dd").first).to_contain_text("Thursday morning")
                 await expect(moved.locator("dd").first).to_contain_text("Thursday afternoon")
                 await expect(moved.locator("dd").last).to_have_text("Proposal due Friday")
+                fallback = moved.locator(".momentum-client-deadline")
+                await expect(fallback.locator("strong")).to_have_text("Friday no longer looks realistic?")
+                await expect(fallback).to_contain_text("Tell the client early and suggest a new date")
+                await expect(fallback).to_contain_text("Keep Friday as the agreed date until they confirm the change")
+                await expect(fallback.locator("a, button, input")).to_have_count(0)
+                assert await fallback.evaluate("el => el.scrollWidth <= el.clientWidth + 1"), (engine.name, width)
                 assert await moved.evaluate("""el => [el, ...el.querySelectorAll('dt, dd')]
                     .every(row => row.scrollWidth <= row.clientWidth + 1)""")
                 if engine.name == "chromium" and not scripts:
