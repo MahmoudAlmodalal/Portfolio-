@@ -61,7 +61,13 @@ async def main():
                     await expect(deliveries.locator("dt")).to_have_text(sellers)
                     await expect(deliveries.locator("dd")).to_have_text(days)
                     await expect(deliveries.locator("p").first).to_contain_text(qualifier)
-                    await expect(deliveries.locator("p").last).to_contain_text(before_confirming)
+                    await expect(deliveries.locator(".marketplace-delivery-confirmation")).to_contain_text(before_confirming)
+                    delay = deliveries.locator(".marketplace-delivery-delay")
+                    await expect(delay).to_be_visible()
+                    for phrase in (("الصابون تأخّر", "الجمعة", "الاثنين جنب زيت الزيتون") if lang == "ar"
+                                   else ("soap is delayed", "Friday", "Monday next to the olive oil")):
+                        await expect(delay).to_contain_text(phrase)
+                    assert await delay.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     assert await deliveries.evaluate("""el => [el, ...el.querySelectorAll('dt, dd')].every(row =>
                         row.scrollWidth <= row.clientWidth + 1)""")
                     bounds = await next_question.bounding_box()
