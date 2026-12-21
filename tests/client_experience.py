@@ -195,7 +195,7 @@ async def main():
             questions = page.locator(".process-questions-list")
             await expect(questions.locator("details")).to_have_count(8)
             await expect(questions.locator("#booking-status-question")).to_have_text(
-                "How does a customer know a booking is confirmed?"
+                "When is my booking confirmed?"
             )
             question = questions.get_by_text("I already have a site or tool.", exact=True)
             await question.scroll_into_view_if_needed()

@@ -51,6 +51,16 @@ async def main():
                     await expect(page).to_have_url(url)
                     await expect(summary).to_be_in_viewport()
                     await expect(panel).not_to_have_attribute("open", "")
+                    await expect(summary).to_have_text(
+                        "إمتى بيتأكّد حجزي؟" if url == ar else "When is my booking confirmed?")
+                    if width == 320:
+                        title = await summary.evaluate("""el => {
+                            const range = document.createRange();
+                            range.selectNodeContents(el);
+                            const lines = [...range.getClientRects()].filter(rect => rect.width);
+                            return {fits: el.scrollWidth <= el.clientWidth + 1, lines: lines.length};
+                        }""")
+                        assert title["fits"] and 1 <= title["lines"] <= 4, (engine.name, url, title)
                     if engine.name == "webkit" and width == 320:
                         lang = "ar" if url == ar else "en"
                         await page.screenshot(path=output / f"booking-link-entry-{lang}-webkit-320.png",
