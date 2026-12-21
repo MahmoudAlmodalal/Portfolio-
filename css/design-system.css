@@ -4781,7 +4781,7 @@ body.lightbox-open { touch-action: auto; }
   margin-block-start: .4rem;
 }
 
-.marketplace-price-example {
+:is(.marketplace-price-example, .marketplace-delivery-example) {
   margin-block: .8rem;
   padding-inline: .65rem;
   border: 1px solid var(--border);
@@ -4789,19 +4789,24 @@ body.lightbox-open { touch-action: auto; }
   background: var(--paper-strong);
   overflow-wrap: anywhere;
 }
-.marketplace-price-example summary {
+:is(.marketplace-price-example, .marketplace-delivery-example) summary {
   min-block-size: 46px;
   padding-block: .6rem;
   color: var(--accent-dark);
   font-weight: 700;
   cursor: pointer;
 }
-.marketplace-price-example dl { display: grid; gap: .5rem; margin: .4rem 0 .65rem; }
-.marketplace-price-example dl > div { padding: .5rem; border: 1px solid var(--border); border-radius: .35rem; }
-.marketplace-price-example dt { font-weight: 700; }
-.marketplace-price-example dt bdi { display: inline-block; margin-inline-start: .25em; color: var(--accent-dark); }
-.marketplace-price-example dd { margin: .2em 0 0; }
-@media print { .marketplace-price-example { display: none; } }
+:is(.marketplace-price-example, .marketplace-delivery-example) dl { display: grid; gap: .5rem; margin: .4rem 0 .65rem; }
+:is(.marketplace-price-example, .marketplace-delivery-example) dl > div { padding: .5rem; border: 1px solid var(--border); border-radius: .35rem; }
+:is(.marketplace-price-example, .marketplace-delivery-example) dt { font-weight: 700; }
+:is(.marketplace-price-example, .marketplace-delivery-example) dt bdi { display: inline-block; margin-inline-start: .25em; color: var(--accent-dark); }
+:is(.marketplace-price-example, .marketplace-delivery-example) dd { margin: .2em 0 0; }
+
+.marketplace-delivery-example dl {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.25rem), 1fr));
+}
+.marketplace-delivery-example dl > div { min-inline-size: 0; border-color: var(--border); }
+@media print { :is(.marketplace-price-example, .marketplace-delivery-example) { display: none; } }
 
 .lightbox-media-container[data-swipe-preview] { touch-action: pan-y pinch-zoom; }
 .lightbox-swipe-hint {

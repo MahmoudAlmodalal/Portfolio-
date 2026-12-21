@@ -40,6 +40,31 @@ async def main():
                         await example.screenshot(path=out / f"marketplace-price-{lang}-390.png", animations="disabled")
                     await summary.press("Enter")
                     await expect(example.locator("dd").first).to_be_hidden()
+                    deliveries = page.locator("#" + slug + "-delivery")
+                    next_question = deliveries.locator("summary")
+                    await expect(deliveries.locator("dd").first).to_be_hidden()
+                    await next_question.press("Enter")
+                    await expect(next_question).to_be_focused()
+                    sellers, days, before_confirming = (
+                        (["البائع أ · زيت زيتون", "البائع ب · صابون"], ["بيوصل الاثنين", "بيوصل الأربعاء"],
+                         "قبل التأكيد") if lang == "ar" else
+                        (["Seller A · Olive oil", "Seller B · Soap"], ["Arrives Monday", "Arrives Wednesday"],
+                         "before the shopper confirms")
+                    )
+                    await expect(deliveries.locator("dt")).to_have_text(sellers)
+                    await expect(deliveries.locator("dd")).to_have_text(days)
+                    await expect(deliveries.locator("p").first).to_contain_text(qualifier)
+                    await expect(deliveries.locator("p").last).to_contain_text(before_confirming)
+                    assert await deliveries.evaluate("""el => [el, ...el.querySelectorAll('dt, dd')].every(row =>
+                        row.scrollWidth <= row.clientWidth + 1)""")
+                    bounds = await next_question.bounding_box()
+                    assert bounds and bounds["height"] >= 44 and bounds["x"] >= -1
+                    assert bounds["x"] + bounds["width"] <= width + 1
+                    if engine.name == "chromium" and width in (390, 1440):
+                        await deliveries.screenshot(path=out / f"marketplace-delivery-{lang}-{width}.png",
+                                                   animations="disabled")
+                    await next_question.press("Enter")
+                    await expect(deliveries.locator("dd").first).to_be_hidden()
                     await page.close()
             await browser.close()
 

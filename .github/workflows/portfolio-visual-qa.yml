@@ -281,6 +281,14 @@ jobs:
           path: qa-artifacts/marketplace-price-*-390.png
           if-no-files-found: error
           retention-days: 2
+      - name: Save the separate delivery dates example
+        if: matrix.check == 'interactions'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-marketplace-delivery-proof
+          path: qa-artifacts/marketplace-delivery-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify touch swipe and keyboard controls in image previews
         if: matrix.check == 'interactions'
         run: python tests/preview_touch_swipe.py
