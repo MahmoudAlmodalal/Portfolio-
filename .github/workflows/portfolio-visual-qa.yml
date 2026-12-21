@@ -60,6 +60,17 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP" --hosted-ubuntu
+      - name: Verify keyboard return from an answer in both languages
+        if: matrix.check == 'focused-journeys'
+        run: python tests/process_quick_return.py
+      - name: Save bilingual answer return evidence
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-process-quick-return-proof
+          path: qa-artifacts/process-quick-return-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify Arabic footer navigation
         if: matrix.check == 'interactions'
         run: python -u tests/arabic_footer.py

@@ -1668,6 +1668,24 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   background: var(--paper);
 }
 .plan-quick-answers h3 { margin: 0 0 .3rem; font-size: 1rem; }
+#plan-quick-answers-title { scroll-margin-block-start: 6rem; }
+#plan-quick-answers-title:is(:target, :focus) {
+  outline: 2px solid var(--brick);
+  outline-offset: 2px;
+}
+.quick-answers-return-row {
+  padding-block-start: .5rem;
+  margin-block: .55rem .15rem;
+  border-block-start: 1px solid currentColor;
+}
+.quick-answers-return-row .quick-answers-return {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-block-size: 46px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
 .plan-quick-answers ul {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));

@@ -2854,6 +2854,24 @@ button:focus-visible {
   margin-block-start: clamp(1.4rem, 3vw, 2.75rem);
 }
 .process-quick-answers h3 { margin: 0 0 .6rem; font-size: 1.13rem; }
+#process-quick-answers-title { scroll-margin-block-start: 6rem; }
+#process-quick-answers-title:is(:target, :focus) {
+  outline: 2px solid var(--accent-on-dark);
+  outline-offset: 2px;
+}
+.quick-answers-return-row {
+  padding-block-start: .5rem;
+  margin-block: .55rem .15rem;
+  border-block-start: 1px solid currentColor;
+}
+.quick-answers-return-row .quick-answers-return {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-block-size: 46px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
 .process-quick-answers ul {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
