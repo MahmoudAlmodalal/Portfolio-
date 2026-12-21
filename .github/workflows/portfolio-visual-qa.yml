@@ -218,7 +218,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-registration-same-name-proof
-          path: qa-artifacts/registration-same-name-check-*.png
+          path: |
+            qa-artifacts/registration-same-name-check-*.png
+            qa-artifacts/registration-contact-actions-firefox-1440.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify the difference between a bookstore and a lending library

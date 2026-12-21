@@ -41,7 +41,7 @@ async def main():
                 card = page.get_by_role("article", name="Doc-sorter", exact=True)
                 await expect(card).to_be_focused()
                 steps = card.locator(".event-journey")
-                await expect(steps.locator("code")).to_have_text(["invoice.pdf", "expenses.xlsx"])
+                await expect(steps.locator(".sample-file-name code")).to_have_text(["invoice.pdf", "expenses.xlsx"])
                 folders = steps.locator(".file-route-folder")
                 await expect(folders.locator("bdi")).to_have_text(["PDF", "XLSX"])
                 pairs = await steps.locator("li").evaluate_all("""rows => rows.map(row => [

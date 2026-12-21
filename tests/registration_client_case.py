@@ -95,7 +95,11 @@ async def main():
                     await page.wait_for_function("img => img.complete && img.naturalWidth > 0", arg=await img.element_handle())
                     await card.screenshot(path=output / "registration-client-example-390.png", animations="disabled")
                 action = card.get_by_role("link", name="Plan a similar registration tool")
-                assert (await action.bounding_box())["height"] >= 44
+                action_box = await action.bounding_box()
+                assert action_box and action_box["height"] >= 44, (engine.name, width, scripts, action_box)
+                if engine.name == "firefox" and width == 1440:
+                    await card.locator(".project-actions").screenshot(
+                        path=output / "registration-contact-actions-firefox-1440.png", animations="disabled")
                 await action.press("Enter")
                 await expect(page).to_have_url(URL + "#contact")
                 if scripts:

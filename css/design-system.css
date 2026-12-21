@@ -1668,6 +1668,10 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 .case-enquiry-choice p { margin: 0; color: var(--text); font-size: .9rem; line-height: 1.45; }
 .case-enquiry-choice a { min-block-size: 46px; max-inline-size: 100%; overflow-wrap: anywhere; }
+/* Keep the registration enquiry comfortably tappable at fractional layout positions. */
+#case-registration-system .project-actions > [data-contact-example] {
+  min-block-size: 46px;
+}
 
 .website-example-actions {
   display: flex;
