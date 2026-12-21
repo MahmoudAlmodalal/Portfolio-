@@ -30,7 +30,14 @@ async def main():
                     await summary.press("Enter")
                     await expect(summary).to_be_focused()
                     await expect(box.locator("dt")).to_have_text(states)
-                    await expect(box.locator("p")).to_contain_text(qualifier)
+                    await expect(box.locator("p").first).to_contain_text(qualifier)
+                    draft_link_check = box.locator(".event-draft-link-check")
+                    await expect(draft_link_check).to_be_visible()
+                    for phrase in (("مش مسجّل دخول", "المسودة مش متاحة", "من غير ما يعرض تفاصيل الفعالية")
+                                   if lang == "ar" else ("while signed out", "draft is unavailable", "not the event details")):
+                        await expect(draft_link_check).to_contain_text(phrase)
+                    await expect(draft_link_check.get_by_role("link")).to_have_count(0)
+                    assert await draft_link_check.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     await expect(box.locator("dd").last).to_be_visible()
                     dims = await summary.bounding_box()
                     assert dims and dims["height"] >= 44 and dims["x"] >= 0 and dims["x"] + dims["width"] <= width + 1
