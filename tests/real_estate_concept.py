@@ -66,6 +66,13 @@ async def main():
                 if engine.name == "chromium" and ((width == 390 and not scripts) or width == 1440):
                     await unavailable_en.screenshot(
                         path=output / f"property-unavailable-en-{width}.png", animations="disabled")
+                budget = check.locator(".property-budget-check")
+                await expect(budget).to_contain_text("No homes in Pine Quarter match $700–$900 a month")
+                await expect(budget).to_contain_text("keep Pine Quarter selected")
+                await expect(budget.locator("a, button, input")).to_have_count(0)
+                assert await budget.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390 and not scripts:
+                    await budget.screenshot(path=output / "property-budget-en-390.png", animations="disabled")
                 assert await check.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390 and not scripts:
                     await check.screenshot(path=output / "property-no-listings-example-390.png", animations="disabled")
@@ -150,6 +157,13 @@ async def main():
                 if engine.name == "chromium" and ((width == 390 and not scripts) or width == 1440):
                     await unavailable_ar.screenshot(
                         path=output / f"property-unavailable-ar-{width}.png", animations="disabled")
+                budget = story.locator(".property-budget-check")
+                await expect(budget).to_contain_text("ما في عروض بحي النخيل ضمن ٧٠٠ إلى ٩٠٠ دولار بالشهر")
+                await expect(budget).to_contain_text("يعدّل الميزانية من غير ما يتغيّر الحي")
+                await expect(budget.locator("a, button, input")).to_have_count(0)
+                assert await budget.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width == 390 and not scripts:
+                    await budget.screenshot(path=output / "property-budget-ar-390.png", animations="disabled")
                 assert await story.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390 and not scripts:
                     await story.screenshot(path=output / "property-arabic-story-390.png", animations="disabled")
