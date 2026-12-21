@@ -74,6 +74,14 @@ jobs:
       - name: Verify when a document answer should not guess
         if: matrix.check == 'focused-journeys-b'
         run: python tests/document_answer_boundaries.py
+      - name: Save the order-status boundary in both languages
+        if: matrix.check == 'focused-journeys-b'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-support-order-status-proof
+          path: qa-artifacts/support-order-status-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Save the illustrative return policy by purchase channel
         if: matrix.check == 'focused-journeys-b'
         uses: actions/upload-artifact@v4

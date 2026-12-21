@@ -547,6 +547,12 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   cursor: pointer;
 }
 .support-mixed-reply summary { min-block-size: 46px; }
+.support-order-status {
+  margin-block-start: .5rem;
+  padding-block-start: .4rem;
+  border-block-start: 1px dashed var(--line);
+  overflow-wrap: anywhere;
+}
 :is(.policy-update-example, .support-mixed-reply, .policy-channel-example) p { margin-block: .2rem .55rem; }
 .policy-update-example .policy-conflict-check {
   padding: .45em .6em;

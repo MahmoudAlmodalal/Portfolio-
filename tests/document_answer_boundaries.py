@@ -144,6 +144,18 @@ async def main():
                         "Section 2", "14 days from delivery", "doesn’t say who pays for shipping", "promise free shipping")):
                         await expect(mixed).to_contain_text(part)
                     await expect(mixed.get_by_role("link")).to_have_count(0)
+                    refund = mixed.locator(".support-order-status")
+                    await expect(refund.locator("strong")).to_have_text(
+                        "هل رجع مبلغ طلبي؟" if lang == "ar" else "Has my refund been sent?")
+                    for part in (("ما بتبيّن إذا مبلغ هالطلب رجع", "بقناة دعم المتجر", "ما تطلب بيانات البطاقة")
+                                 if lang == "ar" else ("can’t tell whether the money for this order was sent",
+                                                       "through the shop’s support channel", "Don’t ask for card details")):
+                        await expect(refund).to_contain_text(part)
+                    await expect(refund.locator("a, button, input, form")).to_have_count(0)
+                    assert await refund.evaluate("el => el.scrollWidth <= el.clientWidth + 1"), (lang, width)
+                    if engine.name == "chromium" and width == 390:
+                        await refund.screenshot(path=output / f"support-order-status-{lang}-390.png",
+                                                animations="disabled")
                     assert await mixed.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                     if engine.name == "chromium" and width == 390:
                         await mixed.screenshot(path=output / f"support-mixed-reply-{lang}-390.png",
