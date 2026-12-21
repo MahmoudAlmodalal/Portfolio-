@@ -118,9 +118,13 @@ async def main():
                     if engine.name == "chromium" and width == 390:
                         await start.screenshot(path=output / f"contact-safe-start-{lang}-390.png",
                                                animations="disabled")
-                    route_label = ("شو بقدر أشارك عن المشكلة بأمان؟" if lang == "ar"
-                                   else "What’s safe to share about the issue?")
+                    route_label = ("شو بقدر أشارك بأمان؟" if lang == "ar"
+                                   else "What can I share safely?")
                     await expect(contact_route).to_have_accessible_name(route_label)
+                    repair_label = ("كيف توصف مشكلة بموقعك؟" if lang == "ar"
+                                    else "How to describe a site problem")
+                    repair_route = contact.get_by_role("link", name=repair_label, exact=True)
+                    await expect(repair_route).to_have_attribute("href", "#" + repair_id)
                     await expect(contact_route).to_have_attribute("href", "#" + privacy_id)
                     bounds = await contact_route.bounding_box()
                     assert bounds and bounds["height"] >= 46 and bounds["x"] >= -1, (context, bounds)

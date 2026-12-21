@@ -150,7 +150,7 @@ async def main():
                 await page.route("https://**/*", lambda route: route.abort())
                 await page.goto(url + "#contact")
                 panel = page.locator(".contact-repair-ar")
-                repair = panel.get_by_role("link", name="شوف شو توصف عن المشكلة")
+                repair = panel.get_by_role("link", name="كيف توصف مشكلة بموقعك؟")
                 await expect(repair).to_have_attribute("href", "#repair-question-ar")
                 if scripts:
                     await page.locator("#brief-audience").fill("فريق تجريبي")

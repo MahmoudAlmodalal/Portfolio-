@@ -34,7 +34,7 @@ async def main():
                      contact.get_by_role("link", name="ghg17273@gmail.com", exact=True), "contact-draft-status"),
                     (contact.get_by_role("button", name="Copy email"),
                      contact.get_by_role("textbox", name="Email address"),
-                     contact.get_by_role("link", name="See what to share about the issue"), "contact-copy-status"),
+                     contact.get_by_role("link", name="How to describe a site problem"), "contact-copy-status"),
                 )):
                     await button.focus()
                     await page.keyboard.press("Enter")

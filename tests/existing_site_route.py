@@ -48,7 +48,7 @@ async def main():
                     jump = card.get_by_role("link", name="Improve an existing site")
                 elif source == "contact":
                     card = page.locator("#contact .contact-repair-route")
-                    jump = card.get_by_role("link", name="See what to share about the issue")
+                    jump = card.get_by_role("link", name="How to describe a site problem")
                     await expect(jump).to_have_accessible_description(
                         "Already have a website? Start with the page or task that isn’t working as expected.")
                     await expect(page.get_by_role("link", name="Start a project email")).to_be_visible()
