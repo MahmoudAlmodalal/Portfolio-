@@ -3994,7 +3994,8 @@ body.lightbox-open { touch-action: auto; }
     font-size: .875rem;
     line-height: 1.2;
   }
-  .gallery-heading-actions a:not([hidden]) > span[aria-hidden="true"] { display: none; }
+  .gallery-heading-actions .gallery-print-entry > span[aria-hidden="true"] { display: none; }
+  .gallery-heading-actions .gallery-search-route > span[aria-hidden="true"] { font-size: .85em; }
 }
 #project-search { scroll-margin-block: 7rem 5rem; }
 .gallery-search-route:focus-visible {

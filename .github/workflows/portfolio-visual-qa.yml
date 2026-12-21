@@ -117,6 +117,20 @@ jobs:
             qa-artifacts/property-design-direct-ar-*.png
             qa-artifacts/property-idea-first-arabic-390.png
           if-no-files-found: error
+      - name: Verify the project search shortcut and preserved query
+        if: matrix.check == 'focused-journeys-b'
+        run: python tests/gallery_search_shortcut.py
+      - name: Save the gallery search shortcut evidence
+        if: matrix.check == 'focused-journeys-b'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-gallery-search-shortcut-proof
+          path: |
+            qa-artifacts/gallery-search-shortcut-390.png
+            qa-artifacts/gallery-search-shortcut-320-200pct.png
+            qa-artifacts/gallery-search-focused-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the printable selected work summary
         if: matrix.check == 'focused-journeys-b'
         run: python tests/print_portfolio_summary.py
@@ -784,20 +798,6 @@ jobs:
           path: |
             qa-artifacts/arabic-draft-character-limit-*.png
             qa-artifacts/arabic-draft-copy-before-close-390.png
-          if-no-files-found: error
-          retention-days: 2
-      - name: Verify the project search shortcut and preserved query
-        if: matrix.check == 'focused-journeys-b'
-        run: python tests/gallery_search_shortcut.py
-      - name: Save the gallery search shortcut evidence
-        if: matrix.check == 'focused-journeys-b'
-        uses: actions/upload-artifact@v4
-        with:
-          name: portfolio-gallery-search-shortcut-proof
-          path: |
-            qa-artifacts/gallery-search-shortcut-390.png
-            qa-artifacts/gallery-search-shortcut-320-200pct.png
-            qa-artifacts/gallery-search-focused-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify the catalogue and marketplace gallery shortcuts
