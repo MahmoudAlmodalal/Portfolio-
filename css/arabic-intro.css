@@ -2031,6 +2031,35 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   scroll-margin-block-start: 1rem;
 }
 :is(.noor-ar-story, .property-ar-story, .library-ar-story):target { outline: 2px solid var(--brick); outline-offset: 3px; }
+
+.noor-offline-example {
+  margin-block: .7rem;
+  padding-inline: .65rem;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--brick);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.noor-offline-example summary {
+  display: list-item;
+  box-sizing: border-box;
+  align-content: center;
+  min-block-size: 46px;
+  padding-block: .5em;
+  font-weight: 700;
+  cursor: pointer;
+}
+.noor-offline-example ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17em), 1fr));
+  gap: .35rem .65rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 .65rem;
+}
+.noor-offline-example li { border-block-start: 1px solid var(--line); padding-block: .35em; }
+.noor-offline-example strong { display: block; color: var(--brick); }
+
 :is(.noor-ar-story, .property-ar-story, .library-ar-story) > h3 { margin-block: .2rem .4rem; }
 :is(.noor-ar-story, .property-ar-story, .library-ar-story) > p { margin-block: .25rem .45rem; }
 :is(.noor-ar-story, .property-ar-story, .library-ar-story) figure { margin-inline: 0; }

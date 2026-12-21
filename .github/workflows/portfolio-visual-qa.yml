@@ -71,6 +71,17 @@ jobs:
           path: qa-artifacts/momentum-draft-deadline-*.png
           if-no-files-found: error
           retention-days: 2
+      - name: Verify the Noor offline-save explanation in Arabic
+        if: matrix.check == 'focused'
+        run: python tests/noor_arabic_offline.py
+      - name: Save the Arabic Noor offline explanation
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-noor-offline-proof
+          path: qa-artifacts/noor-offline-ar-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify keyboard return from an answer in both languages
         if: matrix.check == 'focused-journeys'
         run: python tests/process_quick_return.py
