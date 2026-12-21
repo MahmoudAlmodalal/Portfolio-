@@ -27,7 +27,7 @@ async def main():
                     await page.add_style_tag(content="html { font-size: 200% !important; }")
                 card = page.get_by_role("article", name="VividPlay", exact=True)
                 await expect(card.locator(".project-media-type")).to_have_text("Presentation mockup")
-                await expect(card.locator(".comparison-example")).to_contain_text("without uploading it")
+                await expect(card.locator(".comparison-example")).to_contain_text("without uploading them")
                 await expect(card.locator(".comparison-example")).to_contain_text("not a mobile app download")
                 sample = card.locator(".vividplay-sample")
                 sequence = sample.get_by_role("list", name="Try a short sample in the browser")
@@ -36,6 +36,8 @@ async def main():
                     "Pick a short sample from your device.", "Check that the video or audio starts.",
                     "Move the playback bar to another point."])
                 await expect(sample.locator(".vividplay-local-note")).to_contain_text("not a private recording")
+                await expect(sample.locator(".vividplay-sample-fallback")).to_contain_text(
+                    "Try a different short sample. Some files may not play in your browser.")
                 await expect(sample.locator("input, video, audio, a, button")).to_have_count(0)
                 assert await sample.evaluate("""el => [el, ...el.querySelectorAll('li')].every(
                     row => row.scrollWidth <= row.clientWidth + 1)"""), (engine.name, width)

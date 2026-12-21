@@ -5016,3 +5016,9 @@ body.lightbox-open { touch-action: auto; }
 .vividplay-sample li strong, .vividplay-sample li span { display: block; }
 .vividplay-sample li::marker { font-weight: 700; color: currentColor; }
 .vividplay-sample .vividplay-local-note { margin-block: .35em .5em; overflow-wrap: anywhere; }
+.vividplay-sample .vividplay-sample-fallback {
+  margin-block: .45em .52em;
+  padding-block-start: .4em;
+  border-block-start: 1px dashed var(--border);
+  overflow-wrap: anywhere;
+}
