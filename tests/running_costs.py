@@ -89,6 +89,11 @@ async def main():
                         "رسالة تأكيد ورسالة تذكير" if lang == "ar" else "One confirmation and one reminder")
                     await expect(messages.locator("dd").last).to_contain_text(
                         "تغيير الموعد أو إلغائه" if lang == "ar" else "changes or cancellations")
+                    limit = messages.locator(".running-message-limit")
+                    await expect(limit).to_be_visible()
+                    for phrase in (("حدّ الرسائل", "بتتوقّف التذكيرات", "بتدفع على الرسائل الزيادة") if lang == "ar"
+                                   else ("message limit", "reminders pause", "pay for extra messages")):
+                        await expect(limit).to_contain_text(phrase)
                     await expect(messages.locator(".running-message-note")).to_contain_text(
                         "مش عرض سعر" if lang == "ar" else "not a price quote")
                     assert await messages.evaluate("""el => [el, ...el.querySelectorAll('p, dd, dt')].every(
