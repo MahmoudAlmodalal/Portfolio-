@@ -5002,3 +5002,17 @@ body.lightbox-open { touch-action: auto; }
 }
 .booking-last-spot dt { font-weight: 700; }
 .booking-last-spot dd { margin: .15em 0 0; overflow-wrap: anywhere; }
+
+.vividplay-sample ol {
+  margin: .45em 0 .55em;
+  padding-inline-start: 1.45em;
+}
+.vividplay-sample li {
+  padding-block: .32em .36em;
+  padding-inline-start: .15em;
+  overflow-wrap: anywhere;
+}
+.vividplay-sample li + li { border-block-start: 1px solid var(--border); }
+.vividplay-sample li strong, .vividplay-sample li span { display: block; }
+.vividplay-sample li::marker { font-weight: 700; color: currentColor; }
+.vividplay-sample .vividplay-local-note { margin-block: .35em .5em; overflow-wrap: anywhere; }

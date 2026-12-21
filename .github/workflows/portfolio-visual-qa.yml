@@ -932,7 +932,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-vividplay-destinations-proof
-          path: qa-artifacts/vividplay-action-destinations-*.png
+          path: |
+            qa-artifacts/vividplay-action-destinations-*.png
+            qa-artifacts/vividplay-sample-steps-*.png
           if-no-files-found: error
           retention-days: 2
       - name: Check Arabic project deliverables at each step

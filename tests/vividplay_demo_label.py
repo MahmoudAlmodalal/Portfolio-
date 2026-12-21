@@ -29,6 +29,19 @@ async def main():
                 await expect(card.locator(".project-media-type")).to_have_text("Presentation mockup")
                 await expect(card.locator(".comparison-example")).to_contain_text("without uploading it")
                 await expect(card.locator(".comparison-example")).to_contain_text("not a mobile app download")
+                sample = card.locator(".vividplay-sample")
+                sequence = sample.get_by_role("list", name="Try a short sample in the browser")
+                await expect(sequence.locator("strong")).to_have_text(["Choose a clip", "Play it", "Skip ahead"])
+                await expect(sequence.locator("span")).to_have_text([
+                    "Pick a short sample from your device.", "Check that the video or audio starts.",
+                    "Move the playback bar to another point."])
+                await expect(sample.locator(".vividplay-local-note")).to_contain_text("not a private recording")
+                await expect(sample.locator("input, video, audio, a, button")).to_have_count(0)
+                assert await sample.evaluate("""el => [el, ...el.querySelectorAll('li')].every(
+                    row => row.scrollWidth <= row.clientWidth + 1)"""), (engine.name, width)
+                if engine.name == "chromium" and width in (390, 1440):
+                    await sample.screenshot(path=output / f"vividplay-sample-steps-{width}.png",
+                                            animations="disabled")
                 demo = card.get_by_role("link", name="Try browser demo", exact=True)
                 setup = card.get_by_role("link", name="Read desktop setup", exact=True)
                 for control, href in ((demo, DEMO), (setup, SETUP)):
