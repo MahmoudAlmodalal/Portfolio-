@@ -553,6 +553,16 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border-inline-start: 2px solid var(--brick);
   overflow-wrap: anywhere;
 }
+.policy-conflict-check dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: .4rem;
+  margin: .4rem 0;
+}
+.policy-conflict-check dl > div { min-inline-size: 0; padding: .3rem .5rem; border: 1px solid var(--line); background: var(--paper); }
+.policy-conflict-check dt { font-size: .9em; }
+.policy-conflict-check dd { margin: .1em 0 0; font-weight: 700; }
+
 .support-example-ar li { grid-template-columns: minmax(0, 1fr); }
 
 /* Distinguish the three support decisions without relying on color alone. */

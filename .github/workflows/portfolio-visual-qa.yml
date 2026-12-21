@@ -71,6 +71,35 @@ jobs:
           path: qa-artifacts/momentum-draft-deadline-*.png
           if-no-files-found: error
           retention-days: 2
+      - name: Verify when a document answer should not guess
+        if: matrix.check == 'focused-journeys-b'
+        run: python tests/document_answer_boundaries.py
+      - name: Save the illustrative return policy by purchase channel
+        if: matrix.check == 'focused-journeys-b'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-policy-channel-proof
+          path: |
+            qa-artifacts/policy-sales-channel-*-390.png
+            qa-artifacts/policy-return-delivery-*-390.png
+          if-no-files-found: error
+          retention-days: 2
+      - name: Save the conflicting policy examples
+        if: matrix.check == 'focused-journeys-b'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-policy-conflict-proof
+          path: qa-artifacts/policy-conflict-check-*.png
+          if-no-files-found: error
+          retention-days: 2
+      - name: Save the draft-only support pilot in both languages
+        if: matrix.check == 'focused-journeys-b'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-support-draft-pilot-proof
+          path: qa-artifacts/support-draft-pilot-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the Noor offline-save explanation in Arabic
         if: matrix.check == 'focused'
         run: python tests/noor_arabic_offline.py
@@ -651,35 +680,6 @@ jobs:
       - name: Verify the lecture attendance spreadsheet example
         if: matrix.check == 'focused-journeys-b'
         run: python tests/lecture_attendance_example.py
-      - name: Verify when a document answer should not guess
-        if: matrix.check == 'focused-journeys-b'
-        run: python tests/document_answer_boundaries.py
-      - name: Save the illustrative return policy by purchase channel
-        if: matrix.check == 'focused-journeys-b'
-        uses: actions/upload-artifact@v4
-        with:
-          name: portfolio-policy-channel-proof
-          path: |
-            qa-artifacts/policy-sales-channel-*-390.png
-            qa-artifacts/policy-return-delivery-*-390.png
-          if-no-files-found: error
-          retention-days: 2
-      - name: Save the conflicting policy examples
-        if: matrix.check == 'focused-journeys-b'
-        uses: actions/upload-artifact@v4
-        with:
-          name: portfolio-policy-conflict-proof
-          path: qa-artifacts/policy-conflict-check-*.png
-          if-no-files-found: error
-          retention-days: 2
-      - name: Save the draft-only support pilot in both languages
-        if: matrix.check == 'focused-journeys-b'
-        uses: actions/upload-artifact@v4
-        with:
-          name: portfolio-support-draft-pilot-proof
-          path: qa-artifacts/support-draft-pilot-*-390.png
-          if-no-files-found: error
-          retention-days: 2
       - name: Verify the Arabic sample preview guide
         if: matrix.check == 'focused-journeys-b'
         run: python tests/arabic_preview_guide.py

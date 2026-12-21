@@ -198,6 +198,16 @@ async def main():
                     await expect(update.locator("p").nth(1)).to_be_visible()
                     conflict = update.locator(".policy-conflict-check")
                     await expect(conflict).to_be_visible()
+                    source_labels, durations, hold = (
+                        (["الملف أ · البند ٢", "الملف ب · البند ٢"], ["١٠ أيام", "١٤ يومًا"], "وقّف الرد:")
+                        if lang == "ar" else
+                        (["File A · section 2", "File B · section 2"], ["10 days", "14 days"], "Hold the reply:")
+                    )
+                    await expect(conflict.locator("dt")).to_have_text(source_labels)
+                    await expect(conflict.locator("dd")).to_have_text(durations)
+                    await expect(conflict.locator("p").last.get_by_text(hold, exact=True)).to_be_visible()
+                    assert await conflict.evaluate("""el => [el, ...el.querySelectorAll('dt, dd')]
+                        .every(row => row.scrollWidth <= row.clientWidth + 1)""")
                     for phrase in (
                         ("١٠ أيام", "١٤", "السياسة المعتمدة", "آخر ملف انرفع") if lang == "ar"
                         else ("10 days", "14", "which policy is approved", "uploaded last")

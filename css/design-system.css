@@ -1393,6 +1393,16 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   border-inline-start: 2px solid var(--accent-dark);
   overflow-wrap: anywhere;
 }
+.policy-conflict-check dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: .4rem;
+  margin: .4rem 0;
+}
+.policy-conflict-check dl > div { min-inline-size: 0; padding: .3rem .5rem; border: 1px solid var(--border); background: var(--paper-strong); }
+.policy-conflict-check dt { font-size: .9em; }
+.policy-conflict-check dd { margin: .1em 0 0; font-weight: 700; }
+
 .library-status-key {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5em), 1fr));
