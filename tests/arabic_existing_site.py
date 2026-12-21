@@ -69,6 +69,11 @@ async def main():
                 await expect(repeat).to_contain_text("مرتين على نفس الطلب")
                 await expect(repeat).to_contain_text("طلب واحد، مش طلبين")
                 await expect(repeat).to_contain_text("رسالة واحدة إن طلبه وصل")
+                uncertain = repeat.locator(".repair-uncertain-receipt")
+                await expect(uncertain).to_be_visible()
+                await expect(uncertain).to_contain_text("خلّي التفاصيل اللي كتبها الزبون")
+                await expect(uncertain).to_contain_text("لسه ما تأكّدنا إن طلبك وصل")
+                await expect(uncertain).to_contain_text("تحقّق إذا الطلب وصل قبل ما تبعته من جديد")
                 assert await repeat.evaluate("el => el.scrollWidth <= el.clientWidth")
                 if name == "chromium" and width == 390:
                     await repeat.screenshot(path=output / "repair-repeat-submit-ar-390.png", animations="disabled")
