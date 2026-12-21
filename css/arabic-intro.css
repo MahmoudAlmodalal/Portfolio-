@@ -882,8 +882,8 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   overflow-wrap: anywhere;
   text-underline-offset: .2em;
 }
-.plan-steps .booking-preview-jump { padding-inline: .55rem; }
-.plan-steps .booking-preview-label { min-inline-size: 0; }
+.plan-steps .booking-preview-jump { padding-inline: .55rem; text-decoration: none; }
+.plan-steps .booking-preview-label { min-inline-size: 0; text-decoration: underline; text-underline-offset: .2em; }
 .plan-steps .booking-preview-jump:focus-visible { outline-offset: -3px; }
 @media (max-width: 360px) {
   .plan-steps li { grid-template-columns: minmax(0, 1fr); }

@@ -2949,8 +2949,8 @@ button:focus-visible {
   overflow-wrap: anywhere;
   text-underline-offset: .2em;
 }
-.process-steps .booking-preview-jump { padding-inline: .55rem; }
-.process-steps .booking-preview-label { min-inline-size: 0; }
+.process-steps .booking-preview-jump { padding-inline: .55rem; text-decoration: none; }
+.process-steps .booking-preview-label { min-inline-size: 0; text-decoration: underline; text-underline-offset: .2em; }
 .process-steps .booking-preview-jump:focus-visible { outline-offset: -3px; }
 @media (max-width: 360px) {
   .process-steps li { grid-template-columns: minmax(0, 1fr); }

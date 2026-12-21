@@ -100,9 +100,12 @@ async def main():
                     }""")
                     compare = step.locator(".booking-preview-jump")
                     await expect(compare).to_have_accessible_name(
-                        "Full slot or cancellation?" if language == "en"
+                        "Full slots, cancelled bookings" if language == "en"
                         else "الموعد ممتلئ أو الحجز ملغى؟")
                     await expect(compare).to_have_attribute("href", target)
+                    await expect(compare).to_have_css("text-decoration-line", "none")
+                    await expect(compare.locator(".booking-preview-label")).to_have_css("text-decoration-line", "underline")
+                    await expect(compare.locator('[aria-hidden="true"]')).to_have_text("↓")
                     box = await compare.bounding_box()
                     assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
                     await compare.focus()
