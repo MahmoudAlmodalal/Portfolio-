@@ -37,6 +37,17 @@ async def main():
                             observer.observe(document, {childList: true});
                         }
                     })()""")
+                if engine.name == "webkit" and width == 320:
+                    # Reproduce a late native scroll after the earlier startup checks.
+                    await page.add_init_script("""() => {
+                        if (location.hash !== "#booking-status-question") return;
+                        addEventListener("DOMContentLoaded", () => {
+                            setTimeout(() => {
+                                window.scrollTo({top: 0, behavior: "instant"});
+                                document.body.dataset.bookingLateScroll = "done";
+                            }, 1400);
+                        }, {once: true});
+                    }""")
                 await page.goto(en)
                 for url, panel_id, states, link_name, other in (
                     (en, "booking-status", ["Request received:", "Booking confirmed:", "Time slot full:", "Booking cancelled:"],
@@ -49,7 +60,9 @@ async def main():
                     panel = page.locator("#" + panel_id)
                     summary = panel.locator("summary")
                     await expect(page).to_have_url(url)
-                    await expect(summary).to_be_in_viewport()
+                    if engine.name == "webkit" and width == 320 and url == en:
+                        await expect(page.locator("body")).to_have_attribute("data-booking-late-scroll", "done")
+                    await expect(summary, f"{engine.name} {width}px direct link: {panel_id}").to_be_in_viewport()
                     await expect(panel).not_to_have_attribute("open", "")
                     await expect(summary).to_have_text(
                         "إمتى بيتأكّد حجزي؟" if url == ar else "When is my booking confirmed?")
