@@ -7,16 +7,19 @@
     "#preview-guide-title", "#sample-preview-guide-title",
     "#event-publish-example-en", "#event-publish-example-ar",
   ]);
+  const bookingAnchors = new Set(["#booking-status-question", "#booking-status-ar-question"]);
   let ruler = null;
   function openLinkedGuide() {
     ruler?.abort();
     ruler = null;
-    if (!anchors.has(location.hash)) return;
+    const booking = bookingAnchors.has(location.hash);
+    if (!booking && !anchors.has(location.hash)) return;
     const summary = document.getElementById(location.hash.slice(1));
     const guide = summary?.parentElement;
     if (guide?.tagName !== "DETAILS") return;
-    guide.open = true;
-    if (!summary.id.startsWith("event-publish-example-")) return;
+    // The booking link should land on the question. Let the visitor open it.
+    if (!booking) guide.open = true;
+    if (!booking && !summary.id.startsWith("event-publish-example-")) return;
     const currentHash = location.hash;
     const alignment = new AbortController();
     ruler = alignment;

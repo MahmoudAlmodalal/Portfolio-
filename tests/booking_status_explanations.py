@@ -48,7 +48,13 @@ async def main():
                         await expect(page.locator("html")).to_have_css("font-size", "32px")
                     panel = page.locator("#" + panel_id)
                     summary = panel.locator("summary")
+                    await expect(page).to_have_url(url)
                     await expect(summary).to_be_in_viewport()
+                    await expect(panel).not_to_have_attribute("open", "")
+                    if engine.name == "webkit" and width == 320:
+                        lang = "ar" if url == ar else "en"
+                        await page.screenshot(path=output / f"booking-link-entry-{lang}-webkit-320.png",
+                                              animations="disabled")
                     await summary.focus()
                     await expect(summary).to_be_focused()
                     await summary.press("Enter")
