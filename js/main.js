@@ -1356,6 +1356,14 @@ if (searchField && searchUI && searchClear) {
   searchUI.hidden = false;
   searchField.value = sharedQuery;
   applyProjectQuery();
+  const searchPrivacy = document.getElementById('project-search-privacy');
+  const revealSearchPrivacy = () => {
+    if (searchPrivacy) searchPrivacy.hidden = false;
+  };
+  // Once shown, keep the hint in place while the visitor moves to the
+  // category buttons; collapsing on blur can move the button mid-click.
+  searchField.addEventListener('focus', revealSearchPrivacy, { once: true });
+  if (document.activeElement === searchField) revealSearchPrivacy();
   document.querySelector('.gallery-search-route[href="#project-search"]')?.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
         event.ctrlKey || event.shiftKey || event.altKey) return;

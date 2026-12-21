@@ -49,6 +49,16 @@ async def main():
                     const row = document.querySelector('.project-search-row').getBoundingClientRect();
                     return el.getBoundingClientRect().top >= row.bottom - 1 && el.scrollWidth <= el.clientWidth + 1;
                 }"""), (engine.name, width, zoom)
+                await search.fill("EduTracker")
+                await expect(page.locator("#case-edutracker")).to_be_visible()
+                web = page.get_by_role("button", name="Web & design")
+                # A pointer press blurs the search field before the click;
+                # the category must remain in place and receive that click.
+                await web.click()
+                await expect(privacy).to_be_visible()
+                await expect(page.get_by_role("button", name="Search all categories")).to_be_visible()
+                await page.get_by_role("button", name="Search all categories").click()
+                await expect(page.locator("#case-edutracker")).to_be_visible()
                 example = page.locator("#project-search-hint bdi")
                 await expect(example).to_have_attribute("lang", "ar")
                 await expect(example).to_have_text("تنظيم المواعيد")
