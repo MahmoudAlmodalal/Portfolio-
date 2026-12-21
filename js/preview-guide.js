@@ -9,7 +9,10 @@
   ]);
   const bookingAnchors = new Set(["#booking-status-question", "#booking-status-ar-question"]);
   let ruler = null;
+  let lastHash = null;
+  let startupInput = false;
   function openLinkedGuide() {
+    lastHash = location.hash;
     ruler?.abort();
     ruler = null;
     const booking = bookingAnchors.has(location.hash);
@@ -61,6 +64,23 @@
     for (const delay of [100, 300, 700, 1250, 1950, 2550]) window.setTimeout(align, delay);
     window.setTimeout(() => alignment.abort(), 2900);
   }
+  // Some browsers finish the initial fragment navigation after deferred
+  // scripts run. Do not restart alignment for an already-handled target.
+  const startup = new AbortController();
+  for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+    window.addEventListener(event, () => {
+      startupInput = true;
+      startup.abort();
+    }, {passive: true, signal: startup.signal});
+  }
+  function checkStartupFragment() {
+    if (!startupInput && location.hash !== lastHash) openLinkedGuide();
+  }
+  window.addEventListener("load", checkStartupFragment, {once: true, signal: startup.signal});
+  window.addEventListener("pageshow", () => {
+    checkStartupFragment();
+    startup.abort();
+  }, {once: true, signal: startup.signal});
   openLinkedGuide();
   window.addEventListener("hashchange", openLinkedGuide);
 })();

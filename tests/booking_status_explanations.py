@@ -42,14 +42,19 @@ async def main():
                     # Schedule after the definite navigation; WebKit init scripts
                     # can run before the fragment has been set on location.
                     await page.evaluate("""() => {
+                        const readyAt = performance.getEntriesByType("navigation")[0]?.domContentLoadedEventStart;
+                        const now = performance.now();
+                        const planned = (readyAt || now) + 1400;
                         setTimeout(() => {
                             const heading = document.getElementById("booking-status-question");
+                            document.body.dataset.bookingLateScrollTime = String(Math.round(performance.now()));
+                            document.body.dataset.bookingReadyTime = String(Math.round(readyAt || now));
                             const previousTop = heading.getBoundingClientRect().top;
                             window.scrollTo({top: 0, behavior: "instant"});
                             const shiftedTop = heading.getBoundingClientRect().top;
                             document.body.dataset.bookingLateScroll =
                                 shiftedTop >= innerHeight && shiftedTop > previousTop ? "displaced" : "not-displaced";
-                        }, 1400);
+                        }, Math.max(0, planned - now));
                     }""")
                 for url, panel_id, states, link_name, other in (
                     (en, "booking-status", ["Request received:", "Booking confirmed:", "Time slot full:", "Booking cancelled:"],
@@ -71,6 +76,9 @@ async def main():
                             bounds: el.getBoundingClientRect().toJSON(),
                             scroll: scrollY, height: innerHeight, hash: location.hash,
                             state: document.readyState, active: document.activeElement?.id,
+                            documentHeight: document.scrollingElement?.scrollHeight,
+                            lateScrollAt: document.body.dataset.bookingLateScrollTime,
+                            readyAt: document.body.dataset.bookingReadyTime,
                         })""")
                         print(f"{engine.name} {width}px {panel_id} direct-entry geometry: {geometry}", flush=True)
                         raise
