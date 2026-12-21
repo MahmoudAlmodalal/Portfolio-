@@ -833,6 +833,8 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   grid-template-columns: minmax(0, 1fr) auto;
   gap: .4rem;
 }
+.project-search-ui:not(:focus-within) #project-search-privacy { display: none; }
+#project-search-privacy { margin-block-start: .4rem; overflow-wrap: anywhere; }
 @media (max-width: 400px) {
   .project-search-ui { container: gallery-search / inline-size; }
   .project-search-row { grid-template-columns: minmax(0, 1fr); }

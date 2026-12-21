@@ -46,7 +46,12 @@ async def main():
                         # test. The per-engine assertions above verify actual
                         # rendered width, not a simulated scrolling action.
                         if engine.name == "chromium" and scripts:
-                            await text.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
+                            # Resolve the case's lazy preview before placing the
+                            # text, so image load cannot undo the screenshot scroll.
+                            image = card.locator("img")
+                            await image.scroll_into_view_if_needed()
+                            await asyncio.wait_for(image.evaluate("el => el.decode()"), timeout=10)
+                            await text.scroll_into_view_if_needed()
                             await expect(text).to_be_in_viewport()
                             filename = "narrow-case-reading-320-200pct.png" if width == 320 else "narrow-case-reading-390.png"
                             await page.screenshot(path=output / filename, animations="disabled")

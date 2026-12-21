@@ -41,10 +41,13 @@ async def main():
                 }""")
                 assert guide_fits, (engine.name, width, zoom)
                 privacy = page.locator("#project-search-privacy")
+                await expect(privacy).to_be_hidden()
+                await search.focus()
+                await expect(search).to_be_focused()
                 await expect(privacy).to_be_visible()
                 assert await privacy.evaluate("""el => {
-                    const field = document.querySelector('#project-search').getBoundingClientRect();
-                    return el.getBoundingClientRect().bottom <= field.top + 1 && el.scrollWidth <= el.clientWidth + 1;
+                    const row = document.querySelector('.project-search-row').getBoundingClientRect();
+                    return el.getBoundingClientRect().top >= row.bottom - 1 && el.scrollWidth <= el.clientWidth + 1;
                 }"""), (engine.name, width, zoom)
                 example = page.locator("#project-search-hint bdi")
                 await expect(example).to_have_attribute("lang", "ar")
