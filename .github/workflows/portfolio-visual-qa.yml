@@ -119,7 +119,7 @@ jobs:
           path: |
             qa-artifacts/property-no-listings-example-390.png
             qa-artifacts/property-unavailable-*.png
-            qa-artifacts/property-budget-*-390.png
+            qa-artifacts/property-budget-*-*.png
             qa-artifacts/property-service-shortcut-390.png
             qa-artifacts/property-service-shortcut-ar-390.png
             qa-artifacts/property-arabic-story-390.png
