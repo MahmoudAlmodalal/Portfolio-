@@ -60,6 +60,17 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           bash scripts/install_qa_browsers.sh "$GROUP" --hosted-ubuntu
+      - name: Check the Momentum planning example and overview
+        if: matrix.check == 'focused-journeys-b'
+        run: python tests/momentum_example.py
+      - name: Save the Momentum drafting and deadline example
+        if: matrix.check == 'focused-journeys-b'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-momentum-deadline-proof
+          path: qa-artifacts/momentum-draft-deadline-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify keyboard return from an answer in both languages
         if: matrix.check == 'focused-journeys'
         run: python tests/process_quick_return.py
@@ -1090,9 +1101,6 @@ jobs:
       - name: Verify Arabic contact profile shortcut
         if: matrix.check == 'focused'
         run: python tests/arabic_contact_profile.py
-      - name: Check the Momentum planning example and overview
-        if: matrix.check == 'focused-journeys-b'
-        run: python tests/momentum_example.py
       - name: Verify client-facing inventory pilot evidence
         if: matrix.check == 'focused-journeys-b'
         run: python tests/inventory_pilot_proof.py

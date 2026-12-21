@@ -38,6 +38,18 @@ async def main():
                 }""")
                 if engine.name == "chromium" and not scripts and width in (390, 1440):
                     await steps.screenshot(path=output / f"momentum-week-plan-{width}.png", animations="disabled")
+                moved = example.locator(".momentum-deadline-example")
+                await expect(moved.get_by_text("Thursday morning got busy?", exact=True)).to_be_visible()
+                await expect(moved.locator("dt")).to_have_text([
+                    "Move your drafting time", "Keep the deadline you agreed on"])
+                await expect(moved.locator("dd").first).to_contain_text("Thursday morning")
+                await expect(moved.locator("dd").first).to_contain_text("Thursday afternoon")
+                await expect(moved.locator("dd").last).to_have_text("Proposal due Friday")
+                assert await moved.evaluate("""el => [el, ...el.querySelectorAll('dt, dd')]
+                    .every(row => row.scrollWidth <= row.clientWidth + 1)""")
+                if engine.name == "chromium" and not scripts:
+                    await moved.screenshot(path=output / f"momentum-draft-deadline-{width}.png",
+                                           animations="disabled")
                 await expect(example).to_contain_text("not a signed-in workspace")
                 if scripts:
                     frame = case.get_by_role("link", name="Enlarge preview of Momentum Productivity Suite")
