@@ -4652,11 +4652,24 @@ body.lightbox-open { touch-action: auto; }
   border-inline-start: 3px solid var(--accent-dark);
   border-radius: .4rem;
 }
-.service-fit-note p {
+.service-fit-copy {
   min-inline-size: 0;
   flex: 1 1 15rem;
-  margin: 0;
 }
+.service-fit-note p { margin: 0; }
+.service-website-scope summary {
+  min-block-size: 44px;
+  align-content: center;
+  cursor: pointer;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.service-website-scope ol {
+  margin: 0;
+  padding-inline-start: 1.35em;
+  overflow-wrap: anywhere;
+}
+.service-website-scope li + li { margin-block-start: .28em; }
 .service-fit-note a {
   display: inline-flex;
   min-block-size: 44px;

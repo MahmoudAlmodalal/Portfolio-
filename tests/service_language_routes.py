@@ -70,9 +70,18 @@ async def main():
                     await expect(fit).to_contain_text(wording)
                     scope = fit.locator(".service-website-scope")
                     await expect(scope).to_be_visible()
-                    for phrase in (("الصفحات المطلوبة", "ملفات التصميم بس", "موقع جاهز للنشر")
-                                   if code == "ar" else ("List the pages", "design files only", "website ready to publish")):
-                        await expect(scope).to_contain_text(phrase)
+                    trigger = scope.locator("summary")
+                    await expect(scope.locator("ol")).to_be_hidden()
+                    assert (await trigger.bounding_box())["height"] >= 44
+                    await trigger.press("Enter")
+                    await expect(scope.locator("ol")).to_be_visible()
+                    await expect(trigger).to_be_focused()
+                    steps = scope.locator("li")
+                    await expect(steps).to_have_count(3)
+                    expected = (("الصفحات المطلوبة", "يطلب عرض سعر", "موقع جاهز للنشر")
+                                if code == "ar" else ("List the pages", "request a quote", "website ready to publish"))
+                    for step, phrase in zip(await steps.all(), expected):
+                        await expect(step).to_contain_text(phrase)
                     await expect(scope.locator("a,button,input")).to_have_count(0)
                     link = fit.get_by_role("link", name=label, exact=True)
                     box = await link.bounding_box()
