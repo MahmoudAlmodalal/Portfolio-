@@ -35,6 +35,7 @@ async def main():
                     await expect(items).to_have_count(4)
                     link = nav.get_by_role("link", name=name, exact=True)
                     await expect(link).to_have_attribute("href", target)
+                    await expect(link).to_have_attribute("data-stable-heading-jump", "")
                     await expect(link).not_to_have_attribute("target", "_blank")
                     if index == 0:
                         boxes = await items.evaluate_all("""els => els.map(el => {
@@ -49,11 +50,13 @@ async def main():
                                                  animations="disabled")
                     await link.focus()
                     await expect(link).to_be_focused()
+                    context = f"{engine.name} {width}px scripts={scripts} text={scale}% {target}"
+                    print(context, flush=True)
                     await link.press("Enter")
                     await expect(page).to_have_url(URL + target)
                     summary = page.locator(target)
                     await expect(summary).to_be_focused()
-                    await expect(summary).to_be_in_viewport()
+                    await expect(summary, context).to_be_in_viewport()
                     await expect(summary).to_have_css("outline-style", "solid")
                     owner = summary.locator("..")
                     if await owner.get_attribute("open") is None:
