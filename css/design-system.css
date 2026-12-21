@@ -1912,14 +1912,14 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   .featured-project :is(.project-kicker, .project-badge-pill, .project-facts, .case-main-actions) {
     overflow-wrap: anywhere;
   }
-  #case-doc-sorter > :is(.project-meta, .project-title, .project-desc, .project-actions, .archive-example) {
+  .additional-projects-grid .project-card > :is(.project-meta, .project-title, .project-desc, .project-actions, .case-access-note),
+  #case-doc-sorter > .archive-example {
     margin-inline: min(var(--space-5), 4vw);
+  }
+  .additional-projects-grid .project-desc > .comparison-example {
+    padding-inline: min(.75rem, 3vw);
   }
   #case-doc-sorter > .archive-example { padding-inline: min(.7rem, 3vw); }
-  /* Keep room for a whole phrase at 200%, not oversized nested gutters. */
-  :is(#case-bookflow-lms, #case-registration-system) > .project-actions {
-    margin-inline: min(var(--space-5), 4vw);
-  }
   .additional-projects-grid .project-actions > .case-enquiry-choice {
     padding-inline: min(.7rem, 3vw);
   }

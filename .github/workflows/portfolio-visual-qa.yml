@@ -166,6 +166,17 @@ jobs:
           path: qa-artifacts/voltgrid-reading-points-*.png
           if-no-files-found: error
           retention-days: 2
+      - name: Verify narrow project descriptions at enlarged text
+        if: matrix.check == 'focused'
+        run: python tests/narrow_case_reading.py
+      - name: Save the narrow project reading space
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-narrow-case-reading-proof
+          path: qa-artifacts/narrow-case-reading-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the Noor offline-save explanation in Arabic
         if: matrix.check == 'focused'
         run: python tests/noor_arabic_offline.py
