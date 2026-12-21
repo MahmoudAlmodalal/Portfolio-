@@ -106,8 +106,13 @@ async def main():
                     await page.wait_for_load_state("domcontentloaded")
                     await expect(page.locator("html")).to_have_attribute("lang", "en")
                     await expect(page.locator(".cv-current-view")).to_contain_text(layout)
-                    await expect(page.get_by_text("Use your browser’s Print menu to print or save a PDF.",
-                                                      exact=True)).to_be_visible()
+                    note = page.locator("#cv-print-note")
+                    await expect(note).to_be_visible()
+                    if scripts:
+                        await expect(page.get_by_role("button", name="Print or save as PDF")).to_be_visible()
+                        await expect(note).to_have_text("Choose Save as PDF in the print window to keep a copy.")
+                    else:
+                        await expect(note).to_have_text("Use your browser’s Print menu to print or save a PDF.")
                     await page.go_back()
                     await expect(page).to_have_url(URL + "#about-ar")
                 await contact.press("Enter")
