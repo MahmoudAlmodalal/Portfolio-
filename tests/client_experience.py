@@ -2268,10 +2268,13 @@ async def main():
             await page.route("https://**/*", lambda route: route.abort())
             await page.goto(URL)
             pitch = page.locator(".hero-desc")
-            await expect(pitch).to_contain_text("book online")
-            await expect(pitch).to_contain_text("one place to track work")
-            await expect(pitch).to_contain_text("same information twice")
-            await expect(pitch).to_contain_text("improve ones you already use")
+            for outcome in (
+                "Show what your company offers",
+                "let customers book online",
+                "give your team tools that cut repeat work",
+                "improve ones you already use",
+            ):
+                await expect(pitch).to_contain_text(outcome)
             nav = page.locator("#mobile-dock")
             bottom = (await nav.bounding_box())["y"] if await nav.is_visible() else height
             hero = page.locator("#hero")
