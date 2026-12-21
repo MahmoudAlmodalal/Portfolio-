@@ -151,6 +151,10 @@ async def main():
                     await expect(reveal).to_be_focused()
                     rows = steps.get_by_role("listitem")
                     await expect(rows).to_have_count(2)
+                    if engine.name == "chromium":
+                        assert await rows.evaluate_all("""items => items.every(el =>
+                            getComputedStyle(el, '::marker').color === getComputedStyle(el).color
+                        )""")
                     await expect(rows.nth(1)).to_contain_text(expected[0])
                     await expect(note_for_next).to_contain_text(expected[1])
                     assert await steps.evaluate("""(el) => {

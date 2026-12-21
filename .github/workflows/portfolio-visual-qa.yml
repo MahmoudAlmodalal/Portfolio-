@@ -608,6 +608,14 @@ jobs:
       - name: Verify the illustrated booking states in Arabic and English
         if: matrix.check == 'focused-journeys'
         run: python tests/booking_status_explanations.py
+      - name: Save the last available booking example
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-last-booking-proof
+          path: qa-artifacts/booking-last-spot-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Save the booking time zone example in both languages
         if: matrix.check == 'focused-journeys'
         uses: actions/upload-artifact@v4

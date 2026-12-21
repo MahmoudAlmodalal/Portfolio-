@@ -84,6 +84,18 @@ async def main():
                     ):
                         await expect(example).to_contain_text(phrase)
                     assert await example.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    await expect(example.locator("dt")).to_have_text(
+                        ["الزبون الأول", "الزبون الثاني"] if url == ar else ["First customer", "Second customer"])
+                    await expect(example.locator("dd")).to_have_text(
+                        ["حجزه مؤكّد الساعة ٥ المسا.", "موعد ٥ ممتلئ. بنقترح ٦، ولسه ما انحجز."] if url == ar else
+                        ["Confirmed for 5 p.m.", "5 p.m. is full. Offer 6 p.m.; not booked yet."])
+                    await expect(example.locator("a, button, form")).to_have_count(0)
+                    assert await example.locator("dl > div").evaluate_all("""rows => rows.every(
+                        el => el.scrollWidth <= el.clientWidth + 1)""")
+                    if engine.name == "chromium" and width in (390, 1440):
+                        lang = "ar" if url == ar else "en"
+                        await example.screenshot(path=output / f"booking-last-spot-{lang}-{width}.png",
+                                                 animations="disabled")
                     timezone = panel.locator(".booking-timezone")
                     await expect(timezone).to_be_visible()
                     await expect(timezone.locator("bdi")).to_have_text(["(UTC+3)", "(UTC+2)"])

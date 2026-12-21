@@ -1551,7 +1551,13 @@
             <li data-booking-state="full"><strong>Time slot full:</strong><span>If 5 p.m. is full but 6 p.m. is available, offer 6 p.m. as an alternative. Don’t create a booking for 5 p.m.</span></li>
             <li data-booking-state="cancelled"><strong>Booking cancelled:</strong><span>Your place is no longer reserved. If you still want to attend, choose another available time.</span></li>
           </ul>
-          <p class="booking-last-spot"><strong>Try this before launch:</strong> Two people request the last spot at the same time. Only one booking should be confirmed; the other person should see an available alternative.</p>
+          <div class="booking-last-spot">
+            <p id="last-spot-en"><strong>Try this before launch:</strong> Two people request the last spot at the same time. Only one booking should be confirmed; the other person should see an available alternative.</p>
+            <dl aria-labelledby="last-spot-en">
+              <div><dt>First customer</dt><dd>Confirmed for 5 p.m.</dd></div>
+              <div><dt>Second customer</dt><dd>5 p.m. is full. Offer 6 p.m.; not booked yet.</dd></div>
+            </dl>
+          </div>
           <p class="booking-timezone"><strong>When the customer is in another time zone:</strong> Show the day, time and time zone. Tuesday at 6 p.m. <bdi>(UTC+3)</bdi> is the same appointment as Tuesday at 5 p.m. <bdi>(UTC+2)</bdi>.</p>
           <div class="booking-midnight" role="group" aria-labelledby="booking-midnight-en">
             <p id="booking-midnight-en"><strong>Same booking, different date</strong></p>

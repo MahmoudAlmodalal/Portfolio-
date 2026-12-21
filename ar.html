@@ -884,7 +884,13 @@
             <li data-booking-state="full"><strong>الموعد ممتلئ:</strong><span>إذا موعد ٥ المسا ممتلئ وموعد ٦ متاح، اعرض ٦ كخيار بديل. ما بنسجّل حجز على موعد ٥.</span></li>
             <li data-booking-state="cancelled"><strong>حجزك انلغى:</strong><span>المكان ما عاد محجوز إلك. إذا لسه بدّك تحضر، اختار موعد ثاني متاح.</span></li>
           </ul>
-          <p class="booking-last-spot"><strong>جرّب قبل الإطلاق:</strong> شخصين بطلبوا آخر مكان بنفس اللحظة. لازم يتأكّد حجز واحد بس، والشخص الثاني يشوف موعد بديل متاح.</p>
+          <div class="booking-last-spot">
+            <p id="last-spot-ar"><strong>جرّب قبل الإطلاق:</strong> شخصين بطلبوا آخر مكان بنفس اللحظة. لازم يتأكّد حجز واحد بس، والشخص الثاني يشوف موعد بديل متاح.</p>
+            <dl aria-labelledby="last-spot-ar">
+              <div><dt>الزبون الأول</dt><dd>حجزه مؤكّد الساعة ٥ المسا.</dd></div>
+              <div><dt>الزبون الثاني</dt><dd>موعد ٥ ممتلئ. بنقترح ٦، ولسه ما انحجز.</dd></div>
+            </dl>
+          </div>
           <p class="booking-timezone"><strong>لو العميل بمنطقة زمنية ثانية:</strong> اكتب اليوم والوقت، ووضّح أي توقيت عم تعرض. مثال: الثلاثاء ٦ المسا <bdi dir="ltr">(UTC+3)</bdi> هو الثلاثاء ٥ المسا <bdi dir="ltr">(UTC+2)</bdi>، مش موعد ثاني.</p>
           <div class="booking-midnight" role="group" aria-labelledby="booking-midnight-ar">
             <p id="booking-midnight-ar"><strong>نفس الحجز، بس اليوم مختلف</strong></p>

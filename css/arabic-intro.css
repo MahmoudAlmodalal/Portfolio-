@@ -2831,7 +2831,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .contact-next-steps { margin-block: 0 .65rem; padding-inline-start: 1.6rem; }
 .contact-next-steps li { padding-inline-start: .15em; }
 .contact-next-steps li + li { margin-block-start: .5em; }
-.contact-next-steps li::marker { color: var(--accent-dark); font-weight: 700; }
+.contact-next-steps li::marker { color: currentColor; font-weight: 700; }
 .contact-next-note {
   margin-block: .55rem .65rem;
   padding-block-start: .55rem;
@@ -2851,3 +2851,19 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 .archive-preflight :is(dt, dd) { margin: 0; min-inline-size: 0; }
 .archive-preflight dt code { overflow-wrap: anywhere; }
 .archive-preflight dl > div:last-child dd { font-weight: 700; }
+
+.booking-last-spot p { margin-block: 0 .55em; }
+.booking-last-spot dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr));
+  gap: .45rem;
+  margin: 0;
+}
+.booking-last-spot dl > div {
+  min-inline-size: 0;
+  padding: .45em .6em;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+}
+.booking-last-spot dt { font-weight: 700; }
+.booking-last-spot dd { margin: .15em 0 0; overflow-wrap: anywhere; }
