@@ -81,6 +81,21 @@ async def main():
                     if engine.name == "chromium" and width == 390:
                         await renewal.screenshot(path=output / f"running-renewal-example-{lang}-390.png",
                                                  animations="disabled")
+                    messages = panel.locator(".running-message-example")
+                    await expect(messages.locator("dt")).to_have_text(
+                        ["٤٠ حجز بالشهر", "٨٠ رسالة مرسلة"] if lang == "ar"
+                        else ["40 bookings a month", "80 outgoing messages"])
+                    await expect(messages.locator("dd").first).to_contain_text(
+                        "رسالة تأكيد ورسالة تذكير" if lang == "ar" else "One confirmation and one reminder")
+                    await expect(messages.locator("dd").last).to_contain_text(
+                        "تغيير الموعد أو إلغائه" if lang == "ar" else "changes or cancellations")
+                    await expect(messages.locator(".running-message-note")).to_contain_text(
+                        "مش عرض سعر" if lang == "ar" else "not a price quote")
+                    assert await messages.evaluate("""el => [el, ...el.querySelectorAll('p, dd, dt')].every(
+                        node => node.scrollWidth <= node.clientWidth + 1)"""), (engine.name, width, lang)
+                    if engine.name == "chromium" and width == 390:
+                        await messages.screenshot(path=output / f"running-message-volume-{lang}-390.png",
+                                                  animations="disabled")
                     address = panel.locator(".running-keep-address")
                     for phrase in (
                         ("عنوان موقعك نفسه", "بيفتح الموقع الجديد", "البريد المرتبط فيه لسه شغّال")

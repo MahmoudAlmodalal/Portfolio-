@@ -2135,21 +2135,22 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   margin-block: .2em;
 }
 
-#running-costs-ar .running-renewal-example {
+#running-costs-ar :is(.running-renewal-example, .running-message-example) {
   margin-block: .95em .75em;
   padding: .65em .75em;
   border: 1px solid var(--line);
   border-inline-start: 3px solid var(--brick);
   border-radius: .5rem;
 }
-#running-costs-ar .running-renewal-example > p { margin: 0 0 .4em; }
-#running-costs-ar .running-renewal-example dl { margin: 0; }
-#running-costs-ar .running-renewal-example dl > div {
+#running-costs-ar :is(.running-renewal-example, .running-message-example) > p { margin: 0 0 .4em; }
+#running-costs-ar :is(.running-renewal-example, .running-message-example) dl { margin: 0; }
+#running-costs-ar :is(.running-renewal-example, .running-message-example) dl > div {
   padding-block: .35em;
   border-block-start: 1px solid var(--line);
 }
-#running-costs-ar .running-renewal-example dt { font-weight: 700; }
-#running-costs-ar .running-renewal-example dd { margin: 0; }
+#running-costs-ar :is(.running-renewal-example, .running-message-example) dt { font-weight: 700; }
+#running-costs-ar :is(.running-renewal-example, .running-message-example) dd { margin: 0; }
+#running-costs-ar .running-message-example > .running-message-note { margin: .55em 0 0; }
 
 /* Keep the support agreement distinct from recurring third-party bills. */
 .running-support-note {

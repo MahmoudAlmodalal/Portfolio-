@@ -307,6 +307,14 @@ jobs:
       - name: Verify recurring site costs in both languages
         if: matrix.check == 'focused'
         run: python tests/running_costs.py
+      - name: Save bilingual message volume examples
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-running-message-volume-proof
+          path: qa-artifacts/running-message-volume-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Save the existing website address check in both languages
         if: matrix.check == 'focused'
         uses: actions/upload-artifact@v4
