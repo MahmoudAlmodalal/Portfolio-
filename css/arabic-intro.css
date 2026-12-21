@@ -2828,7 +2828,15 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   cursor: pointer;
 }
 .contact-what-next summary:focus-visible { outline-offset: -2px; }
-.contact-what-next p { margin-block: .25rem .65rem; }
+.contact-next-steps { margin-block: 0 .65rem; padding-inline-start: 1.6rem; }
+.contact-next-steps li { padding-inline-start: .15em; }
+.contact-next-steps li + li { margin-block-start: .5em; }
+.contact-next-steps li::marker { color: var(--accent-dark); font-weight: 700; }
+.contact-next-note {
+  margin-block: .55rem .65rem;
+  padding-block-start: .55rem;
+  border-block-start: 1px solid var(--line);
+}
 
 .archive-preflight { overflow-wrap: anywhere; }
 .archive-preflight dl { display: grid; gap: .28rem; padding: 0; margin: .45rem 0; }

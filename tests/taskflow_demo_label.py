@@ -74,10 +74,16 @@ async def main():
                     await page.keyboard.press("Escape")
                     await expect(frame).to_be_focused()
                 if engine.name == "chromium" and not scripts:
-                    await frame.evaluate("el => el.scrollIntoView({block: 'center', behavior: 'instant'})")
-                    await expect(frame).to_be_in_viewport()
+                    # Capture the normal-size card in a fresh layout. The
+                    # prior test's zoom reset can compete with lazy-image
+                    # loading and scroll anchoring on the same document.
+                    await page.reload(wait_until="load")
+                    await expect(frame).to_have_attribute("href", DEMO)
+                    await frame.scroll_into_view_if_needed()
                     await asyncio.wait_for(frame.locator("img").evaluate("img => img.decode()"), timeout=10)
                     assert await frame.locator("img").evaluate("img => img.complete && img.naturalWidth > 0")
+                    await frame.scroll_into_view_if_needed()
+                    await expect(frame).to_be_in_viewport()
                     print("Chromium: capturing the TaskFlow card", flush=True)
                     await case.screenshot(path=output / "taskflow-demo-limits-390.png",
                                           animations="disabled", timeout=10000)

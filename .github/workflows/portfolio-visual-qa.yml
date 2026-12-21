@@ -1301,6 +1301,7 @@ jobs:
           path: |
             qa-artifacts/first-message-check-*-390.png
             qa-artifacts/contact-what-next-*-390.png
+            qa-artifacts/contact-what-next-*-1440.png
           if-no-files-found: error
           retention-days: 2
       - name: Save both client timing examples
