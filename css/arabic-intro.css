@@ -2166,11 +2166,14 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   #booking-status-ar .booking-status-grid li { padding-inline: min(.5rem, 2vw); }
 }
 
-#estimate-ar :is(.estimate-content-note, .estimate-deadline, .estimate-payment-gate) {
+#estimate-ar :is(.estimate-content-note, .estimate-budget-note, .estimate-deadline, .estimate-payment-gate) {
   margin-block: .7em .25em;
   padding-inline-start: .65em;
   border-inline-start: 2px solid var(--brick);
 }
+
+#estimate-ar .estimate-budget-note { overflow-wrap: anywhere; }
+#estimate-ar .estimate-budget-note p { margin-block: .32em; }
 
 #estimate-ar .estimate-content-caption { margin-block: .5rem .25rem; font-weight: 700; }
 #estimate-ar .estimate-content-example {

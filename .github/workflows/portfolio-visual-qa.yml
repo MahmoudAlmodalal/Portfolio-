@@ -974,6 +974,14 @@ jobs:
       - name: Check the Arabic project estimate example
         if: matrix.check == 'focused'
         run: python tests/arabic_estimate.py
+      - name: Save first-message budget guidance
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-estimate-budget-proof
+          path: qa-artifacts/estimate-budget-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Save the bilingual booking scope decisions
         if: matrix.check == 'focused'
         uses: actions/upload-artifact@v4

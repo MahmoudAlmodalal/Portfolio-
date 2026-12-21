@@ -86,6 +86,16 @@ async def main():
                     assert abs(rows[0]["y"] - rows[1]["y"]) <= 1, rows
                 if engine.name == "chromium" and width in (390, 1440):
                     await content_ar.screenshot(path=output / f"estimate-content-ready-ar-{width}.png", animations="disabled")
+                budget_ar = card.locator(".estimate-budget-note")
+                await expect(budget_ar.locator("p")).to_have_count(2)
+                await expect(budget_ar.locator("p").first).to_contain_text("إذا بتحب تذكره")
+                await expect(budget_ar.locator("p").last).to_contain_text("مهمة أساسية واحدة")
+                await expect(budget_ar.locator("a, button, input, form")).to_have_count(0)
+                assert await budget_ar.evaluate("""el => [el, ...el.children].every(
+                    node => node.scrollWidth <= node.clientWidth + 1)"""), (engine.name, width, "ar")
+                if engine.name == "chromium" and width == 390:
+                    await budget_ar.screenshot(path=output / "estimate-budget-ar-390.png",
+                                              animations="disabled")
                 decision = card.locator(".estimate-deadline")
                 await expect(decision).to_contain_text("موعد الإعلان ثابت")
                 await expect(decision).to_contain_text("يراجعها يدويًا")
@@ -161,6 +171,16 @@ async def main():
                     assert abs(rows[0]["y"] - rows[1]["y"]) <= 1, rows
                 if engine.name == "chromium" and width in (390, 1440):
                     await content_en.screenshot(path=output / f"estimate-content-ready-en-{width}.png", animations="disabled")
+                budget_en = estimate.locator(".estimate-budget-note")
+                await expect(budget_en.locator("p")).to_have_count(2)
+                await expect(budget_en.locator("p").first).to_contain_text("If you’re comfortable sharing a limit")
+                await expect(budget_en.locator("p").last).to_contain_text("one essential task")
+                await expect(budget_en.locator("a, button, input, form")).to_have_count(0)
+                assert await budget_en.evaluate("""el => [el, ...el.children].every(
+                    node => node.scrollWidth <= node.clientWidth + 1)"""), (engine.name, width, "en")
+                if engine.name == "chromium" and width == 390:
+                    await budget_en.screenshot(path=output / "estimate-budget-en-390.png",
+                                              animations="disabled")
                 decision_en = estimate.locator(".estimate-deadline")
                 await expect(decision_en).to_contain_text("if your team can review them manually")
                 await expect(decision_en).to_contain_text("Estimate online payments separately")
