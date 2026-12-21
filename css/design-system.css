@@ -3957,6 +3957,7 @@ body.lightbox-open { touch-action: auto; }
 }
 .gallery-heading-actions > a { max-inline-size: 100%; overflow-wrap: anywhere; }
 .gallery-heading-actions .gallery-search-route,
+.gallery-heading-actions .gallery-print-entry:not([hidden]),
 .project-heading-options .gallery-language-route {
   display: inline-flex;
   align-items: center;
@@ -4031,6 +4032,13 @@ body.lightbox-open { touch-action: auto; }
   background: var(--surface-quiet);
 }
 .gallery-print-summary p { margin: 0; color: var(--text-muted); font-size: .85rem; }
+
+:is(#gallery-print-summary, #gallery-print-fallback) { scroll-margin-block-start: 6rem; }
+:is(#gallery-print-summary, #gallery-print-fallback):is(:target, :focus) {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 2px;
+}
+
 .gallery-print-summary .gallery-print-filter-note { flex-basis: 100%; }
 .print-selected-work:not([hidden]) {
   min-height: 46px;

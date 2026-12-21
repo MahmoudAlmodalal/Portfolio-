@@ -28,6 +28,28 @@ async def main():
                 header = page.locator(".portfolio-print-header")
                 await expect(header).to_be_hidden()
                 fallback = page.locator(".gallery-print-noscript")
+                route = page.get_by_role("link", name="One-page work summary", exact=True)
+                await expect(route).to_have_count(1)
+                dest_hash = "#gallery-print-summary" if scripts else "#gallery-print-fallback"
+                await expect(route).to_have_attribute("href", dest_hash)
+                box = await route.bounding_box()
+                assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
+                await route.focus()
+                await expect(route).to_be_focused()
+                if engine.name == "chromium" and width in (390, 1440) and not scripts:
+                    await route.locator("xpath=ancestor::div[contains(@class, 'gallery-heading-actions')]").screenshot(
+                        path=output / f"english-gallery-print-entry-nojs-{width}.png", animations="disabled")
+                await route.press("Enter")
+                await expect(page).to_have_url(URL + ("?find=Doc-sorter" if scripts else "") + dest_hash)
+                destination = page.locator(dest_hash)
+                await expect(destination).to_be_focused()
+                await expect(destination).to_be_in_viewport()
+                if scripts:
+                    assert await page.evaluate("printCalls") == 0
+                    await expect(page.get_by_role("searchbox", name="Find a project")).to_have_value("Doc-sorter")
+                    if engine.name == "chromium" and width == 390:
+                        await destination.screenshot(path=output / "english-gallery-print-entry-destination-390.png",
+                                                     animations="disabled")
                 if scripts:
                     await expect(fallback).to_have_count(0)
                     await expect(page.locator(".featured-projects")).to_be_hidden()

@@ -126,6 +126,8 @@
         <div class="gallery-heading-actions">
           <a class="gallery-search-route" href="#project-search" data-project-enhancement><span class="gallery-search-route-label">Go to project search</span> <span aria-hidden="true">↓</span></a>
           <a class="gallery-language-route" href="ar.html#samples" lang="ar" hreflang="ar" dir="rtl">أمثلة مختارة بالعربي</a>
+          <a class="gallery-print-entry" id="gallery-print-entry" href="#gallery-print-summary" data-case-jump data-stable-heading-jump hidden>One-page work summary <span aria-hidden="true">↓</span></a>
+          <noscript><a class="gallery-print-entry" href="#gallery-print-fallback">One-page work summary <span aria-hidden="true">↓</span></a></noscript>
         </div>
       </div>
     </div>
@@ -547,13 +549,13 @@
       </article>
     </div>
 
-    <div class="gallery-print-summary" id="gallery-print-summary" hidden>
+    <div class="gallery-print-summary" id="gallery-print-summary" tabindex="-1" hidden>
       <button type="button" id="print-selected-work" class="print-selected-work" aria-describedby="print-selected-note" hidden>Print selected work</button>
       <p id="print-selected-note">Print or save a one-page summary of the four featured examples.</p>
       <p class="gallery-print-filter-note">The summary stays the same when you search.</p>
     </div>
     <noscript>
-      <p class="gallery-print-noscript"><strong>Save a one-page portfolio summary:</strong> Open Print from your browser menu, then choose Save as PDF. The summary includes the four featured projects and my contact details.</p>
+      <p class="gallery-print-noscript" id="gallery-print-fallback" tabindex="-1"><strong>Save a one-page portfolio summary:</strong> Open Print from your browser menu, then choose Save as PDF. The summary includes the four featured projects and my contact details.</p>
     </noscript>
 
     <div class="additional-projects-head">

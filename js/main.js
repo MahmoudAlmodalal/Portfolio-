@@ -1804,5 +1804,7 @@ if (printSelectedWork && typeof window.print === 'function') {
   printSelectedWork.hidden = false;
   const action = document.getElementById('gallery-print-summary');
   if (action) action.hidden = false;
+  const entry = document.getElementById('gallery-print-entry');
+  if (entry && action) entry.hidden = false;
   printSelectedWork.addEventListener('click', () => window.print());
 }
