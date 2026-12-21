@@ -2739,6 +2739,13 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.25rem), 1fr));
 }
 .marketplace-delivery-example dl > div { min-inline-size: 0; border-color: var(--line); }
+/* Keep the changed delivery separate from the original schedule. */
+.marketplace-delivery-example > .marketplace-delivery-delay {
+  margin-block: .65rem .55rem;
+  padding-block: .25rem;
+  padding-inline: .6rem;
+  border-inline-start: 2px solid var(--brick);
+}
 @media print { :is(.marketplace-price-example, .marketplace-delivery-example) { display: none; } }
 
 .booking-visual-chooser:not([hidden]) {

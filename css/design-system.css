@@ -4838,6 +4838,13 @@ body.lightbox-open { touch-action: auto; }
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.25rem), 1fr));
 }
 .marketplace-delivery-example dl > div { min-inline-size: 0; border-color: var(--border); }
+/* Keep the changed delivery separate from the original schedule. */
+.marketplace-delivery-example > .marketplace-delivery-delay {
+  margin-block: .65rem .55rem;
+  padding-block: .25rem;
+  padding-inline: .6rem;
+  border-inline-start: 2px solid var(--accent-dark);
+}
 @media print { :is(.marketplace-price-example, .marketplace-delivery-example) { display: none; } }
 
 .lightbox-media-container[data-swipe-preview] { touch-action: pan-y pinch-zoom; }

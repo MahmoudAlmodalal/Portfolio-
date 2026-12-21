@@ -67,7 +67,15 @@ async def main():
                     for phrase in (("الصابون تأخّر", "الجمعة", "الاثنين جنب زيت الزيتون") if lang == "ar"
                                    else ("soap is delayed", "Friday", "Monday next to the olive oil")):
                         await expect(delay).to_contain_text(phrase)
-                    assert await delay.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    assert await delay.evaluate("""el => {
+                        const box = el.getBoundingClientRect();
+                        const before = el.previousElementSibling.getBoundingClientRect();
+                        const style = getComputedStyle(el);
+                        return box.top - before.bottom >= 7 &&
+                            parseFloat(style.borderInlineStartWidth) >= 2 &&
+                            style.borderInlineStartStyle === 'solid' &&
+                            el.scrollWidth <= el.clientWidth + 1;
+                    }"""), (engine.name, lang, width, "delayed shipment callout")
                     assert await deliveries.evaluate("""el => [el, ...el.querySelectorAll('dt, dd')].every(row =>
                         row.scrollWidth <= row.clientWidth + 1)""")
                     bounds = await next_question.bounding_box()
