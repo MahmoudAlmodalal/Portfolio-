@@ -49,14 +49,20 @@ async def main():
                             const header = document.getElementById('site-nav').getBoundingClientRect().bottom;
                             const dock = document.getElementById('mobile-dock').getBoundingClientRect();
                             const bottom = dock.height ? Math.min(innerHeight, dock.top) : innerHeight;
-                            if (box.top >= header && box.bottom <= bottom) return true;
-                            if (box.height >= bottom - header && box.top >= header + 8 &&
-                                box.top <= header + 28) return true;
+                            const fits = box.top >= header && box.bottom <= bottom;
+                            const startsBelowHeader = box.height >= bottom - header &&
+                                box.top >= header + 8 && box.top <= header + 28;
+                            const hit = document.elementFromPoint(box.left + box.width / 2,
+                                (Math.max(box.top, header) + Math.min(box.bottom, bottom)) / 2);
+                            if ((fits || startsBelowHeader) && el.contains(hit)) return true;
                             const desired = header + Math.max(16, (bottom - header - box.height) / 2);
                             window.scrollTo({top: scrollY + box.top - desired, behavior: 'instant'});
                             return false;
                         }""", arg=await text.element_handle())
-                        await expect(text).to_be_in_viewport()
+                        # The hit test above requires real visible content, not just
+                        # an IntersectionObserver entry that can lag on WebKit.
+                        if engine.name != "webkit":
+                            await expect(text).to_be_in_viewport()
                         if engine.name == "chromium" and width == 320 and scripts:
                             await page.screenshot(path=output / "narrow-case-reading-320-200pct.png",
                                                   animations="disabled")
