@@ -3324,6 +3324,12 @@ button:focus-visible {
 .shop-pickup-check dl > div { border-block-start: 1px dotted currentColor; padding-block-start: .35rem; }
 .shop-pickup-check dt { font-weight: 700; }
 .shop-pickup-check dd { margin: 0; }
+.shop-pickup-total {
+  margin-block: .6em .25em;
+  padding-block-start: .5em;
+  border-block-start: 1px dashed currentColor;
+  overflow-wrap: anywhere;
+}
 .commerce-catalogue-check {
   margin: .65rem 0;
   padding: .65rem;

@@ -169,13 +169,26 @@ async def main():
                     assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
                     await summary.press("Enter")
                     await expect(pickup).to_have_attribute("open", "")
-                    await expect(pickup.locator("dt")).to_have_text(
+                    await expect(pickup.locator(":scope > dl dt")).to_have_text(
                         ["وصلنا طلبك", "جاهز للاستلام"] if language == "ar"
                         else ["Order received", "Ready for pickup"])
-                    await expect(pickup.locator("dd").first).to_contain_text(
+                    await expect(pickup.locator(":scope > dl dd").first).to_contain_text(
                         "قبل ما تطلع" if language == "ar" else "before you leave")
-                    await expect(pickup.locator("dd").last).to_contain_text(
+                    await expect(pickup.locator(":scope > dl dd").last).to_contain_text(
                         "ساعات الدوام" if language == "ar" else "opening hours")
+                    pickup_total = pickup.locator(".shop-pickup-total")
+                    await expect(pickup_total.locator("dt")).to_have_text(
+                        ["توصيل", "استلام من المحل"] if language == "ar" else ["Delivery", "Pickup from the shop"])
+                    await expect(pickup_total.locator("dd")).to_have_text(
+                        ["٤٨ (منتجات ٤٠ وتوصيل ٨)", "٤٠ (المنتجات فقط بهالمثال)"] if language == "ar"
+                        else ["48 (items 40 + delivery 8)", "40 (items only in this example)"])
+                    for phrase in (("قبل الدفع", "مش «توصيل مجاني»") if language == "ar"
+                                   else ("before payment", "not “free delivery”")):
+                        await expect(pickup_total).to_contain_text(phrase)
+                    await expect(pickup_total.locator("a, button, input, form")).to_have_count(0)
+                    if engine.name == "chromium" and width == 390:
+                        await pickup_total.screenshot(path=out / f"shop-pickup-check-total-{language}-390.png",
+                                                     animations="disabled")
                     assert await pickup.evaluate("""el => [el, ...el.querySelectorAll('summary, p, dl, dd')].every(
                         node => node.scrollWidth <= node.clientWidth + 1)"""), (language, width, engine.name)
                     if engine.name == "chromium":
