@@ -1375,6 +1375,12 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 :is(.mockup-reading-points, .bookshop-loan-choices) dt { font-weight: 700; color: var(--accent-dark); }
 :is(.mockup-reading-points, .bookshop-loan-choices) dd { margin: 0; }
 
+/* Compare the two current readings together; stored energy is not a third current reading. */
+.voltgrid-reading-points { display: flex; flex-wrap: wrap; }
+.voltgrid-reading-points > div { flex: 1 1 9em; min-inline-size: 0; box-sizing: border-box; }
+.voltgrid-reading-points > div:last-child { flex-basis: 100%; }
+
+
 .bookshop-loan {
   margin: .35rem 0 .55rem;
   padding-inline-start: .6rem;

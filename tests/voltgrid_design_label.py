@@ -15,11 +15,15 @@ async def main():
     async with async_playwright() as p:
         for engine in (p.chromium, p.firefox, p.webkit):
             browser = await engine.launch()
-            for width, scripts in ((390, False), (1440, True)):
+            for width, scripts in ((320, True), (390, False), (1440, True)):
                 page = await browser.new_page(viewport={"width": width, "height": 900},
                                               java_script_enabled=scripts, reduced_motion="reduce")
                 await page.route("https://**/*", lambda route: route.abort())
                 await page.goto(URL)
+                if width == 320:
+                    await page.locator("html").evaluate(
+                        "el => el.style.setProperty('font-size', '200%', 'important')")
+                    await expect(page.locator("html")).to_have_css("font-size", "32px")
                 card = page.get_by_role("article", name="ElectricalPower / VoltGrid")
                 await expect(card.locator(".project-media-type")).to_have_text("Presentation mockup")
                 example = card.locator(".comparison-example")
@@ -30,6 +34,15 @@ async def main():
                     "Energy kept in reserve, shown separately from current supply."])
                 assert await points.evaluate("""el => [el, ...el.querySelectorAll('dt, dd')]
                     .every(row => row.scrollWidth <= row.clientWidth + 1)""")
+                layout = await points.evaluate("""el => {
+                    const box = el.getBoundingClientRect();
+                    const [needed, available, stored] = [...el.children].map(d => d.getBoundingClientRect());
+                    return {stacked: available.top >= needed.bottom - 1,
+                            storedBelow: stored.top >= Math.max(needed.bottom, available.bottom) - 1,
+                            storedFull: Math.abs(stored.width - box.width) <= 1};
+                }""")
+                assert layout == {"stacked": width == 320, "storedBelow": True, "storedFull": True}, (
+                    engine.name, width, layout)
                 if engine.name == "chromium":
                     await points.screenshot(path=output / f"voltgrid-reading-points-{width}.png", animations="disabled")
                 await expect(example).to_contain_text("does not display live electricity readings")
