@@ -478,6 +478,14 @@ jobs:
           path: qa-artifacts/shop-catalogue-price-*-390.png
           if-no-files-found: error
           retention-days: 2
+      - name: Save pickup order examples
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-shop-pickup-proof
+          path: qa-artifacts/shop-pickup-check-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Save shop check shortcuts in both languages
         if: matrix.check == 'focused-journeys'
         uses: actions/upload-artifact@v4

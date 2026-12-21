@@ -160,6 +160,27 @@ async def main():
                     if engine.name == "chromium" and width == 390:
                         await delivery.screenshot(path=out / f"shop-first-scope-delivery-{language}-390.png",
                                                   animations="disabled")
+                    pickup = section.locator(".shop-pickup-check")
+                    summary = pickup.locator("summary")
+                    await expect(pickup).not_to_have_attribute("open", "")
+                    box = await summary.bounding_box()
+                    assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
+                    await summary.press("Enter")
+                    await expect(pickup).to_have_attribute("open", "")
+                    await expect(pickup.locator("dt")).to_have_text(
+                        ["وصلنا طلبك", "جاهز للاستلام"] if language == "ar"
+                        else ["Order received", "Ready for pickup"])
+                    await expect(pickup.locator("dd").first).to_contain_text(
+                        "قبل ما تطلع" if language == "ar" else "before you leave")
+                    await expect(pickup.locator("dd").last).to_contain_text(
+                        "ساعات الدوام" if language == "ar" else "opening hours")
+                    assert await pickup.evaluate("""el => [el, ...el.querySelectorAll('summary, p, dl, dd')].every(
+                        node => node.scrollWidth <= node.clientWidth + 1)"""), (language, width, engine.name)
+                    if engine.name == "chromium":
+                        await pickup.screenshot(path=out / f"shop-pickup-check-{language}-{width}.png",
+                                                animations="disabled")
+                    await summary.press("Enter")
+                    await expect(pickup).not_to_have_attribute("open", "")
                     seller = section.locator(".commerce-seller-check")
                     await expect(seller).to_contain_text("طلبين تجريبيين" if language == "ar" else "two sample orders")
                     await expect(seller).to_contain_text("مش طلب البائع الثاني أو رقم زبونه" if language == "ar"

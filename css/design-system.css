@@ -3138,6 +3138,31 @@ button:focus-visible {
   border-block-start: 1px solid var(--line-strong);
   padding-block-start: .4em;
 }
+.shop-pickup-check {
+  margin-block: .7rem;
+  padding: .6rem .7rem;
+  border: 1px solid currentColor;
+  border-radius: .4rem;
+  overflow-wrap: anywhere;
+}
+.shop-pickup-check summary {
+  cursor: pointer;
+  min-block-size: 44px;
+  align-content: center;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  font-weight: 700;
+}
+.shop-pickup-check p { margin-block: .35rem .55rem; }
+.shop-pickup-check dl {
+  margin: 0;
+  display: grid;
+  gap: .45rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+.shop-pickup-check dl > div { border-block-start: 1px dotted currentColor; padding-block-start: .35rem; }
+.shop-pickup-check dt { font-weight: 700; }
+.shop-pickup-check dd { margin: 0; }
 .commerce-catalogue-check {
   margin: .65rem 0;
   padding: .65rem;
