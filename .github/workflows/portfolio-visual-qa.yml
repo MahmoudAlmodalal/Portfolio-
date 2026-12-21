@@ -177,6 +177,17 @@ jobs:
           path: qa-artifacts/narrow-case-reading-*.png
           if-no-files-found: error
           retention-days: 2
+      - name: Check the Arabic introduction to Mahmoud
+        if: matrix.check == 'focused'
+        run: python tests/arabic_about.py
+      - name: Save the Arabic CV format choices
+        if: matrix.check == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-arabic-cv-formats-proof
+          path: qa-artifacts/arabic-about-cv-options-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the Noor offline-save explanation in Arabic
         if: matrix.check == 'focused'
         run: python tests/noor_arabic_offline.py
@@ -1053,9 +1064,6 @@ jobs:
       - name: Verify the Arabic draft without JavaScript
         if: matrix.check == 'focused'
         run: python tests/arabic_draft_fallback.py
-      - name: Check the Arabic introduction to Mahmoud
-        if: matrix.check == 'focused'
-        run: python tests/arabic_about.py
       - name: Verify the library demo guide and labels
         if: matrix.check == 'focused'
         run: python tests/bookflow_demo_guide.py

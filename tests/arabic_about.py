@@ -77,8 +77,18 @@ async def main():
                 portrait = versions.get_by_role("link", name="نسخة مع صورة", exact=True)
                 text_cv = versions.get_by_role("link", name="نسخة نصية بدون صورة", exact=True)
                 assert (await contact.bounding_box())["height"] >= 44
-                if engine.name == "chromium" and width == 390:
-                    await versions.screenshot(path=output / "arabic-about-cv-options-390.png", animations="disabled")
+                await expect(versions.locator("#about-ar-cv-note")).to_have_text(
+                    "كل رابط بيفتح صفحة ويب. من الصفحة بتقدر تطبع أو تحفظ نسخة PDF.")
+                for link, context in ((portrait, "بتعرض صورتي مع التعريف."),
+                                      (text_cv, "للّي بيفضّل يقرأ السيرة كنص.")):
+                    await expect(link).to_have_accessible_description(
+                        context + " كل رابط بيفتح صفحة ويب. من الصفحة بتقدر تطبع أو تحفظ نسخة PDF.")
+                    assert await link.get_attribute("download") is None
+                    assert await link.get_attribute("target") is None
+                assert await versions.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if engine.name == "chromium" and width in (390, 1440):
+                    await portrait.focus()
+                    await versions.screenshot(path=output / f"arabic-about-cv-options-{width}.png", animations="disabled")
                 for link, filename, layout in (
                     (portrait, "professional-cv.html", "CV with portrait"),
                     (text_cv, "resume.html", "Text-only CV"),
@@ -96,6 +106,8 @@ async def main():
                     await page.wait_for_load_state("domcontentloaded")
                     await expect(page.locator("html")).to_have_attribute("lang", "en")
                     await expect(page.locator(".cv-current-view")).to_contain_text(layout)
+                    await expect(page.get_by_text("Use your browser’s Print menu to print or save a PDF.",
+                                                      exact=True)).to_be_visible()
                     await page.go_back()
                     await expect(page).to_have_url(URL + "#about-ar")
                 await contact.press("Enter")
