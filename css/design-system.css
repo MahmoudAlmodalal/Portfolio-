@@ -2850,6 +2850,50 @@ button:focus-visible {
   color: var(--accent-on-dark);
 }
 
+.process-quick-answers {
+  margin-block-start: clamp(1.4rem, 3vw, 2.75rem);
+}
+.process-quick-answers h3 { margin: 0 0 .6rem; font-size: 1.13rem; }
+.process-quick-answers ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .55rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+@media (min-width: 700px) {
+  .process-quick-answers ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1160px) {
+  .process-quick-answers ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.process-quick-answers a {
+  display: grid;
+  align-content: center;
+  align-items: start;
+  box-sizing: border-box;
+  gap: .15rem;
+  min-block-size: 48px;
+  block-size: 100%;
+  padding: .55em .65em;
+  border: 1px solid currentColor;
+  border-radius: .35rem;
+  color: var(--accent-on-dark);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.process-quick-answers a > span { color: var(--cream); font-size: .82em; }
+.process-quick-answers a > strong { text-decoration: underline; text-underline-offset: .16em; }
+.process-quick-answers a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+#process :is(#estimate-question, #booking-status-question, #handover-question, #running-costs-question) {
+  scroll-margin-block-start: 5.75rem;
+}
+#process :is(#estimate-question, #booking-status-question, #handover-question, #running-costs-question):target {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
 .process-questions {
   display: grid;
   grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);

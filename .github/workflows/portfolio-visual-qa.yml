@@ -475,6 +475,17 @@ jobs:
       - name: Verify confirmation before clearing an unsent Arabic enquiry
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_draft_reset.py
+      - name: Verify direct process questions from the English shortcuts
+        if: matrix.check == 'focused-journeys'
+        run: python tests/process_quick_answers.py
+      - name: Save English process shortcuts
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-process-quick-answers-proof
+          path: qa-artifacts/process-quick-answers-en-*.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify the bilingual shop scope comparison
         if: matrix.check == 'focused-journeys'
         run: python tests/shop_first_scope.py
