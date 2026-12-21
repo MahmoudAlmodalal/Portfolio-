@@ -34,6 +34,15 @@ async def main():
                 await expect(route).to_have_attribute("href", dest_hash)
                 box = await route.bounding_box()
                 assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
+                if width == 390:
+                    xs = await page.locator(".gallery-heading-actions a:visible").evaluate_all("""links =>
+                        links.map(a => {
+                            const b = a.getBoundingClientRect();
+                            return {y: b.top, x: b.left, right: b.right, fits: a.scrollWidth <= a.clientWidth + 1};
+                        })""")
+                    assert len(xs) == (3 if scripts else 2), xs
+                    assert max(a["y"] for a in xs) - min(a["y"] for a in xs) <= 1, xs
+                    assert all(a["x"] >= -1 and a["right"] <= width + 1 and a["fits"] for a in xs), xs
                 await route.focus()
                 await expect(route).to_be_focused()
                 if engine.name == "chromium" and width in (390, 1440) and not scripts:

@@ -398,6 +398,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 .project-result-arabic {
   display: inline-flex;
+  min-block-size: 46px;
   align-items: center;
   gap: .35rem;
   max-inline-size: 100%;
@@ -3976,6 +3977,24 @@ body.lightbox-open { touch-action: auto; }
 .gallery-search-route .gallery-search-route-label {
   flex: 0 1 auto;
   min-inline-size: 0;
+}
+/* Keep all three gallery shortcuts on one row without hiding labels. */
+@media (max-width: 520px) {
+  .gallery-heading-actions {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: .35rem;
+  }
+  .gallery-heading-actions > noscript { display: contents; }
+  .gallery-heading-actions a:not([hidden]) {
+    min-inline-size: 0;
+    padding-inline: .2em;
+    align-items: center;
+    font-size: .875rem;
+    line-height: 1.2;
+  }
+  .gallery-heading-actions a:not([hidden]) > span[aria-hidden="true"] { display: none; }
 }
 #project-search { scroll-margin-block: 7rem 5rem; }
 .gallery-search-route:focus-visible {
