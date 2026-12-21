@@ -101,7 +101,7 @@ async def main():
                     compare = step.locator(".booking-preview-jump")
                     await expect(compare).to_have_accessible_name(
                         "See full slots and cancelled bookings" if language == "en"
-                        else "شوف شو بيظهر إذا امتلأ الموعد أو انلغى الحجز")
+                        else "الموعد ممتلئ أو الحجز ملغى؟")
                     await expect(compare).to_have_attribute("href", target)
                     box = await compare.bounding_box()
                     assert box and box["height"] >= 44 and box["x"] >= -1 and box["x"] + box["width"] <= width + 1
@@ -113,6 +113,16 @@ async def main():
                         style: getComputedStyle(el).outlineStyle,
                     })""")
                     assert outline["width"] >= 2 and outline["style"] != "none", (engine.name, width, outline)
+                    label = await compare.evaluate("""el => {
+                        const bounds = el.getBoundingClientRect();
+                        const text = document.createRange();
+                        text.selectNodeContents(el.querySelector(".booking-preview-label"));
+                        const lines = [...text.getClientRects()].filter(r => r.width > 0);
+                        return {count: lines.length, inside: lines.every(r =>
+                            r.left >= bounds.left + 5 && r.right <= bounds.right - 5)};
+                    }""")
+                    assert label["inside"] and 1 <= label["count"] <= (1 if width == 390 and language == "ar" else 5), (
+                        engine.name, width, language, label)
                     if engine.name == "chromium" and width == 390:
                         await step.screenshot(path=output / f"process-booking-more-{language}-390.png", animations="disabled")
                     await page.keyboard.press("Enter")
