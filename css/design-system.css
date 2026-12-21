@@ -2889,7 +2889,8 @@ button:focus-visible {
 #process :is(#estimate-question, #booking-status-question, #handover-question, #running-costs-question) {
   scroll-margin-block-start: 5.75rem;
 }
-#process :is(#estimate-question, #booking-status-question, #handover-question, #running-costs-question):target {
+/* pushState keeps the fragment in the URL but does not update :target. */
+#process :is(#estimate-question, #booking-status-question, #handover-question, #running-costs-question):is(:target, :focus) {
   outline: 2px solid currentColor;
   outline-offset: -3px;
 }

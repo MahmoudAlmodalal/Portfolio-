@@ -58,6 +58,10 @@ async def main():
                     await expect(summary).to_be_focused()
                     await expect(summary, context).to_be_in_viewport()
                     await expect(summary).to_have_css("outline-style", "solid")
+                    await expect(summary).to_have_css("outline-width", "2px")
+                    if index == 0 and engine.name == "chromium" and width == 320:
+                        await page.screenshot(path=out / "process-quick-answers-en-focus-320.png",
+                                              animations="disabled")
                     owner = summary.locator("..")
                     if await owner.get_attribute("open") is None:
                         await summary.press("Enter")
