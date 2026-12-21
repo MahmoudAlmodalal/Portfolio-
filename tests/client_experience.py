@@ -2174,10 +2174,10 @@ async def main():
             await page.goto((ROOT / "ar.html").as_uri())
             choices = page.get_by_role("complementary", name="نبدأ بمشكلة واضحة")
             for idx, (text, slug, title) in enumerate((
+                ("بدي موقع تعريفي لشركتي", "andalusia", "أندلسيا"),
                 ("الحجز كله بالمكالمات", "booking", "2Wash"),
                 ("الحضور موزّع على دفاتر", "edutracker", "EduTracker"),
                 ("نفس أسئلة الزبائن كل يوم", "clientmore", "clientMORE"),
-                ("بدي موقع بالعربي والإنجليزي", "andalusia", "أندلسيا"),
             )):
                 link = choices.get_by_role("link", name=text, exact=True)
                 box = await link.bounding_box()

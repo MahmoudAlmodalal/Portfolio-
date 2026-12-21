@@ -8,10 +8,10 @@ from playwright.async_api import async_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
 URL = (ROOT / "ar.html").as_uri()
 CHOICES = (
+    ("بدي موقع تعريفي لشركتي", "بحدّث مواعيد الفعاليات بالعربي والإنجليزي", "#example-andalusia-ar", "أندلسيا"),
     ("الحجز كله بالمكالمات", "بختار الخدمة والموعد", "#example-booking-ar", "2Wash"),
     ("الحضور موزّع على دفاتر", "حتى لو النت فصل", "#example-edutracker-ar", "EduTracker"),
     ("نفس أسئلة الزبائن كل يوم", "سياسة المحل", "#example-clientmore-ar", "clientMORE"),
-    ("بدي موقع بالعربي والإنجليزي", "بحدّث موعد فعالية باللغتين", "#example-andalusia-ar", "أندلسيا"),
 )
 
 
@@ -31,6 +31,7 @@ async def main():
                         await page.add_style_tag(content="html {font-size: 200% !important}")
                         await expect(page.locator("html")).to_have_css("font-size", "32px")
                     outline = page.get_by_role("complementary", name="نبدأ بمشكلة واضحة")
+                    await expect(outline.locator(".outline-links li").first.get_by_role("link")).to_have_accessible_name(CHOICES[0][0])
                     icons = outline.locator(".outline-choice-icon")
                     await expect(icons).to_have_count(6)
                     assert await icons.evaluate_all("""nodes =>
@@ -55,7 +56,7 @@ async def main():
                         return r.left >= 0 && r.right <= innerWidth + 1 && r.height >= 60 &&
                             el.scrollWidth <= el.clientWidth + 1;
                     }"""), (engine.name, width, scale)
-                    if engine.name == "chromium" and width == 390 and name == "2Wash":
+                    if engine.name == "chromium" and width == 390 and name == "أندلسيا":
                         await page.emulate_media(forced_colors="active")
                         await expect(link.locator(".outline-choice-icon")).to_have_css("border-top-style", "solid")
                         await outline.screenshot(path=output / "arabic-service-icons-forced-390.png", animations="disabled")
