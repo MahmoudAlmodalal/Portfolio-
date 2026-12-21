@@ -68,6 +68,12 @@ async def main():
                     await page.goto(url)
                     fit = page.locator(".service-fit-note")
                     await expect(fit).to_contain_text(wording)
+                    scope = fit.locator(".service-website-scope")
+                    await expect(scope).to_be_visible()
+                    for phrase in (("الصفحات المطلوبة", "ملفات التصميم بس", "موقع جاهز للنشر")
+                                   if code == "ar" else ("List the pages", "design files only", "website ready to publish")):
+                        await expect(scope).to_contain_text(phrase)
+                    await expect(scope.locator("a,button,input")).to_have_count(0)
                     link = fit.get_by_role("link", name=label, exact=True)
                     box = await link.bounding_box()
                     assert box and box["height"] >= 44 and box["x"] >= 0 and box["x"] + box["width"] <= width + 1
