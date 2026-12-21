@@ -42,7 +42,7 @@ async def main():
                 example = case.locator(".archive-example")
                 await expect(example).to_be_visible()
                 for file, folder in (("invoice.pdf", "PDF folder"), ("expenses.xlsx", "XLSX folder")):
-                    row = example.locator("dl > div").filter(has_text=file)
+                    row = example.locator(":scope > dl > div").filter(has_text=file)
                     await expect(row.locator("dd")).to_have_text(folder)
                 await expect(example).to_contain_text("without uploading or changing files")
                 await expect(example).to_contain_text("leaves the originals in place")
@@ -56,6 +56,9 @@ async def main():
                 await expect(preflight).to_contain_text("three fictional filenames")
                 await expect(preflight).to_contain_text("leave alone")
                 await expect(preflight).to_contain_text("before copying files")
+                await expect(preflight.locator("dt code")).to_have_text(["invoice.pdf", "expenses.xlsx", "template.pdf"])
+                await expect(preflight.locator("dd")).to_have_text(['Preview → PDF folder', 'Preview → XLSX folder', 'Keep out of the batch'])
+                await expect(preflight.locator("a, button, input")).to_have_count(0)
                 assert await preflight.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await preflight.screenshot(path=output / "doc-sorter-preflight-en-390.png", animations="disabled")
@@ -88,12 +91,12 @@ async def main():
                     # A block can fit the card yet still break a short filename
                     # letter by letter. Measure text fragments, not block width.
                     reading_width, fragments = await example.evaluate("""el => {
-                        const rows = Array.from(el.querySelectorAll('code'), node => {
+                        const rows = Array.from(el.querySelectorAll(':scope > dl code'), node => {
                             const range = document.createRange();
                             range.selectNodeContents(node);
                             return range.getClientRects().length;
                         });
-                        return [el.querySelector('dl').getBoundingClientRect().width, rows];
+                        return [el.querySelector(':scope > dl').getBoundingClientRect().width, rows];
                     }""")
                     assert reading_width >= 230 and fragments == [1, 1], (
                         engine.name, width, reading_width, fragments)

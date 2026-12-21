@@ -541,6 +541,17 @@ jobs:
       - name: Verify the file archiving example and demo boundaries
         if: matrix.check == 'focused-journeys'
         run: python tests/doc_sorter_example.py
+      - name: Verify the Arabic file sorting example and English counterpart
+        if: matrix.check == 'focused-journeys'
+        run: python tests/arabic_doc_sorter_case.py
+      - name: Save file sorting preflight in both languages
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-doc-sorter-preflight-proof
+          path: qa-artifacts/doc-sorter-preflight-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Save standard and enlarged case buttons
         if: matrix.check == 'focused-journeys'
         uses: actions/upload-artifact@v4
@@ -742,17 +753,6 @@ jobs:
           path: |
             qa-artifacts/website-choice-*-single-result-1440.png
             qa-artifacts/website-choice-*-390.png
-          if-no-files-found: error
-          retention-days: 2
-      - name: Verify the Arabic file sorting example and English counterpart
-        if: matrix.check == 'focused-journeys'
-        run: python tests/arabic_doc_sorter_case.py
-      - name: Save file sorting preflight in both languages
-        if: matrix.check == 'focused-journeys'
-        uses: actions/upload-artifact@v4
-        with:
-          name: portfolio-doc-sorter-preflight-proof
-          path: qa-artifacts/doc-sorter-preflight-*-390.png
           if-no-files-found: error
           retention-days: 2
       - name: Verify Arabic existing-site enquiries

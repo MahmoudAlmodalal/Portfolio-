@@ -73,6 +73,9 @@ async def main():
                 await expect(preflight).to_contain_text("٣ أسماء ملفات وهمية")
                 await expect(preflight).to_contain_text("ملف لازم يضل بمكانه")
                 await expect(preflight).to_contain_text("قبل ما تنسخ الملفات")
+                await expect(preflight.locator("dt code")).to_have_text(["invoice.pdf", "expenses.xlsx", "template.pdf"])
+                await expect(preflight.locator("dd")).to_have_text(['عاين: مجلد PDF', 'عاين: مجلد XLSX', 'خليه برا المجموعة'])
+                await expect(preflight.locator("a, button, input")).to_have_count(0)
                 assert await preflight.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 390:
                     await preflight.screenshot(path=output / "doc-sorter-preflight-ar-390.png", animations="disabled")

@@ -4956,3 +4956,17 @@ body.lightbox-open { touch-action: auto; }
 }
 .contact-what-next summary:focus-visible { outline-offset: -2px; }
 .contact-what-next p { margin-block: .25rem .65rem; }
+
+.archive-preflight { overflow-wrap: anywhere; }
+.archive-preflight dl { display: grid; gap: .28rem; padding: 0; margin: .45rem 0; }
+.archive-preflight dl > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr));
+  align-items: start;
+  gap: .25rem .55rem;
+  padding-block: .22rem;
+  border-block-start: 1px solid var(--border);
+}
+.archive-preflight :is(dt, dd) { margin: 0; min-inline-size: 0; }
+.archive-preflight dt code { overflow-wrap: anywhere; }
+.archive-preflight dl > div:last-child dd { font-weight: 700; }
