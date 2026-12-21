@@ -78,6 +78,18 @@ async def main():
                         await privacy.press("Enter")
                     await expect(destination).to_have_attribute("open", "")
                     await expect(destination).to_contain_text(advice)
+                    link_example = destination.locator(".share-public-link")
+                    await expect(link_example).to_be_visible()
+                    for phrase in (("رابط الصفحة العامة", "رابط دعوة خاص", "رابط بدخّلك مباشرة على حسابك",
+                                    "رابط إعادة تعيين كلمة المرور", "اوصف الصفحة والخطوة بدل الرابط")
+                                   if lang == "ar" else ("public page address", "private invite", "link that signs you in",
+                                                         "password reset link", "describe the page and the step")):
+                        await expect(link_example).to_contain_text(phrase)
+                    await expect(link_example.get_by_role("link")).to_have_count(0)
+                    assert await link_example.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and width == 390:
+                        await link_example.screenshot(path=output / f"share-public-link-{lang}-390.png",
+                                                      animations="disabled")
                     screenshot = destination.locator(".share-screenshot-example")
                     await expect(screenshot).to_be_visible()
                     await expect(screenshot.locator("figcaption")).to_have_text(

@@ -397,6 +397,7 @@ jobs:
             qa-artifacts/share-redacted-example-*-390.png
             qa-artifacts/contact-privacy-link-*-390.png
             qa-artifacts/contact-safe-start-*-390.png
+            qa-artifacts/share-public-link-*-390.png
             qa-artifacts/repair-slow-page-*-390.png
             qa-artifacts/repair-mobile-speed-comparison-*-390.png
             qa-artifacts/repair-speed-high-contrast-*-390.png
