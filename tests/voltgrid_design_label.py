@@ -39,10 +39,14 @@ async def main():
                     const [needed, available, stored] = [...el.children].map(d => d.getBoundingClientRect());
                     return {stacked: available.top >= needed.bottom - 1,
                             storedBelow: stored.top >= Math.max(needed.bottom, available.bottom) - 1,
-                            storedFull: Math.abs(stored.width - box.width) <= 1};
+                            storedFull: Math.abs(stored.width - box.width) <= 1,
+                            currentFull: [needed, available].every(row => Math.abs(row.width - box.width) <= 1)};
                 }""")
-                assert layout == {"stacked": width == 320, "storedBelow": True, "storedFull": True}, (
-                    engine.name, width, layout)
+                assert layout == {"stacked": width == 320, "storedBelow": True, "storedFull": True,
+                                  "currentFull": width == 320}, (engine.name, width, layout)
+                if engine.name == "webkit" and width == 320:
+                    await points.screenshot(path=output / "voltgrid-reading-points-webkit-320.png",
+                                            animations="disabled")
                 if engine.name == "chromium":
                     await points.screenshot(path=output / f"voltgrid-reading-points-{width}.png", animations="disabled")
                 await expect(example).to_contain_text("does not display live electricity readings")

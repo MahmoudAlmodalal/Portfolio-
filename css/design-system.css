@@ -1379,6 +1379,10 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 .voltgrid-reading-points { display: flex; flex-wrap: wrap; }
 .voltgrid-reading-points > div { flex: 1 1 9em; min-inline-size: 0; box-sizing: border-box; }
 .voltgrid-reading-points > div:last-child { flex-basis: 100%; }
+/* Keep each reading on its own line on the narrowest screens. */
+@media (max-width: 360px) {
+  .voltgrid-reading-points > div { flex-basis: 100%; }
+}
 
 
 .bookshop-loan {
