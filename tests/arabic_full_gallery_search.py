@@ -28,7 +28,8 @@ async def main():
                 search = page.get_by_role("search", name="ابحث في كل الأعمال")
                 query = search.get_by_role("searchbox", name="ابحث في كل الأعمال")
                 await expect(query).to_have_accessible_description(
-                    "ابحث باللغتين. النتائج بتظهر في المعرض الإنجليزي. إذا ظهر «النتيجة بالعربي»، افتحه لنفس المثال.")
+                    "ابحث باللغتين. النتائج بتظهر في المعرض الإنجليزي. إذا ظهر «النتيجة بالعربي»، افتحه لنفس المثال. "
+                    "بحثك بيظهر برابط النتائج. اكتب اسم مهمة، مش اسم زبون أو رقم طلب.")
                 fallback = page.get_by_role("link", name="تصفّح كل الأعمال بالإنجليزي", exact=True)
                 if scripts:
                     await expect(fallback).to_have_count(0)
@@ -42,10 +43,15 @@ async def main():
                 await expect(query).to_have_css("direction", "rtl")
                 assert await search.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 hints = search.locator("#full-gallery-search-note-ar > span")
-                await expect(hints).to_have_count(2)
-                await expect(hints.last.locator("strong")).to_have_text("«النتيجة بالعربي»،")
+                await expect(hints).to_have_count(3)
+                await expect(hints.nth(1).locator("strong")).to_have_text("«النتيجة بالعربي»،")
+                privacy = hints.last
+                await expect(privacy).to_have_attribute("id", "full-gallery-search-privacy-ar")
+                await expect(privacy).to_be_visible()
+                assert await privacy.evaluate("el => el.scrollWidth <= el.clientWidth + 1"), (engine.name, width, zoom)
                 blocks = await hints.evaluate_all("els => els.map(el => el.getBoundingClientRect().toJSON())")
                 assert blocks[1]["top"] >= blocks[0]["bottom"] - 1
+                assert blocks[2]["top"] >= blocks[1]["bottom"] - 1
                 if zoom == 200:
                     form_box = await search.bounding_box()
                     query_box = await query.bounding_box()

@@ -25,7 +25,8 @@ async def main():
                 clear = page.locator("#project-search-clear")
                 row = page.locator(".project-search-row")
                 await expect(search).to_have_accessible_description(
-                    "Try appointments or تنظيم المواعيد. Press Enter to go to the first match.")
+                    "Try appointments or تنظيم المواعيد. Press Enter to go to the first match. "
+                    "Search by task, not by customer name or order number. A shared link can include what you type.")
                 guide = page.locator("#project-search-keyboard")
                 await expect(guide).to_have_text("Press Enter to go to the first match.")
                 await expect(guide).to_be_visible()
@@ -39,6 +40,12 @@ async def main():
                         && lines.every(line => line.left >= rect.left - 1 && line.right <= rect.right + 1);
                 }""")
                 assert guide_fits, (engine.name, width, zoom)
+                privacy = page.locator("#project-search-privacy")
+                await expect(privacy).to_be_visible()
+                assert await privacy.evaluate("""el => {
+                    const field = document.querySelector('#project-search').getBoundingClientRect();
+                    return el.getBoundingClientRect().bottom <= field.top + 1 && el.scrollWidth <= el.clientWidth + 1;
+                }"""), (engine.name, width, zoom)
                 example = page.locator("#project-search-hint bdi")
                 await expect(example).to_have_attribute("lang", "ar")
                 await expect(example).to_have_text("تنظيم المواعيد")

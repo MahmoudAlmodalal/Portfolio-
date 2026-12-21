@@ -1213,6 +1213,14 @@ jobs:
       - name: Verify the gallery search with enlarged text
         if: matrix.check == 'interactions'
         run: python tests/enlarged_gallery_search.py
+      - name: Save the English gallery search guidance
+        if: matrix.check == 'interactions'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-english-gallery-search-guidance-proof
+          path: qa-artifacts/gallery-search-*-*pct.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Verify direct links between the full and Arabic galleries
         if: matrix.check == 'interactions'
         run: python tests/gallery_language_links.py
