@@ -78,6 +78,26 @@ async def main():
                     await img.scroll_into_view_if_needed()
                     await img.evaluate("node => node.decode()")
                     await case.screenshot(path=output / "momentum-overview-example-390.png", animations="disabled")
+                choice = example.locator("#momentum-taskflow-choice")
+                task_demo = choice.get_by_role("link", name="See the one-task demo", exact=True)
+                await expect(task_demo).to_have_accessible_description(
+                    "Want to try one task instead? TaskFlow is a separate demo and saves sample tasks only in this browser.")
+                assert await task_demo.evaluate("""el => {
+                    const r = el.getBoundingClientRect();
+                    return r.height >= 44 && r.left >= -1 && r.right <= innerWidth + 1;
+                }""")
+                await task_demo.focus()
+                await expect(task_demo).to_be_focused()
+                if engine.name == "chromium" and not scripts:
+                    await choice.screenshot(path=output / f"momentum-draft-deadline-demo-{width}.png",
+                                            animations="disabled")
+                await task_demo.press("Enter")
+                await expect(page).to_have_url(URL.split("#")[0] + "#case-taskflow-workspace")
+                demo_card = page.get_by_role("article", name="TaskFlow Workspace", exact=True)
+                await expect(demo_card.get_by_role("heading", name="TaskFlow Workspace")).to_be_in_viewport()
+                await expect(demo_card.get_by_role("link", name="Open demo page", exact=True)).to_have_attribute("target", "_blank")
+                await page.go_back()
+                await expect(page).to_have_url(URL)
                 if scripts:
                     await page.get_by_role("searchbox", name="Find a project").fill("تخطيط أسبوعي")
                     await expect(page.locator(".project-card:visible .project-title")).to_have_text(["Momentum Productivity Suite"])
