@@ -117,15 +117,29 @@ async def main():
                 pilot = bridge.get_by_role("link", name="شوف فحص SmartStock (بالإنجليزي)", exact=True)
                 await expect(pilot).to_have_attribute("hreflang", "en")
                 await expect(pilot).to_have_accessible_description(
-                    "مثال المخزون فوق للتوضيح. بدك تشوف دليل فحص نسخة تجريبية ببيانات وهمية، مش تشغيل فعلي؟")
+                    "دليل الفحص التجريبي: المثال فوق للتوضيح. الرابط بيعرض فحص نسخة ببيانات وهمية، مش تشغيل فعلي.")
                 assert await pilot.evaluate("""el => {
                     const r = el.getBoundingClientRect();
                     return r.height >= 44 && r.left >= -1 && r.right <= innerWidth + 1;
                 }""")
                 await pilot.focus()
                 await expect(pilot).to_be_focused()
-                if engine.name == "chromium" and width == 390:
-                    await bridge.screenshot(path=output / "restore-post-backup-pilot-ar-390.png", animations="disabled")
+                await expect(pilot.locator("bdi")).to_have_attribute("lang", "en")
+                room = await pilot.evaluate("""el => {
+                    const r = el.getBoundingClientRect();
+                    const frame = el.parentElement.getBoundingClientRect();
+                    const {outlineWidth, outlineStyle, outlineOffset} = getComputedStyle(el);
+                    const outset = Math.max(0, parseFloat(outlineWidth) + parseFloat(outlineOffset));
+                    return {
+                        room: Math.min(r.left - frame.left, frame.right - r.right, r.top - frame.top,
+                                       frame.bottom - r.bottom) - outset,
+                        visible: outlineStyle !== 'none' && parseFloat(outlineWidth) >= 2
+                    };
+                }""")
+                assert room["visible"] and room["room"] >= 2, (engine.name, width, room)
+                if engine.name == "chromium" and width in (390, 1440):
+                    await bridge.screenshot(path=output / f"restore-post-backup-pilot-ar-{width}.png",
+                                            animations="disabled")
                 await pilot.press("Enter")
                 await expect(page).to_have_url((ROOT / "index.html").as_uri() + "#inventory-pilot-title")
                 heading = page.locator("#inventory-pilot-title")

@@ -2826,6 +2826,18 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
 }
 .event-publish-language span { flex: none; }
 
+.restore-pilot-route {
+  margin-block-start: .65rem;
+  padding: .55rem .7rem;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--brick);
+  border-radius: .35rem;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.restore-pilot-route p { margin: 0; }
+.restore-pilot-route a:focus-visible { outline-offset: 2px; }
+
 #andalusia-simple-site-ar {
   margin-block: .65rem;
   padding: .55rem .7rem;
