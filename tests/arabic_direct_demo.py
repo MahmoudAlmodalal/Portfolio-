@@ -22,15 +22,17 @@ async def main():
         for engine in (p.chromium, p.firefox, p.webkit):
             browser = await engine.launch()
             for width, scripts, scale in ((320, True, 200), (390, False, 100), (1440, True, 100)):
-                page = await browser.new_page(java_script_enabled=scripts, reduced_motion="reduce",
-                                              viewport={"width": width, "height": 900})
-                external_demonstrations = []
-                async def block_external(route):
-                    if any(route.request.url.startswith(HOST + row[4] + "/") for row in CHOICES):
-                        external_demonstrations.append(route.request.url)
-                    await route.abort()
-                await page.route("https://**/*", block_external)
                 for i, (label, target, case_title, action, demo_path) in enumerate(CHOICES):
+                    # Each choice starts from a new visit. Changing only the fragment after
+                    # a round trip keeps the previously opened disclosure in the same document.
+                    page = await browser.new_page(java_script_enabled=scripts, reduced_motion="reduce",
+                                                  viewport={"width": width, "height": 900})
+                    external_demonstrations = []
+                    async def block_external(route):
+                        if any(route.request.url.startswith(HOST + row[4] + "/") for row in CHOICES):
+                            external_demonstrations.append(route.request.url)
+                        await route.abort()
+                    await page.route("https://**/*", block_external)
                     await page.goto(AR)
                     if scale == 200:
                         await page.locator("html").evaluate(
@@ -105,7 +107,7 @@ async def main():
                             path=output / "arabic-demo-return-choices-390.png", animations="disabled")
                     assert len(page.context.pages) == 1 and not external_demonstrations
                     print(engine.name, width, scale, scripts, target, flush=True)
-                await page.close()
+                    await page.close()
             await browser.close()
 
 

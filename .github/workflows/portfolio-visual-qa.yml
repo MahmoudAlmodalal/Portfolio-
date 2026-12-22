@@ -211,6 +211,14 @@ jobs:
       - name: Verify Arabic direct choices reach the right demo cards
         if: matrix.check == 'focused-journeys'
         run: python tests/arabic_direct_demo.py
+      - name: Save the round trip back to the Arabic demo choices
+        if: matrix.check == 'focused-journeys'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-arabic-demo-return-proof
+          path: qa-artifacts/arabic-demo-return-*-390.png
+          if-no-files-found: error
+          retention-days: 2
       - name: Save Arabic direct demo choices
         if: matrix.check == 'focused-journeys'
         uses: actions/upload-artifact@v4
