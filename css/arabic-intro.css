@@ -2836,6 +2836,8 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   overflow-wrap: anywhere;
 }
 .restore-pilot-route p { margin: 0; }
+.work-plan .restore-pilot-route a { margin-block: .55rem 0; }
+.restore-pilot-label { min-inline-size: 0; overflow-wrap: anywhere; }
 .restore-pilot-route a:focus-visible { outline-offset: 2px; }
 
 #andalusia-simple-site-ar {

@@ -128,15 +128,19 @@ async def main():
                 room = await pilot.evaluate("""el => {
                     const r = el.getBoundingClientRect();
                     const frame = el.parentElement.getBoundingClientRect();
+                    const note = el.previousElementSibling.getBoundingClientRect();
                     const {outlineWidth, outlineStyle, outlineOffset} = getComputedStyle(el);
                     const outset = Math.max(0, parseFloat(outlineWidth) + parseFloat(outlineOffset));
                     return {
                         room: Math.min(r.left - frame.left, frame.right - r.right, r.top - frame.top,
                                        frame.bottom - r.bottom) - outset,
+                        clearOfNote: r.top - outset - note.bottom >= 2,
+                        labelFits: el.scrollWidth <= el.clientWidth + 1,
                         visible: outlineStyle !== 'none' && parseFloat(outlineWidth) >= 2
                     };
                 }""")
-                assert room["visible"] and room["room"] >= 2, (engine.name, width, room)
+                assert room["visible"] and room["room"] >= 2 and room["clearOfNote"] and room["labelFits"], (
+                    engine.name, width, room)
                 if engine.name == "chromium" and width in (390, 1440):
                     await bridge.screenshot(path=output / f"restore-post-backup-pilot-ar-{width}.png",
                                             animations="disabled")
