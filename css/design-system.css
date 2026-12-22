@@ -4659,6 +4659,7 @@ body.lightbox-open { touch-action: auto; }
   flex: 1 1 15rem;
 }
 .service-fit-note p { margin: 0; }
+.service-website-scope { margin-block-start: .35rem; }
 .service-website-scope summary {
   min-block-size: 44px;
   align-content: center;
@@ -4666,8 +4667,13 @@ body.lightbox-open { touch-action: auto; }
   font-weight: 700;
   overflow-wrap: anywhere;
 }
+.service-website-scope summary:focus-visible {
+  outline: 3px solid var(--accent-dark);
+  outline-offset: -3px;
+  border-radius: .25rem;
+}
 .service-website-scope ol {
-  margin: 0;
+  margin: .35rem 0 0;
   padding-inline-start: 1.35em;
   overflow-wrap: anywhere;
 }
