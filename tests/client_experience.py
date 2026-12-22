@@ -1459,12 +1459,26 @@ async def main():
             await page.goto((ROOT / "ar.html").as_uri() + "#samples")
             andalusia = page.locator("#example-andalusia-ar")
             edu = page.locator("#example-edutracker-ar")
-            for card, name in ((andalusia, "andalusia"), (edu, "edutracker")):
+            souqi = page.locator("#example-souqi-ar")
+            for card, name, action in ((andalusia, "andalusia", "افتح فعاليات أندلسيا"),
+                                       (edu, "edutracker", "افتح موقع EduTracker"),
+                                       (souqi, "souqi", None)):
                 img = card.locator("img")
                 await img.scroll_into_view_if_needed()
                 await img.evaluate("img => img.decode()")
                 await img.evaluate("(img, name) => { img.removeAttribute('srcset'); img.src = 'images/qa-not-present-' + name + '.webp'; }", name)
-                await expect(card.locator("figcaption")).to_contain_text("الصورة مش متاحة الآن")
+                caption = card.locator("figcaption")
+                await expect(caption).to_contain_text("الصورة مش متاحة الآن")
+                await expect(caption).to_contain_text("بتقدر تقرأ المثال من نفس البطاقة")
+                if action:
+                    await expect(caption.locator("[data-sample-caption] strong")).to_have_text(action)
+                else:
+                    await expect(caption.locator("[data-sample-caption] strong")).to_have_count(0)
+                    await expect(card.locator(".sample-site")).to_have_count(0)
+                assert await caption.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                if width == 390 and name in ("andalusia", "souqi"):
+                    await caption.screenshot(path=f"qa-artifacts/arabic-missing-preview-next-{name}-390.png",
+                                             animations="disabled")
                 await expect(img).to_be_hidden()
                 await expect(card.get_by_role("link", name="التفاصيل بالإنجليزي")).to_be_visible()
             await expect(andalusia.get_by_role("link", name="كبّر لقطة أندلسيا")).to_have_count(0)

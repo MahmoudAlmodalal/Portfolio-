@@ -314,14 +314,28 @@ document.querySelectorAll('[data-sample-image]').forEach(img => {
 
   function showImageFallback() {
     const focusWasOnImageLink = original && document.activeElement === original;
+    const card = img.closest('article');
+    const site = card?.querySelector('.sample-site[href]');
     img.hidden = true;
-    label.textContent = 'الصورة مش متاحة الآن. تفاصيل المشروع وروابطه موجودة تحت.';
+    label.textContent = 'الصورة مش متاحة الآن. بتقدر تقرأ المثال من نفس البطاقة.';
+    if (site) {
+      const action = site.cloneNode(true);
+      action.querySelectorAll('[aria-hidden="true"], [hidden], .sample-site-arrow, .sample-site-tab')
+        .forEach(el => el.remove());
+      const next = action.textContent.trim();
+      if (next) {
+        const name = document.createElement('strong');
+        name.dir = 'auto';
+        name.textContent = next;
+        label.append(' أو اختَر «', name, '».');
+      }
+    }
     caption.classList.add('sample-image-unavailable');
     if (original) original.hidden = true;
     if (focusWasOnImageLink) {
       // Recover keyboard focus only if the disappearing image link held it.
       // Keep going through the card, without visiting any external site.
-      const links = img.closest('article')?.querySelectorAll(
+      const links = card?.querySelectorAll(
         '.sample-site[href], .sample-language-link[href], .sample-enquiry[href]'
       );
       const next = [...(links || [])].find(link => link.getClientRects().length);

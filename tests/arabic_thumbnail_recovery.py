@@ -69,7 +69,9 @@ async def check(origin):
             img.src = 'images/qa-missing-arabic-thumbnail.webp';
         }""")
         await expect(original).to_be_hidden()
-        await expect(case.locator(".sample-image-unavailable")).to_contain_text("تفاصيل المشروع وروابطه موجودة تحت")
+        caption = case.locator(".sample-image-unavailable")
+        await expect(caption).to_contain_text("بتقدر تقرأ المثال من نفس البطاقة")
+        await expect(caption.locator("[data-sample-caption] strong")).to_have_text("افتح موقع EduTracker")
         next_link = case.get_by_role("link", name="افتح موقع EduTracker")
         await expect(next_link).to_be_focused()
         await expect(next_link).to_have_attribute("href", "https://edutracker.site/")
