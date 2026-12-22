@@ -39,6 +39,7 @@ async def main():
                 destinations = (
                     ("Explore projects", HOME + "#projects", "#projects h2"),
                     ("Services", HOME + "#skills", "#services-title"),
+                    ("How projects work", HOME + "#process", "#process-title"),
                     ("Discuss a project", HOME + "#contact", ".contact-title"),
                     ("أمثلة الأعمال بالعربي", AR + "#samples", "#samples-heading"),
                     ("Back to top", HOME + "#hero-title", "#hero-title"),
@@ -53,17 +54,19 @@ async def main():
                     }""")
                     if label == "أمثلة الأعمال بالعربي":
                         await expect(link).to_have_attribute("hreflang", "ar")
-                        if engine.name == "chromium":
-                            await footer.screenshot(path=output / f"english-footer-routes-{width}.png",
+                    if label == "How projects work" and engine.name == "chromium":
+                        await footer.screenshot(path=output / f"english-footer-routes-{width}.png",
                                                     animations="disabled")
                     await page.keyboard.press("Enter")
                     await expect(page).to_have_url(url)
                     await expect(page.locator(title)).to_be_in_viewport()
+                    if label == "How projects work":
+                        await expect(page.locator("#process")).to_be_focused()
                     await page.go_back()
                     await expect(page).to_have_url(entry)
                 assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                 await page.close()
-                print(f"{engine.name} {width}px no scripts: five native footer routes and keyboard focus")
+                print(f"{engine.name} {width}px no scripts: six native footer routes and keyboard focus")
             await browser.close()
 
 

@@ -20,6 +20,7 @@ async def main():
                     ("ارجع لبداية الصفحة", "ar.html#hero-title", "#hero-title"),
                     ("أمثلة الأعمال بالعربي", "ar.html#samples", "#samples-heading"),
                     ("الخدمات", "ar.html#services-ar", "#examples-title"),
+                    ("خطوات الشغل", "ar.html#process-ar", "#process-ar-heading"),
                     ("معرض الأعمال الكامل بالإنجليزي", "index.html#projects", "#projects h2"),
                 ):
                     page = await browser.new_page(viewport={"width": width, "height": 600},
@@ -31,7 +32,7 @@ async def main():
                     link = nav.get_by_role("link", name=label, exact=True)
                     await link.scroll_into_view_if_needed()
                     assert await link.evaluate("link => link.offsetHeight") >= 44
-                    if engine.name == "chromium" and label == "الخدمات" and width in (390, 1440):
+                    if engine.name == "chromium" and label == "خطوات الشغل" and width in (390, 1440):
                         await footer.screenshot(path=output / f"arabic-footer-nav-{width}.png", animations="disabled")
                     await link.press("Enter")
                     await expect(page).to_have_url(re.compile(re.escape(suffix) + r"$"))
