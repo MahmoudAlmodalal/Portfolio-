@@ -82,6 +82,16 @@ async def main():
                                 if code == "ar" else ("List the pages", "request a quote", "website ready to publish"))
                     for step, phrase in zip(await steps.all(), expected):
                         await expect(step).to_contain_text(phrase)
+                    options = scope.locator(".website-delivery-options")
+                    await expect(options.locator("dt")).to_have_text(
+                        ["ملفات التصميم", "موقع مبرمج"] if code == "ar"
+                        else ["Design files", "Built website"])
+                    await expect(options.locator("dd").first).to_contain_text(
+                        "لسه بدها برمجة" if code == "ar" else "A separate build is still needed")
+                    await expect(options.locator("dd").last).to_contain_text(
+                        "مين بنشر الموقع ومين بتابعه" if code == "ar" else "who puts the site online")
+                    assert await options.evaluate("""el => [el, ...el.querySelectorAll('div, dd, dt')].every(
+                        node => node.scrollWidth <= node.clientWidth + 1)""")
                     await expect(scope.locator("a,button,input")).to_have_count(0)
                     link = fit.get_by_role("link", name=label, exact=True)
                     box = await link.bounding_box()

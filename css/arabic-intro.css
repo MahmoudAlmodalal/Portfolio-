@@ -2597,6 +2597,21 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   overflow-wrap: anywhere;
 }
 .service-website-scope li + li { margin-block-start: .28em; }
+.website-delivery-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .45rem;
+  margin: .45rem 0 .2rem;
+}
+.website-delivery-options > div {
+  min-inline-size: 0;
+  padding: .45em .6em;
+  border: 1px solid var(--line);
+  border-radius: .3em;
+  background: var(--paper);
+}
+.website-delivery-options dt { font-weight: 700; }
+.website-delivery-options dd { margin-inline-start: 0; }
 .service-fit-note a {
   display: inline-flex;
   min-block-size: 44px;
