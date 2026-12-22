@@ -249,6 +249,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   cursor: pointer;
 }
 
+#arabic-demo-shortcuts-title { scroll-margin-block-start: 4rem; }
 .arabic-demo-shortcuts :is(summary, a):focus-visible { outline-offset: -3px; }
 .arabic-demo-shortcuts > p { margin-block-start: .35rem; }
 .arabic-demo-shortcuts ul {

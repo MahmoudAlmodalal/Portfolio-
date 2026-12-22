@@ -82,6 +82,27 @@ async def main():
                     demo = article.get_by_role("link", name=action, exact=True)
                     await expect(demo).to_have_attribute("href", HOST + demo_path + "/")
                     await expect(demo).to_have_attribute("target", "_blank")
+                    return_route = article.get_by_role("link", name="ارجع لاختيارات التجارب بالعربي", exact=True)
+                    fragment = "arabic-demo-shortcuts-title"
+                    await expect(return_route).to_have_attribute("href", "ar.html#" + fragment)
+                    await expect(return_route).to_have_attribute("hreflang", "ar")
+                    assert await return_route.get_attribute("target") is None
+                    assert (await return_route.bounding_box())["height"] >= 44
+                    assert await return_route.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if i == 2 and engine.name == "chromium" and width == 390:
+                        await return_route.screenshot(path=output / "arabic-demo-return-link-390.png",
+                                                      animations="disabled")
+                    await return_route.press("Enter")
+                    await expect(page).to_have_url((ROOT / "ar.html").as_uri() + "#" + fragment)
+                    returned_summary = page.locator("#" + fragment)
+                    await expect(returned_summary).to_be_in_viewport()
+                    await expect(returned_summary).to_be_focused()
+                    if await returned_summary.locator("..").get_attribute("open") is None:
+                        await page.keyboard.press("Enter")
+                    await expect(returned_summary.locator("..").get_by_role("link")).to_have_count(3)
+                    if i == 2 and engine.name == "chromium" and width == 390:
+                        await returned_summary.locator("..").screenshot(
+                            path=output / "arabic-demo-return-choices-390.png", animations="disabled")
                     assert len(page.context.pages) == 1 and not external_demonstrations
                     print(engine.name, width, scale, scripts, target, flush=True)
                 await page.close()

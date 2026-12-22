@@ -4813,7 +4813,7 @@ body.lightbox-open { touch-action: auto; }
 }
 
 /* A visitor can compare browser demos without scrolling through the gallery. */
-.browser-demo-return {
+:is(.browser-demo-return, .browser-demo-return-ar) {
   display: inline-flex;
   align-items: center;
   gap: .35em;
@@ -4823,9 +4823,10 @@ body.lightbox-open { touch-action: auto; }
   line-height: 1.35;
   text-underline-offset: .18em;
 }
-.browser-demo-return span { flex: none; }
+:is(.browser-demo-return, .browser-demo-return-ar) span { flex: none; }
+.browser-demo-return-ar { overflow-wrap: anywhere; }
 
-.additional-projects-grid .project-card > .browser-demo-return {
+.additional-projects-grid .project-card > :is(.browser-demo-return, .browser-demo-return-ar) {
   width: fit-content;
   margin-block-start: .4rem;
 }
