@@ -92,9 +92,16 @@ async def main():
                     await choice.screenshot(path=output / f"momentum-draft-deadline-demo-{width}.png",
                                             animations="disabled")
                 await task_demo.press("Enter")
-                await expect(page).to_have_url(URL.split("#")[0] + "#case-taskflow-workspace")
+                await expect(page).to_have_url(URL.split("#")[0] + "#title-case-taskflow-workspace")
                 demo_card = page.get_by_role("article", name="TaskFlow Workspace", exact=True)
-                await expect(demo_card.get_by_role("heading", name="TaskFlow Workspace")).to_be_in_viewport()
+                heading = demo_card.get_by_role("heading", name="TaskFlow Workspace")
+                await expect(heading).to_be_in_viewport(ratio=1)
+                if scripts:
+                    await expect(heading).to_be_focused()
+                assert await heading.evaluate("""el => {
+                    const nav = document.querySelector('#site-nav').getBoundingClientRect();
+                    return el.getBoundingClientRect().top >= Math.max(0, nav.bottom) - 1;
+                }""")
                 await expect(demo_card.get_by_role("link", name="Open demo page", exact=True)).to_have_attribute("target", "_blank")
                 await page.go_back()
                 await expect(page).to_have_url(URL)

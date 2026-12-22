@@ -489,6 +489,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
   .project-discovery .project-filter-tools { min-height: 50px; }
 }
 #additional-projects-grid > .project-card,
+#title-case-taskflow-workspace,
 .additional-projects-head {
   scroll-margin-top: 84px;
 }
