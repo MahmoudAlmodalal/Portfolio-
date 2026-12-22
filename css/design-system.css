@@ -4759,6 +4759,8 @@ body.lightbox-open { touch-action: auto; }
   border-inline-start: 2px solid var(--accent-on-dark);
   overflow-wrap: anywhere;
 }
+.running-keep-address > p { margin: 0; }
+.running-keep-address > .running-switch-check { margin-block-start: .45em; }
 
 .policy-channel-example dl {
   display: grid;

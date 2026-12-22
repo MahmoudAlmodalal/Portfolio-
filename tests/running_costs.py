@@ -102,13 +102,20 @@ async def main():
                         await messages.screenshot(path=output / f"running-message-volume-{lang}-390.png",
                                                   animations="disabled")
                     address = panel.locator(".running-keep-address")
+                    await expect(address).to_contain_text(
+                        "عنوان موقعك نفسه" if lang == "ar" else "same website address")
+                    switch_check = address.locator(".running-switch-check")
+                    await expect(switch_check).to_be_visible()
                     for phrase in (
-                        ("عنوان موقعك نفسه", "بيفتح الموقع الجديد", "البريد المرتبط فيه لسه شغّال")
+                        ("قبل ما تلغي الاستضافة القديمة", "بيفتح الموقع الجديد", "من بريد تاني",
+                         "ردّ عليها من بريد الشغل", "الرسالتين وصلوا")
                         if lang == "ar" else
-                        ("same website address", "opens the new site", "email at that address still works")
+                        ("Before closing the old hosting", "opens the new site", "a different mailbox",
+                         "reply from your business inbox", "both messages arrived")
                     ):
-                        await expect(address).to_contain_text(phrase)
-                    assert await address.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                        await expect(switch_check).to_contain_text(phrase)
+                    assert await address.evaluate("""el => [el, ...el.querySelectorAll('p')].every(
+                        node => node.scrollWidth <= node.clientWidth + 1)"""), (engine.name, width, lang)
                     if engine.name == "chromium" and width == 390:
                         await address.screenshot(path=output / f"running-keep-address-{lang}-390.png", animations="disabled")
                     support = panel.locator(".running-support-note")
