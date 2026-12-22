@@ -730,18 +730,37 @@ async def main():
                 img.src = 'images/qa-unavailable-original.webp';
             }""")
             await expect(summit.get_by_text("Preview image unavailable")).to_be_visible()
-            fallback_link = summit.get_by_role("link", name="Open Summit Creative Studio link")
+            fallback_link = summit.get_by_role("link", name="Summit Creative Studio: Visit website", exact=True)
             await expect(fallback_link).to_have_attribute("href", "https://mahmoudalmodalal.github.io/summit-creative-studio/")
             await expect(fallback_link).to_have_attribute("target", "_blank")
             await expect(fallback_link).to_have_accessible_description("Preview image unavailable Opens in a new tab")
             await expect(summit.get_by_text("Opens in a new tab", exact=True)).to_be_visible()
             await expect(summit.get_by_role("heading", name="Summit Creative Studio")).to_be_visible()
             fallback = summit.locator(".card-image-fallback")
-            await expect(fallback.locator(".card-image-fallback-next")).to_have_text("Open project link")
+            await expect(fallback.locator(".card-image-fallback-next")).to_have_text("Visit website")
             assert await fallback.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
             if width == 390:
                 await fallback.screenshot(path="qa-artifacts/card-image-fallback-link-390.png",
                                           animations="disabled")
+            await search.fill("Noor Al-Huda")
+            noor = page.locator("#case-noor-al-huda")
+            noor_img = noor.locator(".project-card-img img")
+            await noor_img.scroll_into_view_if_needed()
+            await noor_img.evaluate("""img => {
+                img.setAttribute('srcset', 'images/qa-noor-missing-small.webp 480w, images/qa-noor-missing-large.webp 1200w');
+                img.src = 'images/qa-noor-missing-original.webp';
+            }""")
+            sign_in = noor.get_by_role("link", name="Noor Al-Huda: Open sign-in page", exact=True)
+            await expect(sign_in).to_be_visible()
+            await expect(sign_in).to_have_accessible_description("Preview image unavailable Opens in a new tab")
+            await expect(sign_in).to_have_attribute("href", "https://nooralhodaa.vercel.app/login")
+            await expect(sign_in).to_have_attribute("target", "_blank")
+            await expect(sign_in.locator(".card-image-fallback-next")).to_have_text("Open sign-in page")
+            await expect(noor.locator('a[href$="/pull/19"]')).to_contain_text("See the merged fix")
+            assert await sign_in.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+            if width == 390:
+                await sign_in.locator(".card-image-fallback").screenshot(
+                    path="qa-artifacts/card-image-fallback-sign-in-390.png", animations="disabled")
             assert not errors, errors
             print(f"{width}px: contact, categories, gallery, keyboard, and layout passed")
             await page.close()

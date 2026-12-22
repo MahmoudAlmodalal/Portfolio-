@@ -592,11 +592,21 @@ if (lightbox) {
       const focusWasOnPreview = document.activeElement === frame;
       frame.classList.add('preview-unavailable');
       frame.removeAttribute('aria-haspopup');
+      let actionLabel = 'Open project link';
       if (frame.hasAttribute('data-local-preview')) {
         frame.removeAttribute('href');
         frame.removeAttribute('aria-label');
       } else if (frame.matches('a[href]')) {
-        frame.setAttribute('aria-label', 'Open ' + title + ' link');
+        // Match the existing destination; another link on the card may be a repository or demo.
+        const matchingAction = [...card.querySelectorAll('.project-link[href]')]
+          .find(link => link.href === frame.href);
+        if (matchingAction) {
+          const label = matchingAction.cloneNode(true);
+          label.querySelectorAll('[aria-hidden="true"], .project-link-arrow').forEach(el => el.remove());
+          actionLabel = label.getAttribute('aria-label')?.trim() ||
+            label.textContent.replace(/\s+/g, ' ').trim() || actionLabel;
+        }
+        frame.setAttribute('aria-label', title + ': ' + actionLabel);
       }
       const fallback = document.createElement('span');
       fallback.className = 'card-image-fallback';
@@ -608,7 +618,7 @@ if (lightbox) {
       next.className = 'card-image-fallback-next';
       fallback.append(name, note, next);
       if (frame.matches('a[href]')) {
-        next.textContent = 'Open project link';
+        next.textContent = actionLabel;
         if (card.id) {
           note.id = `${card.id}-preview-unavailable`;
           const descriptions = (frame.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
