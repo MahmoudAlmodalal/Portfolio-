@@ -490,6 +490,7 @@ html.projects-enhanced [data-project-fallback] { display: none; }
 }
 #additional-projects-grid > .project-card,
 #title-case-taskflow-workspace,
+#inventory-pilot-title,
 .additional-projects-head {
   scroll-margin-top: 84px;
 }

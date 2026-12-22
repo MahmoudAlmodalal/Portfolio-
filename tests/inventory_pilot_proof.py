@@ -109,8 +109,32 @@ async def main():
                 assert await late_sale.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 1440:
                     await late_sale.screenshot(path=output / "restore-post-backup-en-1440.png", animations="disabled")
+                await page.go_back()
+                await expect(page).to_have_url((ROOT / "ar.html").as_uri() + "#restore-check-ar")
+                if not await restore.evaluate("el => el.open"):
+                    await summary.press("Enter")
+                bridge = restore.locator(".restore-pilot-route")
+                pilot = bridge.get_by_role("link", name="شوف فحص SmartStock (بالإنجليزي)", exact=True)
+                await expect(pilot).to_have_attribute("hreflang", "en")
+                await expect(pilot).to_have_accessible_description(
+                    "مثال المخزون فوق للتوضيح. بدك تشوف دليل فحص نسخة تجريبية ببيانات وهمية، مش تشغيل فعلي؟")
+                assert await pilot.evaluate("""el => {
+                    const r = el.getBoundingClientRect();
+                    return r.height >= 44 && r.left >= -1 && r.right <= innerWidth + 1;
+                }""")
+                await pilot.focus()
+                await expect(pilot).to_be_focused()
+                if engine.name == "chromium" and width == 390:
+                    await bridge.screenshot(path=output / "restore-post-backup-pilot-ar-390.png", animations="disabled")
+                await pilot.press("Enter")
+                await expect(page).to_have_url((ROOT / "index.html").as_uri() + "#inventory-pilot-title")
+                heading = page.locator("#inventory-pilot-title")
+                await expect(heading).to_be_in_viewport(ratio=1)
+                await expect(heading).to_be_focused()
+                await expect(proof).to_contain_text("not a live rollout")
+                await expect(link).to_have_attribute("href", RUN)
                 await page.close()
-                print(f"{engine.name} {width}px: English pilot and Arabic restore example usable without JavaScript")
+                print(f"{engine.name} {width}px: both versions and pilot evidence usable without JavaScript")
             await browser.close()
 
 
