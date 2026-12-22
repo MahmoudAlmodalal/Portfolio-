@@ -78,6 +78,30 @@ async def main():
                 assert await intro_ar.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 await page.close()
                 print(f"{engine.name} {width}px text={scale}%: full name and language link, whole words and work route")
+            desktop = await browser.new_page(viewport={"width": 1440, "height": 900},
+                                             reduced_motion="reduce")
+            await desktop.route("https://**/*", lambda route: route.abort())
+            await desktop.goto((ROOT / "ar.html").as_uri())
+            ar_hero = desktop.locator('.hero[aria-labelledby="hero-title"]')
+            caption = ar_hero.locator(":scope > div > .kicker")
+            heading = ar_hero.get_by_role("heading", level=1)
+            await expect(caption).to_be_visible()
+            await expect(heading).to_be_visible()
+            gap = await heading.evaluate("""node => {
+                const title = node.getBoundingClientRect();
+                const caption = node.previousElementSibling.getBoundingClientRect();
+                return title.top - caption.bottom;
+            }""")
+            assert gap >= 23, (engine.name, gap)
+            assert await desktop.evaluate("document.documentElement.scrollWidth === innerWidth")
+            for label in ("احكِ لي عن مشروعك", "شوف أمثلة"):
+                link = ar_hero.get_by_role("link", name=label, exact=True)
+                await expect(link).to_be_in_viewport(ratio=1)
+                assert (await link.bounding_box())["height"] >= 44
+            if engine.name == "chromium":
+                await ar_hero.locator(":scope > div").screenshot(
+                    path=output / "arabic-desktop-headline-spacing-1440.png", animations="disabled")
+            await desktop.close()
             await browser.close()
 
 

@@ -54,6 +54,10 @@ a { color: var(--brick); text-underline-offset: .24em; }
 }
 .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(1.5rem, 5vw, 4.5rem); padding-block: clamp(2.5rem, 8vw, 6rem); align-items: center; }
 .kicker { color: var(--brick); font-size: .9rem; font-weight: 700; margin: 0 0 .5rem; }
+/* At the large headline size, Arabic diacritics extend above its line box. */
+@media (min-width: 1000px) and (min-height: 600px) {
+  .hero > div > .kicker { margin-block-end: 1.5rem; }
+}
 h1, h2, h3 { margin: 0; line-height: 1.25; }
 h1 { font-size: clamp(2.45rem, 6.4vw, 5.35rem); }
 h1 em { font-style: normal; }
