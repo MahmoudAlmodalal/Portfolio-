@@ -46,7 +46,13 @@ async def main():
                 await expect(steps.first.locator("b")).to_have_text("Today")
                 await expect(steps.nth(1).locator("b")).to_have_text("Completed")
                 assert await flow.evaluate("el => el.scrollWidth <= el.clientWidth")
-                print(f"{engine.name} scripts={scripts}: all three task steps are readable", flush=True)
+                cleanup = case.locator(".taskflow-cleanup")
+                await expect(cleanup).to_be_visible()
+                await expect(cleanup).to_contain_text("trash icon on your sample task only")
+                await expect(cleanup).to_contain_text("Reload to check that your sample is gone")
+                await expect(cleanup.get_by_role("link")).to_have_count(0)
+                assert await cleanup.evaluate("el => el.scrollWidth <= el.clientWidth")
+                print(f"{engine.name} scripts={scripts}: all three task steps and sample cleanup are readable", flush=True)
                 if not scripts:
                     # The stylesheet helper can hang while script execution is
                     # disabled. Change this single test preference directly.
@@ -54,6 +60,7 @@ async def main():
                     await root.evaluate("el => el.style.setProperty('font-size', '200%', 'important')")
                     await expect(root).to_have_css("font-size", "32px")
                     assert await flow.evaluate("el => el.scrollWidth <= el.clientWidth")
+                    assert await cleanup.evaluate("el => el.scrollWidth <= el.clientWidth")
                     assert await page.evaluate("document.documentElement.scrollWidth === innerWidth")
                     await root.evaluate("el => el.style.removeProperty('font-size')")
                     print(f"{engine.name}: no-script layout stays readable at 200%", flush=True)
