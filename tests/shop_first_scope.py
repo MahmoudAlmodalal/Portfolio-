@@ -176,6 +176,21 @@ async def main():
                         "قبل ما تطلع" if language == "ar" else "before you leave")
                     await expect(pickup.locator(":scope > dl dd").last).to_contain_text(
                         "ساعات الدوام" if language == "ar" else "opening hours")
+                    branch = pickup.locator(".shop-pickup-location")
+                    await expect(branch).to_be_visible()
+                    phrases = (
+                        ("يختار الفرع قبل الدفع", "جاهز للاستلام من فرع الوسط", "العنوان وساعات الاستلام")
+                        if language == "ar" else
+                        ("choose a branch before payment", "Ready for pickup at the Central branch",
+                         "address and pickup hours")
+                    )
+                    for phrase in phrases:
+                        await expect(branch).to_contain_text(phrase)
+                    await expect(branch.locator("form, button, input")).to_have_count(0)
+                    assert await branch.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    if engine.name == "chromium" and width in (390, 1440):
+                        await branch.screenshot(path=out / f"shop-pickup-check-branch-{language}-{width}.png",
+                                                animations="disabled")
                     pickup_total = pickup.locator(".shop-pickup-total")
                     await expect(pickup_total.locator("dt")).to_have_text(
                         ["توصيل", "استلام من المحل"] if language == "ar" else ["Delivery", "Pickup from the shop"])
