@@ -155,6 +155,16 @@ async def main():
                             "بيفتح الصفحة العامة خارج البورتفوليو بنفس التبويب.")
                         assert await public_site.get_attribute("target") is None
                         await expect(public_site.locator(".sample-site-arrow")).to_be_visible()
+                        arrow_layout = await public_site.evaluate("""el => {
+                            const [label, arrow] = el.children;
+                            const [button, text, icon] = [el, label, arrow].map(node => node.getBoundingClientRect());
+                            return text.left >= icon.right - 1 && icon.left >= button.left &&
+                                text.right <= button.right &&
+                                (text.top + text.height / 2 >= icon.top - 1) &&
+                                (text.top + text.height / 2 <= icon.bottom + 1) &&
+                                label.scrollWidth <= label.clientWidth + 1;
+                        }""")
+                        assert arrow_layout, (engine.name, width, scale)
                         if engine.name == "chromium" and width == 390:
                             await actions.screenshot(
                                 path=output / "arabic-edutracker-external-route-390.png", animations="disabled")
