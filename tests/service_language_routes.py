@@ -77,17 +77,20 @@ async def main():
                     await expect(scope.locator("ol")).to_be_visible()
                     await expect(trigger).to_be_focused()
                     await expect(trigger).to_have_css("outline-style", "solid")
-                    assert await trigger.evaluate("""el => {
+                    geometry = await trigger.evaluate("""el => {
                         const r = el.getBoundingClientRect();
                         const before = el.parentElement.previousElementSibling.getBoundingClientRect();
-                        const after = el.nextElementSibling.getBoundingClientRect();
+                        const after = el.parentElement.querySelector('ol').getBoundingClientRect();
                         const style = getComputedStyle(el);
-                        const outward = Math.max(0, parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset));
-                        return parseFloat(style.outlineWidth) >= 3 &&
-                            parseFloat(style.outlineOffset) < 0 &&
-                            r.top - outward - before.bottom >= 3 &&
-                            after.top - r.bottom - outward >= 3;
-                    }"""), (engine.name, width, scripts, code)
+                        const ringWidth = parseFloat(style.outlineWidth);
+                        const offset = parseFloat(style.outlineOffset);
+                        const outward = Math.max(0, ringWidth + offset);
+                        return {ringWidth, offset, before: r.top - outward - before.bottom,
+                                after: after.top - r.bottom - outward};
+                    }""")
+                    assert (geometry["ringWidth"] >= 3 and geometry["offset"] < 0 and
+                            geometry["before"] >= 3 and geometry["after"] >= 3), (
+                                engine.name, width, scripts, code, geometry)
                     steps = scope.locator("li")
                     await expect(steps).to_have_count(3)
                     expected = (("الصفحات المطلوبة", "يطلب عرض سعر", "موقع جاهز للنشر")

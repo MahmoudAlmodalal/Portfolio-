@@ -2580,11 +2580,13 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border-radius: .4rem;
 }
 .service-fit-copy {
+  display: grid;
+  row-gap: .35rem;
   min-inline-size: 0;
   flex: 1 1 15rem;
 }
 .service-fit-note p { margin: 0; }
-.service-website-scope { margin-block-start: .35rem; }
+.service-scope-content { padding-block-start: .35rem; }
 .service-website-scope summary {
   min-block-size: 44px;
   align-content: center;
@@ -2598,7 +2600,7 @@ h2 { font-size: clamp(1.48rem, 3.4vw, 2.3rem); }
   border-radius: .25rem;
 }
 .service-website-scope ol {
-  margin: .35rem 0 0;
+  margin: 0;
   padding-inline-start: 1.35em;
   overflow-wrap: anywhere;
 }
