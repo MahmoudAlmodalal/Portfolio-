@@ -150,6 +150,10 @@ async def main():
                 await expect(uncertain).to_contain_text("Check whether it arrived before sending it again")
                 assert await uncertain.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
                 if engine.name == "chromium" and width == 1440 and source == "hero":
+                    # Move beyond the initially aligned FAQ summary like a keyboard reader.
+                    # Otherwise its short-lived anchor recovery can undo the screenshot scroll.
+                    await page.keyboard.press("Tab")
+                    await expect(answer.get_by_role("link", name="Draft an email about the issue")).to_be_focused()
                     await uncertain.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
                     await expect(uncertain).to_be_in_viewport(ratio=1)
                     await uncertain.screenshot(path=output / "repair-uncertain-receipt-en-1440.png", animations="disabled")
